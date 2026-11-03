@@ -33,3 +33,5 @@ Semua perubahan yang Anda lakukan di demo tersimpan hanya di browser Anda (local
 Anda bebas **mengatur ulang lokasi dan desain** (warna, huruf, jarak, urutan bagian, posisi menu) agar sesuai cara kerja tim Anda. Yang **tidak boleh**: menghapus fitur, tombol, kolom, atau langkah alur. Hasil redesign Anda akan kami pakai sebagai acuan untuk aplikasi sebenarnya.
 
 Lanjut ke `3_PANDUAN_REDESIGN_DENGAN_CLAUDE.md`.
+
+Prompt untuk membuka demo di browser Claude dan memilih bagian yang ingin diedit: `5_PROMPT_BUKA_BROWSER_DAN_PILIH.txt`.

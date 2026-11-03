@@ -1,0 +1,30 @@
+PROMPT A — Buka demo di browser dan tunjukkan bagian yang bisa diedit
+(pakai di Claude Code / Claude desktop app tab Code yang punya browser bawaan; buka folder hasil ekstrak zip ini sebagai folder kerja)
+
+Buka file cineva_demo_redesign.html di folder ini dengan browser bawaanmu (kalau file itu belum ada, salin dulu cineva_demo.html menjadi cineva_demo_redesign.html; jangan pernah mengubah cineva_demo.html).
+Lalu:
+1. Ambil screenshot halaman awal.
+2. Klik menu kiri BERALIH PRODUK > Cineva HQ > Campaign operations, pilih Workspace dummy hq-1, buka campaign "Vape Liquid IC 100". Screenshot.
+3. Beri saya daftar bernomor dari bagian-bagian yang terlihat di layar (contoh: 1. Sidebar kiri, 2. Header, 3. Kalender tahap, 4. Tabel talent, 5. Tombol aksi, ...) beserta selector CSS yang akan kamu pakai untuk tiap bagian.
+4. Tunggu saya memilih nomor dan menjelaskan perubahan yang saya mau. Jangan mengubah apa pun sebelum saya pilih.
+Ikuti semua aturan di 4_PROMPT_UNTUK_CLAUDE.txt (hanya CSS di blok <style id="cineva-redesign">, tanpa menyembunyikan fitur).
+
+
+PROMPT B — Saya pilih bagian yang mau diedit
+(ulangi untuk tiap perubahan)
+
+Edit bagian nomor [..]: [jelaskan, contoh: pindahkan kalender tahap ke atas tabel talent, warna kartunya coklat tua, teks putih, sudut lebih bulat].
+Setelah mengubah, refresh browser, ambil screenshot sebelum dan sesudah, lalu pastikan semua tombol di bagian itu masih terlihat dan bisa diklik.
+
+
+PROMPT C — Pindah ke layar lain
+
+Buka layar [contoh: Creator Space > Assignment campaign, workspace creator-1] di browser, screenshot, lalu beri daftar bernomor bagian-bagiannya seperti tadi. Tunggu pilihan saya.
+
+
+PROMPT D — Selesai dan cek ulang
+
+Jalankan checklist fitur di 3_PANDUAN_REDESIGN_DENGAN_CLAUDE.md: buka tiap layar di HQ dan Creator Space, pastikan setiap item masih terlihat dan bisa diklik, ambil screenshot tiap layar ke folder screenshots/, lalu tulis ringkasan perubahan dan usulan saya ke CATATAN_REDESIGN.md.
+
+
+Catatan untuk claude.ai (chat biasa, tanpa browser): buka sendiri cineva_demo.html di Chrome, ambil screenshot layar yang mau diubah, kirim ke Claude bersama isi 4_PROMPT_UNTUK_CLAUDE.txt, lalu lingkari/ sebutkan bagian yang ingin diubah. Tempel CSS yang diberikan Claude ke dalam blok <style id="cineva-redesign"> sebelum </head>.
