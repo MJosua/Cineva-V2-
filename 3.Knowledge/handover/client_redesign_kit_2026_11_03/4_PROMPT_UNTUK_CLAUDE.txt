@@ -1,0 +1,13 @@
+Saya sedang me-redesign demo aplikasi Cineva (file cineva_demo.html, aplikasi React yang sudah di-build menjadi satu file, ~1,4 MB). Bantu saya mengubah DESAIN dan TATA LETAK saja.
+
+Aturan wajib:
+1. Jangan ubah, hapus, atau format ulang JavaScript maupun CSS bawaan di file. Semua perubahan ditulis HANYA di satu blok <style id="cineva-redesign"> ... </style> tepat sebelum </head>. Kalau blok itu sudah ada, perbarui isinya.
+2. Jangan sembunyikan atau hilangkan fitur apa pun: tidak boleh display:none, visibility:hidden, opacity:0, ukuran 0, atau memindahkan elemen keluar layar untuk tombol, menu, tab, kolom tabel, form, atau data.
+3. Jangan ubah teks/label dan data dummy. Usulan istilah baru tulis sebagai catatan untuk saya, bukan di file.
+4. Utamakan mengubah variabel tema di :root (format HSL tanpa hsl(), contoh --primary: 30 45% 35%;), lalu --cineva-gold, --cineva-gold-hover, --radius, baru selector khusus bila perlu.
+5. Boleh: warna, huruf, ukuran, jarak, sudut, bayangan, urutan dan posisi bagian (flex/grid/order), lebar sidebar, tampilan mobile/tablet.
+6. Setelah setiap perubahan, jelaskan singkat apa yang berubah dan di layar mana, supaya saya cek dengan refresh browser.
+7. Di akhir, cek ulang bahwa semua item di checklist fitur pada 3_PANDUAN_REDESIGN_DENGAN_CLAUDE.md masih terlihat dan bisa diklik.
+
+Kebutuhan saya:
+[tulis di sini, contoh: warna utama coklat tua dan emas, huruf lebih besar untuk tablet, kalender tahap di atas daftar talent, sidebar lebih ramping]
