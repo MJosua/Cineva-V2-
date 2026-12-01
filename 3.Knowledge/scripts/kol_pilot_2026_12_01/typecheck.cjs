@@ -7,7 +7,7 @@
 const { spawnSync } = require('node:child_process');
 const path = require('node:path');
 const root = path.resolve(__dirname, '../../..');
-const OWNED = [/cineva-kol\//, /cineva-campaigns\/(assessment|assessmentSample|AssessmentReport|budget|budgetModel|BudgetPanel)\.tsx?/];
+const OWNED = [/cineva-kol\//, /cineva-campaigns\/(assessment|assessmentSample|AssessmentReport|budget|budgetModel|BudgetPanel|ics|latePenalty)\.tsx?/];
 const run = spawnSync('npx.cmd', ['tsc', '--noEmit', '--listFiles', '-p', path.join(__dirname, 'tsconfig.kol.json')], { cwd: path.join(root, '1.Frontend/HOTS'), encoding: 'utf8', shell: true, maxBuffer: 64 * 1024 * 1024 });
 const lines = `${run.stdout}\n${run.stderr}`.split(/\r?\n/);
 const errors = lines.filter(line => /error TS\d+/.test(line));

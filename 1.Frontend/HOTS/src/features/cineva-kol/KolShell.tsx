@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
-import { BriefcaseBusiness, ClipboardList, Search } from 'lucide-react';
+import { BriefcaseBusiness, ClipboardCheck, ClipboardList, Search } from 'lucide-react';
 import { CinevaVendorTheme } from '../cineva-shared/CinevaVendorTheme';
 import { kolPilotApi } from './kolPilotApi';
 
@@ -8,6 +8,7 @@ const tabs = [
   { to: '/kol/jobs', label: 'Cari Job', icon: Search },
   { to: '/kol/mine', label: 'Job Saya', icon: ClipboardList },
   { to: '/kol/admin', label: 'Admin', icon: BriefcaseBusiness },
+  { to: '/kol/admin/review', label: 'Review', icon: ClipboardCheck },
 ];
 
 /**
@@ -21,7 +22,7 @@ export function KolShell({ children }: { children: ReactNode }) {
     void kolPilotApi.canUseAdminDesk(controller.signal).then(allowed => { if (!controller.signal.aborted) setCanAdmin(allowed); });
     return () => controller.abort();
   }, []);
-  const visible = tabs.filter(tab => canAdmin || tab.to !== '/kol/admin');
+  const visible = tabs.filter(tab => canAdmin || !tab.to.startsWith('/kol/admin'));
   return (
     <CinevaVendorTheme>
       <div className="min-h-dvh bg-background text-foreground">
@@ -46,7 +47,7 @@ export function KolShell({ children }: { children: ReactNode }) {
 
 function TabLink({ to, label, icon: Icon, stacked = false }: { to: string; label: string; icon: typeof Search; stacked?: boolean }) {
   return (
-    <NavLink to={to} className={({ isActive }) => [
+    <NavLink to={to} end className={({ isActive }) => [
       'flex min-h-[44px] items-center justify-center gap-2 rounded-md px-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
       stacked ? 'flex-col py-2 text-xs' : '',
       isActive ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:text-foreground',

@@ -50,5 +50,17 @@ app.get(['/hots_settings/*', '/hotsdashboard/*', '/hotsprefs/*'], (_req, res) =>
 // 204 makes EventSource stop without retrying; an open stream per tab would exhaust Chrome's 6 connections per host.
 app.get('/sse/stream', (_req, res) => res.status(204).end());
 app.use('/hots_jobmarketplace', require(path.join(api, 'routers/hots/hotsJobMarketplace.js')));
+// Campaign Operations API (work reports, link review, payout) with the real router, real service and the real principal factory.
+// The runtime object is filled once the ESM modules are loaded; until then the router answers 503 (fail-closed).
+const campaignRuntime = {};
+app.use('/api/cineva/v1', require(path.join(api, 'app/modules/cineva-campaigns/routes.js')).createCampaignRouter({ Router: express.Router, runtime: campaignRuntime, logger: { error: message => console.error(message) } }));
 app.use((error, _req, res, _next) => { console.error(error.message); res.status(500).json({ success: false, message: 'Internal error' }); });
-app.listen(PORT, '127.0.0.1', () => console.log(`e2e api on http://127.0.0.1:${PORT}`));
+(async () => {
+  const { pathToFileURL } = require('node:url');
+  const { createService } = await import(pathToFileURL(path.join(api, 'app/modules/cineva-campaigns/service.mjs')).href);
+  const { createPrincipalResolver } = await import(pathToFileURL(path.join(api, 'config/cinevaKolPrincipal.mjs')).href);
+  const promisePool = pool.promise();
+  campaignRuntime.service = createService({ pool: promisePool });
+  campaignRuntime.authorize = await createPrincipalResolver({ pool: promisePool });
+  app.listen(PORT, '127.0.0.1', () => console.log(`e2e api on http://127.0.0.1:${PORT}`));
+})().catch(error => { console.error(error); process.exitCode = 1; });

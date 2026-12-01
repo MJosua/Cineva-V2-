@@ -168,6 +168,14 @@ export async function approvedLateRequest(conn, deliverableId) {
   const [rows] = await conn.query("SELECT request_id AS id FROM t_cineva_late_submission WHERE deliverable_id = ? AND status = 'approved' ORDER BY request_id DESC LIMIT 1", [deliverableId]);
   return rows[0] ?? null;
 }
+export async function listLateRequests(conn, deliverableId) {
+  const [rows] = await conn.query(
+    `SELECT request_id AS id, requested_by AS requestedBy, reason, status, decided_by AS decidedBy,
+            ${TS('created_at')} AS createdAt, ${TS('decided_at')} AS decidedAt
+       FROM t_cineva_late_submission WHERE deliverable_id = ? ORDER BY request_id DESC LIMIT 20`,
+    [deliverableId]);
+  return rows.map(row => ({ ...row, id: Number(row.id) }));
+}
 
 export async function creatorHasAssignment(conn, campaignId, userId) {
   const [rows] = await conn.query('SELECT 1 AS ok FROM t_cineva_assignment WHERE campaign_id = ? AND creator_user_id = ? LIMIT 1', [campaignId, userId]);

@@ -35,7 +35,7 @@ export function MyJobsScreen() {
           <ul className="space-y-3">
             {list.items.map(item => (
               <li key={item.application_id}>
-                <Link to={`/kol/jobs/${item.job_id}`} className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <Link to={item.status === 'picked' ? `/kol/mine/${item.application_id}` : `/kol/jobs/${item.job_id}`} className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   <Card><CardContent className="flex items-center justify-between gap-3 p-4">
                     <div><h3 className="text-base font-semibold">{item.title}</h3><p className="text-sm text-muted-foreground">Dilamar {new Date(item.applied_at).toLocaleDateString('id-ID')} · {deadlineLabel(item.deadline_at)}</p>{item.reason && <p className="mt-1 text-sm">Alasan dari PIC: {item.reason}</p>}</div>
                     <Badge variant={item.status === 'picked' ? 'default' : 'secondary'}>{applicationStatusLabel(item.status)}</Badge>

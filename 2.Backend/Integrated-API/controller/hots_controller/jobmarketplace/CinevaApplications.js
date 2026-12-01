@@ -41,7 +41,8 @@ function permitsAction(action, member) {
 }
 
 // readOnly commands take their input from the query string and never create a resource.
-function command(action, run, { readOnly = false } = {}) {
+// `isolation` applies to this command's transaction only (SET TRANSACTION affects the next transaction, then resets).
+function command(action, run, { readOnly = false, isolation = null } = {}) {
   return async (req, res, next) => {
     let conn;
     try {
@@ -51,6 +52,7 @@ function command(action, run, { readOnly = false } = {}) {
         reject(403, 'Konteks tenant dan company diperlukan.');
       }
       conn = await dbHots.promise().getConnection();
+      if (isolation) await conn.query(`SET TRANSACTION ISOLATION LEVEL ${isolation}`);
       await conn.beginTransaction();
       const member = await loadMembership(conn, actor);
       if (!permitsAction(action, member)) reject(403, 'Izin untuk aksi ini tidak dimiliki.');
@@ -380,6 +382,9 @@ const adminApplicants = command('review', async (conn, query, actor) => {
     account: readSnapshot(r.json_snapshot).account ?? null, answers: readSnapshot(r.json_snapshot).answers ?? [] })) } };
 }, { readOnly: true });
 
+// Applying runs under READ COMMITTED: data_t_job_pickup has no unique key, so the REPEATABLE READ locking read for "already applied" held gap
+// locks that crossed job boundaries and deadlocked KOLs applying to different jobs at the same moment (found by simulation.cjs). Under
+// READ COMMITTED the read sees every committed application and takes no gap lock; the job-row lock still serialises one job's applications.
 const takeJob = command('apply', async (conn, body, actor) => {
   const job = await lockedJob(conn, body.job_id ?? null, actor);
   if (!['public', 'internal'].includes(job.visibility)) reject(404, 'Job tidak ditemukan.');
@@ -398,6 +403,16 @@ const takeJob = command('apply', async (conn, body, actor) => {
   const answers = validateAnswers(brief.form ?? [], body.answers);
   const previous = await first(conn, 'SELECT pickup_id FROM data_t_job_pickup WHERE job_id = ? AND user_id = ? LIMIT 1 FOR UPDATE', [job.job_id, actor.user_id]);
   if (previous) reject(409, 'Lamaran untuk job ini sudah tercatat.');
+  // Duplicate registration (client rule, 1 Dec 2026): the same social account must not apply twice to one job through another user.
+  // Username is the only key checked here because it is the verified one; rejected or cancelled applications do not count.
+  // Deliberately NOT a locking read: FOR UPDATE over the job's pickup rows deadlocks with concurrent applications by other users (found by
+  // simulation.cjs). Two twins applying within the same instant can therefore both get in; the admin desk still shows both.
+  const usernameColumn = PLATFORM_COLUMNS[String(job.platform_name ?? '').toLowerCase()]?.[0];
+  if (usernameColumn && resolved.account) {
+    const handle = String(resolved.account.username).trim().replace(/^@/, '').toLowerCase();
+    const twin = await first(conn, `SELECT p.pickup_id FROM data_t_job_pickup p JOIN data_t_job_form_response r ON r.mapped_user_id = p.user_id WHERE p.job_id = ? AND p.user_id <> ? AND p.pickup_status NOT IN ('released','cancelled') AND LOWER(TRIM(LEADING '@' FROM r.${usernameColumn})) = ? LIMIT 1`, [job.job_id, actor.user_id, handle]);
+    if (twin) reject(409, `Akun ${job.platform_name} ini sudah dipakai untuk melamar job ini. Hubungi tim Cineva bila ini keliru.`, { appCode: 'DUPLICATE_ACCOUNT' });
+  }
   const [pickup] = await conn.execute("INSERT INTO data_t_job_pickup (job_id,user_id,pickup_status) VALUES (?,?,'requested')", [job.job_id, actor.user_id]);
   const { id } = await first(conn, 'SELECT CAST(UUID_SHORT() AS CHAR) AS id', []);
   const agreed = JSON.stringify({ brief_revision: published.revision, agreed: { fee_idr: brief.fee_idr, sow: brief.sow, deliverable_plan: brief.deliverable_plan ?? null }, account: resolved.account && { platform: resolved.account.platform, username: resolved.account.username, followers: resolved.account.followers }, answers });
@@ -413,7 +428,7 @@ const takeJob = command('apply', async (conn, body, actor) => {
   for (const answer of answers) await detail(`answer_${answer.key}`, answer.label, answer.value);
   if (job.pic_id) await conn.execute("INSERT INTO t_ticket_assignment (ticket_id,assigned_type,assigned_id,company_id) VALUES (?,'user',?,?)", [id,job.pic_id,job.company_id]);
   return { created: true, data: { pickup_id: pickup.insertId, ticket_id: id } };
-});
+}, { isolation: 'READ COMMITTED' });
 
 const approveApplicant = command('approve', async (conn, body, actor) => {
   const pickup = await first(conn, "SELECT p.job_id,p.user_id,CAST(t.ticket_id AS CHAR) AS ticket_id,t.json_snapshot AS snapshot FROM data_t_job_pickup p JOIN t_ticket t ON t.ref_entity_type='job_pickup' AND t.ref_entity_id=p.pickup_id AND t.created_by=p.user_id WHERE p.pickup_id=? AND t.tenant_id=? AND t.company_id=? AND t.service_id=19", [body.pickup_id ?? null, actor.tenant_id, actor.company_id]);

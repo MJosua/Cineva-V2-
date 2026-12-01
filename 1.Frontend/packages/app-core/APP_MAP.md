@@ -1,6 +1,6 @@
 # @hots/app-core source map
 
-Generated: 2026-12-01T15:31:39.530Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
+Generated: 2026-12-01T17:21:19.431Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
 
 | File | Lines | Imports | Route definitions |
 |---|---:|---:|---|

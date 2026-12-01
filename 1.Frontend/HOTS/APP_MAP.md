@@ -1,6 +1,6 @@
 # cineva-frontend source map
 
-Generated: 2026-12-01T15:31:39.530Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
+Generated: 2026-12-01T17:21:19.431Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
 
 | File | Lines | Imports | Route definitions |
 |---|---:|---:|---|
@@ -267,25 +267,29 @@ Generated: 2026-12-01T15:31:39.530Z. Regex-based inventory; imports/route string
 | [src/features/cineva-campaigns/RatingPanel.tsx](src/features/cineva-campaigns/RatingPanel.tsx) | 59 | 7 |  |
 | [src/features/cineva-campaigns/RegistrationDesk.tsx](src/features/cineva-campaigns/RegistrationDesk.tsx) | 73 | 7 |  |
 | [src/features/cineva-campaigns/StageGantt.tsx](src/features/cineva-campaigns/StageGantt.tsx) | 42 | 1 |  |
-| [src/features/cineva-campaigns/StagePlanPanel.tsx](src/features/cineva-campaigns/StagePlanPanel.tsx) | 80 | 8 |  |
+| [src/features/cineva-campaigns/StagePlanPanel.tsx](src/features/cineva-campaigns/StagePlanPanel.tsx) | 106 | 9 |  |
 | [src/features/cineva-campaigns/apiMapping.ts](src/features/cineva-campaigns/apiMapping.ts) | 165 | 3 |  |
 | [src/features/cineva-campaigns/apiRepository.test.ts](src/features/cineva-campaigns/apiRepository.test.ts) | 130 | 8 |  |
 | [src/features/cineva-campaigns/apiRepository.ts](src/features/cineva-campaigns/apiRepository.ts) | 121 | 3 |  |
 | [src/features/cineva-campaigns/assessment.ts](src/features/cineva-campaigns/assessment.ts) | 132 | 0 |  |
 | [src/features/cineva-campaigns/assessmentSample.ts](src/features/cineva-campaigns/assessmentSample.ts) | 31 | 1 |  |
-| [src/features/cineva-campaigns/budget.ts](src/features/cineva-campaigns/budget.ts) | 84 | 3 |  |
-| [src/features/cineva-campaigns/budgetModel.ts](src/features/cineva-campaigns/budgetModel.ts) | 48 | 0 |  |
+| [src/features/cineva-campaigns/budget.ts](src/features/cineva-campaigns/budget.ts) | 92 | 3 |  |
+| [src/features/cineva-campaigns/budgetModel.ts](src/features/cineva-campaigns/budgetModel.ts) | 71 | 0 |  |
+| [src/features/cineva-campaigns/creatorGrade.ts](src/features/cineva-campaigns/creatorGrade.ts) | 41 | 0 |  |
 | [src/features/cineva-campaigns/execution.test.ts](src/features/cineva-campaigns/execution.test.ts) | 34 | 4 |  |
 | [src/features/cineva-campaigns/execution.ts](src/features/cineva-campaigns/execution.ts) | 153 | 3 |  |
 | [src/features/cineva-campaigns/finance.ts](src/features/cineva-campaigns/finance.ts) | 126 | 4 |  |
+| [src/features/cineva-campaigns/ics.ts](src/features/cineva-campaigns/ics.ts) | 329 | 1 |  |
+| [src/features/cineva-campaigns/latePenalty.ts](src/features/cineva-campaigns/latePenalty.ts) | 67 | 0 |  |
 | [src/features/cineva-campaigns/model.ts](src/features/cineva-campaigns/model.ts) | 88 | 7 |  |
-| [src/features/cineva-campaigns/paymentGate.test.ts](src/features/cineva-campaigns/paymentGate.test.ts) | 31 | 4 |  |
-| [src/features/cineva-campaigns/paymentGate.ts](src/features/cineva-campaigns/paymentGate.ts) | 26 | 2 |  |
+| [src/features/cineva-campaigns/paymentGate.test.ts](src/features/cineva-campaigns/paymentGate.test.ts) | 38 | 4 |  |
+| [src/features/cineva-campaigns/paymentGate.ts](src/features/cineva-campaigns/paymentGate.ts) | 29 | 2 |  |
 | [src/features/cineva-campaigns/rating.test.ts](src/features/cineva-campaigns/rating.test.ts) | 46 | 4 |  |
 | [src/features/cineva-campaigns/rating.ts](src/features/cineva-campaigns/rating.ts) | 57 | 2 |  |
 | [src/features/cineva-campaigns/registration.ts](src/features/cineva-campaigns/registration.ts) | 85 | 4 |  |
-| [src/features/cineva-campaigns/repository.ts](src/features/cineva-campaigns/repository.ts) | 91 | 10 |  |
+| [src/features/cineva-campaigns/repository.ts](src/features/cineva-campaigns/repository.ts) | 93 | 11 |  |
 | [src/features/cineva-campaigns/seed.ts](src/features/cineva-campaigns/seed.ts) | 59 | 2 |  |
+| [src/features/cineva-campaigns/stageGate.ts](src/features/cineva-campaigns/stageGate.ts) | 57 | 6 |  |
 | [src/features/cineva-campaigns/stages.test.ts](src/features/cineva-campaigns/stages.test.ts) | 111 | 4 |  |
 | [src/features/cineva-campaigns/stages.ts](src/features/cineva-campaigns/stages.ts) | 144 | 2 |  |
 | [src/features/cineva-campaigns/workflow.test.ts](src/features/cineva-campaigns/workflow.test.ts) | 66 | 5 |  |
@@ -308,11 +312,15 @@ Generated: 2026-12-01T15:31:39.530Z. Regex-based inventory; imports/route string
 | [src/features/cineva-kol/ApplyForm.tsx](src/features/cineva-kol/ApplyForm.tsx) | 57 | 2 |  |
 | [src/features/cineva-kol/CatalogScreen.tsx](src/features/cineva-kol/CatalogScreen.tsx) | 87 | 8 |  |
 | [src/features/cineva-kol/JobDetailScreen.tsx](src/features/cineva-kol/JobDetailScreen.tsx) | 96 | 7 |  |
-| [src/features/cineva-kol/KolPilotApp.tsx](src/features/cineva-kol/KolPilotApp.tsx) | 23 | 6 |  |
-| [src/features/cineva-kol/KolShell.tsx](src/features/cineva-kol/KolShell.tsx) | 75 | 5 |  |
+| [src/features/cineva-kol/KolPilotApp.tsx](src/features/cineva-kol/KolPilotApp.tsx) | 27 | 8 |  |
+| [src/features/cineva-kol/KolShell.tsx](src/features/cineva-kol/KolShell.tsx) | 76 | 5 |  |
 | [src/features/cineva-kol/MyJobsScreen.tsx](src/features/cineva-kol/MyJobsScreen.tsx) | 53 | 8 |  |
+| [src/features/cineva-kol/ReviewDesk.tsx](src/features/cineva-kol/ReviewDesk.tsx) | 272 | 8 |  |
+| [src/features/cineva-kol/WorkScreen.tsx](src/features/cineva-kol/WorkScreen.tsx) | 230 | 9 |  |
 | [src/features/cineva-kol/kolPilotApi.ts](src/features/cineva-kol/kolPilotApi.ts) | 51 | 3 |  |
 | [src/features/cineva-kol/kolPilotModel.ts](src/features/cineva-kol/kolPilotModel.ts) | 229 | 0 |  |
+| [src/features/cineva-kol/kolWorkApi.ts](src/features/cineva-kol/kolWorkApi.ts) | 42 | 6 |  |
+| [src/features/cineva-kol/kolWorkModel.ts](src/features/cineva-kol/kolWorkModel.ts) | 88 | 1 |  |
 | [src/features/cineva-kol/useCursorList.ts](src/features/cineva-kol/useCursorList.ts) | 39 | 1 |  |
 | [src/features/cineva-offline/CalendarPanel.tsx](src/features/cineva-offline/CalendarPanel.tsx) | 109 | 7 |  |
 | [src/features/cineva-offline/DataPanel.tsx](src/features/cineva-offline/DataPanel.tsx) | 16 | 6 |  |

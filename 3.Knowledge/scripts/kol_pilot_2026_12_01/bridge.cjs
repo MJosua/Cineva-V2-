@@ -32,6 +32,8 @@ async function call(name, user, body = {}) {
   if (res.error) throw res.error;
   return res;
 }
+// The service stamps QC approvals in WIB (UTC+7): between 00:00 and 07:00 WIB the UTC date is still yesterday, so dates compared with them use this.
+const wib = () => new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 10);
 const day = offset => new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
 const plan = [
   { title: 'Reels TikTok owning', deadline: day(10), output_owner: 'creator', posting_required: true },
@@ -130,11 +132,11 @@ test('the real Campaign Operations service sees the bridged data and runs the fl
   await assert.rejects(service.reviewDraft(hq, posting.id, { decision: 'approved', draftVersion: 1, approvals: ['client'] }), error => error.code === 'APPROVALS_INCOMPLETE');
   await service.reviewDraft(hq, posting.id, { decision: 'approved', draftVersion: 1, approvals: ['client', 'owner'] });
   await assert.rejects(service.requestPayout(creator, assignmentId), error => error.code === 'PAYOUT_GATE_CLOSED', 'payout stays closed before posting and insight');
-  await assert.rejects(service.recordPosting(creator, brand.id, { url: 'https://example.test/x', postedAt: day(0) }), error => error.code === 'POSTING_NOT_REQUIRED');
-  await service.recordPosting(creator, posting.id, { url: 'https://example.test/post-1', postedAt: day(0) });
-  await service.recordInsight(creator, posting.id, { id: 'insight-1', capturedAt: day(0), metrics: { likes: 10, comments: 2, shares: 0, saves: 1, reposts: 0, views: 200 } });
+  await assert.rejects(service.recordPosting(creator, brand.id, { url: 'https://example.test/x', postedAt: wib() }), error => error.code === 'POSTING_NOT_REQUIRED');
+  await service.recordPosting(creator, posting.id, { url: 'https://example.test/post-1', postedAt: wib() });
+  await service.recordInsight(creator, posting.id, { id: 'insight-1', capturedAt: wib(), metrics: { likes: 10, comments: 2, shares: 0, saves: 1, reposts: 0, views: 200 } });
   await service.requestPayout(creator, assignmentId);
-  const paid = await service.recordPayout(hq, assignmentId, { id: 'payout-1', amount: 350000, paidAt: day(0), evidence: 'ref-uji' });
+  const paid = await service.recordPayout(hq, assignmentId, { id: 'payout-1', amount: 350000, paidAt: wib(), evidence: 'ref-uji' });
   assert.equal(paid.payouts.reduce((sum, item) => sum + item.amount, 0), 350000);
   assert.equal((await service.getAssignment(hq, assignmentId)).insights.length, 1, 'the insight lands where the assessment report will read it');
 });

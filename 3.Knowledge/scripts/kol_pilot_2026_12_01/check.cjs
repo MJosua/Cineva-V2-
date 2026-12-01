@@ -8,10 +8,11 @@ process.env.CINEVA_KOL_TENANT_ID = '7';
 process.env.CINEVA_KOL_PROGRAM_ID = '103';
 process.env.CINEVA_KOL_PERMISSION_MODULE = 'kol';
 
-function fixture({ failDetail = false, quota = 1, filled = 0, platform_name = 'TikTok', ticket = { ticket_id: '77', revision: 1 }, campaign = true, jobStatus = 'open', catalog = [], mine = [], applied = true, pickupStatus = 'requested', cinevaCampaign = false, applicationSnapshot = null, account = { response_id: 1, username: '@kol', followers: 12000 },
+function fixture({ failDetail = false, quota = 1, filled = 0, platform_name = 'TikTok', ticket = { ticket_id: '77', revision: 1 }, campaign = true, jobStatus = 'open', catalog = [], mine = [], applied = true, pickupStatus = 'requested', cinevaCampaign = false, applicationSnapshot = null, account = { response_id: 1, username: '@kol', followers: 12000 }, twin = false,
   access = ['kol.apply', 'kol.approve', 'kol.publish'].map(permission_key => ({ access_id: 1, role_id: 3, permission_key })) } = {}) {
   const calls = [], searched = [];
   const conn = {
+    query: async sql => calls.push(sql),
     beginTransaction: async () => calls.push('begin'),
     commit: async () => calls.push('commit'),
     rollback: async () => calls.push('rollback'),
@@ -21,6 +22,7 @@ function fixture({ failDetail = false, quota = 1, filled = 0, platform_name = 'T
       if (sql.startsWith('SELECT p.pickup_status')) return [applied ? [{ pickup_status: applied === true ? 'requested' : applied, reject_reason: null }] : []];
       if (sql.includes("a.ref_entity_type = 'job_pickup'")) { searched.push({ sql, params }); return [mine]; }
       if (sql.includes("t.ref_entity_id = j.job_id")) { searched.push({ sql, params }); return [catalog]; }
+      if (sql.includes('r.mapped_user_id = p.user_id')) return [twin ? [{ pickup_id: 99 }] : []];
       if (sql.includes('FROM data_t_job_form_response')) return [account ? [account] : []];
       if (sql.includes('FROM user_t_program_access')) return [access];
       if (sql.includes("service_id=? AND ref_entity_type='job'")) return [ticket ? [ticket] : []];
@@ -53,6 +55,14 @@ test('apply commits pickup and EAV ticket together', async () => {
   assert.equal(f.res.code,201);
   assert.equal(f.res.data.data.ticket_id,'13');
   assert.deepEqual(f.calls.slice(-2),['commit','release']);
+});
+test('a second user with the same social account is refused and nothing is written', async () => {
+  const f = fixture({ twin: true });
+  await f.run('takeJob');
+  assert.equal(f.res.code, 409);
+  assert.equal(f.res.data.code, 'DUPLICATE_ACCOUNT');
+  assert.ok(f.calls.includes('rollback'));
+  assert.ok(!f.calls.some(sql => /^INSERT INTO data_t_job_pickup/.test(sql)));
 });
 test('EAV failure rolls back pickup', async () => {
   const f = fixture({failDetail:true});

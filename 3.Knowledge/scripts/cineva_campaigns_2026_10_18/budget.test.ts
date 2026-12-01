@@ -128,3 +128,33 @@ test('repository: only the owning HQ sees and sets the budget, and the ceiling i
 test('the trial API does not pretend to store a budget', () => {
   assert.throws(() => planCreateBody({ ...campaign({ targetTalents: 2, capAmount: 1_000_000 }, []) }), /Budget campaign belum didukung API/);
 });
+
+const withRate = (index: number) => assignment(index, 100_000, { marketing: 30_000 });
+const kols = (count: number) => Array.from({ length: count }, (_, i) => withRate(i + 1));
+
+test('admin fee per talent: Cece budget Rp4.000.000 already includes Rp30.000 per KOL (client note, 2 Dec 2026)', () => {
+  const budget: CampaignBudget = { targetTalents: 25, capAmount: 4_000_000, adminFeePerTalent: 30_000, countMarketing: true };
+  assert.doesNotThrow(() => assertBudget(budget));
+  const full = budgetSummary(campaign(budget, kols(25)))!;
+  assert.equal(full.handling, 750_000, '25 KOL x Rp30.000');
+  assert.equal(full.pool, 3_250_000);
+  assert.equal(full.committed, 25 * 130_000, 'fee Rp100.000 + marketing Rp30.000 per KOL');
+  assert.equal(full.status, 'at_cap');
+  assert.equal(budgetSummary(campaign(budget, kols(24)))!.remaining, 130_000);
+  assert.equal(budgetSummary(campaign(budget, kols(26)))!.status, 'over', 'a 26th KOL no longer fits');
+  assert.throws(() => assertBudgetChange(campaign(budget, kols(25)), campaign(budget, kols(26))), /anggaran KOL Rp3\.250\.000 setelah biaya penanganan Rp750\.000/);
+  assert.equal(budgetSummary(campaign({ ...budget, adminFeePerTalent: 40_000, targetTalents: 20 }, []))!.handling, 800_000);
+});
+
+test('handling percent: a budget outside the usual campaign total pays 25-30% (client note, 2 Dec 2026)', () => {
+  const budget: CampaignBudget = { targetTalents: 20, capAmount: 20_000_000, handlingPercent: 25 };
+  const summary = budgetSummary(campaign(budget, []))!;
+  assert.equal(summary.handling, 5_000_000);
+  assert.equal(summary.pool, 15_000_000);
+  for (const bad of [-1, 51, Number.NaN, '25' as never]) assert.throws(() => assertBudget({ ...budget, handlingPercent: bad }), /biaya penanganan/);
+  assert.throws(() => assertBudget({ ...budget, adminFeePerTalent: 30_000 }), /bukan keduanya/);
+  assert.throws(() => assertBudget({ ...budget, handlingPercent: undefined, adminFeePerTalent: -1 }), /Biaya administrasi/);
+  const plain = budgetSummary(campaign({ targetTalents: 2, capAmount: 1_000_000 }, []))!;
+  assert.equal(plain.handling, 0, 'a budget with neither setting behaves as before');
+  assert.equal(plain.pool, 1_000_000);
+});

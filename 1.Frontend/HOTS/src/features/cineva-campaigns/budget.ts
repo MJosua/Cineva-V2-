@@ -1,13 +1,18 @@
 import type { Campaign } from './model';
 import { readFinance, totalPaid } from './finance.ts';
-import { budgetCap } from './budgetModel.ts';
+import { budgetCap, handlingFee } from './budgetModel.ts';
 
 /** Status terhadap plafon: `within` di bawah, `at_cap` tepat sama, `over` melebihi. */
 export type CapStatus = 'within' | 'at_cap' | 'over';
 const statusOf = (amount: number, cap: number): CapStatus => (amount > cap ? 'over' : amount === cap ? 'at_cap' : 'within');
 
 export interface BudgetSummary {
+  /** Total budget client (plafon). */
   cap: number;
+  /** Biaya penanganan Cineva dari plafon; 0 bila persen tidak diisi. */
+  handling: number;
+  /** Anggaran KOL = plafon - biaya penanganan. Realisasi, sisa, dan status dihitung terhadap angka ini. */
+  pool: number;
   targetTalents: number;
   /** Assignment terkonfirmasi di campaign. */
   confirmed: number;
@@ -45,6 +50,7 @@ export function budgetSummary(campaign: Campaign): BudgetSummary | null {
   if (!budget) return null;
   const cap = budgetCap(budget);
   if (cap === null) return null;
+  const handling = handlingFee(budget), pool = cap - handling;
   let committed = 0, paid = 0, unsetRates = 0, feeTotal = 0, feeCount = 0;
   for (const assignment of campaign.assignments) {
     const finance = readFinance(assignment);
@@ -57,11 +63,11 @@ export function budgetSummary(campaign: Campaign): BudgetSummary | null {
   const clientRevenue = budget.clientRatePerTalent === undefined ? null : Math.min(cap, budget.clientRatePerTalent * confirmed);
   const margin = clientRevenue === null ? null : clientRevenue - committed;
   return {
-    cap, targetTalents: budget.targetTalents, confirmed, openSlots: Math.max(0, budget.targetTalents - confirmed), unsetRates,
-    committed, paid, remaining: cap - committed, utilization: (committed / cap) * 100, status: statusOf(committed, cap),
+    cap, handling, pool, targetTalents: budget.targetTalents, confirmed, openSlots: Math.max(0, budget.targetTalents - confirmed), unsetRates,
+    committed, paid, remaining: pool - committed, utilization: pool > 0 ? (committed / pool) * 100 : (committed > 0 ? 100 : 0), status: statusOf(committed, pool),
     averageFee: feeCount ? feeTotal / feeCount : null,
     plannedCreatorCost: budget.plannedCreatorRate === undefined ? null : budget.plannedCreatorRate * budget.targetTalents,
-    projected, projectedStatus: projected === null ? null : statusOf(projected, cap),
+    projected, projectedStatus: projected === null ? null : statusOf(projected, pool),
     clientRevenue, margin, marginPercent: margin === null || !clientRevenue ? null : (margin / clientRevenue) * 100,
   };
 }
@@ -79,5 +85,7 @@ export function assertBudgetChange(before: Campaign, after: Campaign): void {
   }
   if (next.status !== 'over') return;
   if (!previous || next.committed > previous.committed || next.cap < previous.cap)
-    throw new Error(`Fee yang disepakati ${rupiah(next.committed)} melebihi plafon budget ${rupiah(next.cap)} (selisih ${rupiah(next.committed - next.cap)}).`);
+    throw new Error(next.handling > 0
+      ? `Fee yang disepakati ${rupiah(next.committed)} melebihi anggaran KOL ${rupiah(next.pool)} setelah biaya penanganan ${rupiah(next.handling)} (selisih ${rupiah(next.committed - next.pool)}).`
+      : `Fee yang disepakati ${rupiah(next.committed)} melebihi plafon budget ${rupiah(next.cap)} (selisih ${rupiah(next.committed - next.cap)}).`);
 }

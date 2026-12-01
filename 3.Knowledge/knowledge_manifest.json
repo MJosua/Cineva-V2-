@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T15:31:39.530Z",
+  "generatedAt": "2026-12-01T17:21:19.431Z",
   "documents": [
     {
       "path": "1.Frontend/HOTS/docs/CHANGELOG.md",
@@ -1201,7 +1201,7 @@
     },
     {
       "path": "3.Knowledge/KNOWLEDGE_INDEX.md",
-      "sha256": "ed1de51f500c1ee6ff94d2ad011a0fe073e09fce4bc5b6211f87b2c4996ebc41",
+      "sha256": "c4f658317a52b9bfdc6de06324dad9ae353d4071796e3238244e67ab054b4fcb",
       "title": "Cineva knowledge entry point",
       "headings": [
         {
@@ -1214,15 +1214,15 @@
         },
         {
           "heading": "Upgrade decisions to preserve",
-          "line": 102
+          "line": 104
         },
         {
           "heading": "Verification boundaries",
-          "line": 113
+          "line": 115
         },
         {
           "heading": "Reproduce audit",
-          "line": 117
+          "line": 119
         }
       ]
     },
@@ -1239,7 +1239,7 @@
     },
     {
       "path": "3.Knowledge/architecture/cineva_admin_campaign_flow_2026_12_01.md",
-      "sha256": "7d8bb2d2806d6d42bfd542fc6c29c18878a3cf337dd9fb0ed45bb255f981cdec",
+      "sha256": "6e32b07d837b4210cd629e4e2cdcdf64ea3374cdbd8b1a2c02bc9e0c9007017b",
       "title": "Flow campaign dari sisi admin, logika budget, dan brief sourcing",
       "headings": [
         {
@@ -1255,20 +1255,28 @@
           "line": 26
         },
         {
-          "heading": "3. Brief sourcing (contoh: Heineken, event 28 Nov, 19 Des, 20 Des 2026)",
+          "heading": "2b. Prinsip bisnis dari rangkuman pengguna (1 Desember 2026, malam)",
           "line": 52
         },
         {
+          "heading": "3. Brief sourcing (contoh: Heineken, event 28 Nov, 19 Des, 20 Des 2026)",
+          "line": 61
+        },
+        {
           "heading": "4. Pemeriksaan workbook Sugoi Ice",
-          "line": 73
+          "line": 82
         },
         {
           "heading": "5. Usulan urutan kerja",
-          "line": 83
+          "line": 92
         },
         {
           "heading": "6. Laporan assessment untuk brand (klarifikasi 1 Desember 2026, malam)",
-          "line": 91
+          "line": 100
+        },
+        {
+          "heading": "7. Jawaban client 1-2 November 2026 (log Faica Tora Bandung)",
+          "line": 129
         }
       ]
     },
@@ -2006,6 +2014,65 @@
       ]
     },
     {
+      "path": "3.Knowledge/architecture/handover_cineva_kol_2026_12_02.md",
+      "sha256": "e513e9b09750d597ce4de55a106c744fc7421cb92f9ea7db227c6a7a2a6c68a2",
+      "title": "Handover Cineva KOL (HOTS) per 2 Desember 2026",
+      "headings": [
+        {
+          "heading": "Handover Cineva KOL (HOTS) per 2 Desember 2026",
+          "line": 1
+        },
+        {
+          "heading": "1. Status ringkas",
+          "line": 5
+        },
+        {
+          "heading": "2. Peta file",
+          "line": 11
+        },
+        {
+          "heading": "Backend (`2.Backend/Integrated-API`)",
+          "line": 13
+        },
+        {
+          "heading": "Frontend (`1.Frontend/HOTS/src/features`)",
+          "line": 21
+        },
+        {
+          "heading": "Skrip dan tes (`3.Knowledge/scripts`)",
+          "line": 32
+        },
+        {
+          "heading": "Dokumen Knowledge (`3.Knowledge/architecture`)",
+          "line": 46
+        },
+        {
+          "heading": "3. Pekerjaan yang belum selesai (dipetakan)",
+          "line": 49
+        },
+        {
+          "heading": "4. Informasi detail penting",
+          "line": 74
+        },
+        {
+          "heading": "5. Risiko dan prasyarat produksi",
+          "line": 83
+        },
+        {
+          "heading": "6. Rencana yang akan dilakukan (urutan disarankan)",
+          "line": 91
+        },
+        {
+          "heading": "7. Cara memverifikasi cepat (semua harus hijau)",
+          "line": 104
+        },
+        {
+          "heading": "8. Demo untuk client (2 Desember 2026)",
+          "line": 118
+        }
+      ]
+    },
+    {
       "path": "3.Knowledge/architecture/hots_cineva_capability_review_2026_10_19.md",
       "sha256": "4d1439d519b641893b919be32bf2dfd5416967887bb58d675a0b5f3f54048611",
       "title": "HOTS dan Cineva: fondasi, kandidat upstream, dan batas kesiapan",
@@ -2030,7 +2097,7 @@
     },
     {
       "path": "3.Knowledge/architecture/hots_cineva_kol_rancangan_pe_2026_12_01.md",
-      "sha256": "cd62530e1cd6ef7618f9e7ec5370b762932e56c173c4c5ab7432303a481704b4",
+      "sha256": "d8162405ff735e51d9f2f8647428e2f90df76c010c3b0a76c144194824f7f464",
       "title": "Rancangan PE — HOTS Cineva KOL Management",
       "headings": [
         {
@@ -2076,6 +2143,18 @@
         {
           "heading": "8. Paket eksekusi, pengujian, dan cutover",
           "line": 145
+        },
+        {
+          "heading": "Register pertanyaan dan keputusan (1 Desember 2026)",
+          "line": 159
+        },
+        {
+          "heading": "Penguncian tahap dan cek ganda (1 Desember 2026)",
+          "line": 163
+        },
+        {
+          "heading": "Handover per 2 Desember 2026",
+          "line": 169
         }
       ]
     },
@@ -2142,6 +2221,92 @@
         {
           "heading": "Definition of done",
           "line": 81
+        }
+      ]
+    },
+    {
+      "path": "3.Knowledge/architecture/keputusan_dan_pertanyaan_2026_12_01.md",
+      "sha256": "955dbbe520a01ae95c95121f8b36cb603ce955fa5a7f032e00addafbeebbdb46",
+      "title": "Register pertanyaan dan keputusan (1 Desember 2026)",
+      "headings": [
+        {
+          "heading": "Register pertanyaan dan keputusan (1 Desember 2026)",
+          "line": 1
+        },
+        {
+          "heading": "Dasar keputusan",
+          "line": 5
+        },
+        {
+          "heading": "A. Budget dan biaya campaign (blokir model budget)",
+          "line": 13
+        },
+        {
+          "heading": "B. Sourcing dan listing talent (brief seperti Heineken)",
+          "line": 26
+        },
+        {
+          "heading": "C. Laporan assessment untuk brand",
+          "line": 37
+        },
+        {
+          "heading": "D. Operasional campaign (12 langkah)",
+          "line": 49
+        },
+        {
+          "heading": "E. Teknis dan data (pemilik sistem)",
+          "line": 63
+        },
+        {
+          "heading": "F. Pertanyaan lanjutan dari rangkuman (1 Desember 2026, malam)",
+          "line": 75
+        },
+        {
+          "heading": "G. Pertanyaan lanjutan dari log 1 November 2026",
+          "line": 88
+        },
+        {
+          "heading": "H. Pertanyaan baru dari log 1-2 November 2026",
+          "line": 98
+        }
+      ]
+    },
+    {
+      "path": "3.Knowledge/architecture/kol_simulasi_banyak_kol_2026_12_01.md",
+      "sha256": "5e9d4523ac7fbce51ca4e1346c791f065b495b805ba169322f75a7a0e6251e96",
+      "title": "Simulasi banyak KOL mengambil job sampai pencairan (1 Desember 2026)",
+      "headings": [
+        {
+          "heading": "Simulasi banyak KOL mengambil job sampai pencairan (1 Desember 2026)",
+          "line": 1
+        },
+        {
+          "heading": "Dasar data",
+          "line": 7
+        },
+        {
+          "heading": "Skenario",
+          "line": 10
+        },
+        {
+          "heading": "Hasil (seed bawaan)",
+          "line": 18
+        },
+        {
+          "heading": "Temuan: deadlock lamaran paralel (diperbaiki)",
+          "line": 21
+        },
+        {
+          "heading": "E2E UI untuk lapor kerja, review link, dan pencairan (2 Desember 2026)",
+          "line": 24
+        },
+        {
+          "heading": "Cacat yang ditemukan e2e (diperbaiki)",
+          "line": 34
+        },
+        {
+          "heading": "UI KOL dan admin terhubung ke API Campaign Operations (2 Desember 2026)",
+          "line": 37
         }
       ]
     },
@@ -2320,7 +2485,7 @@
     },
     {
       "path": "3.Knowledge/architecture/pertanyaan_terbuka_2026_12_01.md",
-      "sha256": "fd5cbfda867e2ce69ee78f6876923bc38af1aa1194b056fe1c19e5dd5cca99d0",
+      "sha256": "f851bfe7e879352ed9058a2ac181314e5e67ade2c7ff4ba9274d8eed32145f1f",
       "title": "Pertanyaan terbuka untuk dijawab (1 Desember 2026)",
       "headings": [
         {
@@ -2329,27 +2494,74 @@
         },
         {
           "heading": "A. Budget dan biaya campaign (blokir model budget)",
-          "line": 7
+          "line": 9
         },
         {
           "heading": "B. Sourcing dan listing talent (brief seperti Heineken)",
-          "line": 20
+          "line": 22
         },
         {
           "heading": "C. Laporan assessment untuk brand",
-          "line": 31
+          "line": 33
         },
         {
           "heading": "D. Operasional campaign (12 langkah)",
-          "line": 43
+          "line": 45
         },
         {
           "heading": "E. Teknis dan data (pemilik sistem)",
-          "line": 57
+          "line": 59
+        },
+        {
+          "heading": "F. Pertanyaan lanjutan dari rangkuman (1 Desember 2026, malam)",
+          "line": 71
+        },
+        {
+          "heading": "G. Pertanyaan lanjutan dari log 1 November 2026",
+          "line": 86
+        },
+        {
+          "heading": "H. Pertanyaan baru dari log 1-2 November 2026",
+          "line": 98
         },
         {
           "heading": "Urutan yang saya sarankan menjawab",
-          "line": 69
+          "line": 109
+        }
+      ]
+    },
+    {
+      "path": "3.Knowledge/architecture/rekomendasi_aturan_2026_12_01.md",
+      "sha256": "df306258266ced7dfcb506be4f386f2c56171677217a1066334580e6f6c93d73",
+      "title": "Rekomendasi aturan untuk pertanyaan yang masih terbuka (1 Desember 2026)",
+      "headings": [
+        {
+          "heading": "Rekomendasi aturan untuk pertanyaan yang masih terbuka (1 Desember 2026)",
+          "line": 1
+        },
+        {
+          "heading": "1. Budget dan biaya (A1-A8, F1-F4)",
+          "line": 5
+        },
+        {
+          "heading": "2. Sourcing dan listing (B1-B6)",
+          "line": 16
+        },
+        {
+          "heading": "3. Laporan assessment (C1-C7, G2, G3)",
+          "line": 24
+        },
+        {
+          "heading": "4. Operasional (D1-D9, F5-F8, H2-H4, H6)",
+          "line": 33
+        },
+        {
+          "heading": "5. Teknis (E1-E7) dan produk (H5)",
+          "line": 44
+        },
+        {
+          "heading": "6. Pembaruan dari client (2 Desember 2026)",
+          "line": 49
         }
       ]
     },
@@ -2602,6 +2814,37 @@
         {
           "heading": "Tindak lanjut implementasi yang benar",
           "line": 21
+        }
+      ]
+    },
+    {
+      "path": "3.Knowledge/architecture/usulan_ddl_budget_sanksi_2026_12_02.md",
+      "sha256": "0cdefce16c0703eadc24b4fc4a35844d9f36faf9d0f6276055bbb5818adf4505",
+      "title": "Usulan Skema Additive: Budget Campaign & Sanksi Telat (E1/E2)",
+      "headings": [
+        {
+          "heading": "Usulan Skema Additive: Budget Campaign & Sanksi Telat (E1/E2)",
+          "line": 1
+        },
+        {
+          "heading": "1. Tujuan",
+          "line": 6
+        },
+        {
+          "heading": "2. Entitas & Kolom Usulan (Additive, Backward-Compatible)",
+          "line": 11
+        },
+        {
+          "heading": "A. Penambahan pada `t_cineva_campaign` (Budget — Item 3)",
+          "line": 15
+        },
+        {
+          "heading": "B. Tabel Additive `t_cineva_late_penalty` (Sanksi Telat — Item 1)",
+          "line": 31
+        },
+        {
+          "heading": "3. Prasyarat Sebelum Eksekusi SQL",
+          "line": 52
         }
       ]
     },

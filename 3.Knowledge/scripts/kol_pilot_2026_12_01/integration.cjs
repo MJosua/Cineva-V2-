@@ -115,6 +115,19 @@ test('dynamic form and account gate on the real database', async () => {
   assert.equal(bad.data.code, 'BELOW_MIN_FOLLOWERS', 'eligibility is checked before answers');
 });
 
+test('the same social account cannot apply to a job through a second user', async () => {
+  // User 12 is mapped to the same TikTok handle as user 9 (different case, with @), who already applied.
+  const seeded = await q("INSERT INTO data_t_job_form_response (name, tiktok_username, followers_tt, mapped_user_id) VALUES ('Kembaran', '@KOL_SATU', 5000, 12)");
+  try {
+    const twin = await apply(12);
+    assert.equal(twin.code, 409);
+    assert.equal(twin.data.code, 'DUPLICATE_ACCOUNT');
+    assert.equal((await q('SELECT COUNT(*) AS n FROM data_t_job_pickup WHERE user_id = 12'))[0].n, 0, 'the refused application leaves nothing behind');
+  } finally {
+    await q('DELETE FROM data_t_job_form_response WHERE response_id = ?', [seeded.insertId]);
+  }
+});
+
 test('invalid answers are refused field by field and leave nothing behind', async () => {
   await q('UPDATE data_t_job_form_response SET followers_tt = 5000 WHERE mapped_user_id = 13');
   const before = (await q('SELECT COUNT(*) AS n FROM data_t_job_pickup'))[0].n;

@@ -1,14 +1,14 @@
 # Cineva file map
 
-Generated: 2026-12-01T15:31:39.530Z. Static extraction only; route paths can be relative to mount prefixes.
+Generated: 2026-12-01T17:21:19.431Z. Static extraction only; route paths can be relative to mount prefixes.
 
 | Area | Root | Source files | App map |
 |---|---|---:|---|
 | @hots/tenant-contracts | 1.Frontend/packages/tenant-contracts | 3 | [APP_MAP](../1.Frontend/packages/tenant-contracts/APP_MAP.md) |
 | @hots/tenant-client | 1.Frontend/packages/tenant-client | 3 | [APP_MAP](../1.Frontend/packages/tenant-client/APP_MAP.md) |
 | @hots/tenant-server | 2.Backend/packages/tenant-server | 11 | [APP_MAP](../2.Backend/packages/tenant-server/APP_MAP.md) |
-| cineva-frontend | 1.Frontend/HOTS | 605 | [APP_MAP](../1.Frontend/HOTS/APP_MAP.md) |
-| cineva-backend | 2.Backend/Integrated-API | 239 | [APP_MAP](../2.Backend/Integrated-API/APP_MAP.md) |
+| cineva-frontend | 1.Frontend/HOTS | 613 | [APP_MAP](../1.Frontend/HOTS/APP_MAP.md) |
+| cineva-backend | 2.Backend/Integrated-API | 240 | [APP_MAP](../2.Backend/Integrated-API/APP_MAP.md) |
 | @hots/dynamic-form | 1.Frontend/dynamic-form | 10 | [APP_MAP](../1.Frontend/dynamic-form/APP_MAP.md) |
 | @hots/service-form-runtime | 1.Frontend/service-form-runtime | 5 | [APP_MAP](../1.Frontend/service-form-runtime/APP_MAP.md) |
 | @hots/app-core | 1.Frontend/packages/app-core | 11 | [APP_MAP](../1.Frontend/packages/app-core/APP_MAP.md) |
@@ -102,10 +102,13 @@ Generated: 2026-12-01T15:31:39.530Z. Static extraction only; route paths can be 
 - [Cineva A/B interactive preview — 18 Oktober 2026](architecture/dual_product_preview_2026_10_18.md)
 - [Cineva folder separation and retrieval index](architecture/folder_restructure_2026_10_14.md)
 - [Generic domain and scheduling packages — 19 October 2026](architecture/generic_packages_2026_10_19.md)
+- [Handover Cineva KOL (HOTS) per 2 Desember 2026](architecture/handover_cineva_kol_2026_12_02.md)
 - [HOTS dan Cineva: fondasi, kandidat upstream, dan batas kesiapan](architecture/hots_cineva_capability_review_2026_10_19.md)
 - [Rancangan PE — HOTS Cineva KOL Management](architecture/hots_cineva_kol_rancangan_pe_2026_12_01.md)
 - [HOTS Kantor follow-ups — notes only](architecture/hots_reference_followups_2026_10_14.md)
 - [Rencana pemenuhan requirement Cineva A/B dari voice note](architecture/implementation_plan_voice_2026_10_18.md)
+- [Register pertanyaan dan keputusan (1 Desember 2026)](architecture/keputusan_dan_pertanyaan_2026_12_01.md)
+- [Simulasi banyak KOL mengambil job sampai pencairan (1 Desember 2026)](architecture/kol_simulasi_banyak_kol_2026_12_01.md)
 - [Crosscheck Excel live lokal](architecture/live_excel_reference_2026_10_18.md)
 - [E2E lokal nyata: HOTS, Overseas, Integrated-API](architecture/local_live_e2e_2026_10_21.md)
 - [Notification/SSE package extraction and adoption — 19 October 2026](architecture/notification_package_2026_10_19.md)
@@ -114,6 +117,7 @@ Generated: 2026-12-01T15:31:39.530Z. Static extraction only; route paths can be 
 - [Existing Cineva capabilities promoted to Kantor — 29 October 2026](architecture/package_promotion_2026_10_29.md)
 - [Upgrade approval remark dan Latest PIC PAR](architecture/par_approval_pic_2026_10_22.md)
 - [Pertanyaan terbuka untuk dijawab (1 Desember 2026)](architecture/pertanyaan_terbuka_2026_12_01.md)
+- [Rekomendasi aturan untuk pertanyaan yang masih terbuka (1 Desember 2026)](architecture/rekomendasi_aturan_2026_12_01.md)
 - [Backlog capability reusable HOTS dari Cineva dan Meetingbook](architecture/reusable_module_backlog_2026_10_19.md)
 - [Cineva reusable package integration](architecture/reusable_packages_2026_10_14.md)
 - [SaaS pilot: database additive, hierarchy and HOTS ticket isolation](architecture/saas_pilot_activation_2026_10_21.md)
@@ -122,6 +126,7 @@ Generated: 2026-12-01T15:31:39.530Z. Static extraction only; route paths can be 
 - [Cineva table engine decomposition — 18 October 2026](architecture/table_refactor_2026_10_18.md)
 - [Implementasi fondasi tenant/company, SSO dan onboarding](architecture/tenant_foundation_2026_10_21.md)
 - [Audit sumber style Cineva — 18 Oktober 2026](architecture/theme_source_audit_2026_10_18.md)
+- [Usulan Skema Additive: Budget Campaign & Sanksi Telat (E1/E2)](architecture/usulan_ddl_budget_sanksi_2026_12_02.md)
 - [Pemeriksaan audio video dan sumber requirement A/B](architecture/video_audio_requirements_2026_10_18.md)
 - [Referensi visual Creator Space — 18 Oktober 2026](architecture/visual_reference_creator_space_2026_10_18.md)
 - [Requirement Cineva dari voice note pengguna](architecture/voice_requirements_2026_10_18.md)

@@ -6,6 +6,7 @@ import type { Actor } from '../cineva-inquiries/domain';
 import type { Campaign } from './model';
 import { StageGantt } from './StageGantt';
 import { defaultExtensionRules, maxExtensionDaysPerRequest, defaultStageTemplates, findStageTemplate, stagePlanCalendar, stageWindowState, assertStageReopen, validateExtension, type ExtensionProof, type StagePlan, type StageReopen } from './stages';
+import { buildAdminApprovalEvents, buildIcsCalendar, buildKolCalendarEvents, downloadIcsFile } from './ics';
 
 type Change = (update: (row: Campaign) => Campaign) => void;
 const dateList = (text: string) => text.split(/[\s,;]+/).filter(Boolean);
@@ -20,7 +21,26 @@ export function StagePlanPanel({ campaign, actor, onChange }: { campaign: Campai
   const [proofKind, setProofKind] = useState<'text' | 'png' | 'jpeg'>('text'), [proofText, setProofText] = useState(''), [file, setFile] = useState<{ name: string; size: number } | null>(null);
   const [error, setError] = useState('');
   const [reopenKey, setReopenKey] = useState(''), [reopenUntil, setReopenUntil] = useState(''), [reopenReason, setReopenReason] = useState(''), [clientOk, setClientOk] = useState(false);
+  const [icsMode, setIcsMode] = useState<'aggregated' | 'per_task'>('aggregated');
   const today = localToday();
+  const exportCalendar = () => {
+    act(() => {
+      const events = hq
+        ? buildAdminApprovalEvents([{
+            campaignId: campaign.id, campaignTitle: campaign.title, brand: campaign.brand, stagePlan: plan ?? null,
+            assignments: campaign.assignments.map(a => ({ id: a.id, creatorName: a.creatorName, deliverables: a.deliverables })),
+          }], { mode: icsMode })
+        : buildKolCalendarEvents(
+            campaign.assignments.filter(a => a.creatorId === actor.id).map(a => ({
+              id: a.id, campaignId: campaign.id, campaignTitle: campaign.title, brand: campaign.brand,
+              creatorName: a.creatorName, deliverables: a.deliverables, stagePlan: plan ?? null,
+            })),
+          );
+      if (!events.length) throw new Error('Belum ada jadwal atau deliverable untuk diekspor ke kalender.');
+      const ics = buildIcsCalendar(events, { name: hq ? `Cineva HQ — ${campaign.title}` : `Cineva KOL — ${campaign.title}` });
+      downloadIcsFile(`cineva-${hq ? 'hq' : 'kol'}-${campaign.id}.ics`, ics);
+    });
+  };
   const act = (action: () => void) => { try { action(); setError(''); } catch (failure) { setError((failure as Error).message); } };
   let calendar: ReturnType<typeof stagePlanCalendar> = [], readError = '';
   if (plan) try { calendar = stagePlanCalendar(plan); } catch (failure) { readError = (failure as Error).message; }
@@ -29,7 +49,13 @@ export function StagePlanPanel({ campaign, actor, onChange }: { campaign: Campai
   const extensionLeft = Math.max(0, (defaultExtensionRules.maxTotalDays) - usedDays), requestsLeft = Math.max(0, (defaultExtensionRules.maxRequests ?? 0) - (plan?.extensions.length ?? 0));
   const proof = (): ExtensionProof => proofKind === 'text' ? { kind: 'text', text: proofText } : { kind: proofKind, fileName: file?.name ?? '', sizeBytes: file?.size ?? 0 };
   return <section className="space-y-3 rounded-md border border-border p-4" aria-label="Kalender tahap campaign" data-testid="stage-plan">
-    <h3 className="font-semibold">Kalender tahap campaign</h3>
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <h3 className="font-semibold">Kalender tahap campaign</h3>
+      <div className="flex flex-wrap items-center gap-2">
+        {hq && <select aria-label="Mode kalender HQ" className="h-9 rounded-md border border-input bg-background px-2 text-xs" value={icsMode} onChange={event => setIcsMode(event.target.value as 'aggregated' | 'per_task')}><option value="aggregated">Gabungan per tahap</option><option value="per_task">Per task KOL</option></select>}
+        <Button type="button" variant="outline" size="sm" onClick={exportCalendar}>Unduh Kalender (.ics)</Button>
+      </div>
+    </div>
     {(error || readError) && <p role="alert" className="text-destructive">{error || readError}</p>}
     {!plan && !hq && <p className="text-sm text-muted-foreground">Kalender tahap belum disusun HQ.</p>}
     {!plan && hq && <form className="grid gap-3 sm:grid-cols-3" onSubmit={event => { event.preventDefault();

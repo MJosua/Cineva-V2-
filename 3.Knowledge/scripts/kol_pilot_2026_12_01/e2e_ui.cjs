@@ -17,6 +17,8 @@ const api = path.resolve(__dirname, '../../../2.Backend/Integrated-API');
 const puppeteer = require(path.join(api, 'node_modules', 'puppeteer-core'));
 const { reset, DB, cfg } = require('./dev_db.cjs');
 const mysql2 = require(path.join(api, 'node_modules', 'mysql2', 'promise'));
+// The product counts days in WIB (UTC+7); between 00:00 and 07:00 WIB the UTC date is still yesterday, so dates the app compares with "today" use this.
+const wibDay = () => new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 10);
 const dayOffset = days => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
 // React controlled date inputs need the native setter plus an input event; typing digits depends on the browser locale.
 const setDate = (page, id, value) => page.evaluate((selector, next) => { const el = document.querySelector(selector); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, next); el.dispatchEvent(new Event('input', { bubbles: true })); }, `#${id}`, value);
@@ -71,12 +73,38 @@ const clickText = async (page, label, selector = 'button, a') => {
   assert.ok(ok, `control not found or disabled: ${label}`);
 };
 const type = async (page, id, value) => { await page.click(`#${id}`); await page.keyboard.down('Control'); await page.keyboard.press('A'); await page.keyboard.up('Control'); await page.type(`#${id}`, value); };
+// Campaign Operations preview (local dummy repository, shared by the HQ and Creator routes through localStorage).
+const setField = (page, selector, value) => page.evaluate((sel, next) => {
+  const el = document.querySelector(sel);
+  if (!el) throw new Error(`field not found: ${sel}`);
+  const proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : el.tagName === 'SELECT' ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+  Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, next);
+  el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }));
+}, selector, value);
+const clickStarts = async (page, prefix) => {
+  const ok = await page.evaluate(needle => { const el = [...document.querySelectorAll('button')].find(node => node.textContent.trim().startsWith(needle) && !node.disabled); if (el) el.click(); return Boolean(el); }, prefix);
+  assert.ok(ok, `button not found or disabled: ${prefix}`);
+};
+const tick = (page, label) => page.evaluate(needle => { const el = document.querySelector(`input[type=checkbox][aria-label="${needle}"]`); if (!el) throw new Error(`checkbox not found: ${needle}`); if (!el.checked) el.click(); }, label);
+// Whitespace is normalised on both sides: Intl formats Rupiah with a non-breaking space.
+const bodyHas = (page, needle, timeout = 8000) => page.waitForFunction(value => document.body.innerText.replace(/\s+/g, ' ').includes(value.replace(/\s+/g, ' ')), { timeout, polling: 100 }, needle);
+const articleText = (page, label) => page.evaluate(sel => document.querySelector(sel)?.innerText ?? '', `article[aria-label="${label}"]`);
+const preview = (page, hash) => page.goto(`http://127.0.0.1:${WEB_PORT}/hots/cineva-preview.html#${hash}`, { waitUntil: 'domcontentloaded' });
+const firstReelsTitle = page => page.evaluate(() => { const el = [...document.querySelectorAll('button')].find(node => node.textContent.trim().startsWith('Kirim draft 1x Reels')); return el ? el.textContent.trim().slice('Kirim draft '.length) : ''; });
+const setByLabel = (page, labelText, value) => page.evaluate((needle, next) => {
+  const label = [...document.querySelectorAll('label')].find(node => node.textContent.trim().startsWith(needle));
+  const el = label?.querySelector('input, textarea');
+  if (!el) throw new Error(`labelled field not found: ${needle}`);
+  Object.getOwnPropertyDescriptor(el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, 'value').set.call(el, next);
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+}, labelText, value);
+const tickByLabel = (page, labelText) => page.evaluate(needle => { const label = [...document.querySelectorAll('label')].find(node => node.textContent.trim().startsWith(needle)); if (!label) throw new Error(`checkbox label not found: ${needle}`); const box = label.querySelector('input'); if (!box.checked) box.click(); }, labelText);
 const overflow = page => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 const tabs = page => page.evaluate(() => [...new Set([...document.querySelectorAll('nav[aria-label="Menu utama"] a')].map(a => a.textContent.trim()))]);
 
 (async () => {
   await reset();
-  const server = spawn(process.execPath, [path.join(__dirname, 'e2e_server.cjs')], { stdio: 'ignore' });
+  const server = spawn(process.execPath, ['--experimental-strip-types', '--no-warnings', path.join(__dirname, 'e2e_server.cjs')], { stdio: 'ignore' });
   await new Promise(resolve => web.listen(WEB_PORT, '127.0.0.1', resolve));
   for (let i = 0; i < 30; i++) { try { await fetch(`${API}/auth/ping`); break; } catch { await sleep(300); } }
   const browser = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
@@ -273,6 +301,135 @@ const tabs = page => page.evaluate(() => [...new Set([...document.querySelectorA
       await kol2.goto(`http://127.0.0.1:${WEB_PORT}/hots/kol/mine`, { waitUntil: 'domcontentloaded' });
       await waitText(kol2, 'Belum ada lamaran yang menunggu keputusan.');
     });
+    // ---- Live work flow for the confirmed KOL: draft link -> admin review -> posting -> insight -> payout (Campaign Operations API, real database) ----
+    const live = { reviewPage: null };
+    await step('KOL (live): opens the confirmed slot, the brand part needs nothing, payout is closed', async () => {
+      await kol.goto(`http://127.0.0.1:${WEB_PORT}/hots/kol/mine?group=aktif`, { waitUntil: 'domcontentloaded' });
+      await waitText(kol, 'Slot dikonfirmasi');
+      await kol.evaluate(() => [...document.querySelectorAll('a')].find(node => node.textContent.includes('Visit Cimol Bandung')).click());
+      await waitText(kol, 'Pekerjaan saya');
+      await waitText(kol, 'Reels TikTok owning');
+      const view = (await text(kol)).replace(/\s+/g, ' ');
+      for (const part of ['Disiapkan brand', 'Kirim draft', 'Rp 350.000', '○ Semua posting wajib sudah tayang']) assert.ok(view.includes(part), part);
+      assert.equal(await kol.evaluate(() => [...document.querySelectorAll('button')].find(node => node.textContent.trim() === 'Ajukan pencairan')?.disabled), true, 'payout is closed before the work is done');
+    });
+    await step('KOL (live): sends the draft link and waits for review', async () => {
+      await setField(kol, '#url-pickup-1-d1', 'https://drive.example.test/kol-satu/draft-1');
+      await clickText(kol, 'Kirim draft');
+      await waitText(kol, 'Draft terkirim. Menunggu review admin.');
+      assert.ok((await text(kol)).includes('Menunggu review admin'));
+    });
+    await step('Admin (live): reviews the link and asks for a revision; the KOL sees the note and resends', async () => {
+      live.reviewPage = await open(browser, 8, desktop, '/kol/admin/review');
+      const review = live.reviewPage;
+      await waitText(review, 'KOL Satu');
+      await waitText(review, 'drive.example.test/kol-satu/draft-1');
+      assert.equal(await review.evaluate(() => [...document.querySelectorAll('button')].find(node => node.textContent.trim() === 'Minta revisi')?.disabled), true, 'a revision needs a note');
+      await setByLabel(review, 'Catatan review', 'Tambahkan info menu baru dan perbaiki audio.');
+      await clickText(review, 'Minta revisi');
+      await waitText(review, 'Permintaan revisi terkirim ke KOL.');
+      await kol.reload({ waitUntil: 'domcontentloaded' });
+      await waitText(kol, 'Catatan revisi: Tambahkan info menu baru dan perbaiki audio.');
+      await setField(kol, '#url-pickup-1-d1', 'https://drive.example.test/kol-satu/draft-2');
+      await clickText(kol, 'Kirim revisi');
+      await waitText(kol, 'Draft terkirim. Menunggu review admin.');
+    });
+    await step('Admin (live): approving needs both the client and the owner', async () => {
+      const review = live.reviewPage;
+      await review.reload({ waitUntil: 'domcontentloaded' });
+      await waitText(review, 'Draft v2');
+      assert.equal(await review.evaluate(() => [...document.querySelectorAll('button')].find(node => node.textContent.trim() === 'Setujui draft')?.disabled), true, 'closed until both approvals are ticked');
+      await tickByLabel(review, 'Persetujuan client');
+      assert.equal(await review.evaluate(() => [...document.querySelectorAll('button')].find(node => node.textContent.trim() === 'Setujui draft')?.disabled), true, 'one approval is not enough');
+      await tickByLabel(review, 'Kesepakatan owner Cineva');
+      await clickText(review, 'Setujui draft');
+      await waitText(review, 'Draft disetujui.');
+    });
+    await step('KOL (live): records the posting link and insight, then asks for the payout', async () => {
+      await kol.reload({ waitUntil: 'domcontentloaded' });
+      await waitText(kol, 'Link posting');
+      await setField(kol, '#post-pickup-1-d1', 'https://www.example.test/reel/kol-satu');
+      await clickText(kol, 'Simpan posting');
+      await waitText(kol, 'Posting tercatat.');
+      await waitText(kol, 'Insight (isi angka');
+      for (const [label, value] of [['Likes', '120'], ['Comments', '12'], ['Shares', '3'], ['Saves', '8'], ['Reposts', '0'], ['Views', '2.400']]) await setByLabel(kol, label, value);
+      await setByLabel(kol, 'Likes', '1x');
+      await waitText(kol, 'Angka tidak terbaca: Likes');
+      assert.equal(await kol.evaluate(() => [...document.querySelectorAll('button')].find(node => node.textContent.trim() === 'Simpan insight')?.disabled), true);
+      await setByLabel(kol, 'Likes', '120');
+      await clickText(kol, 'Simpan insight');
+      await waitText(kol, 'Insight tersimpan.');
+      await waitText(kol, 'ER views 5.96%');
+      await clickText(kol, 'Ajukan pencairan');
+      await waitText(kol, 'Pencairan diajukan. Finance akan memprosesnya.');
+    });
+    await step('Admin (live): records the payout with a proof reference; the KOL sees the fee paid, another KOL cannot open the slot', async () => {
+      const review = live.reviewPage;
+      await review.reload({ waitUntil: 'domcontentloaded' });
+      await waitText(review, 'Catat pencairan (Finance)');
+      await setByLabel(review, 'Referensi bukti transfer', 'TRX-E2E-KOL-1');
+      await clickText(review, 'Catat pencairan');
+      await waitText(review, 'Pencairan KOL Satu tercatat.');
+      await waitText(review, 'Lunas');
+      await kol.reload({ waitUntil: 'domcontentloaded' });
+      await waitText(kol, 'Fee sudah dibayar penuh.');
+      assert.ok((await text(kol)).includes('TRX-E2E-KOL-1'));
+      await kol2.goto(`http://127.0.0.1:${WEB_PORT}/hots/kol/mine/1`, { waitUntil: 'domcontentloaded' });
+      await waitText(kol2, 'Assignment tidak ditemukan.');
+      assert.ok(!(await text(kol2)).includes('KOL Satu'), 'no data of another KOL leaks');
+      assert.deepEqual(live.reviewPage.errors, []);
+      await live.reviewPage.close();
+    });
+    await step('Live stage plan, extension & ICS calendar: Admin sets stage plan, extends, exports .ics; KOL sees live stages & exports .ics', async () => {
+      const review = await open(browser, 8, desktop, '/kol/admin/review');
+      await waitText(review, 'Kalender tahap & perpanjangan');
+      await clickText(review, 'Simpan kalender tahap');
+      await waitText(review, 'Kalender tahap campaign tersimpan.');
+      await waitText(review, 'Perpanjangan tersisa: 4 hari, 2 pengajuan');
+      await setByLabel(review, 'Alasan perpanjangan', 'Keterlambatan pengiriman kurir');
+      await setByLabel(review, 'Bukti perpanjangan (teks)', 'Resi ekspedisi terlampir');
+      await clickText(review, 'Simpan perpanjangan');
+      await waitText(review, 'Perpanjangan waktu tahap tercatat.');
+      await waitText(review, '(+1 hari)');
+      await clickText(review, 'Unduh Jadwal Review (.ics)');
+      await waitText(review, 'Jadwal review (.ics) diunduh.');
+      await kol.goto(`http://127.0.0.1:${WEB_PORT}/hots/kol/mine/1`, { waitUntil: 'domcontentloaded' });
+      await waitText(kol, 'Kalender tahap campaign');
+      await waitText(kol, '(+1 hari)');
+      await clickText(kol, 'Simpan ke Kalender (.ics)');
+      await waitText(kol, 'File kalender (.ics) diunduh.');
+      assert.deepEqual(review.errors, []);
+      await review.close();
+    });
+    await step('Live late submission: past-deadline draft is blocked, KOL requests approval, Admin approves, KOL submits draft', async () => {
+      const created = await fetch(`${API}/api/cineva/v1/assignments/pickup-1/deliverables`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await token(8)}` },
+        body: JSON.stringify({ title: 'Reels Tambahan Telat', platform: 'TikTok', postingRequired: true, outputOwner: 'creator', deadline: dayOffset(-2) }),
+      });
+      assert.equal(created.status, 200, 'admin adds a past-deadline deliverable via live API');
+      const lateItem = (await created.json()).data;
+      await kol.goto(`http://127.0.0.1:${WEB_PORT}/hots/kol/mine/1`, { waitUntil: 'domcontentloaded' });
+      await waitText(kol, 'Reels Tambahan Telat');
+      await waitText(kol, 'sudah lewat. Ajukan izin submit terlambat');
+      await setField(kol, `#url-${lateItem.id}`, 'https://drive.example.test/kol-satu/late-blocked');
+      await clickText(kol, 'Kirim draft');
+      await waitText(kol, 'Batas waktu draft sudah lewat. Ajukan submit terlambat.');
+      await setField(kol, `#late-reason-${lateItem.id}`, 'Sakit demam, ada surat dokter.');
+      await clickText(kol, 'Ajukan submit terlambat');
+      await waitText(kol, 'Pengajuan izin submit terlambat terkirim. Menunggu keputusan admin.');
+      await waitText(kol, 'Menunggu keputusan admin');
+      const review = await open(browser, 8, desktop, '/kol/admin/review');
+      await waitText(review, 'Alasan KOL: Sakit demam, ada surat dokter.');
+      await clickText(review, 'Setujui izin terlambat');
+      await waitText(review, 'Izin submit terlambat disetujui.');
+      await review.close();
+      await kol.reload({ waitUntil: 'domcontentloaded' });
+      await waitText(kol, 'Izin terlambat disetujui');
+      await setField(kol, `#url-${lateItem.id}`, 'https://drive.example.test/kol-satu/late-approved');
+      await clickText(kol, 'Kirim draft');
+      await waitText(kol, 'Draft terkirim. Menunggu review admin.');
+    });
     await step('KOL: a token claiming a company the account has no program access to is refused in words', async () => {
       // User 11 belongs to company 6; the token claims company 5. The server re-reads membership, so the claim fails.
       const outsider = await open(browser, 11, phone, '/kol/jobs');
@@ -331,6 +488,95 @@ const tabs = page => page.evaluate(() => [...new Set([...document.querySelectorA
       await waitText(page, 'Milestone campaign', 15000);
       const creatorView = (await text(page)).replace(/\s+/g, ' ');
       for (const part of ['Budget campaign', 'Plafon', 'Margin']) assert.ok(!creatorView.includes(part), `the creator sees "${part}"`);
+      assert.deepEqual(page.errors, []);
+      await page.close();
+    });
+    // ---- Work report, link review, and payout in the Campaign Operations UI (stage lock -> reopen -> draft -> QC -> posting -> insight -> payout) ----
+    const flow = { title: '', page: null };
+    await step('Stage lock: a creator cannot send a draft after the stage closed, and is told whom to ask', async () => {
+      const page = flow.page = await browser.newPage();
+      page.errors = [];
+      page.on('pageerror', error => page.errors.push(error.message));
+      await page.setViewport({ width: 1280, height: 1600 });
+      await preview(page, '/creator/campaigns');
+      await waitText(page, 'Deliverable & QC', 15000);
+      flow.title = await firstReelsTitle(page);
+      assert.ok(flow.title.startsWith('1x Reels'), 'a postable deliverable is listed');
+      await setField(page, `input[aria-label="URL draft ${flow.title}"]`, 'https://drive.example.test/kol/draft-1');
+      await clickStarts(page, 'Kirim draft 1x Reels');
+      await bodyHas(page, 'sudah ditutup');
+      assert.ok((await page.evaluate(() => document.body.innerText)).includes('Hubungi PIC campaign untuk membuka ulang'));
+      assert.ok((await articleText(page, `Eksekusi ${flow.title}`)).includes('Belum dikirim'), 'nothing was recorded');
+    });
+    await step('HQ (PIC): reopens the closed stages with a reason and client approval, and sets the talent fee', async () => {
+      const page = flow.page;
+      await preview(page, '/hq/campaigns');
+      await waitText(page, 'Buka ulang tahap', 15000);
+      for (const label of ['Drafting', 'Posting', 'Insight H+7']) {
+        await page.evaluate(wanted => { const select = document.querySelector('select[aria-label="Tahap dibuka ulang"]'); const option = [...select.options].find(item => item.text.startsWith(wanted)); if (!option) throw new Error(`no stage ${wanted}`); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(select, option.value); select.dispatchEvent(new Event('change', { bubbles: true })); }, label);
+        await setField(page, 'input[aria-label="Batas buka ulang"]', dayOffset(3));
+        await setField(page, 'textarea[aria-label="Alasan buka ulang"]', 'Kreator terlambat karena sakit, ada surat dokter');
+        await tick(page, 'Disetujui klien');
+        await clickText(page, 'Buka ulang');
+        await sleep(300);
+      }
+      await page.evaluate(() => { const label = [...document.querySelectorAll('label')].find(node => node.textContent.trim().startsWith('Fee cash Creator')); const el = label.querySelector('input'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, '100000'); el.dispatchEvent(new Event('input', { bubbles: true })); });
+      await clickStarts(page, 'Simpan nominal talent');
+      await bodyHas(page, 'Rp 100.000');
+    });
+    await step('Creator: sends the draft link; HQ asks for a revision with a note; the creator sees it and resends', async () => {
+      const page = flow.page, title = flow.title;
+      await preview(page, '/creator/campaigns');
+      await waitText(page, 'Deliverable & QC', 15000);
+      await setField(page, `input[aria-label="URL draft ${title}"]`, 'https://drive.example.test/kol/draft-1');
+      await clickStarts(page, 'Kirim draft 1x Reels');
+      await page.waitForFunction(sel => !(document.querySelector(sel)?.innerText ?? 'Belum dikirim').includes('Belum dikirim'), { timeout: 8000, polling: 100 }, `article[aria-label="Eksekusi ${title}"]`);
+      await preview(page, '/hq/campaigns');
+      await waitText(page, 'Deliverable & QC', 15000);
+      await setField(page, `textarea[aria-label="Catatan QC ${title}"]`, 'Tambahkan info menu baru dan perbaiki audio.');
+      await clickStarts(page, `Minta revisi ${title}`);
+      await preview(page, '/creator/campaigns');
+      await waitText(page, 'Deliverable & QC', 15000);
+      await bodyHas(page, 'Tambahkan info menu baru dan perbaiki audio.');
+      await setField(page, `input[aria-label="URL draft ${title}"]`, 'https://drive.example.test/kol/draft-2');
+      await clickStarts(page, 'Kirim draft 1x Reels');
+    });
+    await step('HQ: approving the link needs both the client and the owner, then the creator can post', async () => {
+      const page = flow.page, title = flow.title;
+      await preview(page, '/hq/campaigns');
+      await waitText(page, 'Deliverable & QC', 15000);
+      const disabledBefore = await page.evaluate(label => [...document.querySelectorAll('button')].find(node => node.textContent.trim() === label)?.disabled, `Setujui QC ${title}`);
+      assert.equal(disabledBefore, true, 'approval is closed until both approvals are ticked');
+      await tick(page, `persetujuan client ${title}`);
+      await tick(page, `kesepakatan owner Cineva ${title}`);
+      await clickStarts(page, `Setujui QC ${title}`);
+      await preview(page, '/creator/campaigns');
+      await waitText(page, 'Deliverable & QC', 15000);
+      await page.waitForSelector(`input[aria-label="URL posting ${title}"]`, { timeout: 8000 });
+    });
+    await step('Creator: records the posting link and insight, then asks for the payout', async () => {
+      const page = flow.page, title = flow.title;
+      await setField(page, `input[aria-label="URL posting ${title}"]`, 'https://www.example.test/reel/kol-1');
+      await setField(page, `input[aria-label="Tanggal posting ${title}"]`, wibDay());
+      await clickStarts(page, `Simpan posting ${title}`);
+      await page.waitForSelector(`input[aria-label="Likes ${title}"]`, { timeout: 8000 });
+      for (const [name, value] of [['Likes', '120'], ['Comments', '12'], ['Shares', '3'], ['Saves', '8'], ['Reposts', '0'], ['Views', '2400']]) await setField(page, `input[aria-label="${name} ${title}"]`, value);
+      await clickStarts(page, 'Simpan snapshot insight');
+      await bodyHas(page, 'ER views');
+      await clickStarts(page, 'Ajukan payout').catch(async error => { throw new Error(`${error.message}; gate: ${await page.evaluate(() => { const t = document.body.innerText, i = t.indexOf('Syarat pengajuan payout'); return t.slice(i, i + 330).split(String.fromCharCode(10)).join(' | '); })}`); });
+      await page.waitForFunction(() => !([...document.querySelectorAll('button')].some(node => node.textContent.trim() === 'Ajukan payout')), { timeout: 8000, polling: 100 });
+    });
+    await step('HQ (Finance): records the payout with a proof reference, and the creator sees it paid', async () => {
+      const page = flow.page;
+      await preview(page, '/hq/campaigns');
+      await waitText(page, 'Catat payout', 15000);
+      await setField(page, 'input[aria-label="Nominal payout"]', '100000');
+      await setField(page, 'input[aria-label="Tanggal payout"]', wibDay());
+      await setField(page, 'input[aria-label="Bukti payout"]', 'TRX-E2E-0001');
+      await clickText(page, 'Catat payout');
+      await preview(page, '/creator/campaigns');
+      await waitText(page, 'Cash sudah dibayar', 15000);
+      await bodyHas(page, 'Rp 100.000');
       assert.deepEqual(page.errors, []);
       await page.close();
     });

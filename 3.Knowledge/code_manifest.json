@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T15:31:39.530Z",
+  "generatedAt": "2026-12-01T17:21:19.431Z",
   "files": [
     {
       "app": "@hots/tenant-contracts",
@@ -6651,8 +6651,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/StagePlanPanel.tsx",
-      "sha256": "d7031533cdcf8bc5353628b26f3631f40bc0a22ef06a0904be96b7e7c25c081c",
-      "lines": 80,
+      "sha256": "3d9981589330b0230fb72be8aaa1a0fe225247fd17293723271102aa6c866761",
+      "lines": 106,
       "imports": [
         "react",
         "@/components/ui/button",
@@ -6661,7 +6661,8 @@
         "../cineva-inquiries/domain",
         "./model",
         "./StageGantt",
-        "./stages"
+        "./stages",
+        "./ics"
       ],
       "symbols": [
         "dateList",
@@ -6671,6 +6672,9 @@
         "StagePlanPanel",
         "hq",
         "today",
+        "exportCalendar",
+        "events",
+        "ics",
         "act",
         "calendar",
         "template",
@@ -6898,8 +6902,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/budget.ts",
-      "sha256": "44c04988e70c6961d547577765bc859f422201db109ae48b6292573095aa97ec",
-      "lines": 84,
+      "sha256": "7e7fa71a77eb3d935b11d8c2246cf19de738ba630e5bc15e3e6a29216ccbf369",
+      "lines": 92,
       "imports": [
         "./model",
         "./finance.ts",
@@ -6910,6 +6914,7 @@
         "budgetSummary",
         "budget",
         "cap",
+        "handling",
         "committed",
         "assignment",
         "finance",
@@ -6926,16 +6931,36 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/budgetModel.ts",
-      "sha256": "19f3809543c6ec7406092b3113490f095e5f6395a749f03001bee2e10214b592",
-      "lines": 48,
+      "sha256": "ed338ad578372b937645e95ed5e99f30814262fbf03a94ea5d4743f3c0fb19a8",
+      "lines": 71,
       "imports": [],
       "symbols": [
         "MAX_TARGET_TALENTS",
         "money",
         "budgetCap",
+        "handlingFee",
+        "cap",
+        "creatorPool",
         "assertBudget",
-        "key",
-        "cap"
+        "key"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-campaigns/creatorGrade.ts",
+      "sha256": "c77156a95d9473cc2426e7af4465274b3f6210d1706be9c61937d6d5259ad44b",
+      "lines": 41,
+      "imports": [],
+      "symbols": [
+        "DEFAULT_GRADE_THRESHOLDS",
+        "GRADE_WINDOW",
+        "assertThresholds",
+        "values",
+        "gradeCreator",
+        "used",
+        "er",
+        "grade"
       ],
       "endpoints": []
     },
@@ -7057,6 +7082,91 @@
     },
     {
       "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-campaigns/ics.ts",
+      "sha256": "25d30608c2e206ee6afb9755134f611809f00011e8834992e9b3397815beb5fe",
+      "lines": 329,
+      "imports": [
+        "./stages.ts"
+      ],
+      "symbols": [
+        "DATE_RE",
+        "validDate",
+        "compactDate",
+        "cleanUidPart",
+        "escapeIcsText",
+        "foldIcsLine",
+        "bytes",
+        "out",
+        "chunk",
+        "chunkBytes",
+        "limit",
+        "ch",
+        "len",
+        "defaultStamp",
+        "buildIcsCalendar",
+        "prodId",
+        "name",
+        "timezone",
+        "stamp",
+        "lines",
+        "seenUids",
+        "event",
+        "endInclusive",
+        "endExclusive",
+        "safeStageCalendar",
+        "effectiveStageEnd",
+        "reopens",
+        "buildKolCalendarEvents",
+        "events",
+        "assignment",
+        "stages",
+        "draftStage",
+        "postingStage",
+        "brandPrefix",
+        "item",
+        "startDate",
+        "endDate",
+        "detailLines",
+        "postEnd",
+        "buildAdminApprovalEvents",
+        "mode",
+        "campaign",
+        "creatorTasks",
+        "stage",
+        "pendingCount",
+        "summarySuffix",
+        "deadlines",
+        "entry",
+        "downloadIcsFile",
+        "safeName",
+        "blob",
+        "url",
+        "link"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-campaigns/latePenalty.ts",
+      "sha256": "deeb27d7537e85cf6cc81befe8812f39601faae750d6adb1bbc379c909a14b65",
+      "lines": 67,
+      "imports": [],
+      "symbols": [
+        "MIN_LATE_PENALTY_PERCENT",
+        "MAX_LATE_PENALTY_PERCENT",
+        "assertLatePenaltyInput",
+        "replacement",
+        "calculateLatePenalty",
+        "feePenaltyAmount",
+        "productReplacementAmount",
+        "totalDeduction",
+        "netPayableFee",
+        "remainingDebt"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/model.ts",
       "sha256": "f0240545d89e493954b95882505f63e7006e0ed65b6eb130417de6caa036a897",
       "lines": 88,
@@ -7085,8 +7195,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/paymentGate.test.ts",
-      "sha256": "f20d8f41bee86c10a3274a03798b77b49d95a9ccf96390472622fe4bc9644dfa",
-      "lines": 31,
+      "sha256": "9acaa99f0e37a67e153f57515833917ed58a90d7397a7d9c0b367f4e85ca0c9a",
+      "lines": 38,
       "imports": [
         "node:test",
         "node:assert/strict",
@@ -7098,21 +7208,23 @@
         "done",
         "noInsight",
         "draft",
-        "brandOnly"
+        "brandOnly",
+        "row"
       ],
       "endpoints": []
     },
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/paymentGate.ts",
-      "sha256": "a6ab1cf95bb9731018c35e7612e11b59b24f9076201a77715282f30df91a9b9d",
-      "lines": 26,
+      "sha256": "d5a52f176da992724e16af6ad8ebe9b5cdf26ce2424ce67f688efae187c4f29f",
+      "lines": 29,
       "imports": [
         "../cineva-services/policies.ts",
         "./model"
       ],
       "symbols": [
         "paymentGateLabels",
+        "deliverableOwner",
         "assignmentPaymentGate",
         "posting",
         "own",
@@ -7211,8 +7323,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/repository.ts",
-      "sha256": "4026d28631c0df937b7f0e8d19f19ca186cb914c1c1283751e77256ef848915f",
-      "lines": 91,
+      "sha256": "0be40f1ad41d971629810a62099e39f325faa9df5fc0ff93ea65f1b8f9753d13",
+      "lines": 93,
       "imports": [
         "./budget.ts",
         "@hots/app-core",
@@ -7223,7 +7335,8 @@
         "./execution",
         "./finance",
         "./rating",
-        "./workflow"
+        "./workflow",
+        "./stageGate"
       ],
       "symbols": [
         "clone",
@@ -7264,6 +7377,39 @@
         "ic100Campaign",
         "products",
         "campaignSeed"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-campaigns/stageGate.ts",
+      "sha256": "9ed150a5e7bae61d57fc9a31e5e28739b15abe75365cc162096669d52b505ad7",
+      "lines": 57,
+      "imports": [
+        "../cineva-inquiries/domain",
+        "./model",
+        "./execution.ts",
+        "./finance.ts",
+        "./workflow.ts",
+        "./stages.ts"
+      ],
+      "symbols": [
+        "creatorActionStages",
+        "count",
+        "drafts",
+        "postings",
+        "stories",
+        "insights",
+        "creatorActionsOf",
+        "result",
+        "todayOf",
+        "assertStageWindowGate",
+        "map",
+        "calendar",
+        "action",
+        "key",
+        "state",
+        "stage"
       ],
       "endpoints": []
     },
@@ -7862,15 +8008,17 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-kol/KolPilotApp.tsx",
-      "sha256": "d1d42e5657bcb28805623dc73775b8d8927455f76c017ba96aa759ce1384d00f",
-      "lines": 23,
+      "sha256": "4ee24b224fa49630faea35672f02a13cd3f486bce5dfde98a1a9251e36e62a2c",
+      "lines": 27,
       "imports": [
         "react-router-dom",
         "./AdminDesk",
         "./CatalogScreen",
         "./JobDetailScreen",
         "./KolShell",
-        "./MyJobsScreen"
+        "./MyJobsScreen",
+        "./ReviewDesk",
+        "./WorkScreen"
       ],
       "symbols": [
         "KolPilotApp"
@@ -7880,8 +8028,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-kol/KolShell.tsx",
-      "sha256": "e948afa1391fc9e73396f6a6d4698312804e4587009ce7f67933d50b5ee4b842",
-      "lines": 75,
+      "sha256": "92552ac4b80b61367e22775d4eb9bae78753d800e92bafb8b6786fe88db6db40",
+      "lines": 76,
       "imports": [
         "react",
         "react-router-dom",
@@ -7903,7 +8051,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-kol/MyJobsScreen.tsx",
-      "sha256": "368fa2cfa7ac68ea195223629d28be682676474cea3c9fbd6e4a32a81cf352b2",
+      "sha256": "9a0bbb72192b1ff53f9184f23a1c2dcaa17cdaaf09ef692151ca3c9a6c93ff7c",
       "lines": 53,
       "imports": [
         "react",
@@ -7922,6 +8070,110 @@
         "fetchPage",
         "list",
         "current"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-kol/ReviewDesk.tsx",
+      "sha256": "ddaaa6db13814798fce1b03c9cafe67586ade238d379474d4c57cc155471ef08",
+      "lines": 272,
+      "imports": [
+        "react",
+        "@/components/ui/badge",
+        "@/components/ui/card",
+        "../cineva-campaigns/ics",
+        "../cineva-campaigns/stages",
+        "./kolWorkApi",
+        "./kolWorkModel",
+        "./KolShell"
+      ],
+      "symbols": [
+        "input",
+        "primary",
+        "outline",
+        "windowLabel",
+        "ReviewDesk",
+        "controller",
+        "load",
+        "act",
+        "exportCalendar",
+        "events",
+        "ics",
+        "AdminStagePlanCard",
+        "plan",
+        "calendar",
+        "template",
+        "usedDays",
+        "extensionLeft",
+        "requestsLeft",
+        "today",
+        "savePlan",
+        "list",
+        "saveExtension",
+        "stageKey",
+        "state",
+        "extra",
+        "AssignmentCard",
+        "pending",
+        "ReviewItem",
+        "draft",
+        "both",
+        "lateRequests"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-kol/WorkScreen.tsx",
+      "sha256": "8d0e86b079c85b715a6d3078b62b001d13ed09e67a466d361541a958132a3581",
+      "lines": 230,
+      "imports": [
+        "react",
+        "react-router-dom",
+        "@/components/ui/badge",
+        "@/components/ui/card",
+        "../cineva-campaigns/ics",
+        "../cineva-campaigns/stages",
+        "./kolWorkApi",
+        "./kolWorkModel",
+        "./KolShell"
+      ],
+      "symbols": [
+        "input",
+        "primary",
+        "outline",
+        "windowLabel",
+        "WorkScreen",
+        "assignmentId",
+        "load",
+        "assignment",
+        "controller",
+        "act",
+        "stagePlan",
+        "exportCalendar",
+        "events",
+        "ics",
+        "LiveStageCard",
+        "calendar",
+        "today",
+        "state",
+        "extra",
+        "DeliverableCard",
+        "insight",
+        "revision",
+        "parsed",
+        "invalid",
+        "past",
+        "lateApproved",
+        "latePending",
+        "lateRequests",
+        "sendDraft",
+        "sendLate",
+        "sendPosting",
+        "sendInsight",
+        "PayoutCard",
+        "requested"
       ],
       "endpoints": []
     },
@@ -8004,6 +8256,65 @@
         "match",
         "month",
         "deliverableLine"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-kol/kolWorkApi.ts",
+      "sha256": "71f5b1c732ede54aafb04f0490b996ca23cd4cfe416b598aba65a16a32ce7cbb",
+      "lines": 42,
+      "imports": [
+        "axios",
+        "@/config/sourceConfig",
+        "./kolPilotApi",
+        "./kolPilotModel",
+        "../cineva-campaigns/stages",
+        "./kolWorkModel"
+      ],
+      "symbols": [
+        "base",
+        "headers",
+        "enc",
+        "call",
+        "status",
+        "body",
+        "detail",
+        "kolWorkApi"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-kol/kolWorkModel.ts",
+      "sha256": "b0e74c092e84c9441e0138ad08fdd1f8cf3966a81ff6747d1ec92ccff9a683da",
+      "lines": 88,
+      "imports": [
+        "../cineva-campaigns/stages"
+      ],
+      "symbols": [
+        "qcStatusLabel",
+        "lateStatusLabel",
+        "gateLabel",
+        "METRICS",
+        "APPROVALS",
+        "assignmentIdFor",
+        "rupiah",
+        "todayWIB",
+        "parseCount",
+        "clean",
+        "engagementRate",
+        "views",
+        "sum",
+        "lastOf",
+        "lastReviewNote",
+        "needsDraft",
+        "canPost",
+        "isPastDeadline",
+        "hasApprovedLateRequest",
+        "hasPendingLateRequest",
+        "toStagePlan",
+        "proof"
       ],
       "endpoints": []
     },
@@ -16035,8 +16346,8 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/cineva-campaigns/repository.mjs",
-      "sha256": "b8447eef3bf7a81b646838dac6eb0a9d5c209bea0066b2978d166ed2c863b400",
-      "lines": 229,
+      "sha256": "cc078ecd4911a8de1df4a69946ca433bbb4fafe4a6ede6d0c79547981fb7f1b0",
+      "lines": 237,
       "imports": [],
       "symbols": [
         "D",
@@ -16090,6 +16401,7 @@
         "findLateRequest",
         "decideLateRequest",
         "approvedLateRequest",
+        "listLateRequests",
         "creatorHasAssignment",
         "insertDeliverable",
         "setAssignmentProduct",
@@ -16258,8 +16570,8 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/cineva-campaigns/service.mjs",
-      "sha256": "0a5def112f4d60e421031423705ea5b336cc47e726c4b001d394dc08c34b290f",
-      "lines": 474,
+      "sha256": "b77e91c120e185f766ae20046f804657dbb9bf83b4680067e3cd99a57d23b85e",
+      "lines": 481,
       "imports": [
         "node:crypto",
         "./repository.mjs",
@@ -16271,6 +16583,7 @@
         "CampaignError",
         "fail",
         "isDate",
+        "parsed",
         "isMoney",
         "text",
         "optionalText",
@@ -16314,6 +16627,7 @@
         "children",
         "detailed",
         "state",
+        "lateRequests",
         "payouts",
         "insights",
         "ratings",
@@ -17245,6 +17559,26 @@
         "createServer",
         "sslConfig",
         "isHttpsServerEnabled"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-backend",
+      "path": "2.Backend/Integrated-API/config/cinevaKolPrincipal.mjs",
+      "sha256": "db73a02964d2e680a817a9dc95ca0a27af5dc0abf01cfe955ec1759a7d015933",
+      "lines": 37,
+      "imports": [
+        "node:module",
+        "./encrypts"
+      ],
+      "symbols": [
+        "require",
+        "refuse",
+        "createPrincipalResolver",
+        "programId",
+        "claims",
+        "permissions",
+        "product"
       ],
       "endpoints": []
     },
@@ -19307,8 +19641,8 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/controller/hots_controller/jobmarketplace/CinevaApplications.js",
-      "sha256": "b3f2e8c3943bfc003fa0f755d644c74139580e456fd9ff92f74f0ebb3e078877",
-      "lines": 457,
+      "sha256": "0a82005da9e3089400f7190e8f042c3c91a74140157055f8097589e73c258925",
+      "lines": 472,
       "imports": [
         "../../../config/db"
       ],
@@ -19405,6 +19739,9 @@
         "published",
         "answers",
         "previous",
+        "usernameColumn",
+        "handle",
+        "twin",
         "agreed",
         "detail",
         "answer",

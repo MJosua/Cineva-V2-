@@ -8,6 +8,7 @@ import { assertExecutionMutation } from './execution';
 import { assertFinanceMutation } from './finance';
 import { assertRatingMutation } from './rating';
 import { assertStorylineGate, assertWorkflowMutation } from './workflow';
+import { assertStageWindowGate } from './stageGate';
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value));
 export function createCampaignRepository(storage: StoragePort) {
   const key = 'campaigns', listeners = new Set<() => void>();
@@ -80,6 +81,7 @@ export function createCampaignRepository(storage: StoragePort) {
       assertFinanceMutation(assignment, next, actor);
       assertWorkflowMutation(assignment, next, actor);
       assertStorylineGate(assignment, next, campaign);
+      assertStageWindowGate(assignment, next, campaign, actor);
       assertRatingMutation(assignment, next, actor, campaign.ratingCriteria ?? []);
       assertBudgetChange(campaign, { ...campaign, assignments: campaign.assignments.map(current => (current.id === assignmentId ? next : current)) });
       write(rows.map(item => item.id === id ? { ...item, revision: (item.revision ?? 0) + 1, assignments: item.assignments.map(current => current.id === assignmentId ? clone(next) : current) } : item));

@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cineva KOL Demo</title>
+<style>
+:root{--brown:#4a2c1a;--brown2:#6b4228;--gold:#b8892b;--gold-soft:#f3e6c8;--cream:#fbf7f0;--paper:#fff;--ink:#2a1a10;--muted:#7a6a5c;--line:#e6dac8;--ok:#2f7d4f;--bad:#b3372a;--warn:#9a6a10;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--brown2)}
+header.top{position:sticky;top:0;z-index:20;background:var(--brown);color:#fff;border-bottom:3px solid var(--gold)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 0}
+.brand{font-weight:700;letter-spacing:.2px;margin-right:auto}
+.brand small{display:block;font-weight:400;font-size:12px;opacity:.8}
+.seg{display:inline-flex;background:rgba(255,255,255,.12);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;color:#fff;min-height:40px;padding:0 14px;border-radius:8px;font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#2a1a10;font-weight:600}
+select,input,textarea,button{font:inherit}
+.who select{min-height:40px;border-radius:8px;border:1px solid rgba(255,255,255,.4);background:#fff;color:var(--ink);padding:0 8px;max-width:100%}
+.ghost{min-height:40px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:8px;padding:0 12px;cursor:pointer}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}
+nav.tabs button{flex:0 0 auto;min-height:44px;border:0;border-bottom:3px solid transparent;background:transparent;color:#f3e6c8;padding:0 14px;cursor:pointer}
+nav.tabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--gold);font-weight:600}
+main{padding:18px 0 90px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:18px;margin:0 0 8px}
+h3{font-size:16px;margin:0 0 6px}
+.hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+.banner{background:var(--gold-soft);border:1px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:14px;margin:14px 0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.grid2{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--gold-soft);color:var(--brown)}
+.badge.ok{background:#dff1e6;color:var(--ok)}.badge.bad{background:#f7dedb;color:var(--bad)}.badge.warn{background:#fbefcf;color:var(--warn)}.badge.mute{background:#eee6da;color:var(--muted)}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--brown);background:var(--brown);color:#fff;padding:0 16px;cursor:pointer;font-weight:600}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#2a1a10}
+.btn.line{background:#fff;color:var(--brown)}
+.btn.bad{background:#fff;color:var(--bad);border-color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{min-height:40px;border-radius:99px;border:1px solid var(--line);background:#fff;padding:0 14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--brown);color:#fff;border-color:var(--brown)}
+label.f{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+.in{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;color:var(--ink)}
+textarea.in{min-height:84px;resize:vertical}
+.msg{border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:14px}
+.msg.ok{background:#dff1e6;border:1px solid var(--ok)}.msg.err{background:#f7dedb;border:1px solid var(--bad)}
+ul.plain{margin:6px 0 0;padding-left:18px}
+ul.gate{list-style:none;padding:0;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.scroll{overflow-x:auto}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kv div{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.kv b{display:block;font-size:18px}
+.kv span{font-size:12px;color:var(--muted)}
+.sep{border-top:1px dashed var(--line);margin:12px 0}
+.linkrow{word-break:break-all;font-size:14px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px}
+.chk input{width:22px;height:22px}
+.back{background:none;border:0;color:var(--brown2);min-height:44px;padding:0;cursor:pointer;text-decoration:underline}
+footer.note{color:var(--muted);font-size:13px;margin-top:24px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+'use strict';
+
+/* ---------- helpers ---------- */
+var KEY = 'cineva_kol_demo_v1', WIB = 7 * 3600e3, DAY = 864e5;
+var today = function () { return new Date(Date.now() + WIB).toISOString().slice(0, 10); };
+var addDays = function (n) { return new Date(Date.now() + WIB + n * DAY).toISOString().slice(0, 10); };
+var fmtDate = function (d) { return d ? new Date(d + 'T00:00:00Z').toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '-'; };
+var rp = function (n) { return 'Rp ' + Number(n).toLocaleString('id-ID'); };
+var num = function (n) { return Number(n).toLocaleString('id-ID'); };
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var seq = 0, uid = function (p) { seq += 1; return p + '-' + Date.now().toString(36) + seq.toString(36); };
+var isUrl = function (v) { return /^https?:\/\/[^\s]+\.[^\s]+$/i.test(String(v || '').trim()); };
+var last = function (a) { return a[a.length - 1]; };
+
+/* ---------- reference data (patterned on the CIMOL BOJOT AA workbook; names and numbers are fictional) ---------- */
+var OUTLETS = [
+  ['Pondok Cipta', 'Jl. Pd. Cipta No.10 B 1, Bintara, Bekasi Barat'],
+  ['Kalibaru Barat', 'Jl. Kali Baru Barat No.10, Bekasi Barat'],
+  ['Majapahit Raya', 'Jl. Majapahit No.1, Jakasampurna, Bekasi'],
+  ['Buana Raya', 'Jl. Buana Raya No.29, Jakamulya, Bekasi Selatan'],
+  ['Jatiwaringin', 'Jl. Raya Jatiwaringin No.203, Pondok Gede'],
+  ['Matahari Raya', 'Jl. Matahari Raya No.456, Jaka Setia, Bekasi Selatan'],
+  ['Irigasi Pekayon', 'Jl. Irigasi No.105, Pekayon Jaya, Bekasi Selatan'],
+  ['Taman Cikunir', 'Jl. Antilope, Jatikramat, Jatiasih']
+];
+var PILLARS = [
+  ['Pilar 1', 'Rasa dan tekstur: kuah keju creamy, cimol kenyal, pedas bisa diatur.'],
+  ['Pilar 2', 'Pengalaman visit ke outlet Bekasi (suasana, antrean, menu baru).'],
+  ['Pilar 3', 'Storyline CGI: wajib mengikuti contoh STL yang diberikan tim.']
+];
+var TAGS = ['#InovasiJajananNaikKelas', '#KastaTertinggiCimol', '#CimolBojotAA', '#managebysaya'];
+var RULES = [
+  'Per outlet maksimal 1 KOL.',
+  'Caption wajib memuat mention @Cimolbojotaa dan semua tag wajib.',
+  'Footage takeout paling lambat tayang 27 Maret.',
+  'Storyline (STL) harus disetujui sebelum draft video dikirim.',
+  'Persetujuan draft butuh dua pihak: client dan owner Cineva.',
+  'Pencairan fee setelah posting tayang, insight H+7 tercatat, dan semua deliverable disetujui.'
+];
+var METRICS = [['likes', 'Likes'], ['comments', 'Comments'], ['saves', 'Saved'], ['shares', 'Share'], ['views', 'Views']];
+var VISIT_DAYS = ['11 Maret', '12 Maret', '13 Maret', '14 Maret', '15 Maret'];
+
+/* ---------- seed ---------- */
+function seed() {
+  var kols = [
+    { id: 'k1', name: 'Sinta Maharani', city: 'Bekasi', niche: ['Foodies', 'Lifestyle'], verified: true, tiktok: { h: '@sinta.makan', f: 14200 }, instagram: { h: '@sintamkn', f: 8100 } },
+    { id: 'k2', name: 'Raka Pradipta', city: 'Jakarta Timur', niche: ['Lifestyle'], verified: true, tiktok: { h: '@rakapradipta', f: 2400 }, instagram: { h: '@raka.daily', f: 27000 } },
+    { id: 'k3', name: 'Dewi Anjani', city: 'Depok', niche: ['Foodies', 'Reviewer'], verified: true, tiktok: { h: '@dewireview', f: 640 }, instagram: null },
+    { id: 'k4', name: 'Bayu Saputra', city: 'Bandung', niche: ['Foodies'], verified: false, tiktok: null, instagram: null },
+    { id: 'k5', name: 'Maya Larasati', city: 'Bekasi', niche: ['Foodies', 'Lifestyle', 'Reviewer'], verified: true, tiktok: { h: '@mayalarasati', f: 120400 }, instagram: { h: '@maya.larasati', f: 61000 } },
+    { id: 'k6', name: 'Tegar Wijaya', city: 'Bogor', niche: ['Lifestyle'], verified: true, tiktok: { h: '@tegarwjy', f: 9800 }, instagram: { h: '@tegar.wijaya', f: 15500 } },
+    { id: 'k7', name: 'Lia Safitri', city: 'Bekasi', niche: ['Foodies'], verified: true, tiktok: { h: '@lia.jajan', f: 22500 }, instagram: { h: '@liasafitri', f: 12000 } },
+    { id: 'k8', name: 'Nanda Kusuma', city: 'Jakarta Selatan', niche: ['Reviewer'], verified: true, tiktok: { h: '@nandareview', f: 5200 }, instagram: null }
+  ];
+  var jobs = [
+    { id: 'job-tt', title: 'Visit + Mirroring Cimol Bojot AA (TikTok)', platform: 'TikTok', fee: 250000, quota: 4, minFollowers: 1000, niches: ['Foodies', 'Lifestyle'], deadline: addDays(10), visit: 'Kunjungan 11 sampai 15 Maret', status: 'open', sow: '1x video Visit + Mirroring, 1x storyline (STL)', usp: 'Rasa balance: keju, gurih, dan creamy-nya pas.' },
+    { id: 'job-ig', title: 'Mirroring Cimol Bojot AA (Instagram Reels)', platform: 'Instagram', fee: 450000, quota: 3, minFollowers: 5000, niches: ['Foodies', 'Lifestyle', 'Reviewer'], deadline: addDays(12), visit: 'Kunjungan 11 sampai 15 Maret', status: 'open', sow: '1x Reels Visit + Mirroring, 1x storyline (STL)', usp: 'Rasa balance: keju, gurih, dan creamy-nya pas.' }
+  ];
+  var apps = [], work = {};
+  function app(jobId, kolId, status, outlet, visit, pillar, reason, daysAgo) {
+    var k = kols.filter(function (x) { return x.id === kolId; })[0];
+    var a = { id: uid('app'), jobId: jobId, kolId: kolId, status: status, answers: { outlet: outlet, visit: visit, pillar: pillar, domisili: k.city, catatan: '' }, appliedAt: addDays(-daysAgo), reason: reason || '' };
+    apps.push(a);
+    if (status === 'picked') work[a.id] = newWork(a.id);
+    return a;
+  }
+  var raka = app('job-tt', 'k2', 'picked', 'Pondok Cipta', '12 Maret', 'Pilar 1', '', 6);
+  var maya = app('job-tt', 'k5', 'picked', 'Kalibaru Barat', '11 Maret', 'Pilar 2', '', 6);
+  var lia = app('job-tt', 'k7', 'picked', 'Majapahit Raya', '11 Maret', 'Pilar 3', '', 7);
+  app('job-tt', 'k6', 'requested', 'Buana Raya', '13 Maret', 'Pilar 1', '', 1);
+  app('job-tt', 'k8', 'released', 'Jatiwaringin', '14 Maret', 'Pilar 2', 'Niche tidak sesuai kebutuhan campaign (hanya Reviewer).', 5);
+  function story(a, withApproval) {
+    var d = work[a.id].deliverables[0];
+    d.drafts.push({ v: 1, url: 'https://docs.google.com/document/d/stl-' + a.kolId, note: 'STL versi 1', at: addDays(-4) });
+    if (withApproval) { d.reviews.push({ v: 1, decision: 'approved', note: 'STL oke, lanjut shoot.', approvals: ['client', 'owner'], at: addDays(-3) }); d.status = 'approved'; } else d.status = 'submitted';
+  }
+  [raka, maya, lia].forEach(function (a) { story(a, true); });
+  work[raka.id].visited = work[maya.id].visited = work[lia.id].visited = true;
+  var rv = work[raka.id].deliverables[1];
+  rv.drafts.push({ v: 1, url: 'https://drive.google.com/file/d/draft-raka-1', note: 'Draft pertama, footage visit.', at: addDays(-1) }); rv.status = 'submitted';
+  [maya, lia].forEach(function (a) {
+    var v = work[a.id].deliverables[1];
+    v.drafts.push({ v: 1, url: 'https://drive.google.com/file/d/draft-' + a.kolId, note: '', at: addDays(-3) });
+    v.reviews.push({ v: 1, decision: 'approved', note: 'Siap tayang.', approvals: ['client', 'owner'], at: addDays(-2) });
+    v.status = 'approved';
+    v.posting = { url: 'https://www.tiktok.com/@kol/video/' + a.kolId + '1', date: addDays(-2), caption: 'Sumpah ini cimol ga normal! Kuah kejunya ngeju banget. @Cimolbojotaa ' + TAGS.join(' '), boost: 'adcode-' + a.kolId.toUpperCase() };
+  });
+  work[lia.id].deliverables[1].insight = { likes: 1480, comments: 96, saves: 212, shares: 74, views: 21800, at: addDays(-1) };
+  work[lia.id].payout = { requested: true, paid: [{ id: uid('pay'), amount: 250000, date: today(), evidence: 'TRX-DEMO-0001' }] };
+  return { v: 1, session: { role: 'admin', kolId: 'k1' }, kols: kols, jobs: jobs, apps: apps, work: work };
+}
+function newWork(appId) {
+  return { appId: appId, visited: false, payout: { requested: false, paid: [] }, deliverables: [
+    { id: 'story', title: 'Storyline (STL)', kind: 'story', status: 'not_submitted', drafts: [], reviews: [], posting: null, insight: null },
+    { id: 'video', title: 'Video Visit + Mirroring', kind: 'video', status: 'not_submitted', drafts: [], reviews: [], posting: null, insight: null }
+  ] };
+}
+
+/* ---------- state (localStorage with in-memory fallback) ---------- */
+var memory = null, storageOk = true;
+function load() {
+  try { var raw = localStorage.getItem(KEY); if (raw) { var s = JSON.parse(raw); if (s && s.v === 1) return s; } } catch (e) { storageOk = false; }
+  var fresh = seed(); save(fresh); return fresh;
+}
+function save(s) { memory = s; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { storageOk = false; } }
+var S = load();
+var ui = { tab: null, jobId: null, appId: null, group: 'lamaran', platform: 'Semua', adminJob: null, toast: null, showNewJob: false };
+
+/* ---------- lookups ---------- */
+var kolOf = function (id) { return S.kols.filter(function (k) { return k.id === id; })[0]; };
+var jobOf = function (id) { return S.jobs.filter(function (j) { return j.id === id; })[0]; };
+var appOf = function (id) { return S.apps.filter(function (a) { return a.id === id; })[0]; };
+var appsOfJob = function (jobId) { return S.apps.filter(function (a) { return a.jobId === jobId; }); };
+var pickedCount = function (jobId) { return appsOfJob(jobId).filter(function (a) { return a.status === 'picked'; }).length; };
+var me = function () { return kolOf(S.session.kolId); };
+var acct = function (kol, platform) { return kol[platform.toLowerCase()] || null; };
+var del = function (w, id) { return w.deliverables.filter(function (d) { return d.id === id; })[0]; };
+
+/* ---------- domain rules ---------- */
+function eligibility(kol, job) {
+  var a = acct(kol, job.platform);
+  if (!kol.verified || !a) return { code: 'ACCOUNT_REQUIRED', text: 'Akun ' + job.platform + ' Anda belum terverifikasi. Hubungi tim Cineva agar akun Anda dipetakan, lalu coba lagi.' };
+  if (a.f < job.minFollowers) return { code: 'BELOW_MIN_FOLLOWERS', text: 'Pengikut ' + job.platform + ' minimal ' + num(job.minFollowers) + '; akun Anda ' + num(a.f) + '.' };
+  return null;
+}
+function takenOutlets(jobId, exceptApp) {
+  return appsOfJob(jobId).filter(function (a) { return a.id !== exceptApp && (a.status === 'picked'); }).map(function (a) { return a.answers.outlet; });
+}
+function apply(job, kol, data) {
+  var issue = eligibility(kol, job);
+  if (issue) return { err: issue.text };
+  if (appsOfJob(job.id).some(function (a) { return a.kolId === kol.id; })) return { err: 'Lamaran untuk job ini sudah tercatat.' };
+  if (job.deadline < today()) return { err: 'Batas pendaftaran sudah lewat.' };
+  var errors = [];
+  if (!data.outlet) errors.push('Pilih outlet kunjungan.');
+  if (!data.visit) errors.push('Pilih tanggal kunjungan.');
+  if (!data.pillar) errors.push('Pilih pilar konten.');
+  if (!String(data.domisili || '').trim()) errors.push('Isi domisili.');
+  if (errors.length) return { err: errors.join(' ') };
+  S.apps.push({ id: uid('app'), jobId: job.id, kolId: kol.id, status: 'requested', answers: { outlet: data.outlet, visit: data.visit, pillar: data.pillar, domisili: data.domisili.trim(), catatan: (data.catatan || '').trim() }, appliedAt: today(), reason: '' });
+  save(S); return { ok: 'Lamaran terkirim. Admin akan memeriksanya.' };
+}
+function approveApp(a) {
+  var job = jobOf(a.jobId);
+  if (a.status !== 'requested') return { err: 'Lamaran ini sudah diputuskan.' };
+  if (pickedCount(job.id) >= job.quota) return { err: 'Kuota penuh. Tolak lamaran ini dengan alasan.' };
+  if (takenOutlets(job.id, a.id).indexOf(a.answers.outlet) >= 0) return { err: 'Outlet ' + a.answers.outlet + ' sudah dipakai KOL lain (maksimal 1 KOL per outlet).' };
+  a.status = 'picked'; S.work[a.id] = newWork(a.id); save(S);
+  return { ok: 'Slot ' + kolOf(a.kolId).name + ' dikonfirmasi.' };
+}
+function rejectApp(a, reason) {
+  if (!String(reason || '').trim()) return { err: 'Alasan penolakan wajib diisi.' };
+  if (a.status !== 'requested') return { err: 'Lamaran ini sudah diputuskan.' };
+  a.status = 'released'; a.reason = reason.trim(); save(S);
+  return { ok: 'Lamaran ' + kolOf(a.kolId).name + ' ditolak. Alasan terkirim ke KOL.' };
+}
+function submitDraft(w, id, url, note) {
+  var d = del(w, id);
+  if (!isUrl(url)) return { err: 'Isi link yang valid (diawali https://).' };
+  if (d.kind === 'video' && del(w, 'story').status !== 'approved') return { err: 'Storyline wajib disetujui sebelum draft video dikirim.' };
+  if (['not_submitted', 'revision_requested'].indexOf(d.status) < 0) return { err: 'Tunggu review admin sebelum mengirim draft baru.' };
+  d.drafts.push({ v: d.drafts.length + 1, url: url.trim(), note: (note || '').trim(), at: today() }); d.status = 'submitted'; save(S);
+  return { ok: 'Terkirim. Menunggu review admin.' };
+}
+function review(w, id, decision, note, approvals) {
+  var d = del(w, id), draft = last(d.drafts);
+  if (d.status !== 'submitted' || !draft) return { err: 'Tidak ada draft yang menunggu review.' };
+  if (decision === 'revision_requested' && !String(note || '').trim()) return { err: 'Catatan wajib untuk meminta revisi.' };
+  if (decision === 'approved' && !(approvals.indexOf('client') >= 0 && approvals.indexOf('owner') >= 0)) return { err: 'Persetujuan client dan owner Cineva wajib dicentang keduanya.' };
+  d.reviews.push({ v: draft.v, decision: decision, note: (note || '').trim(), approvals: decision === 'approved' ? ['client', 'owner'] : [], at: today() });
+  d.status = decision; save(S);
+  return { ok: decision === 'approved' ? 'Draft disetujui.' : 'Permintaan revisi terkirim ke KOL.' };
+}
+function captionIssue(caption) {
+  var c = String(caption || '').toLowerCase(), missing = [];
+  if (c.indexOf('@cimolbojotaa') < 0) missing.push('@Cimolbojotaa');
+  TAGS.forEach(function (t) { if (c.indexOf(t.toLowerCase()) < 0) missing.push(t); });
+  return missing.length ? 'Caption belum memuat: ' + missing.join(', ') + '.' : '';
+}
+function recordPosting(w, data) {
+  var v = del(w, 'video');
+  if (v.status !== 'approved' || v.posting) return { err: 'Posting hanya setelah draft disetujui, dan hanya sekali.' };
+  if (!isUrl(data.url)) return { err: 'Isi link posting yang valid.' };
+  if (!data.date) return { err: 'Isi tanggal posting.' };
+  var ci = captionIssue(data.caption); if (ci) return { err: ci };
+  v.posting = { url: data.url.trim(), date: data.date, caption: data.caption.trim(), boost: (data.boost || '').trim() }; save(S);
+  return { ok: 'Posting tercatat. Isi insight setelah H+7.' };
+}
+function recordInsight(w, m) {
+  var v = del(w, 'video');
+  if (!v.posting) return { err: 'Catat posting dulu.' };
+  if (v.insight) return { err: 'Insight sudah tercatat.' };
+  var out = {}, bad = [];
+  METRICS.forEach(function (p) { var raw = String(m[p[0]] == null ? '' : m[p[0]]).trim().replace(/\./g, ''); if (!/^\d{1,9}$/.test(raw)) bad.push(p[1]); else out[p[0]] = Number(raw); });
+  if (bad.length) return { err: 'Angka tidak terbaca: ' + bad.join(', ') + '. Isi bilangan bulat.' };
+  if (!out.views) return { err: 'Views harus lebih dari 0.' };
+  out.at = today(); v.insight = out; save(S);
+  return { ok: 'Insight tersimpan.' };
+}
+function gate(w) {
+  var v = del(w, 'video');
+  return [
+    ['Posting wajib sudah tayang', Boolean(v.posting)],
+    ['Insight sudah dicatat', Boolean(v.insight)],
+    ['Semua deliverable disetujui QC', del(w, 'story').status === 'approved' && v.status === 'approved']
+  ];
+}
+function requestPayout(w) {
+  if (w.payout.requested) return { err: 'Pencairan sudah diajukan.' };
+  if (!gate(w).every(function (g) { return g[1]; })) return { err: 'Syarat pencairan belum lengkap.' };
+  w.payout.requested = true; save(S); return { ok: 'Pencairan diajukan. Finance akan memprosesnya.' };
+}
+function recordPayout(a, w, data) {
+  var fee = jobOf(a.jobId).fee, paid = w.payout.paid.reduce(function (s, p) { return s + p.amount; }, 0);
+  if (!w.payout.requested) return { err: 'Pencairan belum diajukan KOL.' };
+  var amount = Number(data.amount);
+  if (!Number.isSafeInteger(amount) || amount <= 0) return { err: 'Nominal harus bilangan bulat lebih dari 0.' };
+  if (amount > fee - paid) return { err: 'Nominal melebihi sisa fee (' + rp(fee - paid) + ').' };
+  if (!data.date) return { err: 'Isi tanggal bayar.' };
+  if (!String(data.evidence || '').trim()) return { err: 'Referensi bukti transfer wajib diisi.' };
+  w.payout.paid.push({ id: uid('pay'), amount: amount, date: data.date, evidence: data.evidence.trim() }); save(S);
+  return { ok: 'Pencairan ' + kolOf(a.kolId).name + ' tercatat.' };
+}
+function er(i) { return i && i.views ? ((i.likes + i.comments + i.saves + i.shares) / i.views) * 100 : null; }
+function gradeOf(e) { return e == null ? '-' : e >= 7 ? 'Premium' : e >= 5 ? 'A' : e >= 3 ? 'B' : 'C'; }
+function tier(f) { return f < 10000 ? 'Nano' : f < 100000 ? 'Micro' : 'Macro'; }
+var paidOf = function (w) { return w.payout.paid.reduce(function (s, p) { return s + p.amount; }, 0); };
+var statusInfo = function (s) { return { requested: ['Menunggu keputusan', 'warn'], picked: ['Slot dikonfirmasi', 'ok'], released: ['Ditolak', 'bad'], cancelled: ['Dibatalkan', 'mute'] }[s] || [s, 'mute']; };
+var qc = { not_submitted: ['Belum dikirim', 'mute'], submitted: ['Menunggu review', 'warn'], revision_requested: ['Perlu revisi', 'bad'], approved: ['Disetujui', 'ok'] };
+var badge = function (pair) { return '<span class="badge ' + pair[1] + '">' + esc(pair[0]) + '</span>'; };
+
+/* ---------- views ---------- */
+function toastHtml() { if (!ui.toast) return ''; var t = ui.toast; return '<p class="msg ' + (t.ok ? 'ok' : 'err') + '" role="' + (t.ok ? 'status' : 'alert') + '">' + esc(t.text) + '</p>'; }
+function field(label, id, type, extra) { var named = extra && extra.indexOf('name="') >= 0; return '<label class="f" for="' + id + '">' + esc(label) + '</label><input class="in" id="' + id + '"' + (named ? '' : ' name="' + id + '"') + ' type="' + type + '" ' + (extra || '') + '>'; }
+
+function viewHeader() {
+  var admin = S.session.role === 'admin';
+  var tabs = admin ? [['jobs', 'Job dan pelamar'], ['review', 'Review kerja'], ['laporan', 'Laporan']] : [['cari', 'Cari job'], ['mine', 'Job saya']];
+  if (!ui.tab || !tabs.some(function (t) { return t[0] === ui.tab; })) ui.tab = tabs[0][0];
+  return '<header class="top"><div class="wrap"><div class="bar"><div class="brand">Cineva Creator Space<small>Demo interaktif, data contoh</small></div>' +
+    '<div class="seg" role="group" aria-label="Pilih peran"><button data-act="role" data-id="admin" aria-pressed="' + admin + '">Admin</button><button data-act="role" data-id="kol" aria-pressed="' + !admin + '">KOL</button></div>' +
+    (admin ? '' : '<label class="who"><span class="sr" style="position:absolute;left:-9999px">Pilih KOL</span><select data-act="kol" aria-label="Pilih KOL">' + S.kols.map(function (k) { return '<option value="' + k.id + '"' + (k.id === S.session.kolId ? ' selected' : '') + '>' + esc(k.name) + '</option>'; }).join('') + '</select></label>') +
+    '<button class="ghost" data-act="reset">Reset demo</button></div>' +
+    '<nav class="tabs" role="tablist" aria-label="Menu utama">' + tabs.map(function (t) { return '<button role="tab" data-act="tab" data-id="' + t[0] + '" aria-selected="' + (ui.tab === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</nav></div></header>';
+}
+
+function viewCatalog() {
+  var kol = me();
+  var list = S.jobs.filter(function (j) { return ui.platform === 'Semua' || j.platform === ui.platform; });
+  return '<h1>Cari job</h1><p class="hint">Job yang sedang dibuka. Anda melihatnya sebagai <b>' + esc(kol.name) + '</b> (' + esc(kol.city) + ').</p>' +
+    '<div class="chips" role="group" aria-label="Filter platform">' + ['Semua', 'TikTok', 'Instagram'].map(function (p) { return '<button data-act="platform" data-id="' + p + '" aria-pressed="' + (ui.platform === p) + '">' + p + '</button>'; }).join('') + '</div>' +
+    list.map(function (j) {
+      var mine = appsOfJob(j.id).filter(function (a) { return a.kolId === kol.id; })[0], left = j.quota - pickedCount(j.id);
+      return '<article class="card"><div class="row"><h3>' + esc(j.title) + '</h3><span class="badge">' + esc(j.platform) + '</span></div>' +
+        '<p class="hint" style="margin:4px 0 8px">Fee ' + rp(j.fee) + ' · Sisa slot ' + left + ' dari ' + j.quota + ' · Daftar sebelum ' + fmtDate(j.deadline) + '</p>' +
+        '<p style="margin:0 0 10px">' + esc(j.sow) + '. Niche: ' + esc(j.niches.join(', ')) + '. Minimal ' + num(j.minFollowers) + ' pengikut.</p>' +
+        '<div class="row"><span>' + (mine ? badge(statusInfo(mine.status)) : '') + '</span><button class="btn gold" data-act="job" data-id="' + j.id + '">Lihat brief</button></div></article>';
+    }).join('');
+}
+
+function viewJobDetail() {
+  var j = jobOf(ui.jobId), kol = me(); if (!j) { ui.jobId = null; return viewCatalog(); }
+  var mine = appsOfJob(j.id).filter(function (a) { return a.kolId === kol.id; })[0], issue = eligibility(kol, j), taken = takenOutlets(j.id);
+  var left = j.quota - pickedCount(j.id);
+  var form = '';
+  if (mine) {
+    form = '<div class="card"><h3>Status lamaran Anda</h3><p>' + badge(statusInfo(mine.status)) + '</p>' + (mine.reason ? '<p class="msg err">Alasan: ' + esc(mine.reason) + '</p>' : '') + (mine.status === 'picked' ? '<button class="btn" data-act="open-work" data-id="' + mine.id + '">Buka pekerjaan saya</button>' : '') + '</div>';
+  } else if (issue) {
+    form = '<div class="card"><h3>Belum bisa melamar</h3><p class="msg err" role="alert">' + esc(issue.text) + '</p></div>';
+  } else {
+    form = '<form class="card" data-form="apply"><h3>Lamar job ini</h3><p class="hint">Akun ' + esc(j.platform) + ' Anda: ' + esc(acct(kol, j.platform).h) + ' (' + num(acct(kol, j.platform).f) + ' pengikut, ' + tier(acct(kol, j.platform).f) + ').</p>' +
+      '<label class="f" for="outlet">Outlet kunjungan</label><select class="in" id="outlet" name="outlet" required><option value="">Pilih outlet</option>' + OUTLETS.map(function (o) { var t = taken.indexOf(o[0]) >= 0; return '<option value="' + esc(o[0]) + '"' + (t ? ' disabled' : '') + '>' + esc(o[0]) + (t ? ' (sudah terisi)' : '') + '</option>'; }).join('') + '</select>' +
+      '<div class="grid2"><div><label class="f" for="visit">Tanggal kunjungan</label><select class="in" id="visit" name="visit" required><option value="">Pilih</option>' + VISIT_DAYS.map(function (d) { return '<option>' + d + '</option>'; }).join('') + '</select></div>' +
+      '<div><label class="f" for="pillar">Pilar konten</label><select class="in" id="pillar" name="pillar" required><option value="">Pilih</option>' + PILLARS.map(function (p) { return '<option>' + p[0] + '</option>'; }).join('') + '</select></div></div>' +
+      field('Domisili', 'domisili', 'text', 'required value="' + esc(kol.city) + '"') + '<label class="f" for="catatan">Catatan (opsional)</label><textarea class="in" id="catatan" name="catatan" maxlength="500"></textarea>' +
+      '<p style="margin:12px 0 0"><button class="btn" type="submit"' + (left <= 0 ? ' disabled' : '') + '>Kirim lamaran</button> ' + (left <= 0 ? '<span class="hint">Kuota penuh, lamaran tetap bisa dikirim ke antrean.</span>' : '') + '</p></form>';
+  }
+  return '<button class="back" data-act="back">← Kembali ke daftar</button><h1>' + esc(j.title) + '</h1><p class="hint">' + esc(j.platform) + ' · Fee ' + rp(j.fee) + ' · ' + esc(j.visit) + ' · Sisa slot ' + left + '/' + j.quota + '</p>' +
+    '<div class="card"><h3>Brief</h3><p>' + esc(j.usp) + '</p><p><b>SOW:</b> ' + esc(j.sow) + '</p><h3>Pilar konten</h3><ul class="plain">' + PILLARS.map(function (p) { return '<li><b>' + p[0] + ':</b> ' + esc(p[1]) + '</li>'; }).join('') + '</ul>' +
+    '<h3 style="margin-top:12px">Wajib di caption</h3><p class="linkrow">@Cimolbojotaa ' + esc(TAGS.join(' ')) + '</p><h3>Aturan</h3><ul class="plain">' + RULES.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div>' +
+    '<div class="card"><h3>Outlet</h3><div class="scroll"><table><tr><th>Outlet</th><th>Alamat</th><th>Status</th></tr>' + OUTLETS.map(function (o) { return '<tr><td>' + esc(o[0]) + '</td><td>' + esc(o[1]) + '</td><td>' + (taken.indexOf(o[0]) >= 0 ? badge(['Terisi', 'mute']) : badge(['Tersedia', 'ok'])) + '</td></tr>'; }).join('') + '</table></div></div>' + form;
+}
+
+function viewMine() {
+  var kol = me(), groups = { lamaran: ['requested'], aktif: ['picked'], selesai: ['released', 'cancelled'] };
+  var mine = S.apps.filter(function (a) { return a.kolId === kol.id; });
+  var counts = {}; Object.keys(groups).forEach(function (g) { counts[g] = mine.filter(function (a) { return groups[g].indexOf(a.status) >= 0; }).length; });
+  var rows = mine.filter(function (a) { return groups[ui.group].indexOf(a.status) >= 0; });
+  var empty = { lamaran: 'Belum ada lamaran yang menunggu keputusan.', aktif: 'Belum ada job aktif. Slot muncul setelah admin mengonfirmasi.', selesai: 'Belum ada job selesai atau ditolak.' }[ui.group];
+  return '<h1>Job saya</h1><p class="hint">Lamaran dan pekerjaan ' + esc(kol.name) + '.</p><div class="chips" role="group" aria-label="Kelompok">' +
+    [['lamaran', 'Lamaran'], ['aktif', 'Aktif'], ['selesai', 'Selesai']].map(function (g) { return '<button data-act="group" data-id="' + g[0] + '" aria-pressed="' + (ui.group === g[0]) + '">' + g[1] + ' (' + counts[g[0]] + ')</button>'; }).join('') + '</div>' +
+    (rows.length ? rows.map(function (a) {
+      var j = jobOf(a.jobId), w = S.work[a.id];
+      var extra = w ? (w.payout.paid.length && paidOf(w) >= j.fee ? badge(['Fee lunas', 'ok']) : '') : '';
+      return '<article class="card"><div class="row"><h3>' + esc(j.title) + '</h3>' + badge(statusInfo(a.status)) + '</div><p class="hint" style="margin:4px 0 8px">Outlet ' + esc(a.answers.outlet) + ' · ' + esc(a.answers.visit) + ' · ' + esc(a.answers.pillar) + ' · dilamar ' + fmtDate(a.appliedAt) + '</p>' +
+        (a.reason ? '<p class="msg err">Alasan penolakan: ' + esc(a.reason) + '</p>' : '') + '<div class="row"><span>' + extra + '</span>' + (a.status === 'picked' ? '<button class="btn" data-act="open-work" data-id="' + a.id + '">Buka pekerjaan</button>' : '<button class="btn line" data-act="job" data-id="' + j.id + '">Lihat job</button>') + '</div></article>';
+    }).join('') : '<p class="card">' + empty + '</p>');
+}
+
+function deliverableKol(a, w, d) {
+  var draft = last(d.drafts), rev = last(d.reviews), html = '<article class="card" aria-label="' + esc(d.title) + '"><div class="row"><h3>' + esc(d.title) + '</h3>' + badge(qc[d.status]) + '</div>';
+  if (draft) html += '<p class="linkrow">Draft v' + draft.v + ': <a href="' + esc(draft.url) + '" target="_blank" rel="noreferrer">' + esc(draft.url) + '</a>' + (draft.note ? ' · ' + esc(draft.note) : '') + '</p>';
+  if (d.status === 'revision_requested' && rev) html += '<p class="msg err" role="status"><b>Catatan revisi:</b> ' + esc(rev.note) + '</p>';
+  if (['not_submitted', 'revision_requested'].indexOf(d.status) >= 0) {
+    var locked = d.kind === 'video' && del(w, 'story').status !== 'approved';
+    html += locked ? '<p class="hint">Draft video dibuka setelah storyline disetujui admin.</p>' :
+      '<form data-form="draft" data-id="' + d.id + '">' + field(d.kind === 'story' ? 'Link dokumen storyline' : 'Link draft video (Drive)', 'url-' + d.id, 'url', 'name="url" required placeholder="https://"') +
+      '<label class="f" for="note-' + d.id + '">Catatan (opsional)</label><textarea class="in" id="note-' + d.id + '" name="note" maxlength="500"></textarea><p style="margin:10px 0 0"><button class="btn" type="submit">' + (d.status === 'revision_requested' ? 'Kirim revisi' : 'Kirim ' + (d.kind === 'story' ? 'storyline' : 'draft')) + '</button></p></form>';
+  }
+  if (d.kind === 'video' && d.status === 'approved' && !d.posting) {
+    html += '<form data-form="posting"><h3 style="margin-top:8px">Catat posting</h3>' + field('Link posting', 'post-url', 'url', 'name="url" required placeholder="https://"') + field('Tanggal posting', 'post-date', 'date', 'name="date" required value="' + today() + '"') +
+      '<label class="f" for="post-cap">Caption (wajib memuat @Cimolbojotaa dan semua tag)</label><textarea class="in" id="post-cap" name="caption" required>@Cimolbojotaa ' + esc(TAGS.join(' ')) + '</textarea>' + field('Kode boosting (opsional)', 'post-boost', 'text', 'name="boost"') +
+      '<p style="margin:10px 0 0"><button class="btn" type="submit">Simpan posting</button></p></form>';
+  }
+  if (d.posting) {
+    html += '<p class="linkrow">Posting ' + fmtDate(d.posting.date) + ': <a href="' + esc(d.posting.url) + '" target="_blank" rel="noreferrer">' + esc(d.posting.url) + '</a>' + (d.posting.boost ? ' · kode ' + esc(d.posting.boost) : '') + '</p>';
+    if (!d.insight) html += '<form data-form="insight"><h3>Insight H+7</h3><p class="hint">Isi angka dari insight akun. Boleh memakai titik pemisah ribuan.</p><div class="grid2">' + METRICS.map(function (m) { return '<div><label class="f" for="m-' + m[0] + '">' + m[1] + '</label><input class="in" id="m-' + m[0] + '" name="' + m[0] + '" inputmode="numeric" required></div>'; }).join('') + '</div><p style="margin:10px 0 0"><button class="btn" type="submit">Simpan insight</button></p></form>';
+    else html += '<p>Insight tercatat ' + fmtDate(d.insight.at) + ' · Views ' + num(d.insight.views) + ' · ER ' + er(d.insight).toFixed(2) + '% · Grade ' + gradeOf(er(d.insight)) + '</p>';
+  }
+  return html + '</article>';
+}
+
+function viewWork() {
+  var a = appOf(ui.appId), w = a && S.work[a.id]; if (!a || !w) { ui.appId = null; return viewMine(); }
+  var j = jobOf(a.jobId), g = gate(w), paid = paidOf(w), done = paid >= j.fee;
+  return '<button class="back" data-act="back">← Job saya</button><h1>' + esc(j.title) + '</h1><p class="hint">Outlet ' + esc(a.answers.outlet) + ' · ' + esc(a.answers.visit) + ' · ' + esc(a.answers.pillar) + '</p>' +
+    w.deliverables.map(function (d) { return deliverableKol(a, w, d); }).join('') +
+    '<article class="card" aria-label="Pencairan"><h3>Pencairan fee</h3><div class="kv"><div><span>Fee</span><b>' + rp(j.fee) + '</b></div><div><span>Sudah dibayar</span><b>' + rp(paid) + '</b></div><div><span>Sisa</span><b>' + rp(Math.max(0, j.fee - paid)) + '</b></div></div>' +
+    (done ? '<p class="msg ok" role="status">Fee sudah dibayar penuh.</p>' : '<ul class="gate">' + g.map(function (x) { return '<li>' + (x[1] ? '✓' : '○') + ' ' + esc(x[0]) + '</li>'; }).join('') + '</ul>' +
+      (w.payout.requested ? '<p class="msg ok" role="status">Pencairan sudah diajukan. Menunggu Finance.</p>' : '<button class="btn gold" data-act="request-payout"' + (g.every(function (x) { return x[1]; }) ? '' : ' disabled') + '>Ajukan pencairan</button>')) +
+    (w.payout.paid.length ? '<ul class="plain">' + w.payout.paid.map(function (p) { return '<li>' + fmtDate(p.date) + ' · ' + rp(p.amount) + ' · bukti ' + esc(p.evidence) + '</li>'; }).join('') + '</ul>' : '') + '</article>';
+}
+
+/* admin */
+function viewAdminJobs() {
+  var jobs = S.jobs; if (!ui.adminJob) ui.adminJob = jobs[0] && jobs[0].id;
+  var j = jobOf(ui.adminJob), html = '<h1>Job dan pelamar</h1><p class="hint">Terbitkan job, periksa pelamar, lalu konfirmasi atau tolak dengan alasan.</p>';
+  html += '<div class="chips" role="group" aria-label="Pilih job">' + jobs.map(function (x) { return '<button data-act="admin-job" data-id="' + x.id + '" aria-pressed="' + (x.id === ui.adminJob) + '">' + esc(x.platform) + ': ' + esc(x.title.slice(0, 28)) + '</button>'; }).join('') + '<button data-act="toggle-newjob" aria-pressed="' + ui.showNewJob + '">+ Job baru</button></div>';
+  if (ui.showNewJob) html += '<form class="card" data-form="newjob"><h3>Terbitkan job baru</h3>' + field('Judul job', 'nj-title', 'text', 'name="title" required') + '<div class="grid2"><div><label class="f" for="nj-platform">Platform</label><select class="in" id="nj-platform" name="platform"><option>TikTok</option><option>Instagram</option></select></div><div>' + field('Fee per KOL (Rp)', 'nj-fee', 'number', 'name="fee" min="1" required') + '</div><div>' + field('Kuota KOL', 'nj-quota', 'number', 'name="quota" min="1" required value="3"') + '</div><div>' + field('Minimal pengikut', 'nj-min', 'number', 'name="min" min="0" required value="1000"') + '</div></div><p style="margin:12px 0 0"><button class="btn" type="submit">Terbitkan</button></p></form>';
+  if (!j) return html;
+  var list = appsOfJob(j.id), left = j.quota - pickedCount(j.id);
+  html += '<div class="card"><div class="row"><h2>' + esc(j.title) + '</h2><span class="badge ' + (left <= 0 ? 'bad' : 'ok') + '">' + (left <= 0 ? 'Kuota penuh' : 'Sisa ' + left + ' dari ' + j.quota) + '</span></div><p class="hint">Fee ' + rp(j.fee) + ' · minimal ' + num(j.minFollowers) + ' pengikut · ' + list.length + ' pelamar</p>';
+  if (!list.length) html += '<p>Belum ada pelamar.</p>';
+  list.forEach(function (a) {
+    var k = kolOf(a.kolId), ac = acct(k, j.platform), s = statusInfo(a.status);
+    html += '<div class="sep"></div><div class="row"><div><b>' + esc(k.name) + '</b> ' + badge(s) + '<div class="hint" style="margin:2px 0">' + (ac ? esc(j.platform) + ' ' + esc(ac.h) + ' · ' + num(ac.f) + ' pengikut (' + tier(ac.f) + ')' : 'Akun belum terverifikasi') + ' · ' + esc(k.city) + ' · ' + esc(k.niche.join(', ')) + '</div>' +
+      '<div class="hint" style="margin:0">Outlet ' + esc(a.answers.outlet) + ' · ' + esc(a.answers.visit) + ' · ' + esc(a.answers.pillar) + (a.answers.catatan ? ' · ' + esc(a.answers.catatan) : '') + '</div>' + (a.reason ? '<div class="msg err" style="margin:6px 0 0">Alasan: ' + esc(a.reason) + '</div>' : '') + '</div>';
+    if (a.status === 'requested') html += '<form data-form="decide" data-id="' + a.id + '" style="min-width:230px;flex:1"><input class="in" name="reason" placeholder="Alasan (wajib bila menolak)" aria-label="Alasan penolakan ' + esc(k.name) + '"><p style="margin:8px 0 0;display:flex;gap:8px"><button class="btn" type="submit" data-decision="approve">Konfirmasi slot</button><button class="btn bad" type="submit" data-decision="reject">Tolak</button></p></form>';
+    html += '</div>';
+  });
+  return html + '</div>';
+}
+
+function viewReview() {
+  var picked = S.apps.filter(function (a) { return a.status === 'picked' && S.work[a.id]; });
+  var html = '<h1>Review kerja KOL</h1><p class="hint">Periksa link draft, setujui (client dan owner) atau minta revisi, lalu catat pencairan Finance.</p>';
+  if (!picked.length) return html + '<p class="card">Belum ada KOL yang slotnya dikonfirmasi.</p>';
+  return html + picked.map(function (a) {
+    var k = kolOf(a.kolId), j = jobOf(a.jobId), w = S.work[a.id], paid = paidOf(w), pending = w.payout.requested && paid < j.fee;
+    var out = '<article class="card" aria-label="KOL ' + esc(k.name) + '"><div class="row"><h3>' + esc(k.name) + ' · ' + esc(j.platform) + '</h3>' + (paid >= j.fee ? badge(['Lunas', 'ok']) : pending ? badge(['Pencairan diajukan', 'warn']) : badge(['Fee ' + rp(j.fee), 'mute'])) + '</div>' +
+      '<p class="hint" style="margin:2px 0 8px">' + esc(j.title) + ' · Outlet ' + esc(a.answers.outlet) + ' · ' + esc(a.answers.visit) + '</p><button class="btn line" data-act="visited" data-id="' + a.id + '">' + (w.visited ? '✓ Absen visit tercatat' : 'Tandai sudah visit (absen)') + '</button>';
+    w.deliverables.forEach(function (d) {
+      var draft = last(d.drafts);
+      out += '<div class="sep"></div><div class="row"><b>' + esc(d.title) + '</b>' + badge(qc[d.status]) + '</div>';
+      if (draft) out += '<p class="linkrow">Draft v' + draft.v + ': <a href="' + esc(draft.url) + '" target="_blank" rel="noreferrer">' + esc(draft.url) + '</a>' + (draft.note ? ' · ' + esc(draft.note) : '') + '</p>';
+      if (d.posting) out += '<p class="linkrow">Posting ' + fmtDate(d.posting.date) + ': <a href="' + esc(d.posting.url) + '" target="_blank" rel="noreferrer">' + esc(d.posting.url) + '</a>' + (d.posting.boost ? ' · kode ' + esc(d.posting.boost) : '') + '</p><p class="hint" style="margin:0">Caption: ' + esc(d.posting.caption) + '</p>';
+      if (d.insight) out += '<p class="hint" style="margin:4px 0 0">Insight: ' + num(d.insight.views) + ' views · ER ' + er(d.insight).toFixed(2) + '% · grade ' + gradeOf(er(d.insight)) + '</p>';
+      if (d.kind === 'video' && d.posting && !d.insight) out += '<p class="hint">Menunggu KOL mengisi insight H+7.</p>';
+      if (d.status === 'submitted' && draft) out += '<form data-form="review" data-id="' + a.id + '" data-d="' + d.id + '"><label class="f" for="rn-' + a.id + d.id + '">Catatan review</label><textarea class="in" id="rn-' + a.id + d.id + '" name="note" maxlength="500"></textarea><fieldset style="border:0;padding:0;margin:8px 0"><legend class="hint" style="padding:0">Persetujuan (keduanya wajib untuk menyetujui)</legend><label class="chk"><input type="checkbox" name="ap" value="client"> Persetujuan client</label><label class="chk"><input type="checkbox" name="ap" value="owner"> Kesepakatan owner Cineva</label></fieldset><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn line" type="submit" data-decision="revision_requested">Minta revisi</button><button class="btn" type="submit" data-decision="approved">Setujui draft</button></div></form>';
+    });
+    if (pending) out += '<div class="sep"></div><form data-form="payout" data-id="' + a.id + '"><h3>Catat pencairan (Finance)</h3><div class="grid2"><div>' + field('Nominal (Rp)', 'pa-' + a.id, 'number', 'name="amount" min="1" required value="' + (j.fee - paid) + '"') + '</div><div>' + field('Tanggal bayar', 'pd-' + a.id, 'date', 'name="date" required value="' + today() + '"') + '</div></div>' + field('Referensi bukti transfer', 'pe-' + a.id, 'text', 'name="evidence" required') + '<p style="margin:10px 0 0"><button class="btn gold" type="submit">Catat pencairan</button></p></form>';
+    return out + '</article>';
+  }).join('');
+}
+
+function viewReport() {
+  var rows = [], totalFee = 0, paidTotal = 0;
+  S.apps.filter(function (a) { return a.status === 'picked' && S.work[a.id]; }).forEach(function (a) {
+    var w = S.work[a.id], v = del(w, 'video'), j = jobOf(a.jobId), k = kolOf(a.kolId), ins = v.insight, e = er(ins), eng = ins ? ins.likes + ins.comments + ins.saves + ins.shares : null;
+    totalFee += j.fee; paidTotal += paidOf(w);
+    rows.push({ k: k, j: j, ins: ins, e: e, cpv: ins ? j.fee / ins.views : null, cpe: eng ? j.fee / eng : null, status: v.posting ? (ins ? 'Insight masuk' : 'Tayang') : qc[v.status][0] });
+  });
+  var withIns = rows.filter(function (r) { return r.ins; }), views = withIns.reduce(function (s, r) { return s + r.ins.views; }, 0);
+  var avg = withIns.length ? withIns.reduce(function (s, r) { return s + r.e; }, 0) / withIns.length : null;
+  var funnel = ['requested', 'picked', 'released'].map(function (s) { return [statusInfo(s)[0], S.apps.filter(function (a) { return a.status === s; }).length]; });
+  return '<h1>Laporan campaign</h1><p class="hint">Ringkasan seperti rekap progress: engagement, CPV, CPE, dan grade per KOL. Angka contoh.</p>' +
+    '<div class="kv"><div><span>KOL terkonfirmasi</span><b>' + rows.length + '</b></div><div><span>Posting dengan insight</span><b>' + withIns.length + '</b></div><div><span>Total views</span><b>' + num(views) + '</b></div><div><span>Rata-rata ER (views)</span><b>' + (avg == null ? '-' : avg.toFixed(2) + '%') + '</b></div><div><span>Fee dibayar</span><b>' + rp(paidTotal) + '</b></div><div><span>Fee disepakati</span><b>' + rp(totalFee) + '</b></div></div>' +
+    '<div class="card" style="margin-top:12px"><h3>Pelamar</h3><p>' + funnel.map(function (f) { return esc(f[0]) + ': <b>' + f[1] + '</b>'; }).join(' · ') + '</p></div>' +
+    '<div class="card"><h3>Per KOL</h3><div class="scroll"><table><tr><th>KOL</th><th>Platform</th><th>Status</th><th>Views</th><th>ER</th><th>Grade</th><th>CPV</th><th>CPE</th></tr>' +
+    (rows.length ? rows.map(function (r) { return '<tr><td>' + esc(r.k.name) + '</td><td>' + esc(r.j.platform) + '</td><td>' + esc(r.status) + '</td><td>' + (r.ins ? num(r.ins.views) : '-') + '</td><td>' + (r.e == null ? '-' : r.e.toFixed(2) + '%') + '</td><td>' + gradeOf(r.e) + '</td><td>' + (r.cpv == null ? '-' : rp(Math.round(r.cpv))) + '</td><td>' + (r.cpe == null ? '-' : rp(Math.round(r.cpe))) + '</td></tr>'; }).join('') : '<tr><td colspan="8">Belum ada data.</td></tr>') +
+    '</table></div><p class="hint" style="margin:8px 0 0">ER = (likes + comments + saved + share) ÷ views. Grade: Premium ≥ 7%, A ≥ 5%, B ≥ 3%, C di bawahnya. CPV = fee ÷ views, CPE = fee ÷ engagement.</p></div>';
+}
+
+function guide() {
+  return '<details class="banner"><summary><b>Cara mencoba demo</b></summary><ol style="margin:8px 0 0;padding-left:20px"><li>Pilih <b>KOL</b> lalu <b>Sinta Maharani</b>, buka <i>Cari job</i>, baca brief, dan kirim lamaran. Coba juga <b>Dewi</b> (pengikut kurang) dan <b>Bayu</b> (akun belum terverifikasi).</li><li>Ganti ke <b>Admin</b>: konfirmasi atau tolak pelamar (menolak wajib beralasan, satu outlet maksimal satu KOL).</li><li>Kembali sebagai Sinta: kirim storyline, tunggu persetujuan admin, kirim draft video, lalu posting (caption wajib memuat tag) dan insight.</li><li>Admin menyetujui dengan dua centang (client dan owner) atau meminta revisi. Setelah posting dan insight lengkap, KOL mengajukan pencairan dan Admin mencatat pembayaran.</li><li>Lihat tab <b>Laporan</b>. Tombol <b>Reset demo</b> mengembalikan data awal.</li></ol></details>';
+}
+
+function render() {
+  var admin = S.session.role === 'admin', body;
+  if (admin) body = ui.tab === 'review' ? viewReview() : ui.tab === 'laporan' ? viewReport() : viewAdminJobs();
+  else body = ui.appId ? viewWork() : ui.tab === 'mine' ? viewMine() : ui.jobId ? viewJobDetail() : viewCatalog();
+  document.getElementById('app').innerHTML = viewHeader() + '<main><div class="wrap">' + guide() + toastHtml() + (storageOk ? '' : '<p class="msg err">Penyimpanan browser tidak tersedia; data hanya bertahan selama halaman terbuka.</p>') + body +
+    '<footer class="note">Demo interaktif. Pola tugas mengikuti workbook campaign Cimol Bojot AA (outlet, pilar konten, tag wajib, alur STL, draft, revisi, posting, insight H+7). Nama KOL, akun, dan angka adalah fiktif. Data tersimpan di browser ini (localStorage) dan tidak terhubung ke server.</footer></div></main>';
+}
+
+/* ---------- events ---------- */
+var snap = null;
+/* After a validation error the screen is re-rendered; typed values are put back so nobody has to retype a form. */
+function snapshot(f) {
+  var o = { form: f.getAttribute('data-form'), id: f.getAttribute('data-id'), d: f.getAttribute('data-d'), vals: {}, checks: [] };
+  [].forEach.call(f.elements, function (el) { if (!el.name) return; if (el.type === 'checkbox') { if (el.checked) o.checks.push(el.value); } else o.vals[el.name] = el.value; });
+  return o;
+}
+function restore(o) {
+  var f = document.querySelector('form[data-form="' + o.form + '"]' + (o.id ? '[data-id="' + o.id + '"]' : '') + (o.d ? '[data-d="' + o.d + '"]' : ''));
+  if (!f) return;
+  [].forEach.call(f.elements, function (el) { if (!el.name) return; if (el.type === 'checkbox') el.checked = o.checks.indexOf(el.value) >= 0; else if (o.vals[el.name] != null) el.value = o.vals[el.name]; });
+}
+function say(r) { ui.toast = r.err ? { ok: false, text: r.err } : { ok: true, text: r.ok }; render(); if (r.err && snap) restore(snap); snap = null; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function go(patch) { Object.keys(patch).forEach(function (k) { ui[k] = patch[k]; }); ui.toast = null; render(); }
+
+document.addEventListener('click', function (e) {
+  var el = e.target.closest('[data-act]'); if (!el || el.tagName === 'SELECT') return;
+  var act = el.getAttribute('data-act'), id = el.getAttribute('data-id');
+  if (act === 'role') { S.session.role = id; save(S); go({ tab: null, jobId: null, appId: null }); }
+  else if (act === 'tab') go({ tab: id, jobId: null, appId: null });
+  else if (act === 'platform') go({ platform: id });
+  else if (act === 'job') go({ tab: 'cari', jobId: id, appId: null });
+  else if (act === 'back') go({ jobId: null, appId: null });
+  else if (act === 'group') go({ group: id });
+  else if (act === 'open-work') go({ tab: 'mine', appId: id, jobId: null });
+  else if (act === 'admin-job') go({ adminJob: id });
+  else if (act === 'toggle-newjob') go({ showNewJob: !ui.showNewJob });
+  else if (act === 'reset') { if (window.confirm('Kembalikan semua data demo ke kondisi awal?')) { S = seed(); save(S); ui = { tab: null, jobId: null, appId: null, group: 'lamaran', platform: 'Semua', adminJob: null, toast: { ok: true, text: 'Data demo dikembalikan ke kondisi awal.' }, showNewJob: false }; render(); } }
+  else if (act === 'request-payout') say(requestPayout(S.work[ui.appId]));
+  else if (act === 'visited') { var w = S.work[id]; w.visited = !w.visited; save(S); render(); }
+});
+document.addEventListener('change', function (e) {
+  var el = e.target; if (el.getAttribute('data-act') === 'kol') { S.session.kolId = el.value; save(S); go({ tab: null, jobId: null, appId: null }); }
+});
+document.addEventListener('submit', function (e) {
+  var f = e.target.closest('form[data-form]'); if (!f) return; e.preventDefault();
+  var type = f.getAttribute('data-form'), id = f.getAttribute('data-id'), fd = new FormData(f), v = function (n) { return fd.get(n) || ''; };
+  var submitter = e.submitter && e.submitter.getAttribute('data-decision');
+  snap = snapshot(f);
+  if (type === 'apply') say(apply(jobOf(ui.jobId), me(), { outlet: v('outlet'), visit: v('visit'), pillar: v('pillar'), domisili: v('domisili'), catatan: v('catatan') }));
+  else if (type === 'draft') say(submitDraft(S.work[ui.appId], id, v('url'), v('note')));
+  else if (type === 'posting') say(recordPosting(S.work[ui.appId], { url: v('url'), date: v('date'), caption: v('caption'), boost: v('boost') }));
+  else if (type === 'insight') { var m = {}; METRICS.forEach(function (p) { m[p[0]] = v(p[0]); }); say(recordInsight(S.work[ui.appId], m)); }
+  else if (type === 'decide') say(submitter === 'approve' ? approveApp(appOf(id)) : rejectApp(appOf(id), v('reason')));
+  else if (type === 'review') say(review(S.work[id], f.getAttribute('data-d'), submitter, v('note'), fd.getAll('ap')));
+  else if (type === 'payout') say(recordPayout(appOf(id), S.work[id], { amount: v('amount'), date: v('date'), evidence: v('evidence') }));
+  else if (type === 'newjob') {
+    var fee = Number(v('fee')), quota = Number(v('quota')), min = Number(v('min')), title = String(v('title')).trim();
+    if (!title || !(fee > 0) || !(quota > 0)) return say({ err: 'Isi judul, fee, dan kuota dengan benar.' });
+    var j = { id: uid('job'), title: title, platform: v('platform'), fee: Math.round(fee), quota: Math.round(quota), minFollowers: Math.max(0, Math.round(min)), niches: ['Foodies', 'Lifestyle', 'Reviewer'], deadline: addDays(10), visit: 'Kunjungan 11 sampai 15 Maret', status: 'open', sow: '1x video Visit + Mirroring, 1x storyline (STL)', usp: 'Rasa balance: keju, gurih, dan creamy-nya pas.' };
+    S.jobs.push(j); save(S); ui.adminJob = j.id; ui.showNewJob = false; say({ ok: 'Job diterbitkan dan terlihat di katalog KOL.' });
+  }
+});
+
+render();
+})();
+</script>
+</body>
+</html>
