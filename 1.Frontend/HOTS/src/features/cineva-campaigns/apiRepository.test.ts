@@ -11,6 +11,22 @@ const baseUrl = process.env.CINEVA_TRIAL_API || 'http://127.0.0.1:4300/api/cinev
 const hq = { id: 'hq-1', product: 'hq' as const }, creator = { id: 'creator-1', product: 'creator' as const }, creator2 = { id: 'creator-2', product: 'creator' as const };
 const wib = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' });
 
+test('catalog loads subsequent scoped pages for campaigns and assignments', async () => {
+  const seen: string[] = [];
+  const repo = createApiCampaignRepository({ baseUrl, fetchImpl: async input => {
+    const url = new URL(String(input)), offset = Number(url.searchParams.get('offset'));
+    seen.push(url.pathname + ':' + offset);
+    let data;
+    if (url.pathname.endsWith('/assignments')) data = { items: [], page: { hasMore: false } };
+    else if (url.pathname.endsWith('/campaigns')) data = { items: [{ id: 'job-' + offset }], page: { total: 2 } };
+    else data = { id: url.pathname.split('/').pop(), ownerUserId: 10, products: [], milestones: [], batches: [] };
+    return Response.json({ success: true, data });
+  } });
+  await repo.reload(hq);
+  assert.deepEqual(repo.getCampaigns(hq).map(row => row.id), ['job-0','job-1']);
+  assert.ok(seen.some(route => route.endsWith('/job-1/assignments:0')));
+});
+
 test('mapping helpers: microseconds are trimmed and unsupported campaign edits are refused, not ignored', () => {
   assert.equal(isoMillis('2026-11-02T07:00:58.810000Z'), '2026-11-02T07:00:58.810Z');
   assert.equal(isoMillis('2026-11-02T07:00:58.5Z'), '2026-11-02T07:00:58.5Z');

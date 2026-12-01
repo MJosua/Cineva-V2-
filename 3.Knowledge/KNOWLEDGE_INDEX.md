@@ -6,6 +6,8 @@ Status update 2026-10-18: local trigger/builder fixes verified; HQ/Creator Space
 
 ## Read first
 
+- [Rancangan PE KOL dan pilot lokal](architecture/hots_cineva_kol_rancangan_pe_2026_12_01.md)
+
 - [Usulan DDL Cineva, backend dan frontend tersambung (2-3 Nov 2026)](architecture/cineva_ddl_trial_2026_11_02.md): 17+ tabel `t_cineva_*` diuji di MySQL terpisah, modul backend `cineva-campaigns` (opt-in), adapter API frontend dengan dummy sebagai bawaan; belum diterapkan ke hots. Skrip di [scripts/cineva_db_trial_2026_11_02](scripts/cineva_db_trial_2026_11_02/).
 - [Aturan batch J: pembatalan, jendela tahap, pendaftar ganda (2 Nov 2026)](architecture/cineva_batch_j_rules_2026_11_02.md): informasi baru client, fungsi dan cara pakai, flow, UI, dan yang belum diterapkan (K6, L21, N18, N42, N45).
 - [Panduan client: alur campaign dari awal sampai dibayar (2 Nov 2026)](handover/PANDUAN_CLIENT_ALUR_CAMPAIGN_2026_11_02.md): alur kantor Cineva dan member, fungsi tiap tombol, contoh kasus IC 100 + 2 campaign dummy di demo `cineva_full_demo_2026_11_02_03.html`. Salinan dokumen Claude Docs.

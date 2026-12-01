@@ -32,6 +32,9 @@ async function count(conn, table) { const [[row]] = await conn.query(`SELECT COU
   const admin = await mysql.createConnection(cfg);
   const [[version]] = await admin.query('SELECT VERSION() AS v');
   console.log(`Server ${version.v} at ${cfg.host}:${cfg.port}`);
+  const rollbackSchema = sql('99_drop_cineva_tables.sql');
+  const tables = sql('02_cineva_tables.sql');
+  const parents = sql('01_stub_parents.sql');
   await admin.query(`DROP DATABASE IF EXISTS \`${DB}\``);
   await admin.query(`CREATE DATABASE \`${DB}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
   await admin.end();
@@ -39,10 +42,10 @@ async function count(conn, table) { const [[row]] = await conn.query(`SELECT COU
   const [[current]] = await conn.query('SELECT DATABASE() AS db');
   if (current.db !== DB) throw new Error('Connected to unexpected database ' + current.db);
   try {
-    await conn.query(sql('01_stub_parents.sql'));
-    await conn.query(sql('02_cineva_tables.sql'));
-    const [tables] = await conn.query("SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = ? AND TABLE_NAME LIKE 't\\_cineva\\_%'", [DB]);
-    check('20 Cineva tables created', tables.length === 20, String(tables.length));
+    await conn.query(parents);
+    await conn.query(tables);
+    const [createdTables] = await conn.query("SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = ? AND TABLE_NAME LIKE 't\\_cineva\\_%'", [DB]);
+    check('20 Cineva tables created', createdTables.length === 20, String(createdTables.length));
     const [fks] = await conn.query("SELECT COUNT(*) AS n FROM information_schema.REFERENTIAL_CONSTRAINTS WHERE CONSTRAINT_SCHEMA = ? AND CONSTRAINT_NAME LIKE 'fk\\_cineva\\_%'", [DB]);
     check('foreign keys present', Number(fks[0].n) === 27, String(fks[0].n));
     const [[collation]] = await conn.query("SELECT COUNT(*) AS n FROM information_schema.TABLES WHERE TABLE_SCHEMA = ? AND TABLE_NAME LIKE 't\\_cineva\\_%' AND (ENGINE <> 'InnoDB' OR TABLE_COLLATION <> 'utf8mb4_unicode_ci')", [DB]);
@@ -98,10 +101,10 @@ async function count(conn, table) { const [[row]] = await conn.query(`SELECT COU
     await inTx('unknown output owner is refused (enum)', 'WARN_DATA_TRUNCATED', () => conn.query("UPDATE t_cineva_deliverable SET output_owner = 'client'"));
 
     // 3. Rollback script removes every Cineva table and leaves the stand-ins.
-    await conn.query(sql('99_drop_cineva_tables.sql'));
+    await conn.query(rollbackSchema);
     const [left] = await conn.query("SELECT COUNT(*) AS n FROM information_schema.TABLES WHERE TABLE_SCHEMA = ? AND TABLE_NAME LIKE 't\\_cineva\\_%'", [DB]);
     check('rollback script drops all Cineva tables', Number(left[0].n) === 0);
-    await conn.query(sql('02_cineva_tables.sql'));
+    await conn.query(tables);
     check('DDL can be re-applied after rollback', (await count(conn, 't_cineva_campaign')) === 0);
   } finally {
     await conn.end();

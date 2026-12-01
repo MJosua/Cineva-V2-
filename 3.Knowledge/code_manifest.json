@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-02T15:17:36.994Z",
+  "generatedAt": "2026-12-01T15:31:39.530Z",
   "files": [
     {
       "app": "@hots/tenant-contracts",
       "path": "1.Frontend/packages/tenant-contracts/src/index.cjs",
-      "sha256": "8be9fa015b65a2045423e4885eac863457e6d3f6cd2b4b2d6f54c929e77fed8e",
+      "sha256": "e3d5258de771ff1ce48425583b0dccba5176527da13417131e98e81e1904cbae",
       "lines": 63,
       "imports": [],
       "symbols": [
@@ -31,7 +31,7 @@
     {
       "app": "@hots/tenant-contracts",
       "path": "1.Frontend/packages/tenant-contracts/src/index.d.ts",
-      "sha256": "a55f00cb9a95d767223c0d082c1f03e8b9e2c3e2f06c1022988a448177ad6708",
+      "sha256": "21f13169722269cb4721fd0916740f3aa4f27c8002f25956b2730563e47571b9",
       "lines": 12,
       "imports": [],
       "symbols": [
@@ -50,7 +50,7 @@
     {
       "app": "@hots/tenant-contracts",
       "path": "1.Frontend/packages/tenant-contracts/src/index.mjs",
-      "sha256": "300a7ce0deb65fd47bf8688021310a8102c07e3086cab2d837a3404107dec8ec",
+      "sha256": "a9db97ad9874fa351a8c4062c757242be0b903ad4d121fecd7f741a70b189a8e",
       "lines": 3,
       "imports": [
         "./index.cjs"
@@ -61,7 +61,7 @@
     {
       "app": "@hots/tenant-client",
       "path": "1.Frontend/packages/tenant-client/src/client.mjs",
-      "sha256": "e60b9b661c2f18477b99162863222f4c64a69b740575466b139ae96f1365d0f6",
+      "sha256": "74922b09a1f985ba7b9abffcd6f6997a1902de3e7ae9054a2e86462705ba1447",
       "lines": 72,
       "imports": [
         "@hots/tenant-contracts"
@@ -92,7 +92,7 @@
     {
       "app": "@hots/tenant-client",
       "path": "1.Frontend/packages/tenant-client/src/index.ts",
-      "sha256": "4537a153e4868a5a03e1041ee5dc45fe72624a4fd3320f6ef65ef246bffb133a",
+      "sha256": "6d16ebec5c7eb87c0b600469b48d67f3900fdd5cda6a4b6082a956cf06034d3b",
       "lines": 4,
       "imports": [
         "./client.mjs",
@@ -104,7 +104,7 @@
     {
       "app": "@hots/tenant-client",
       "path": "1.Frontend/packages/tenant-client/src/provider.tsx",
-      "sha256": "36c0513fa9c99820c5a48e97f8de8d88066d9150e62e75788a893e9b2666abf9",
+      "sha256": "f8e66f96f004feec5d2909813e3c171eddc712b350420fecffe54eaa3b027116",
       "lines": 20,
       "imports": [
         "react",
@@ -129,7 +129,7 @@
     {
       "app": "@hots/tenant-server",
       "path": "2.Backend/packages/tenant-server/src/companyScope.js",
-      "sha256": "e7dcbe4874fa605f57d15d96cf7497235f87a537e104b93c04017fc3837b4206",
+      "sha256": "bf55c2521f9717d02e6bae4bd858241724fcbe435fb800e7542f4f6c7f8cd7ad",
       "lines": 32,
       "imports": [
         "node:crypto",
@@ -155,7 +155,7 @@
     {
       "app": "@hots/tenant-server",
       "path": "2.Backend/packages/tenant-server/src/index.js",
-      "sha256": "5bd549304e0024ca72e5cf9a4c4b3fd22f088069726840fc4bc77af47856d67e",
+      "sha256": "b5725a676e0654e4d4613f2e80897cde2e1dec28adc2d6465821d91c7239b4fd",
       "lines": 117,
       "imports": [
         "node:crypto",
@@ -199,7 +199,7 @@
     {
       "app": "@hots/tenant-server",
       "path": "2.Backend/packages/tenant-server/src/invitations.js",
-      "sha256": "e6e1ef79580f236619c8463adce5bb7776bc3540eb782f5c8dfd9fdf6ae3a814",
+      "sha256": "063820091189c948c0507b8f7378fe1ec5e8dc81838f5033463271e58c863b0b",
       "lines": 37,
       "imports": [
         "node:crypto",
@@ -223,7 +223,7 @@
     {
       "app": "@hots/tenant-server",
       "path": "2.Backend/packages/tenant-server/src/mysqlCompanyScopes.js",
-      "sha256": "965e6750ea5b2e4e4a5e913b5a4f76889948b183de3fa5385e8120ac2bf4f199",
+      "sha256": "249ff48c292d81644cc73d4d386862fd85d2828b2566122d7dd40ce8ceed6e48",
       "lines": 21,
       "imports": [
         "../../../../1.Frontend/packages/tenant-contracts",
@@ -243,7 +243,7 @@
     {
       "app": "@hots/tenant-server",
       "path": "2.Backend/packages/tenant-server/src/mysqlMemberships.js",
-      "sha256": "718813b6f8f0a9b06902dd2b50aba4681f6448ecf7770212422da8630203d910",
+      "sha256": "2db6e2674ef0c3843c94316776b3d27dfc7adbf4519a02da16f3aa7a8336febe",
       "lines": 41,
       "imports": [
         "node:crypto",
@@ -268,7 +268,7 @@
     {
       "app": "@hots/tenant-server",
       "path": "2.Backend/packages/tenant-server/src/mysqlStores.js",
-      "sha256": "a0eeaf6a0cd1d3ac58952316db0c38a2766341deac8b4ddd405402d3b31af690",
+      "sha256": "e04d7d4e6d2ff508a6adedab830b8093b5926700f0fcc41d42cda47635c45d29",
       "lines": 49,
       "imports": [
         "node:crypto",
@@ -293,7 +293,7 @@
     {
       "app": "@hots/tenant-server",
       "path": "2.Backend/packages/tenant-server/src/mysqlTickets.js",
-      "sha256": "32cae48973d1db8aa437d33c9a8c3334c8ab2ea132113af1a98fd4b4c0026de1",
+      "sha256": "54ddd284548a584a49bcc7ed4e3641a1e77406e22a09a32cedb68f801e87a949",
       "lines": 26,
       "imports": [
         "../../../../1.Frontend/packages/tenant-contracts"
@@ -314,7 +314,7 @@
     {
       "app": "@hots/tenant-server",
       "path": "2.Backend/packages/tenant-server/src/oidc.js",
-      "sha256": "f1cef1d585b86a448d6aa55596d8a88ea080825d3683ec53d076a7efbf8bc9fe",
+      "sha256": "b56e31ec78d375ac1d437c237ba848d4c0f56f9b157b6c114a42c06d93450323",
       "lines": 43,
       "imports": [
         "node:crypto",
@@ -340,7 +340,7 @@
     {
       "app": "@hots/tenant-server",
       "path": "2.Backend/packages/tenant-server/src/registry.js",
-      "sha256": "9d5ad49759607a320da91d60569322e1d2e48e70c491ab4a87454a39a390d2a9",
+      "sha256": "0be5527ab11c695497d6ddfd6469c77ffe42e6699534d16276e8d5da93b143f0",
       "lines": 45,
       "imports": [
         "../../../../1.Frontend/packages/tenant-contracts"
@@ -361,7 +361,7 @@
     {
       "app": "@hots/tenant-server",
       "path": "2.Backend/packages/tenant-server/src/session.js",
-      "sha256": "6bce2d5f06fa2d02a46b1feee40f486fe33394972694ec88ebf78544e5a3d7ba",
+      "sha256": "f6411624ffae7b06b0beead21a3c7bb6e1cc3a32317ff8ef36fc9ce49b7cd619",
       "lines": 49,
       "imports": [
         "node:crypto",
@@ -389,7 +389,7 @@
     {
       "app": "@hots/tenant-server",
       "path": "2.Backend/packages/tenant-server/src/transaction.js",
-      "sha256": "b8fe012d9ba8ce61a6bf325ed4a339b4569c2ebc4f484693d104d465001981ae",
+      "sha256": "67d72f9999d648959e69d1b336ec4d116ba8346d3d271eb4371394849978800c",
       "lines": 11,
       "imports": [
         "../../transaction-kit"
@@ -419,8 +419,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/App.tsx",
-      "sha256": "9fb43cd776cc29087db3eeaeb31599c828967c96e33edfa6f24adfa092fb9c9c",
-      "lines": 289,
+      "sha256": "7f40a01edb8df311ebbbc9e8d346733d03f7d948911b416139f17e5d3c15f040",
+      "lines": 291,
       "imports": [
         "react",
         "react-router-dom",
@@ -458,6 +458,7 @@
         "./components/routing/DynamicServiceRoutes",
         "@/components/layout/AppLayout",
         "@/features/cineva-shared/CinevaProgram",
+        "@/features/cineva-kol/KolPilotApp",
         "@/features/cineva-shared/CinevaVendorTheme",
         "@/features/tenant-platform/WorkspacePage",
         "@/contexts/HeaderContext",
@@ -702,7 +703,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/api/workflowAdmin.js",
-      "sha256": "2b0402a38b34149fc9b67b043d23872caa4b66881c833600ad4f81c5c3dcbacb",
+      "sha256": "6c991f057a8ac2eb3068e1e239bc6dd41ca691b92dc02d7198e3cadd610f43ec",
       "lines": 4,
       "imports": [
         "@/platform/clients",
@@ -912,7 +913,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/cineva-preview.tsx",
-      "sha256": "f76dd2896997cb6368f34f91f351bf2f1dff76e041a59ddb55c34e25b300587f",
+      "sha256": "094fc03555e37434b5cf046cd9ba2d7fe84a84261736fdfc4e0cfd3ef584321f",
       "lines": 14,
       "imports": [
         "react",
@@ -1214,7 +1215,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/PDFViewer/PdfViewer.jsx",
-      "sha256": "28f82d9b6c5b24157aae4eef633283a56392072302018ed56bc984d77a109eb2",
+      "sha256": "16e68c2bcf4cdfd2af3837be76178e5377f8c7a9311b463b6df6d2bd4a482a0c",
       "lines": 11,
       "imports": [
         "@hots/ui-kit/media",
@@ -3366,7 +3367,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/forms/UnifiedFormStructureEditor.tsx",
-      "sha256": "afe5dbf68f70963b1fdc7e887a240f9f4c2bfc545b5c45f03a9c172c41c98dd3",
+      "sha256": "298933bd678078217cc1140ae780485e615902c6be1eb08740776cf05d9b43fb",
       "lines": 27,
       "imports": [
         "react",
@@ -3479,7 +3480,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/forms/shared/CinevaFormAddonEditors.tsx",
-      "sha256": "64e238edd264d4cdd41b6546ccdf0398dccff0660191bd20489596ab543caea7",
+      "sha256": "c80daff5f5cc2beaab651cc8547a2358718c2b350d44341c949348d1489453a3",
       "lines": 43,
       "imports": [
         "react",
@@ -3502,7 +3503,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/forms/shared/formAdapter.ts",
-      "sha256": "656bf202aaedef24449add4c2e28548eaa6b98474a40d9c67589a7442fbfc4b9",
+      "sha256": "db2633e5816f6371e8d6f9a558de5a282cb9473cae4ade073ceee757cd023bb3",
       "lines": 19,
       "imports": [
         "@hots/dynamic-form",
@@ -4669,7 +4670,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/report/DataTableReport.tsx",
-      "sha256": "3867f5a4ebed0af02b8d2e9f979af1af96d7ba81af4e843244fc79295b7bf06c",
+      "sha256": "f8e9a4ddb3557c300519927a22551cb9c136b9f4ff98ffac4fdbda944ef45343",
       "lines": 70,
       "imports": [
         "react",
@@ -4757,7 +4758,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/report/reportAdapter.ts",
-      "sha256": "e5f7d0034bbd3d74704c5d0c7efb37e62311f24d1b5cde0232a31b40339eb16e",
+      "sha256": "c5c0c79ad899db3a8da68145b58029198fccc789b5eaf34a4ac0abaab2424179",
       "lines": 47,
       "imports": [
         "@hots/table-engine",
@@ -5127,7 +5128,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/CardCollapsible.tsx",
-      "sha256": "5d557f423b87f14a51f8d9d49862d398592209d680e2f6bcc9423f68f28547c7",
+      "sha256": "363034283123f25bccfbf73d14932e0629cd2bad8a03bc6dc69669d92bd4e662",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/CardCollapsible"
@@ -5169,7 +5170,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/FormSkeleton.tsx",
-      "sha256": "f22e5d2af59f0c9e802d1f13c118effc73d82f1dac98d09df38a9f416bb660ca",
+      "sha256": "8289a3960fcba9d24b1f5f8de0d7b7218e332d75f6398a217f5caca7214f5c59",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/FormSkeleton"
@@ -5200,7 +5201,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/RichTextEditor.tsx",
-      "sha256": "cd5217862ffa2d542b35e11caffb74441f2d1f6d33d897a523a5a65bcf3eca2e",
+      "sha256": "f5deefbacbbe3d4e675f3f7283be1fbd12b07b966c7fbbaa01f96a7ba06a2b30",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/RichTextEditor"
@@ -5258,7 +5259,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/TicketPagination.tsx",
-      "sha256": "f372948e0fd16296e43e4b97cb10b76371bcf79690ccd799aa1ae0e243887d3f",
+      "sha256": "b038f16cd951fdeb18c3e632c91324a73981e28d83af224bac707a014e210fec",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/TicketPagination"
@@ -5269,7 +5270,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/UserStatusBadge.tsx",
-      "sha256": "e01de495b1a03d861a55d00ab3b87b2034e905fbcc2ddf1df03b3376d138c504",
+      "sha256": "5e407e85aa0fd5b1168fd43d469387a9c7b0234f8c124fb909d874992fa11009",
       "lines": 4,
       "imports": [
         "@hots/ui-kit/components/UserStatusBadge"
@@ -5280,7 +5281,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/accordion.tsx",
-      "sha256": "00944474e446883781f2ab723699985c9e2455f760294687d8e283e31285545a",
+      "sha256": "306db563b60e6ee7584c86f251ca0ba75f7626c989f5c7a12fbc4abebf79d7c1",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/accordion"
@@ -5291,7 +5292,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/alert-dialog.tsx",
-      "sha256": "0d1d3fdbd30da60ac7441056a3d5d71673a6fce3969076f16e0beae351dba3a6",
+      "sha256": "d4af5d92555d728406f24713916b9c4ec0832ed416da86f4a8ac1a4ea6bf2f69",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/alert-dialog"
@@ -5302,7 +5303,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/alert.tsx",
-      "sha256": "ca2be6ebc8c42e54a76f6359582310973e0e72c0d4c0705302bf08588fc9a032",
+      "sha256": "9f8f01b1f095c716670931ce9d923bdc48c7ceab97be2bed24eb7b6422aa9098",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/alert"
@@ -5313,7 +5314,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/aspect-ratio.tsx",
-      "sha256": "7a41962837815209b91d820856dbb7d792edee24f24d62a5f0f1eb262b3fd87c",
+      "sha256": "24e8f46c98c79c5ad803eb8c89d8648357c7cb399a09a7f1af2b96c033d73a53",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/aspect-ratio"
@@ -5324,7 +5325,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/avatar.tsx",
-      "sha256": "421d8af2cf944539204306cd973a16eb71585a24683ae6e17604e044f785ccaa",
+      "sha256": "a63e9709b3fd0e3997f0e119e21478a2ec78cc3a73e0f15e228d2637f94a2d0a",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/avatar"
@@ -5335,7 +5336,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/badge.tsx",
-      "sha256": "1236e3cd7e953ae08f8e24a539e0bc06f5e195a087c5ea90f3ed27058991fbfd",
+      "sha256": "7bb3221ac317f8e725e386adc7b9b9153c848caa88358814525ac258de1df28c",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/badge"
@@ -5346,7 +5347,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/breadcrumb.tsx",
-      "sha256": "227c1bf408bbeffe44f0832a5450de1a5d5f982554bf7c4f461df0630a7c2a23",
+      "sha256": "561edc2edfde58b73250c25d458ab0e008f1921d650713e560b92fadc639641a",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/breadcrumb"
@@ -5357,7 +5358,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/button.tsx",
-      "sha256": "a34d110e6cbcb7f698737ac351b3e2662cd97d013bf71267683a55affd422233",
+      "sha256": "ca19d3463ddd6d7ab32d5bb3d0e247ec87b382575e2cedda14c905e1a36ef637",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/button"
@@ -5368,7 +5369,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/calendar.tsx",
-      "sha256": "8be58b1b3a71b34cf9a87c20894a0b7397b587194b16f2d8510e13c8e08c16eb",
+      "sha256": "69c88becf7f7819cf0ba14e04cf1908200d1cdd89698ded2279cd9a69102506c",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/calendar"
@@ -5379,7 +5380,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/card.tsx",
-      "sha256": "252bba32c8ddbcac089612cb6aca25467510e026c0ee46a7a8b2e56f29654a00",
+      "sha256": "1cd01e01e50fb9555495e3c20c22deaf3ad805a0271da1203c8f9d4c2e074404",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/card"
@@ -5390,7 +5391,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/carousel.tsx",
-      "sha256": "98847568fa871bba5f0e5efc4410e6fbbaf132b1dc27e27b4b19770e9ce1bd90",
+      "sha256": "05c8c494d5a93194db1300619351137fa16a89f8f28bb4a1a8dda1b203a577f0",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/carousel"
@@ -5401,7 +5402,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/chart.tsx",
-      "sha256": "c2870455c8f3cfcabe6299d81e2983675cee7acc33e3c8f5f6339d7d61181d52",
+      "sha256": "7a090c8d5a6ef3df46649ac9eb8201054e66d789c75e702695cf82db3392dc66",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/chart"
@@ -5412,7 +5413,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/checkbox.tsx",
-      "sha256": "ab1ee63f707fd37d2c40150e016f172faa3b8e1e915f4fce52ad64a8d3135711",
+      "sha256": "ab8b2d5b2cc6b1a3c43bd7530b838a987c3c6ee5a2b941a2904856330517f911",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/checkbox"
@@ -5423,7 +5424,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/collapsible.tsx",
-      "sha256": "7e1cb22071060c433a8da6eddd7dfd9af7753a40e5db6d3d70277584facaf279",
+      "sha256": "e84878de49c73b4fbfbe6fb78bc8c4fbc9e59d1638186a8f482f18f934f2ebcd",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/collapsible"
@@ -5434,7 +5435,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/combobox.tsx",
-      "sha256": "765cf30b7552ca2e5f0cd16ce116e98070af0298880c6e1d4e748ac380eeb7f7",
+      "sha256": "f1473622180a2f27c9fdc76e6134f2a06ecadd94c524d54d86ead3f105ec4b10",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/combobox"
@@ -5445,7 +5446,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/command.tsx",
-      "sha256": "d1c6b847f4502867a7e30f7cb28e54da59fc5133c03867551cf61724ba975b05",
+      "sha256": "f399a15db8635aa3279153ed4f289c35d211c4d1983a887d0d01505c403d588c",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/command"
@@ -5456,7 +5457,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/context-menu.tsx",
-      "sha256": "56a97bad656a3ba4417019aff359bcbe5f92d31cdb5f25dac633682fac6bf3df",
+      "sha256": "f75fc9b4c58bc508d3ca7be311f3beb8c2a20205146b491fdb6426d69eece011",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/context-menu"
@@ -5467,7 +5468,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/dialog.tsx",
-      "sha256": "a557a062b8f6aca6b6741cea1dcc576e579a9b4907c86536229170a6efe63f6a",
+      "sha256": "c9c8a6ff495a9e3283c074980ef2bba859c4773d715d38694828b720b4012ee8",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/dialog"
@@ -5478,7 +5479,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/drawer.tsx",
-      "sha256": "3fb0989dbde14c4add4f934b0f4730df0bc62193f77f0129bdc79d84a6171b42",
+      "sha256": "12606475ac4d8028658522d9578595f36da40d0f5692f145607c7b5c264fc398",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/drawer"
@@ -5489,7 +5490,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/dropdown-menu.tsx",
-      "sha256": "a9f67e14f7a7a233878eda5a4f1963a4ab0289558afe9a3b1d25e4e0c870d476",
+      "sha256": "92288a04530ecc7833c2f3285593423f0d192cf9dd9c0bcd3adfd3b6c3da0ab7",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/dropdown-menu"
@@ -5500,7 +5501,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/form.tsx",
-      "sha256": "6f5a0c4189533d5a0000098a9fdec50bb66e4f85bad3e1f39193ea91311f89e3",
+      "sha256": "1fb6a034f016fbf0aec62e25a0f7ba827f80010f935b99cb4f3485c0b94b2c1c",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/form"
@@ -5511,7 +5512,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/hover-card.tsx",
-      "sha256": "17a58cd8cc16ad8e79306b81355eed3bfbaec1d8b7c0c6d6d2b55e0eaf648b69",
+      "sha256": "01a10c38e7ce6e7de5ded0881accf3d9b754a9f60f30f93de6c2bb9583ab9d53",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/hover-card"
@@ -5522,7 +5523,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/input-otp.tsx",
-      "sha256": "4f669f4ee03568f7869d22b37963039cae0bcad31e2eebdd56e1be9469592108",
+      "sha256": "492fcc24a39423c9484eac607012df8966e698bda6dfea0d8192eba46e4cfca5",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/input-otp"
@@ -5533,7 +5534,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/input.tsx",
-      "sha256": "1d738b0c7f950fd44c7d4c9e11f8b41585ac92858588ca3ebc6e44469e974693",
+      "sha256": "f0a5b20cb3dda5545b0443c7a0a3cae4f27dc9bd1d2e93befa769e8cccd4302e",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/input"
@@ -5544,7 +5545,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/label.tsx",
-      "sha256": "3a850be56e314c9a165027c4e5767dd29949a687fca21d129889703c5d1471e2",
+      "sha256": "92501dfecafefb9d30a94d039944ed16b18fcb5ee5edb299d6ddcda5e746952d",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/label"
@@ -5555,7 +5556,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/loading-spinner.tsx",
-      "sha256": "77d906b3b94c582ef6eaa18e0c627bb8e10cfecde0101342bb893c83c94b5aee",
+      "sha256": "5acb01ef9b48aa91837f81d0ff8fffcf4c52a224c7028ab5856c524440ef21f3",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/loading-spinner"
@@ -5566,7 +5567,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/menubar.tsx",
-      "sha256": "187648ca6e4aed95eccdb5ab80bc744627cf752630d7c29a294adbeb2020e9d3",
+      "sha256": "e8fc46a39d859b3d86c759262037d3e9ae3ce86b021b57fb8c8b04261e1ac66c",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/menubar"
@@ -5577,7 +5578,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/navigation-menu.tsx",
-      "sha256": "390508e87fb9d2aaa3a36ebdedfe5d12bb6543d646e434996f73d9a3cf136dd5",
+      "sha256": "fde6e38e086fc8d3d9566f7e3a216638cf662e1571266ecfa49ce2db0a44df6a",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/navigation-menu"
@@ -5588,7 +5589,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/pagination.tsx",
-      "sha256": "fbb75bd061183c5421d9797a9c50280436041090efe27eabbaaf7e71ca5dbb9d",
+      "sha256": "c9c4e4e00a8819520f0bee0af9b848782bad5b394ee78aac71a4b9d720282700",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/pagination"
@@ -5599,7 +5600,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/popover.tsx",
-      "sha256": "d0730657e6b3a99affe978300eca992eac2a4d692a844f5e6294e88395449a83",
+      "sha256": "572ecde5dce7123b642d86992322878f890ccbe04d68b4e2cbcd50dcf35a0596",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/popover"
@@ -5610,7 +5611,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/progress.tsx",
-      "sha256": "b3a81d73ce39b5c65874f3fa33d281100615b353d2605d8ee9f5450af89fe221",
+      "sha256": "487c7096281a5b0cc5d8e20cd4db97a30c8ad1a36c85c6d6ff155fb1fef5464a",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/progress"
@@ -5621,7 +5622,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/radio-group.tsx",
-      "sha256": "a16596a8425e4f3d59e4cf48ed4646a3d3ed121797afaf5d9dd521b688fceade",
+      "sha256": "4b530121a1c664c018837232f6f390a682b8c464ea107294022b3840b37af4d3",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/radio-group"
@@ -5632,7 +5633,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/resizable.tsx",
-      "sha256": "d7ddaac88f7bb7fe44a881ec0f854a6f504b9e59bec5794ecb426bd6ab293443",
+      "sha256": "0e7346216cd0cb88a33b2bd7b9a98a9185b6ebd3ae25a8650d0e12c1e1b544d7",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/resizable"
@@ -5643,7 +5644,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/scroll-area.tsx",
-      "sha256": "63e674a3baebfb5c036711491dee5f8b6decb07812f54e7f5f66d72c682df8ec",
+      "sha256": "2134a23eda2a916e23288549a6261eb1046e96e1ba37fe8a6e4fb54a0e0f0d4a",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/scroll-area"
@@ -5654,7 +5655,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/select.tsx",
-      "sha256": "fea5a16d5ed02266ce5a2d6d9556f114482c6688f11c2634c30e233bf99ef8f6",
+      "sha256": "c29f18fac8405031a42d56ecb971f42861160b7fbb6befa041903a3dc04ab28c",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/select"
@@ -5665,7 +5666,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/separator.tsx",
-      "sha256": "a7af02be35844be1c8a6f0b2f3e9b1c6d08d2d1507fc89e2099f18f20e172ca2",
+      "sha256": "4db35687dd982cf2cd4ce5ab9f5a0f7428b8062fc4c0659ac8842cb55dc9bb4b",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/separator"
@@ -5676,7 +5677,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/sheet.tsx",
-      "sha256": "3e3b09ce114c1331440cba219bb3d931817f2ab11f57478f3b9440c3c6703393",
+      "sha256": "8b422bdb6e1008b26ce5b5e038a5ae856eb43f0abda331741c5520f56c4c8bee",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/sheet"
@@ -5687,7 +5688,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/sidebar.tsx",
-      "sha256": "5d1519a8cecf0e680a3528a047797f0c827fdf1b05aab08aff58f42e780c135a",
+      "sha256": "0c10fc5cac1af21d7388ec3339bb4bbca5e1ef9eae2dfc166f3dc374085d8a4e",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/sidebar"
@@ -5698,7 +5699,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/skeleton.tsx",
-      "sha256": "18bb7c7c1d57bb725954e345cc3cb812cb2a3399ac4bbc463ab00be19d0405c2",
+      "sha256": "e25c4e76410f694e89b878215aff2154b349a708736f2af621742461814c4d63",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/skeleton"
@@ -5709,7 +5710,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/slider.tsx",
-      "sha256": "760fdfe8bfd669eaf12f112895eb030be89b98a6c921758ca439cad5b61d3f50",
+      "sha256": "7c1d1c25d67f556aa42ed8884eb2f9524c3971c1c1302c95703e6da3d6349e72",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/slider"
@@ -5720,7 +5721,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/sonner.tsx",
-      "sha256": "6743ed38ecf7e7a135ffaad1fd9e95c9344bb66edf46ccfbb3e0d47472dff6ea",
+      "sha256": "90fcb5918e6577318dea032e6b303d8168a766d2297600bb591cb73f521b3b77",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/sonner"
@@ -5731,7 +5732,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/switch.tsx",
-      "sha256": "e54beb41abb545592a53d50b6661d5ad114cb398a70ea754bff052c25d69ce70",
+      "sha256": "a17f8a9eb40ff740c1a5611a4d3b8719cb2f1c86e6a32599a8f57ec5a17c81f1",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/switch"
@@ -5742,7 +5743,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/table.tsx",
-      "sha256": "f0107b097437cb9e313aef683d108bd205f1299bfabeb9bbd23c6af170ecedb6",
+      "sha256": "26cbbef980a4814bb404a832201f602ddc274f3e3df1ae0474c483949d3960f4",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/table"
@@ -5753,7 +5754,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/tabs.tsx",
-      "sha256": "9d1dff68a65179f93d2bcf79604babcbf2fd2a97a1beaf32627c203152613bec",
+      "sha256": "9c3958de14a346dd720d08b21fa5caf8c21eacf6a54fa0eeea9fa36e8e195ed5",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/tabs"
@@ -5764,7 +5765,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/textarea.tsx",
-      "sha256": "ba52e5e7e9712aa2d09c322b992a2cd3c7d546f9b983538cac4f4dc92ca0e128",
+      "sha256": "3e6552e2c99b0520a00fadfc57547a70aa26f9a41977a6fea76c650d0fbe2c67",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/textarea"
@@ -5814,7 +5815,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/toggle-group.tsx",
-      "sha256": "1d63f85e4ba1f94edb9f59cf4c21b609ab2050fa0d46fdad31000d7358e301a2",
+      "sha256": "51f1ad972319f04e19fc68b83401c9c1e5add62f562853c10d2c03d458f1726f",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/toggle-group"
@@ -5825,7 +5826,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/toggle.tsx",
-      "sha256": "867622eee0d8c93711c66f58cd1a933a21c9dc0e3e44de15f4e2a92c663efd37",
+      "sha256": "bf62c6b0f2a7359980275f04125ab4b9e8e9ecfd97b098f02aface40c61cf43f",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/toggle"
@@ -5836,7 +5837,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/components/ui/tooltip.tsx",
-      "sha256": "692eabf22bd2931cc502db323ea3085cca1f7922050c03904f2cc27bce13b947",
+      "sha256": "0dc2d77e8f2c9af5782688b1905ec62e8259e9b5261ce2146bd4f986a913bd9f",
       "lines": 3,
       "imports": [
         "@hots/ui-kit/components/tooltip"
@@ -6310,8 +6311,38 @@
     },
     {
       "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-campaigns/AssessmentReport.tsx",
+      "sha256": "d64e1140c91827b223d6322b149db9ca9b91215221c11d4db87b28337eeb5b01",
+      "lines": 143,
+      "imports": [
+        "react",
+        "recharts",
+        "@/components/ui/card",
+        "./assessment"
+      ],
+      "symbols": [
+        "ER_EDGES",
+        "statusMark",
+        "AssessmentReport",
+        "report",
+        "bins",
+        "perCreator",
+        "erGoal",
+        "byViews",
+        "GoalCard",
+        "digits",
+        "Stat",
+        "StatsRow",
+        "cells",
+        "ChartCard",
+        "RankList"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/AssignmentEditor.tsx",
-      "sha256": "593f7388ef051dca72eaee13d1f4b1f72a3ce8b8bc7e3dbcc6a1cc2b3291ad3d",
+      "sha256": "ba6564f81d34bfaf3e4d9441ad7a80109cde8d1b28465c2708595d9c9e7af922",
       "lines": 21,
       "imports": [
         "react",
@@ -6325,9 +6356,40 @@
     },
     {
       "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-campaigns/BudgetPanel.tsx",
+      "sha256": "e1e477aa83e61df9846069ae9d8594af502566543e3ca81bd2809974cdaea700",
+      "lines": 105,
+      "imports": [
+        "react",
+        "@/components/ui/button",
+        "@/components/ui/input",
+        "../cineva-inquiries/domain",
+        "./model",
+        "./budgetModel.ts",
+        "./budget.ts"
+      ],
+      "symbols": [
+        "rupiah",
+        "percent",
+        "statusText",
+        "statusMark",
+        "digits",
+        "parse",
+        "BudgetPanel",
+        "budget",
+        "save",
+        "next",
+        "clientRate",
+        "field",
+        "Item"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/CampaignDesk.tsx",
-      "sha256": "f080984fd0b73b7d216d9d2eb404d5962c8980d62d5e3ea96ffb5f6b49647430",
-      "lines": 67,
+      "sha256": "d55134b264bfe8093f7f3a12cf0b7a09814c3256d98445d3a6d57a5c4b6564a2",
+      "lines": 69,
       "imports": [
         "react",
         "@/components/ui/button",
@@ -6340,6 +6402,7 @@
         "./AssignmentEditor",
         "./CampaignSetup",
         "./StagePlanPanel",
+        "./BudgetPanel",
         "./RatingPanel",
         "./CreatorWorkflowPanel",
         "./RegistrationDesk"
@@ -6376,7 +6439,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/CampaignSetup.tsx",
-      "sha256": "90306b5264e56bbd5b729e04bd1adfec24731c96407e2418a8a678769f1cf426",
+      "sha256": "f97a797d0183269db234d66a83cf80f083141bffc697d404e7f79c112ddeb032",
       "lines": 19,
       "imports": [
         "react",
@@ -6392,7 +6455,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/CampaignSourceDesk.tsx",
-      "sha256": "df807f8e1e06202e5fb5c1e44479b7f54e4ce5842d3991ec471d90c71ef3235e",
+      "sha256": "bcce49da4346da181317c705a7a39c20d6ce47f232cf1b22b4768f87065b486e",
       "lines": 34,
       "imports": [
         "react",
@@ -6416,7 +6479,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/CreatorWorkflowPanel.tsx",
-      "sha256": "6cd52f520c276d1cf375ae48592bc324667284967a0af4eb34054a4a49b5a75d",
+      "sha256": "6fc49fdbc589de95b5ffa1c7495197d74db43f2eb4b8fb09b46189da465eac32",
       "lines": 81,
       "imports": [
         "react",
@@ -6443,7 +6506,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/ExecutionPanel.tsx",
-      "sha256": "4db5579fd4ae236359fe81fcd5937bb11af5af37be959a68f18c171b8d4405de",
+      "sha256": "2888470783ccf7b751079a244a5fc544b19fff105776f0b1a5b5b2ae6dfd2bdb",
       "lines": 85,
       "imports": [
         "react",
@@ -6472,7 +6535,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/FinancePanel.tsx",
-      "sha256": "d22c84489ff017ad52e589a1506ecfa02ab8802aadf5ff0e87a66ff090349854",
+      "sha256": "51d018f3e15efa595776db52e81adc54637b2032949406cb1384882a6d96b6e8",
       "lines": 86,
       "imports": [
         "react",
@@ -6508,7 +6571,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/RatingPanel.tsx",
-      "sha256": "575a87613af092bb02fab20ba86041337a0ccb85897c059217099694afb67b51",
+      "sha256": "bd6f37df96c77e4742c14bdb7a04ddd2f58febe6cff2a9d49af4042d145f4787",
       "lines": 59,
       "imports": [
         "react",
@@ -6534,8 +6597,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/RegistrationDesk.tsx",
-      "sha256": "7bc3d014b6f925e6e7e859b09abf882eba09e7d1327bc1e57de417261e5cfb9b",
-      "lines": 72,
+      "sha256": "2c520c2d6918a72a6f61ace024b0249d382e802f2fe33fcbfe92ed2d1a0bde63",
+      "lines": 73,
       "imports": [
         "react",
         "@hots/app-core",
@@ -6565,7 +6628,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/StageGantt.tsx",
-      "sha256": "f17c1c044779aacd2c11ed65678b422040972969a7c5cd5c4bd0879dbdaee7aa",
+      "sha256": "6118e94a198184b369ba7e1497b4fd61899abb964e868f072a6b1d30cf510cd9",
       "lines": 42,
       "imports": [
         "./stages"
@@ -6588,7 +6651,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/StagePlanPanel.tsx",
-      "sha256": "bb3d23aaae7040f7140d946f8996efcd206cfb70ed4db4dcd7d6f8fb9ddd75e3",
+      "sha256": "d7031533cdcf8bc5353628b26f3631f40bc0a22ef06a0904be96b7e7c25c081c",
       "lines": 80,
       "imports": [
         "react",
@@ -6624,8 +6687,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/apiMapping.ts",
-      "sha256": "0b5ecfc7a9c004c88583c6890c9bcfa6406d894f610eb66379528bf334a118e2",
-      "lines": 163,
+      "sha256": "1687e17091f2121004ef4258810fc21142fecfa2d51023ba43c3078809d1150d",
+      "lines": 165,
       "imports": [
         "./model",
         "./execution",
@@ -6679,8 +6742,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/apiRepository.test.ts",
-      "sha256": "5162f86a4b4edf16ea849b9ab97251a4323ae90ffaefee93070bc08cbf605e8c",
-      "lines": 114,
+      "sha256": "c41ae39e0080618fd762fa16dd7657132ff9bf7ea9a02bf3bdf633033cc43ea4",
+      "lines": 130,
       "imports": [
         "node:test",
         "node:assert/strict",
@@ -6695,6 +6758,10 @@
         "baseUrl",
         "hq",
         "wib",
+        "seen",
+        "repo",
+        "url",
+        "data",
         "row",
         "a",
         "probe",
@@ -6717,8 +6784,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/apiRepository.ts",
-      "sha256": "686f062111fe82577fe1b14fb551f876359588a9d60c16487537d715b50c9d86",
-      "lines": 110,
+      "sha256": "4aafd67aef2b7abc08ca43f04a8945478ab11e88a9242d0da4971b42eabc582c",
+      "lines": 121,
       "imports": [
         "../cineva-inquiries/domain",
         "./model",
@@ -6740,6 +6807,10 @@
         "json",
         "error",
         "extra",
+        "readPages",
+        "items",
+        "offset",
+        "page",
         "fetchAll",
         "list",
         "rows",
@@ -6764,8 +6835,114 @@
     },
     {
       "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-campaigns/assessment.ts",
+      "sha256": "eb5e9c37ac42e084452a1d2d0a909c46ddb6c71ac79692227e807c5407bb4ddf",
+      "lines": 132,
+      "imports": [],
+      "symbols": [
+        "goalMetricLabels",
+        "METRICS",
+        "count",
+        "interactions",
+        "total",
+        "key",
+        "value",
+        "postEngagementRate",
+        "percentile",
+        "position",
+        "describe",
+        "data",
+        "n",
+        "sd",
+        "histogram",
+        "bins",
+        "index",
+        "bandFor",
+        "found",
+        "NEAR_RATIO",
+        "goalProgress",
+        "ratio",
+        "buildAssessment",
+        "rows",
+        "sum",
+        "usable",
+        "live",
+        "erStats",
+        "totals",
+        "completed",
+        "actualFor",
+        "bandLabels",
+        "bandCounts",
+        "formatNumber",
+        "goalStatusLabels"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-campaigns/assessmentSample.ts",
+      "sha256": "f3b843aa311e176dc33b8c0f07d4ba80357b8c69d3861be0a65d306e6b2b74ad",
+      "lines": 31,
+      "imports": [
+        "./assessment"
+      ],
+      "symbols": [
+        "rows",
+        "sampleSheetEr",
+        "samplePosts",
+        "sampleGoals",
+        "sampleBands"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-campaigns/budget.ts",
+      "sha256": "44c04988e70c6961d547577765bc859f422201db109ae48b6292573095aa97ec",
+      "lines": 84,
+      "imports": [
+        "./model",
+        "./finance.ts",
+        "./budgetModel.ts"
+      ],
+      "symbols": [
+        "statusOf",
+        "budgetSummary",
+        "budget",
+        "cap",
+        "committed",
+        "assignment",
+        "finance",
+        "confirmed",
+        "projected",
+        "clientRevenue",
+        "margin",
+        "rupiah",
+        "assertBudgetChange",
+        "next"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-campaigns/budgetModel.ts",
+      "sha256": "19f3809543c6ec7406092b3113490f095e5f6395a749f03001bee2e10214b592",
+      "lines": 48,
+      "imports": [],
+      "symbols": [
+        "MAX_TARGET_TALENTS",
+        "money",
+        "budgetCap",
+        "assertBudget",
+        "key",
+        "cap"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/execution.test.ts",
-      "sha256": "1042ba8ff48cf63532be7d82408d18a5d4b986bbc0a477626ed85c0d29d33c63",
+      "sha256": "c43d23d3e199fc54d892e9c5f1445d962b6a36ad60c3b04c9847b157b75e8c06",
       "lines": 34,
       "imports": [
         "node:test",
@@ -6788,7 +6965,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/execution.ts",
-      "sha256": "9f5a66269671caac61f404bd825de5da2a21bfbab5aa6888f3fc6b2c6a2ca43c",
+      "sha256": "45f6ae9e9210976be192d7451f56147d538100b65b7e4766af0f88bd2c163fc4",
       "lines": 153,
       "imports": [
         "../cineva-inquiries/domain",
@@ -6833,7 +7010,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/finance.ts",
-      "sha256": "54c1cab8669e61ab7e6b13fc225a5bc991ca9ec52b567b684908c6fcadaade33",
+      "sha256": "1519055a836dfc8c6470cb1211ac3f86df678f92f8279d150e3f041ca52a0943",
       "lines": 126,
       "imports": [
         "../cineva-inquiries/domain",
@@ -6881,9 +7058,10 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/model.ts",
-      "sha256": "a38d5c35319c1f22c2750753c8eed583802d91a3fc158f62d9cd48c672d5c3c7",
-      "lines": 84,
+      "sha256": "f0240545d89e493954b95882505f63e7006e0ed65b6eb130417de6caa036a897",
+      "lines": 88,
       "imports": [
+        "./budgetModel.ts",
         "./workflow",
         "../cineva-inquiries/domain",
         "./execution",
@@ -6907,7 +7085,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/paymentGate.test.ts",
-      "sha256": "3127dcc04c0335f0a1757f54fcd37f1eba5036834e87b1d80e4b5e47e5c8230c",
+      "sha256": "f20d8f41bee86c10a3274a03798b77b49d95a9ccf96390472622fe4bc9644dfa",
       "lines": 31,
       "imports": [
         "node:test",
@@ -6927,7 +7105,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/paymentGate.ts",
-      "sha256": "5ab92c64ee475d65bbb65fabf4e85dfd44581ec559791effc65f64837f4debb8",
+      "sha256": "a6ab1cf95bb9731018c35e7612e11b59b24f9076201a77715282f30df91a9b9d",
       "lines": 26,
       "imports": [
         "../cineva-services/policies.ts",
@@ -6946,7 +7124,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/rating.test.ts",
-      "sha256": "ccc8c45b516946ffe20c3044dffcfa2af022b6a277ea7d1b28bbe8939bed935f",
+      "sha256": "f75fc67b595aa2122e81e686166a6f61d0b6de09b1ac0a4bfb6948914e9d497a",
       "lines": 46,
       "imports": [
         "node:test",
@@ -6973,7 +7151,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/rating.ts",
-      "sha256": "f067e03973c56d972a04ea8181c562dd75d0260204773d08c7f20b88700da1c1",
+      "sha256": "bba7bb85925f4f4710b848f7a11fd045fe582ae3a8105a19f112352fafb3060d",
       "lines": 57,
       "imports": [
         "../cineva-inquiries/domain",
@@ -7002,8 +7180,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/registration.ts",
-      "sha256": "b2e9983bc3bbd8c681214f0d1d186ff6e8ff547beae5f8e141fc2f96aaaa5970",
-      "lines": 84,
+      "sha256": "a43b5468db40f30360de19adfafe056494573febcb746c00c83fc7bbba5e0f7b",
+      "lines": 85,
       "imports": [
         "../cineva-inquiries/domain",
         "../cineva-inquiries/repository",
@@ -7033,9 +7211,10 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/repository.ts",
-      "sha256": "c46e229672418973ab6a0236bf49f6bb64989f76a3f787707d9371e891c5dad8",
-      "lines": 87,
+      "sha256": "4026d28631c0df937b7f0e8d19f19ca186cb914c1c1283751e77256ef848915f",
+      "lines": 91,
       "imports": [
+        "./budget.ts",
         "@hots/app-core",
         "../cineva-inquiries/domain",
         "../cineva-inquiries/repository",
@@ -7118,7 +7297,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/stages.ts",
-      "sha256": "6541977809174eeafa9823a9cec5fb8542dcac9c5466636ed61fcf48f84b59b0",
+      "sha256": "2996d2807e98d9ab445b9b04e487cb997e9fdbccf8b57cc31e7933c236275e50",
       "lines": 144,
       "imports": [
         "@hots/scheduling-kit",
@@ -7157,8 +7336,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/workflow.test.ts",
-      "sha256": "7c474a005b6e1fae997dff881cbe26eb82fa64cc057876442941e4439b4c074a",
-      "lines": 63,
+      "sha256": "6f5bb4a746928a125ae7379644d0659ad92556ee05f91ce8236607cedc5d04d0",
+      "lines": 66,
       "imports": [
         "node:test",
         "node:assert/strict",
@@ -7185,7 +7364,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/workflow.ts",
-      "sha256": "cc9005b6b7cef8857f031cca7900ff360c695e6708938fa85bb95312afabca38",
+      "sha256": "a1d866849118636dda01a20bc8a53de05929ec33f8550c477cc12717db2d4c0c",
       "lines": 121,
       "imports": [
         "../cineva-inquiries/domain",
@@ -7234,7 +7413,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-hq/BookingConfirmation.tsx",
-      "sha256": "05982d40a7cbe84c911fae6084e79f0bc1d3a557facab05dd507792e060f86bb",
+      "sha256": "41509a144c1a0f4400538c9c170cb0a8eb76031ab6ddf2bd6a4658ca7d08df6a",
       "lines": 24,
       "imports": [
         "@/components/ui/button",
@@ -7252,7 +7431,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-hq/ClientsView.tsx",
-      "sha256": "2d093403d8148c26bb3f9397a0a1e0ea4bd84e2c78f1ec50eb521510c44afa5f",
+      "sha256": "2c882da62cb266e61c3d7405c9e4e65688a0cff325ebad44dc9a7c452a97f76e",
       "lines": 19,
       "imports": [
         "react",
@@ -7272,7 +7451,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-hq/EstimatorView.tsx",
-      "sha256": "7dcf00affa584b40edf58baa8d2e86c62f75f7e68449424759d1a91bdaece63f",
+      "sha256": "07121b157906ebb147e6561f77fa3c31f1bceb1ca3870609811ad565524655f8",
       "lines": 20,
       "imports": [
         "react",
@@ -7292,7 +7471,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-hq/PlansMock.tsx",
-      "sha256": "ad66f9d81236a9707d88b79845947f0dc73a920991665c043904a92c33854ba8",
+      "sha256": "a670c888349915183cd54d17540a3000c2e89a561bcc530f8ce6c10c01194a55",
       "lines": 49,
       "imports": [
         "react",
@@ -7310,7 +7489,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-hq/ResourceScheduler.tsx",
-      "sha256": "5d2d47a6ee152732a135b425834ba0b75e4397ae277ff8759a3ff93375d9b5f2",
+      "sha256": "e51a0f6f867b6783766f327d6b474ee4937231a04dfbd8e2de7a2860998405cf",
       "lines": 51,
       "imports": [
         "react",
@@ -7336,7 +7515,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-hq/booking.ts",
-      "sha256": "acf249928b646c01e581653d4a5630c463feac0dc34f15c6ca4ba0452d111490",
+      "sha256": "bf6f340f9cae2889a4a291b2b20111e74112cd3c19a653e888bc8b5d040b9d28",
       "lines": 43,
       "imports": [
         "../cineva-shared/model"
@@ -7358,7 +7537,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-hq/crewEstimator.test.ts",
-      "sha256": "0ed05b37a8882ed78272bdd6e35f5a0297e4fc5674d7d7ef7259e484a846a26e",
+      "sha256": "4cd1d3a9dd157345f0a197ad4f40f052132b5ccc82ffa57f9a1ceace970f65de",
       "lines": 44,
       "imports": [
         "node:test",
@@ -7376,7 +7555,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-hq/crewEstimator.ts",
-      "sha256": "679081cc56dd78aac10a08d71586241637f28798f1861b591d355b497c3a3044",
+      "sha256": "8393704b3ee236e5726b4400751843fa50ffc4e4233491402d11c888437af6e4",
       "lines": 53,
       "imports": [
         "../cineva-services/rules.ts"
@@ -7400,7 +7579,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-inquiries/InquiryDetail.tsx",
-      "sha256": "336f2e1e963a598e7193e9426e4ca9f16c0277611b674a33e52241aecb971e02",
+      "sha256": "6b3bdf340f132a0192b2a9c526d5069afaabbc646b06ac6b7cec3e9a05ba7d15",
       "lines": 26,
       "imports": [
         "@/components/ui/button",
@@ -7420,7 +7599,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-inquiries/QuoteNegotiation.tsx",
-      "sha256": "e3a880d378e64c55b44802fe76823fcb0fc5620f9553bebece385ef664cfe996",
+      "sha256": "00b4275ad451a4329a7dd47b5e1fa22ebf8c7501b2cd2a3fcbe94cb18d6ec2d7",
       "lines": 41,
       "imports": [
         "react",
@@ -7443,7 +7622,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-inquiries/ServiceDesk.tsx",
-      "sha256": "ff341b1b3d55ef36b641097e00136a730cea22dd69d374836494f616ca8f5c9c",
+      "sha256": "bcc12e32469a3b7c9ff7726ea0d7cc81b24c49b15cb8c43e668fbed12009b907",
       "lines": 39,
       "imports": [
         "react",
@@ -7469,7 +7648,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-inquiries/domain.ts",
-      "sha256": "f8e424106cf9fd11124f476efa0b256e09a53b8b8612d8e2c8e8919159897931",
+      "sha256": "305860558c72ec34830b015d11a282e0a1b3016485f34eb6447a692105ee74a5",
       "lines": 66,
       "imports": [
         "@hots/dynamic-form",
@@ -7500,7 +7679,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-inquiries/quotes.ts",
-      "sha256": "b172fa835098432ffea92b303082465de4aef16136ac1142067a3f437151c091",
+      "sha256": "8e4a39c0ffb73c0c14b67202e4ec4604d116fd95bdb983c4c528174ad1e09d23",
       "lines": 51,
       "imports": [
         "./domain",
@@ -7525,7 +7704,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-inquiries/repository.ts",
-      "sha256": "7142ac9b53c3e60c0ec6d26d40d49be2d10cada05d992d8c3a912ea741f87966",
+      "sha256": "70cd72ee8c5f9602739175acff375c2476b00896570e05b38a04bc392dd77ae0",
       "lines": 80,
       "imports": [
         "@hots/app-core",
@@ -7558,8 +7737,297 @@
     },
     {
       "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-kol/AdminDesk.tsx",
+      "sha256": "c2ad6e6c6e2280453fe75bdb7279b449d6fe18a5d4d8666a667175e9ef2397d1",
+      "lines": 209,
+      "imports": [
+        "react",
+        "@/components/ui/badge",
+        "@/components/ui/card",
+        "./kolPilotApi",
+        "./kolPilotModel",
+        "./KolShell",
+        "./useCursorList"
+      ],
+      "symbols": [
+        "STATUSES",
+        "NEW_DELIVERABLE",
+        "EMPTY_FORM",
+        "NEW_QUESTION",
+        "STATUS_TEXT",
+        "AdminDesk",
+        "fetchPage",
+        "list",
+        "selected",
+        "JobPanel",
+        "loadApplicants",
+        "publish",
+        "result",
+        "approve",
+        "reject",
+        "questions",
+        "rows",
+        "setRow",
+        "setQuestion",
+        "field",
+        "full",
+        "input",
+        "FieldBox"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-kol/ApplyForm.tsx",
+      "sha256": "c4ac34c5f90a328fbc48d1084eabb19779cb954d5a11141daa787aa132e5dcf7",
+      "lines": 57,
+      "imports": [
+        "react",
+        "./kolPilotModel"
+      ],
+      "symbols": [
+        "inputClass",
+        "ApplyForm",
+        "firstRef",
+        "shown",
+        "submit",
+        "found",
+        "set",
+        "id",
+        "common"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-kol/CatalogScreen.tsx",
+      "sha256": "100bc094235d8c199f8a5de32fa26b3ede569fd3ff811411403c712e077bbd3a",
+      "lines": 87,
+      "imports": [
+        "react",
+        "react-router-dom",
+        "@/components/ui/badge",
+        "@/components/ui/card",
+        "./kolPilotApi",
+        "./kolPilotModel",
+        "./KolShell",
+        "./useCursorList"
+      ],
+      "symbols": [
+        "QUICK_PLATFORMS",
+        "CatalogScreen",
+        "filters",
+        "timer",
+        "latest",
+        "change",
+        "current",
+        "toggle",
+        "fetchPage",
+        "list",
+        "active",
+        "niches",
+        "Chip",
+        "JobCard"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-kol/JobDetailScreen.tsx",
+      "sha256": "8c3fc556e52ab601024089f2086dc5f838e3b9f2c209a169e01d697cc311b896",
+      "lines": 96,
+      "imports": [
+        "react",
+        "react-router-dom",
+        "@/components/ui/badge",
+        "./ApplyForm",
+        "./kolPilotApi",
+        "./kolPilotModel",
+        "./KolShell"
+      ],
+      "symbols": [
+        "JobDetailScreen",
+        "navigate",
+        "refresh",
+        "controller",
+        "back",
+        "job",
+        "fields",
+        "apply",
+        "error",
+        "Section"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-kol/KolPilotApp.tsx",
+      "sha256": "d1d42e5657bcb28805623dc73775b8d8927455f76c017ba96aa759ce1384d00f",
+      "lines": 23,
+      "imports": [
+        "react-router-dom",
+        "./AdminDesk",
+        "./CatalogScreen",
+        "./JobDetailScreen",
+        "./KolShell",
+        "./MyJobsScreen"
+      ],
+      "symbols": [
+        "KolPilotApp"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-kol/KolShell.tsx",
+      "sha256": "e948afa1391fc9e73396f6a6d4698312804e4587009ce7f67933d50b5ee4b842",
+      "lines": 75,
+      "imports": [
+        "react",
+        "react-router-dom",
+        "lucide-react",
+        "../cineva-shared/CinevaVendorTheme",
+        "./kolPilotApi"
+      ],
+      "symbols": [
+        "tabs",
+        "KolShell",
+        "controller",
+        "visible",
+        "TabLink",
+        "ScreenTitle",
+        "ListState"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-kol/MyJobsScreen.tsx",
+      "sha256": "368fa2cfa7ac68ea195223629d28be682676474cea3c9fbd6e4a32a81cf352b2",
+      "lines": 53,
+      "imports": [
+        "react",
+        "react-router-dom",
+        "@/components/ui/badge",
+        "@/components/ui/card",
+        "./kolPilotApi",
+        "./kolPilotModel",
+        "./KolShell",
+        "./useCursorList"
+      ],
+      "symbols": [
+        "GROUPS",
+        "MyJobsScreen",
+        "group",
+        "fetchPage",
+        "list",
+        "current"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-kol/kolPilotApi.ts",
+      "sha256": "8c71ca64f88f51333350f41cc34ee80b01aad53ccd1ade59348bf60c857b980c",
+      "lines": 51,
+      "imports": [
+        "axios",
+        "@/config/sourceConfig",
+        "./kolPilotModel"
+      ],
+      "symbols": [
+        "base",
+        "headers",
+        "KolApiError",
+        "request",
+        "status",
+        "data",
+        "kolPilotApi"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-kol/kolPilotModel.ts",
+      "sha256": "b98f272f4b8c46402669180e8eda9506a7e0807169a15d75c8e8e0dc18992c1e",
+      "lines": 229,
+      "imports": [],
+      "symbols": [
+        "CATALOG_DEFAULT_LIMIT",
+        "CATALOG_MAX_LIMIT",
+        "TEXT_LIMIT",
+        "FILTER_KEYS",
+        "catalogParams",
+        "params",
+        "key",
+        "value",
+        "filtersToSearch",
+        "searchToFilters",
+        "read",
+        "formatIdr",
+        "blockedReasonText",
+        "formatCount",
+        "applyBlockText",
+        "platform",
+        "validateAnswers",
+        "errors",
+        "field",
+        "text",
+        "answersPayload",
+        "applicationStatusText",
+        "applicationStatusLabel",
+        "apiErrorMessage",
+        "MAX_DELIVERABLES",
+        "MAX_QUESTIONS",
+        "FORM_TYPE_LABELS",
+        "questionKey",
+        "base",
+        "briefFromForm",
+        "sow",
+        "rows",
+        "plan",
+        "withDeadline",
+        "deliverables",
+        "digits",
+        "fee",
+        "drafts",
+        "used",
+        "label",
+        "minText",
+        "niches",
+        "min",
+        "deadlineLabel",
+        "end",
+        "days",
+        "MONTHS",
+        "formatDateId",
+        "match",
+        "month",
+        "deliverableLine"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-kol/useCursorList.ts",
+      "sha256": "acac086b37bac07ebf0a0a8ee3341b56b7dcb81490da94fba3363d47e0de8c00",
+      "lines": 39,
+      "imports": [
+        "react"
+      ],
+      "symbols": [
+        "useCursorList",
+        "controller",
+        "load",
+        "current",
+        "page"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-offline/CalendarPanel.tsx",
-      "sha256": "e625bf957797e3f3692143b856ceb9e42068383020fa6cd9f4e455b69f08b090",
+      "sha256": "601b801f4ac43fa7aa5bf5069b2f48a2c9a38b8b43ad6b27cd2ecf85d0fb041e",
       "lines": 109,
       "imports": [
         "react",
@@ -7596,7 +8064,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-offline/DataPanel.tsx",
-      "sha256": "5cc869d97355ec331001ef8f3699a9839f0f2fb17ab077a0aecb75c4ab265d14",
+      "sha256": "200ef57b526130d11e05f300ea1d604607c9bc52390b4a4a5a5a949e4e2745b8",
       "lines": 16,
       "imports": [
         "react",
@@ -7617,7 +8085,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-offline/DocumentPanels.tsx",
-      "sha256": "3a481cfe77e0b07ff11138cea3494da405975061dbf868684079137fda0e3f71",
+      "sha256": "250d0c19d6eb99f877ea150444bb0165af46cf7fea2cfb23184d685710500c46",
       "lines": 131,
       "imports": [
         "react",
@@ -7659,7 +8127,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-offline/OfflineDemo.tsx",
-      "sha256": "c50d23a04923587cb22d4b78a001cd401c4e458192659ffdbd605166ff0dbaee",
+      "sha256": "57997ba553579f45d01002a36c5781a131fd81423de8846f80ac9ee5f67a7bf9",
       "lines": 43,
       "imports": [
         "react",
@@ -7691,7 +8159,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-offline/commands.ts",
-      "sha256": "b1557e8e2fd19584e7a42fe2cabada09844b5220075fd1b7e674cbff6952809d",
+      "sha256": "12a9373d570d5ef16704d88f91c994f34bc1efd7469c688a909c4fa8fc5dd171",
       "lines": 16,
       "imports": [
         "@hots/domain-kit",
@@ -7707,7 +8175,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-offline/documentStore.ts",
-      "sha256": "4377e8e80a139faecb6b2c96e9c3e5f31991bbd8d95814ba62041929d3b62a78",
+      "sha256": "02f071bc389a0012007c6979358f3d684e7438d4cd74b6de2bce789479a57faf",
       "lines": 18,
       "imports": [
         "@hots/app-core",
@@ -7725,7 +8193,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-offline/domainAdapter.ts",
-      "sha256": "7bdd50e85e31d209de7a2fdf1e94ffdb10c9eaa8f8d382790199fb36d6db3815",
+      "sha256": "458a7f13fae461041a09f6f485713c5ef6e866d746ff6f6c539500d55039f7af",
       "lines": 30,
       "imports": [
         "@hots/domain-kit",
@@ -7745,7 +8213,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-offline/entry.tsx",
-      "sha256": "a2eb6dd813c81f283dd8e3878d532cdd297e2a57d8d7ef5a8428394a6e00364e",
+      "sha256": "be393456af089f8d3f8436d45f21e0c2311cf9b89ba4e8a450a2b8630fbc3936",
       "lines": 11,
       "imports": [
         "react-dom/client",
@@ -7761,7 +8229,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-offline/model.ts",
-      "sha256": "5413221c43be67b7791e605c5bb17401d1f1b5c890a95198b37d7be08337c8e9",
+      "sha256": "1bfad04f8d3ceff58a2a6b7bd8a16a8b2e24ad0715f562e8f161ea9a3ed978a1",
       "lines": 24,
       "imports": [],
       "symbols": [],
@@ -7770,7 +8238,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-offline/portableExport.ts",
-      "sha256": "f3358db2a536756706cc89b29c8f5bcf569219188fbfa6f22d280589a402cdc1",
+      "sha256": "3c3a06d84c3d4aa3df98361607a9fcbf21382338b3f3f5d46c1ecc2d88938ef6",
       "lines": 17,
       "imports": [
         "./model",
@@ -7842,7 +8310,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-reference/ReferenceSummary.tsx",
-      "sha256": "28b8ea00e1dd7b059972029a4752c6927703e35a15d688cdcdbefcb66e89d51d",
+      "sha256": "232270b547033638eded316bf52bdbd6b4e65da5403866b5c83178e74bf917d0",
       "lines": 13,
       "imports": [
         "@/components/ui/card",
@@ -7860,7 +8328,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-reference/liveSource.ts",
-      "sha256": "6e304dfc3e54cc2dba67f1ff3e62af3daddd20f15cffb48ec3ccc71125c4bca4",
+      "sha256": "dc4ed6eb18ca31cf68472aa940e04c0d2a28832ce946e21b8f34b57ec7b97ba9",
       "lines": 11,
       "imports": [],
       "symbols": [
@@ -7873,7 +8341,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-reference/profileMapping.ts",
-      "sha256": "9921b278f33f1b01cda0ab486e47bc07bfc993aad8410b7b1d09b38ae7eb9ae6",
+      "sha256": "e4965e7cc149369ce6c65e71ea6d40ca1216b033813f1b5a88669aafcc38e5b1",
       "lines": 24,
       "imports": [
         "./liveSource"
@@ -7924,7 +8392,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-services/QuoteBreakdown.tsx",
-      "sha256": "b2ecdebf99db3762bba515e259814b2c208c0c00b5bb50f391582b2d4923f7c8",
+      "sha256": "032eb4c51ff51d2433ca80110485aa4eaf248b7642744536d3dbafa31ebc1ef3",
       "lines": 10,
       "imports": [
         "../cineva-shared/model",
@@ -7938,7 +8406,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-services/RateCardEditor.tsx",
-      "sha256": "ac853be212332235f1f4e325d1c4baada4255b8b7de3f7b92c64521530e26b39",
+      "sha256": "ee0bec88bc5148c1b30155615b84830d40d0419b880fbc84d4ee74b60e726808",
       "lines": 11,
       "imports": [
         "../cineva-shared/HotsForm",
@@ -7952,7 +8420,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-services/ServiceBriefForm.tsx",
-      "sha256": "7a9e3e8ef7613ac99668e909b473c5cb1b125ee016d8f005a18bb66189f106f3",
+      "sha256": "142d1e1e53104b51e42672328382d9bf7192c9a589c9335a5abd9c0270684ad7",
       "lines": 28,
       "imports": [
         "react",
@@ -7977,7 +8445,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-services/ServiceWorkflow.tsx",
-      "sha256": "1d50c30002a8633c2cd9415254ca583d6a81132e8ccb9bdb90547f0ae7ec0697",
+      "sha256": "5f49f85a4074b40c56d0cbf0648f88b1d7863a48980f5c8b2d2f098566805b90",
       "lines": 40,
       "imports": [
         "react",
@@ -7996,7 +8464,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-services/catalog.ts",
-      "sha256": "b06a188d8a50bcfba8c6ebb113502b7eede9d8768454fa6e32c955ec5b037ca1",
+      "sha256": "c3a7f5028fa0735314161c5f0a040ad74b7dac27713b5efc3a7f8cc77e4ff590",
       "lines": 44,
       "imports": [
         "@hots/dynamic-form",
@@ -8012,7 +8480,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-services/policies.test.ts",
-      "sha256": "616d7b2c7007db84cfb346d581412dd023c05d593357c75a33be3327225ec26b",
+      "sha256": "d29ff55ade1e738b99c54bbe51a9f4b3265fca2bcd52c514ca19beeb3bccb3f5",
       "lines": 73,
       "imports": [
         "node:test",
@@ -8036,7 +8504,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-services/policies.ts",
-      "sha256": "0446b3e2a44364bac02b973a667243ae78bf71c6aa0d31d811711818bb6f619d",
+      "sha256": "2bf531e6b24f5f56329966a412bbf2c8edee10a9c4256081b357db06f7441dec",
       "lines": 165,
       "imports": [
         "@hots/domain-kit"
@@ -8088,7 +8556,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-services/pricing.ts",
-      "sha256": "ad76503a6910851e26e5ac709c94c01ef8679ebcc237c6ffe518759bcb7293e4",
+      "sha256": "be133758d65d47ab319e8a274db0f1a290b1537191d45908915c99103dc8b667",
       "lines": 19,
       "imports": [
         "../cineva-shared/model",
@@ -8155,7 +8623,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-services/workflow.ts",
-      "sha256": "df66f336a73e687acd391847d83e3289fc687db0b33cf45b1fc2b44f2656ca52",
+      "sha256": "e08f2bec7c09c73002aaa50bd174a0cf9df3243c3515458dba39c9e6bbe9601f",
       "lines": 72,
       "imports": [
         "@hots/dynamic-form",
@@ -8178,7 +8646,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/CalendarView.tsx",
-      "sha256": "ab705f672405875abb8d32762d8939a9ba6b4ae7e271aa7d1d0d0af39a433e7c",
+      "sha256": "90bd4ff48b7ca88c7ee8897ac3373ae7bf97f007fc729349bb290cae65cfeb44",
       "lines": 20,
       "imports": [
         "react",
@@ -8199,8 +8667,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/CinevaProgram.tsx",
-      "sha256": "a0d06cc4dc70911c1a87ea18b5313896e470dcbffc3b677b7fe6754d4ff61d80",
-      "lines": 85,
+      "sha256": "261ad05560ab100f9888e6424036618a41d4dbc059160113d53a05538707b8ea",
+      "lines": 88,
       "imports": [
         "../cineva-reference/ReferenceAccounts",
         "../content-studio/Studio",
@@ -8210,6 +8678,8 @@
         "../cineva-hq/PlansMock",
         "../cineva-campaigns/ExecutionPanel",
         "../cineva-campaigns/FinancePanel",
+        "../cineva-campaigns/AssessmentReport",
+        "../cineva-campaigns/assessmentSample",
         "../cineva-inquiries/domain",
         "@hots/app-core",
         "../cineva-inquiries/repository",
@@ -8250,7 +8720,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/CinevaVendorTheme.tsx",
-      "sha256": "71a259dd82c7f8bd209d76254e674a136380a07caace67fe27d9e4ce96f0303d",
+      "sha256": "9101c9fe5e5c63f4d9a07d879dadc7787973c5392e4d2674a9bdc9fa0877760f",
       "lines": 18,
       "imports": [
         "react"
@@ -8290,7 +8760,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/JobCards.tsx",
-      "sha256": "d3e7f579b3eb9eb8c7632dfb033ecd5ff0619307f1180d203bb10918b50f9972",
+      "sha256": "1f420a607dea6574d6b0f3b5945845c1d98b3403bcb413d7d66bcc4d4dea11d4",
       "lines": 30,
       "imports": [
         "react",
@@ -8313,7 +8783,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/JobDetail.tsx",
-      "sha256": "e77d03c59e0adc0b5a8a01c39d9322184ef9ad2d12114e5ad8ce3c3b74a9ca98",
+      "sha256": "184f2399cf2111454809d9dc6a272a743c6bbb328bfaf98042ede4cb2462f204",
       "lines": 35,
       "imports": [
         "react",
@@ -8338,7 +8808,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/JobEditor.tsx",
-      "sha256": "0d9b857463b49c3cde7e138587b25398a80380e2e9f2621c1269a16fd8f3bf22",
+      "sha256": "be69d1d97e50bf33a3a4e70b9610e36508202a85fde673c6b545335092fbf632",
       "lines": 47,
       "imports": [
         "react",
@@ -8378,7 +8848,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/SummaryCards.tsx",
-      "sha256": "5e9cd1688e2e456e83d6e60e7b5c6f611172aac08c6b8eba54eb9919d11f4376",
+      "sha256": "b0554caa588bfa29e7c1b21e69fbdba2a33e577efa5fc9158e5718c0314feca7",
       "lines": 11,
       "imports": [
         "lucide-react",
@@ -8395,7 +8865,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/WorkspaceContext.tsx",
-      "sha256": "330c079ce83f2c91b3e021b6ff42ad91e877d8b8d4c5e354378d5aec6a6d579a",
+      "sha256": "21e0600b2498ee576867325c8ad612f48a451871d47d96cf81288c3099136991",
       "lines": 70,
       "imports": [
         "react",
@@ -8417,7 +8887,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/assistant.ts",
-      "sha256": "89521f04347f83a8e19cab593651f369e4c379fca676a1cc9c2fc075e375e3c6",
+      "sha256": "2d6b568b1b2e101609afc801e8551fa2db41597599148d91e371b322a45a4211",
       "lines": 25,
       "imports": [
         "./model"
@@ -8440,7 +8910,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/dummyRepository.ts",
-      "sha256": "94dcb256fa9c8c7072f2bdf8249874d8e6dc75f597c992ad13c456c2a3c5e131",
+      "sha256": "b674573a91466f77030b67a0ae8fe75220c287a368a20b7cf801ce553b16bc4c",
       "lines": 35,
       "imports": [
         "@hots/app-core",
@@ -8470,7 +8940,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/model.ts",
-      "sha256": "e98a26052a8257a6f465b21ef83c77b0e606c4a7de1c09ee12740ac28c2b0242",
+      "sha256": "c611a8dbd77d91ae1cfa2dc6c1f3966ff373668a71bcfa948d436ebb6f2974a9",
       "lines": 106,
       "imports": [
         "./scheduling.ts"
@@ -8494,8 +8964,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/navigation.ts",
-      "sha256": "6e7d29b26dd392f3214c2ccc428916455e965ccd3a33fb1ce05a8452b62e00e3",
-      "lines": 10,
+      "sha256": "8db0094768f89996693151af493cac8266ef459d9b41238833ea3f7d610d591d",
+      "lines": 11,
       "imports": [
         "lucide-react"
       ],
@@ -8507,7 +8977,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/scheduling.ts",
-      "sha256": "30f12e9961954082554484ec821de070e7d0d551b033f4a1a7d813e3c54383f6",
+      "sha256": "0c4d29318e71538c454ddf0bca37c193c3cfdc41d8680b8d0568630b0ae777ee",
       "lines": 31,
       "imports": [
         "@hots/scheduling-kit",
@@ -8530,7 +9000,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-support/ConversationPanel.tsx",
-      "sha256": "83d9e5d650b563a4cd20de67a5fc0cbcdc15b59d9ad489b59fe47793e72a3900",
+      "sha256": "61c32979938ff04d4fcd3444289a9fcd48d21693ac9bb7e305aecadc4989bb6d",
       "lines": 31,
       "imports": [
         "react",
@@ -8551,7 +9021,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-support/SupportQueue.tsx",
-      "sha256": "80237734991b9ab9bbe25586a6842a028fbcfbc54eb80fea28da4534f8f4f879",
+      "sha256": "4d4f96cb9b9f0f639cf5a5a2a39295f35890e441fef0d6730b5726e7c936b265",
       "lines": 26,
       "imports": [
         "react",
@@ -8572,7 +9042,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-support/assignment.ts",
-      "sha256": "b2b9fb7ca8c34d1e7e0eb6f7299c1063ffaa7ce652309cd1176d53a401ac666f",
+      "sha256": "1cbd5acbfc4a7f8bafa71f3d8a6de442cd21401b3beafc0462a42aa2e8231f2a",
       "lines": 47,
       "imports": [
         "../cineva-inquiries/domain"
@@ -8592,7 +9062,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-support/support.ts",
-      "sha256": "1eaf2e73cf0d1892880161f3f51d448b4758313e7f096cfd2295b7fd4f48818a",
+      "sha256": "d0e5991c49261c4c5162d3dcfdc1729f8d6e52c34a2df374295ded54c0916e00",
       "lines": 35,
       "imports": [
         "../cineva-inquiries/domain",
@@ -8614,7 +9084,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/content-studio/Studio.tsx",
-      "sha256": "e3f8796e69367ee2fae0318e980594125de6913f4bd5982312138268d0fd76e0",
+      "sha256": "9aa7654b2d2951f077af683f8e6707f8cd4248062acf0aec38aa776d151a1d47",
       "lines": 67,
       "imports": [
         "react",
@@ -8663,7 +9133,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/content-studio/TikTokOptions.tsx",
-      "sha256": "5c51ffea9e7dbc2cdb6b4e500bc8e24a6647bae7810f44e920fcbafaa6d071e3",
+      "sha256": "83ee4abeddf717cbefe182ea416510bf11fadbc446191b2f67947ed80d7c01ae",
       "lines": 7,
       "imports": [
         "@/components/ui/button",
@@ -8678,7 +9148,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/content-studio/Views.tsx",
-      "sha256": "a64c1ab301e0d5dcba5af78960318aeded7868c4e409b03a0fb9ccd87b50e77a",
+      "sha256": "eb8c8d622240ba61cd281b7a9d7dc2e2dd96ef703a2999d66eedb58acc0118b8",
       "lines": 53,
       "imports": [
         "react",
@@ -8727,7 +9197,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/content-studio/export.ts",
-      "sha256": "d2fd0b91a3ab461052d4887529222f3ffb070bad4fc15e9907b8fac242f109ab",
+      "sha256": "c4b1d8bcd0d907d313d555e88a6c0c161d5f6731cd7d1c44a12ccec16baa828c",
       "lines": 13,
       "imports": [
         "@hots/content-kit"
@@ -8762,7 +9232,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/content-studio/images.ts",
-      "sha256": "16c26aa8c6fdd5ff776042202b4ed7cbd7961e102b8feb8e9812806b3e726ed2",
+      "sha256": "eaa7d45a41426b2c7e4a04c6d631ff2f04ec5604f4b6431a9c9ab0621a285440",
       "lines": 6,
       "imports": [],
       "symbols": [
@@ -8777,7 +9247,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/content-studio/offline/entry.tsx",
-      "sha256": "20206ae37b0fed57fa23deb6a635def712cad7e9415c177fe61b6ba74abb240d",
+      "sha256": "50f527aefee0e7386de5d664d7baca5f0aeea56c87b7814ddf418b6295e1b4d3",
       "lines": 28,
       "imports": [
         "react",
@@ -8804,7 +9274,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/content-studio/offline/export.ts",
-      "sha256": "784555be08ee41151667e4742cce9210d1c3c6258c0c8de214f2123fd08f05c7",
+      "sha256": "ec4bbd7ac0398af3d49f844fb2cacec9b1e72286706376cdaccd197e9881d595",
       "lines": 8,
       "imports": [
         "../export",
@@ -8820,7 +9290,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/content-studio/offline/model.ts",
-      "sha256": "c0083e43472c17588bb8106c40f5bf4dcf00d63fe88a151f282f33a7ea9265bc",
+      "sha256": "873b573d8989afcf01901daa38969c0d8fa7a6a9dbb1e2f203f72703195780ae",
       "lines": 19,
       "imports": [
         "@hots/content-kit",
@@ -8845,7 +9315,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/content-studio/offline/seed.ts",
-      "sha256": "e123af1f1a61b076cbfdde8379c19edc0fc0ac2d0ea0913bd186ac110d7b5d2e",
+      "sha256": "0455b6f16ea3c50cd92fe8a4b061783b613f1650218545f94da650f1e180ba3c",
       "lines": 25,
       "imports": [
         "@hots/content-kit",
@@ -8868,7 +9338,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/content-studio/offline/storage.ts",
-      "sha256": "9e5ca15e2e87e916923ca63d6a2f6348ba9440384e02abd99346be9f0be6161c",
+      "sha256": "687f7601096c18744c9e3e7cf2fcc91d77fd902bb46810a85e4aaa916ae61b6d",
       "lines": 16,
       "imports": [
         "./model",
@@ -8889,7 +9359,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/content-studio/preview.ts",
-      "sha256": "c405cd0bfed03a500afd4b085deffd316e142b5a08733aa1983faea897f0fa6a",
+      "sha256": "f8fbf91ffaa75507d4c1d0897407d62ff4d85c82c5c9382960495230400a75b1",
       "lines": 31,
       "imports": [
         "@hots/app-core",
@@ -8929,7 +9399,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/content-studio/server.ts",
-      "sha256": "5457757e8fd58b48b8b92d587a7af3cf952e6f5fa48665036de4aa329d9963d5",
+      "sha256": "81d743fe26e5cf9ded614114fd5bf4c9f021b8daceca6516b860e89d5fa332f2",
       "lines": 11,
       "imports": [
         "@hots/engine-client",
@@ -8952,7 +9422,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/content-studio/types.ts",
-      "sha256": "4a7c0f7f38edc4806bc7b8f37f315e05ed3f280ff8591b9791f1672200c77065",
+      "sha256": "a12f0c62b7ca0392f8aac531eab7c48cf657f554771ae95232f8f010d7628198",
       "lines": 5,
       "imports": [
         "@hots/content-kit"
@@ -8963,7 +9433,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/creator-space/CreatorViews.tsx",
-      "sha256": "842c5a9417d798e81ae54585b30c0ae229100d27a5239b8b933d195e24b968bc",
+      "sha256": "d01a46f9ffd5cd82e79cb2bf4a66e44f4a677e7f5cafcf4b3fa785835ab8a8fa",
       "lines": 32,
       "imports": [
         "react",
@@ -8989,7 +9459,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/tenant-platform/PilotTicketList.tsx",
-      "sha256": "c991807a2badafc92f6f5d967f5be25e7e4d93e0ef3e0a4f47219a8cb4cc3fc7",
+      "sha256": "bd9142b4522a71f1ff3d5f3d8b330ae2f5c1b7641c92db1d507152518505efe3",
       "lines": 32,
       "imports": [
         "react",
@@ -9008,7 +9478,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/tenant-platform/WorkspacePage.tsx",
-      "sha256": "42d13589d3c05d177a3da9269b80484021049a8dcfa5f6c8b5eaa2637a29ce20",
+      "sha256": "3e439c96f9ab2557c1ff34c4b85241e831dc84fd761b8debc2e14918c496d6ca",
       "lines": 69,
       "imports": [
         "react",
@@ -9054,7 +9524,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/hooks/notificationAdapter.ts",
-      "sha256": "75c8476ee235e8d4e59ec283e424d089f2b1f9b08bf781c57d95a9849e04a625",
+      "sha256": "0273709870d535c12fb84e10e7703b24ed82ab04e8c813a1715f2e0186b662d3",
       "lines": 27,
       "imports": [
         "axios",
@@ -9073,7 +9543,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/hooks/use-mobile.tsx",
-      "sha256": "33311a041188ccb052f74cf438ba623d2ae9edc93f77d3476f9cdfae4840b048",
+      "sha256": "5a8414e82f2da08f4d9a0f47279e26eb1ddbff7d6746b5e66924a3ffd875b407",
       "lines": 2,
       "imports": [
         "@hots/ui-kit/hooks/use-mobile"
@@ -9328,7 +9798,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/hooks/useTriggerFunction.ts",
-      "sha256": "ba6163a9f055d564ba108e11940117fc62ac59094471bbb911ac89fc61e5c043",
+      "sha256": "0165c083bd493d0de264eaa19f379989000c541633aeac5e4cfa1e19b0b75a7d",
       "lines": 53,
       "imports": [
         "react",
@@ -9418,7 +9888,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/lib/utils.ts",
-      "sha256": "45f1362189520d8cbd14d82cd822a7205d2769472ad36b9a7c62041350d70919",
+      "sha256": "576e154a0e047556477f1782acb69905f6fc0e46f6de916162decaea0d640955",
       "lines": 2,
       "imports": [
         "@hots/ui-kit/utils"
@@ -9661,8 +10131,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/pages/JobMarketplace.tsx",
-      "sha256": "8d52a1c135af162cb6b474a308e20c4a9f786428bfbb3537d9814909bb1fe7c5",
-      "lines": 275,
+      "sha256": "180c00e88d25b76aa89e4391e144d3e9bcf727a8091b9383e3c4a3fb97773192",
+      "lines": 280,
       "imports": [
         "react",
         "@/services/jobMarketplaceService",
@@ -12867,7 +13337,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/platform/CinevaCoreProvider.tsx",
-      "sha256": "2f5a2d2af654a7d1909f0c28dd77c0c1eb4d6360aa3d0d45bc1f191d743eb0ef",
+      "sha256": "402877d16465868f64ff3416841e32260a28b7bed9808a622094fc28f77517ce",
       "lines": 9,
       "imports": [
         "@hots/app-core",
@@ -12883,7 +13353,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/platform/clients.ts",
-      "sha256": "7fd0498bce2dee1871439d62e992645783778733846b8c07f454a16b7cc9428a",
+      "sha256": "90cdb873e1af1d392c6f0e5a84372de862e6ce6fd7d88a62b3c785e6a424be6d",
       "lines": 11,
       "imports": [
         "@hots/engine-client",
@@ -12900,7 +13370,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/platform/httpFactory.ts",
-      "sha256": "68938beefb6afb9b77177076c00ff9a3bea0ccab71f704c710a037e5b2e57701",
+      "sha256": "1ca41cadf1ff6d988c07bfe430459abca4fefbc894cd45e532288984f7c01c2b",
       "lines": 22,
       "imports": [
         "axios"
@@ -12919,7 +13389,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/platform/workflowAdapter.ts",
-      "sha256": "35a09b9721afec4435481b6e795f5db4709ca21fdd3cef34d795878d19401c05",
+      "sha256": "1247638d8b4b8cfeca510553527a65b911417d9faf789be13504b8bcbfd48bac",
       "lines": 18,
       "imports": [
         "@hots/engine-client"
@@ -15504,7 +15974,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/cineva-campaigns/bootstrap.js",
-      "sha256": "e86027820f4b13020c873cd2abb3f062d930af623b21f52b1e06f96309ab6bbd",
+      "sha256": "14e2564163b5e5f1032396f32d54970bd4136e66264db28e57a89f898d57954b",
       "lines": 23,
       "imports": [
         "node:path",
@@ -15538,7 +16008,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/cineva-campaigns/db.mjs",
-      "sha256": "56b9902219c4d92c1d8449d1d22ad82fe4c29e0c7067c32ae3e9bb9c955d9cd8",
+      "sha256": "bf13f343fdb97985cebc16d816051d1032a23a181890f59d5beaf5d6cc886d9f",
       "lines": 29,
       "imports": [],
       "symbols": [
@@ -15553,7 +16023,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/cineva-campaigns/policyPorts.mjs",
-      "sha256": "e67428757d44cdc1c8d1201de2867a01c79b7b52369e1103cccf4ea907734a8d",
+      "sha256": "771d64ba0e4e6080d31b5cd824f901d46032face638c108cc7f4668ff95423ca",
       "lines": 6,
       "imports": [
         "../../../../../1.Frontend/packages/domain-kit/src/policies.ts",
@@ -15565,7 +16035,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/cineva-campaigns/repository.mjs",
-      "sha256": "c27268654b99688cf68edd39c5f7bc827f6600c38cd855e59bce66fd65bfd38f",
+      "sha256": "b8447eef3bf7a81b646838dac6eb0a9d5c209bea0066b2978d166ed2c863b400",
       "lines": 229,
       "imports": [],
       "symbols": [
@@ -15640,7 +16110,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/cineva-campaigns/routes.js",
-      "sha256": "7102b9bce9b58f2ba7f99889938c19871c75fd1d38a14c134f012ab7cc160cd1",
+      "sha256": "c40ecf56ef684552b94d93f46784047815482002e5c7bdac125ef2ebee38be9f",
       "lines": 48,
       "imports": [],
       "symbols": [
@@ -15788,8 +16258,8 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/cineva-campaigns/service.mjs",
-      "sha256": "92ed3709fd3695a261a11cb5a94463c782868d497757339c82f368b9c0d28260",
-      "lines": 473,
+      "sha256": "0a5def112f4d60e421031423705ea5b336cc47e726c4b001d394dc08c34b290f",
+      "lines": 474,
       "imports": [
         "node:crypto",
         "./repository.mjs",
@@ -15899,8 +16369,8 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/cineva-campaigns/test/service.test.mjs",
-      "sha256": "1ff5c3ba52e64746476d47a668ea75203edc18ce75b9fb041eb52c8e1edb4375",
-      "lines": 279,
+      "sha256": "dd25aac7b28862c01dfd684600abb6625e20a8401c01e2b26eb0f924585f04c9",
+      "lines": 281,
       "imports": [
         "node:test",
         "node:assert/strict",
@@ -15924,6 +16394,8 @@
         "code",
         "rows",
         "admin",
+        "readSchema",
+        "parents",
         "guarded",
         "sampleCampaign",
         "seedAssignment",
@@ -15982,14 +16454,14 @@
         {
           "method": "USE",
           "path": "/api/cineva/v1",
-          "line": 200
+          "line": 202
         }
       ]
     },
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/content-studio/bootstrap.js",
-      "sha256": "0c162ad3f53ffe1ff44cd2d784ce5f3daa2da8b2c8032b6d0aa2819b91b427ac",
+      "sha256": "4b9ca0995ae5092a3de51d964166fe5276c9bfc618263e3512c3c6feba812a03",
       "lines": 19,
       "imports": [
         "node:path",
@@ -16010,7 +16482,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/content-studio/extractor.mjs",
-      "sha256": "f012f86cb822d6ad7240de086230e6d7cdf220c6835a6401e7e2d60caa372acf",
+      "sha256": "839e0dc3a5851938c530cfaa249bc379a7566f00d6564fb8a48fe69233f375a8",
       "lines": 15,
       "imports": [
         "node:https",
@@ -16033,7 +16505,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/content-studio/integrations.mjs",
-      "sha256": "cc1197521b81a6589433a7afb1cd23bf247ba625d192b608581fdec3d6ee68e8",
+      "sha256": "9c458e35ccd263c7655841cc62d6e2b264bde3ba451d7714df95abdaadfd989f",
       "lines": 39,
       "imports": [
         "node:crypto",
@@ -16074,7 +16546,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/content-studio/media.mjs",
-      "sha256": "e031c5ad2ae4f5cb37778d486acd6795bddfbaf1b341d6b5bb07bae2e02e9332",
+      "sha256": "85672ba38ed1a6bffffe4286d45375236485a187c21f52c64664d4f3e20dbd92",
       "lines": 16,
       "imports": [
         "node:crypto",
@@ -16100,7 +16572,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/content-studio/oauth.mjs",
-      "sha256": "76dc56c216f15da8f3ed9ac971d724d402d21a46c08a157e3d1aad40b4d8e678",
+      "sha256": "77569a6f53400d85b292f70908c4a7bf7cdd88f67bf00caf15a81d6fa70f9639",
       "lines": 16,
       "imports": [
         "node:crypto",
@@ -16125,7 +16597,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/content-studio/providers.mjs",
-      "sha256": "c558a119c26eeb287a960e2051f24ab2c049e8de690407b30487cdadfaee1017",
+      "sha256": "9f447923c3f53cfb02b91d7cda3acc17e3d60e2cc11bc2c3e1d854188684ee93",
       "lines": 70,
       "imports": [
         "../../../../../1.Frontend/packages/content-kit/src/index.mjs"
@@ -16170,7 +16642,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/content-studio/release.mjs",
-      "sha256": "76f011b9e2b4845acc7b5015274a79198cb5992ec90a31490ddfb05b0abac031",
+      "sha256": "b1946b52e622f05e603d45c4fbe4f33ee1dc67d5e6160a2a26815a65738a5d69",
       "lines": 11,
       "imports": [
         "./runtime.mjs",
@@ -16190,7 +16662,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/content-studio/routes.js",
-      "sha256": "b2307a254a44cf9b7e690b939ada40bcf262f899be955296e1802ae0c81cd40d",
+      "sha256": "cfc56a9961251e29631a37a96b3488b6c4eaa4283e62eaf8c7acc7f11a5bc9a1",
       "lines": 28,
       "imports": [],
       "symbols": [
@@ -16268,7 +16740,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/content-studio/runner.mjs",
-      "sha256": "f2d99a6634fc1df19dad4a8de094be2c84feb49f266406024498c44d16306b2f",
+      "sha256": "11c1622c1dfc3dda4e1aded0339b0ebba4113c9af2a8785bc93188db8893ceb6",
       "lines": 10,
       "imports": [
         "../../../../../1.Frontend/packages/content-kit/src/index.mjs"
@@ -16287,7 +16759,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/content-studio/runtime.mjs",
-      "sha256": "6b0c8830569d2ab728d255a43ec9c572c04ef45318aee255b7d0ae91604fbc46",
+      "sha256": "3e97aeb442cae650cd6f78181baf1abdfea5542aeb84c973811dc2a56e0919fb",
       "lines": 20,
       "imports": [
         "./service.mjs",
@@ -16311,7 +16783,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/content-studio/service.mjs",
-      "sha256": "675b74208a0a3c851142adae6c4ffe7304a695d97a387d921139b2cebf66145e",
+      "sha256": "b8514b550ecec87f6c57634cbab3d84a28912cbb35e80b9d3783874df7c97f26",
       "lines": 69,
       "imports": [
         "node:crypto",
@@ -16363,7 +16835,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/content-studio/social.mjs",
-      "sha256": "57f45dc7b71af724c90af0ec324aceb236fc0b035468301be61d761d242af461",
+      "sha256": "b13eb1fead393c79753b67c487f61e7ca4ba1bc3fb9b61721e11e0dbb58b61cb",
       "lines": 73,
       "imports": [
         "node:crypto",
@@ -16404,7 +16876,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/content-studio/store.mjs",
-      "sha256": "44bcacaccfdb44a94c8ff432304270ff7736ff8e239ac566a3970fd6eba4b27c",
+      "sha256": "53c42fa3d8b72f1df1a8b8259fe0b950ad59eed8a3cf4413badbbcb1c074504b",
       "lines": 42,
       "imports": [
         "node:crypto",
@@ -16439,7 +16911,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/content-studio/worker-entry.mjs",
-      "sha256": "702430fa5f77df1025cfa4a5a426556889025d1e676f80f5f15e443bd6d98751",
+      "sha256": "1aa6863131aa562e944326cd399bc38df7d1ea54d97d3bb2d5990d78ebfd40f0",
       "lines": 14,
       "imports": [
         "node:module",
@@ -16461,7 +16933,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/tenant-platform/persistentRuntime.js",
-      "sha256": "05bbf369661df8ee401388e9152ce406df388f3d598de1fcdb4cd1d7b0e3c4f5",
+      "sha256": "58e5faa508982f410b53d2e02554a26c50d3babe82e1ca55f5c50cb705d319f0",
       "lines": 18,
       "imports": [
         "../../../../packages/tenant-server/src/registry",
@@ -16482,7 +16954,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/tenant-platform/release.js",
-      "sha256": "3b022b390d4b7c3924959daee7420dd10220c2a26a239ab0c7c5be119e6dfe17",
+      "sha256": "920f5f94018c97bb3382137ab8f3b5537846b375aaa9b1b01716cd5db06e0ef3",
       "lines": 18,
       "imports": [
         "../../../../packages/tenant-server",
@@ -16505,7 +16977,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/tenant-platform/routes.js",
-      "sha256": "6358de50774522ead6ec49c61e7ff90ffef85f22d57fcbca33a79c1a9e28ed23",
+      "sha256": "fca522521dc78ab2e7a24d6b1a9b75067d11d201bcb55094bfe8e9f56bb0a13d",
       "lines": 76,
       "imports": [
         "../../../../packages/tenant-server",
@@ -16582,7 +17054,7 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/tenant-platform/runtime.js",
-      "sha256": "6aafe10b46274e6d33d144cb0c09307198895ca27f6b7e96b12d965a71a7b88d",
+      "sha256": "5a2ccd06d39d5f9a8bd59039534f558f102c0ba9bb2319501a0053fc8a57b7a4",
       "lines": 25,
       "imports": [
         "../../../../packages/tenant-server",
@@ -17433,53 +17905,6 @@
         "metaStr",
         "result",
         "insertId"
-      ],
-      "endpoints": []
-    },
-    {
-      "app": "cineva-backend",
-      "path": "2.Backend/Integrated-API/controller/debug_controller.js",
-      "sha256": "58688b7f7cfcf83984e453787b627f5ae6deaa753cfcb7024fba82a364a38353",
-      "lines": 384,
-      "imports": [
-        "../config/db"
-      ],
-      "symbols": [
-        "gray",
-        "msg",
-        "count",
-        "res",
-        "uiHtml",
-        "from",
-        "currentFunc",
-        "listEl",
-        "li",
-        "selectFunction",
-        "panel",
-        "formHtml",
-        "runFunction",
-        "btn",
-        "outputDiv",
-        "formData",
-        "data",
-        "inputDef",
-        "result",
-        "isError",
-        "borderColor",
-        "list",
-        "funcKey",
-        "funcDef",
-        "context",
-        "date",
-        "timestamp",
-        "order",
-        "year",
-        "yearPrefix",
-        "baseOrderId",
-        "orderIndex",
-        "simulatedOrderIds",
-        "order_data",
-        "order_id"
       ],
       "endpoints": []
     },
@@ -18876,6 +19301,120 @@
         "row",
         "dataDiff",
         "limit"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-backend",
+      "path": "2.Backend/Integrated-API/controller/hots_controller/jobmarketplace/CinevaApplications.js",
+      "sha256": "b3f2e8c3943bfc003fa0f755d644c74139580e456fd9ff92f74f0ebb3e078877",
+      "lines": 457,
+      "imports": [
+        "../../../config/db"
+      ],
+      "symbols": [
+        "reject",
+        "first",
+        "loadMembership",
+        "programId",
+        "moduleKey",
+        "ACTION_PERMISSION",
+        "permitsAction",
+        "key",
+        "command",
+        "conn",
+        "actor",
+        "member",
+        "result",
+        "lockedJob",
+        "job",
+        "requireOpen",
+        "JOB_SERVICE_ID",
+        "BRIEF_LIMIT",
+        "FIELD_TYPES",
+        "MAX_FIELDS",
+        "MAX_MIN_FOLLOWERS",
+        "validateForm",
+        "keys",
+        "at",
+        "label",
+        "clean",
+        "options",
+        "MAX_PLAN",
+        "isIsoDate",
+        "date",
+        "validatePlan",
+        "title",
+        "owner",
+        "validateBrief",
+        "text",
+        "plan",
+        "min",
+        "jobTicket",
+        "validateAnswers",
+        "given",
+        "known",
+        "field",
+        "value",
+        "PLATFORM_COLUMNS",
+        "resolveAccount",
+        "columns",
+        "row",
+        "ELIGIBILITY_TEXT",
+        "eligibilityIssue",
+        "bridgeOn",
+        "campaignKey",
+        "ensureCampaign",
+        "id",
+        "createCampaignAssignment",
+        "snapshot",
+        "campaignId",
+        "user",
+        "name",
+        "publishJob",
+        "campaign",
+        "brief",
+        "existing",
+        "revision",
+        "formVersion",
+        "ticketId",
+        "SEARCH_DEFAULT",
+        "readCursor",
+        "readSnapshot",
+        "searchJobs",
+        "limit",
+        "where",
+        "params",
+        "page",
+        "items",
+        "nextCursor",
+        "jobDetail",
+        "mine",
+        "expired",
+        "resolved",
+        "issue",
+        "blocked",
+        "MY_GROUPS",
+        "myApplications",
+        "cursor",
+        "group",
+        "adminJobs",
+        "status",
+        "adminApplicants",
+        "takeJob",
+        "published",
+        "answers",
+        "previous",
+        "agreed",
+        "detail",
+        "answer",
+        "approveApplicant",
+        "pickup",
+        "current",
+        "campaignAssignmentId",
+        "REASON_LIMIT",
+        "rejectApplicant",
+        "reason"
       ],
       "endpoints": []
     },
@@ -23412,14 +23951,15 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/routers/hots/hotsJobMarketplace.js",
-      "sha256": "a5447c716f7e1af39a5e23d336e7844c07dd228b37159755023208a88f841855",
-      "lines": 66,
+      "sha256": "98416eb738ec050f66e46bda40e74953df899563198b5d46f4091671a4d7f69c",
+      "lines": 75,
       "imports": [
         "express",
         "../../config/encrypts",
         "../../controller/hots_controller/jobmarketplace/JobManagementController",
         "../../controller/hots_controller/jobmarketplace/JobClaimController",
         "../../controller/hots_controller/jobmarketplace/JobPICController",
+        "../../controller/hots_controller/jobmarketplace/CinevaApplications",
         "../../controller/hots_controller/jobmarketplace/TalentProfileController"
       ],
       "symbols": [
@@ -23428,6 +23968,8 @@
         "JobMgmt",
         "JobClaim",
         "JobPIC",
+        "cinevaPilot",
+        "applications",
         "TalentProfile",
         "authGuard"
       ],
@@ -23435,147 +23977,182 @@
         {
           "method": "GET",
           "path": "/jobs",
-          "line": 19
+          "line": 21
         },
         {
           "method": "GET",
           "path": "/detail/:job_id",
-          "line": 20
+          "line": 22
         },
         {
           "method": "GET",
           "path": "/campaigns",
-          "line": 21
+          "line": 23
         },
         {
           "method": "POST",
           "path": "/campaigns",
-          "line": 22
+          "line": 24
         },
         {
           "method": "PUT",
           "path": "/campaigns/:id",
-          "line": 23
+          "line": 25
         },
         {
           "method": "DELETE",
           "path": "/campaigns/:id",
-          "line": 24
+          "line": 26
         },
         {
           "method": "GET",
           "path": "/batches",
-          "line": 27
-        },
-        {
-          "method": "POST",
-          "path": "/batches",
-          "line": 28
-        },
-        {
-          "method": "GET",
-          "path": "/locations",
           "line": 29
         },
         {
           "method": "POST",
-          "path": "/locations",
+          "path": "/batches",
           "line": 30
         },
         {
           "method": "GET",
+          "path": "/locations",
+          "line": 31
+        },
+        {
+          "method": "POST",
+          "path": "/locations",
+          "line": 32
+        },
+        {
+          "method": "GET",
           "path": "/brands",
-          "line": 33
+          "line": 35
         },
         {
           "method": "POST",
           "path": "/brands",
-          "line": 34
+          "line": 36
         },
         {
           "method": "GET",
           "path": "/categories",
-          "line": 37
+          "line": 39
         },
         {
           "method": "POST",
           "path": "/categories",
-          "line": 38
+          "line": 40
         },
         {
           "method": "GET",
           "path": "/platforms",
-          "line": 41
+          "line": 43
         },
         {
           "method": "POST",
           "path": "/platforms",
-          "line": 42
+          "line": 44
         },
         {
           "method": "GET",
           "path": "/content-types",
-          "line": 45
+          "line": 47
         },
         {
           "method": "POST",
           "path": "/content-types",
-          "line": 46
+          "line": 48
         },
         {
           "method": "POST",
-          "path": "/take-job",
-          "line": 49
+          "path": "/publish-job",
+          "line": 51
         },
         {
           "method": "GET",
-          "path": "/my-requests",
-          "line": 50
+          "path": "/open-jobs",
+          "line": 52
         },
         {
           "method": "GET",
-          "path": "/applicants/:job_id?",
+          "path": "/open-jobs/:job_id",
           "line": 53
         },
         {
-          "method": "POST",
-          "path": "/approve-applicant",
+          "method": "GET",
+          "path": "/my-applications",
           "line": 54
         },
         {
           "method": "GET",
-          "path": "/assignments",
+          "path": "/admin-jobs",
           "line": 55
         },
         {
           "method": "GET",
-          "path": "/content-logs",
+          "path": "/admin-applicants/:job_id",
           "line": 56
         },
         {
           "method": "POST",
-          "path": "/content-logs",
+          "path": "/take-job",
           "line": 57
         },
         {
           "method": "GET",
-          "path": "/profile-summary",
-          "line": 60
-        },
-        {
-          "method": "POST",
-          "path": "/form-response",
-          "line": 61
+          "path": "/my-requests",
+          "line": 58
         },
         {
           "method": "GET",
-          "path": "/form-response",
+          "path": "/applicants/:job_id?",
+          "line": 61
+        },
+        {
+          "method": "POST",
+          "path": "/approve-applicant",
           "line": 62
         },
         {
           "method": "POST",
-          "path": "/form-response/:id/map-to-profile",
+          "path": "/reject-applicant",
           "line": 63
+        },
+        {
+          "method": "GET",
+          "path": "/assignments",
+          "line": 64
+        },
+        {
+          "method": "GET",
+          "path": "/content-logs",
+          "line": 65
+        },
+        {
+          "method": "POST",
+          "path": "/content-logs",
+          "line": 66
+        },
+        {
+          "method": "GET",
+          "path": "/profile-summary",
+          "line": 69
+        },
+        {
+          "method": "POST",
+          "path": "/form-response",
+          "line": 70
+        },
+        {
+          "method": "GET",
+          "path": "/form-response",
+          "line": 71
+        },
+        {
+          "method": "POST",
+          "path": "/form-response/:id/map-to-profile",
+          "line": 72
         }
       ]
     },
@@ -27872,7 +28449,7 @@
     {
       "app": "@hots/dynamic-form",
       "path": "1.Frontend/dynamic-form/src/DynamicFormBuilder.tsx",
-      "sha256": "0dff6d643ebcbab79126dd13897a435963d2d8f0acfe8297344f04f311d4ff85",
+      "sha256": "cbafe9dea56adc9bce385a94600069a1bbdcfb4bbe15dcec5b67dfd3bd8eabca",
       "lines": 55,
       "imports": [
         "react",
@@ -27893,7 +28470,7 @@
     {
       "app": "@hots/dynamic-form",
       "path": "1.Frontend/dynamic-form/src/FormPresentationEditor.tsx",
-      "sha256": "75dc98e3dcc2ae2bd910be04a953b893a9281e80161f7f3247ab1a4388ecdcaf",
+      "sha256": "d2b34dfaf246d370ffa56a17ead6f57481f7cf10b877801a055e4c520c51306b",
       "lines": 193,
       "imports": [
         "react",
@@ -27925,7 +28502,7 @@
     {
       "app": "@hots/dynamic-form",
       "path": "1.Frontend/dynamic-form/src/SortableLaneBoard.tsx",
-      "sha256": "90356c59abb29cc696372f61731a443a99454beda672ce1cd8877dcb66753bc5",
+      "sha256": "384e7a25661d5628580dfd89b1a64b2e64aa6074ca935589553a11dec61157f7",
       "lines": 89,
       "imports": [
         "@hello-pangea/dnd",
@@ -27944,7 +28521,7 @@
     {
       "app": "@hots/dynamic-form",
       "path": "1.Frontend/dynamic-form/src/UnifiedFormStructureBuilder.tsx",
-      "sha256": "fadacf191068a37439da0f1f069110158df26e3ff3d8818983390102692129f4",
+      "sha256": "1c380aabb37aa580f535ef20ce820f7030f4efac49a5b6b75cef9b1e825e3ad0",
       "lines": 365,
       "imports": [
         "react",
@@ -28027,7 +28604,7 @@
     {
       "app": "@hots/dynamic-form",
       "path": "1.Frontend/dynamic-form/src/index.ts",
-      "sha256": "f5248ff91d74da99343c9e99d732c3f0b0e50d03b8040dfd5095ec1056af1ce0",
+      "sha256": "045c96d1a7097df4d353d0a1bac5c9b916431b8944e57f4c78fabf1746e3988e",
       "lines": 11,
       "imports": [
         "./DynamicForm",
@@ -28046,7 +28623,7 @@
     {
       "app": "@hots/dynamic-form",
       "path": "1.Frontend/dynamic-form/src/registry.tsx",
-      "sha256": "6768d83bc8e4e37e147a8726cf012a700197afdc2f4f8d81458375639ae47044",
+      "sha256": "8c43b53331febc3d1184e9aff52aa3ba50d10eae3cba15936cdc0ab25dd40c45",
       "lines": 533,
       "imports": [
         "react",
@@ -28123,7 +28700,7 @@
     {
       "app": "@hots/dynamic-form",
       "path": "1.Frontend/dynamic-form/src/rules.ts",
-      "sha256": "7f852b07008cfc6ffd6828f14f801f43c25d174fb0f70e9964198f16589faab2",
+      "sha256": "050ed772a7e875c2fbd94e5ab8b871d66cfd8d56cae2ddf43285b81534bc6eca",
       "lines": 58,
       "imports": [
         "./types"
@@ -28148,7 +28725,7 @@
     {
       "app": "@hots/dynamic-form",
       "path": "1.Frontend/dynamic-form/src/schema.ts",
-      "sha256": "8cee06b78aae847ccde812b34d072403492b4dacc8a7c67734b5ec2e3e8e2894",
+      "sha256": "822d1dce9e321edf55963acf1a6a0ae330e7c94ad8a01e720c6da787cc5b035e",
       "lines": 186,
       "imports": [
         "./types",
@@ -28205,7 +28782,7 @@
     {
       "app": "@hots/service-form-runtime",
       "path": "1.Frontend/service-form-runtime/src/ServiceFormRuntime.tsx",
-      "sha256": "f3fa062b3b0e8d686eff5a704dfbf5b217f13842654d302fb0a70a2ebf0d6cea",
+      "sha256": "09b08c8f4b1fb32877b275a481d2a92b306f727461b2b5d77ff92ea4b8abb148",
       "lines": 127,
       "imports": [
         "react",
@@ -28229,7 +28806,7 @@
     {
       "app": "@hots/service-form-runtime",
       "path": "1.Frontend/service-form-runtime/src/index.ts",
-      "sha256": "087c28ae4292c43998d19a3b03b44da093c2daa08f8a1211c7ec00f20ef975b1",
+      "sha256": "ae26a258c8b9169c17601d3d576d579514a2c4d7aeb35b86d232dd65cabe0f67",
       "lines": 11,
       "imports": [
         "./ServiceFormRuntime",
@@ -28243,7 +28820,7 @@
     {
       "app": "@hots/service-form-runtime",
       "path": "1.Frontend/service-form-runtime/src/mapServiceFormPayload.ts",
-      "sha256": "e0994f8ea0b6c9516b067956849d16f55045a5004224777d70f078ac91aebfb8",
+      "sha256": "e445b68fe9bc4fa4c04d92a940b0a35bd7c14ee277fc5b1827e6b2fa1c8ceb4b",
       "lines": 89,
       "imports": [
         "@hots/dynamic-form"
@@ -28271,7 +28848,7 @@
     {
       "app": "@hots/service-form-runtime",
       "path": "1.Frontend/service-form-runtime/src/normalizeServiceFormConfig.ts",
-      "sha256": "fde05ad39123199a038d1ad4336d417706d8178fa142d15b8a8e0414896200a9",
+      "sha256": "42fa8fe405b77e003f208c1d554b7f3501d3f51c46f97b6859309e9f77ed003e",
       "lines": 122,
       "imports": [
         "@hots/dynamic-form",
@@ -28299,7 +28876,7 @@
     {
       "app": "@hots/service-form-runtime",
       "path": "1.Frontend/service-form-runtime/src/types.ts",
-      "sha256": "7d804472f822b99225fb935314feae61ffb563211b4aaad9c7b61ee5c57fb266",
+      "sha256": "86e514f661d30d206f59db5e2ec3e61066660738dba1f810e4aa814dafc8bd0e",
       "lines": 75,
       "imports": [
         "@hots/dynamic-form",
@@ -28311,7 +28888,7 @@
     {
       "app": "@hots/app-core",
       "path": "1.Frontend/packages/app-core/src/HotsCoreProvider.tsx",
-      "sha256": "63764e4fcf5e8d6c2267015cf47b208b1898be2c88e05184c014a06ed6856dfe",
+      "sha256": "857da4d8d2453aea2def94e6322f54eeeb82a3e22adcd692ef39e4336e731a87",
       "lines": 44,
       "imports": [
         "react",
@@ -28333,7 +28910,7 @@
     {
       "app": "@hots/app-core",
       "path": "1.Frontend/packages/app-core/src/config.ts",
-      "sha256": "7dfbe3a53df9c69c675106c8ad36faa8e9da2876a50e63f064842820c010abeb",
+      "sha256": "ba7b67e8c6222a7d031dc857bbd997cc362a6e7db469ce84ed0651be3864fa3e",
       "lines": 48,
       "imports": [],
       "symbols": [
@@ -28350,7 +28927,7 @@
     {
       "app": "@hots/app-core",
       "path": "1.Frontend/packages/app-core/src/download.ts",
-      "sha256": "242706755a6747530b73b0138174348ac346cdaf85af82f4208df8bba5e8d151",
+      "sha256": "cd69b1447191af889fec6c0384bfe44c914421a55d1a8256c39b10ad6d5794a7",
       "lines": 38,
       "imports": [
         "axios"
@@ -28371,7 +28948,7 @@
     {
       "app": "@hots/app-core",
       "path": "1.Frontend/packages/app-core/src/endpoint.ts",
-      "sha256": "da456f06b92782f5ff9c84c4c97e8959a1ed679593e0d235afd70c4f14a0e09f",
+      "sha256": "0ec28a2e1f892252678c1a893df6470ed7cf7ec2ea79e9af7b1f7ae0b8b49eba",
       "lines": 112,
       "imports": [],
       "symbols": [
@@ -28397,7 +28974,7 @@
     {
       "app": "@hots/app-core",
       "path": "1.Frontend/packages/app-core/src/format.ts",
-      "sha256": "429418b89c46ae79dd93cbf6eb56b6c7a75db1fe350851b3b9721406bbfcd6eb",
+      "sha256": "389ecdcaaeeec3b7f5a99b24daca908ae0ce1162d214245e3dbb2f97227c7f9b",
       "lines": 64,
       "imports": [],
       "symbols": [
@@ -28419,7 +28996,7 @@
     {
       "app": "@hots/app-core",
       "path": "1.Frontend/packages/app-core/src/http.ts",
-      "sha256": "5ce0ad0cc3accd899e05e7c5981c06414404b6a121666a04d58378aebd41a889",
+      "sha256": "39ff38f2ad6938b94fe142eaab938f6988536c8ec879ac8adff3e53cde85fd79",
       "lines": 192,
       "imports": [
         "axios",
@@ -28461,7 +29038,7 @@
     {
       "app": "@hots/app-core",
       "path": "1.Frontend/packages/app-core/src/index.ts",
-      "sha256": "30b06dd96438b715e81e65f7c75d80a0831646e017d2e1eb40954c80c155d61a",
+      "sha256": "16d0371ee656972185322e307ab7895e3523fe689416d638157b691bb3f04469",
       "lines": 11,
       "imports": [
         "./config",
@@ -28481,7 +29058,7 @@
     {
       "app": "@hots/app-core",
       "path": "1.Frontend/packages/app-core/src/media.ts",
-      "sha256": "efd12e7ab33cff95d67ba20709302e99c712eeda4ce2ec7564e5e14074a8d48e",
+      "sha256": "737d519c7321fce44c1f1b0a7d93d4cc6b2001a27338c479c074e237d8dab1b3",
       "lines": 40,
       "imports": [],
       "symbols": [
@@ -28496,7 +29073,7 @@
     {
       "app": "@hots/app-core",
       "path": "1.Frontend/packages/app-core/src/notifications.ts",
-      "sha256": "04be6f80dfb3bf670c27f0dbabcf0ea6a1eddceeb80ecd51bd7a691b8b9a4b74",
+      "sha256": "d66f2d6b5f103347f7b8dc40592a281f4cd1a457f16a6bb9d098945f0fbfc6cb",
       "lines": 47,
       "imports": [],
       "symbols": [
@@ -28516,7 +29093,7 @@
     {
       "app": "@hots/app-core",
       "path": "1.Frontend/packages/app-core/src/sse.ts",
-      "sha256": "9d5fa958854d136f0bf4bee56a1609773949a68d9ec92195ec12f48e884d70cf",
+      "sha256": "a15fb0f6dde44e6071944b01d342d92fb54424d729bc8ea49f70ce32de014f11",
       "lines": 93,
       "imports": [
         "react",
@@ -28543,7 +29120,7 @@
     {
       "app": "@hots/app-core",
       "path": "1.Frontend/packages/app-core/src/storage.ts",
-      "sha256": "e9748fda1f7c754fa920e62eb028d2ff0a77f46c98b3e12828375650da04848d",
+      "sha256": "e8179adfff4deeb44a5aa63c1ea20eb32345f2920c1fe4775973f99dfd1ac25c",
       "lines": 43,
       "imports": [],
       "symbols": [
@@ -28558,7 +29135,7 @@
     {
       "app": "@hots/calc-kit",
       "path": "1.Frontend/packages/calc-kit/src/cbm/autoBalance.js",
-      "sha256": "576a5d9eec241da603fb14ba3ae452b933921326253201c3e2095ef860a8ed6a",
+      "sha256": "62022710f5bfdd2bbbaafc92949321ee89d88428503eb337ac465185d7a91314",
       "lines": 234,
       "imports": [
         "./cbmCalculator.js",
@@ -28624,7 +29201,7 @@
     {
       "app": "@hots/calc-kit",
       "path": "1.Frontend/packages/calc-kit/src/cbm/cbmCalculator.js",
-      "sha256": "b774bf8a1a79434c89f3dc22761d161d24e328c76a62017d6c5189b3934c77b7",
+      "sha256": "f20ac5d555c075046109f247a653866026fb328aacbb618dd34d8e624eae38d8",
       "lines": 78,
       "imports": [],
       "symbols": [
@@ -28646,7 +29223,7 @@
     {
       "app": "@hots/calc-kit",
       "path": "1.Frontend/packages/calc-kit/src/cbm/containerRuleEngine.js",
-      "sha256": "050bf3b5fcb241816ff332c875f9d2b55819ae94b0338ec096be34e244a76623",
+      "sha256": "03126185e7c147bd05f1f325de9c643be8e747c40a831d6a76ae4bb5f5d63078",
       "lines": 147,
       "imports": [],
       "symbols": [
@@ -28683,7 +29260,7 @@
     {
       "app": "@hots/calc-kit",
       "path": "1.Frontend/packages/calc-kit/src/cbm/defaultContainerRules.js",
-      "sha256": "f3cbea2d96ac3a64d16ba1427d913b0bfccc88c262ee7d1c0104bb2f712a19ed",
+      "sha256": "5490a189207df881996eac4606467d99a4c93f6ea491dd54607cbe8f3f33b5bd",
       "lines": 50,
       "imports": [],
       "symbols": [
@@ -28694,7 +29271,7 @@
     {
       "app": "@hots/calc-kit",
       "path": "1.Frontend/packages/calc-kit/src/cbm/evaluateContainerLoad.js",
-      "sha256": "ace97e729e54d7a1b9ef113d3a5cb711179f57f63f7bb9a5a97661716370cc91",
+      "sha256": "2616ecc91b9919866b340182cd7d530e2e66c96650ed43cdd96215802063d968",
       "lines": 97,
       "imports": [
         "./cbmCalculator.js",
@@ -28731,7 +29308,7 @@
     {
       "app": "@hots/calc-kit",
       "path": "1.Frontend/packages/calc-kit/src/cbm/palletPlan.js",
-      "sha256": "edc60ef12eff91c5bac83f1bc48aa5dabb5f6276d9360fa9b6970ea106a35453",
+      "sha256": "f832f9d5887ecb8738fe13357a26e11a5d3ac3aaafe7325f33d80d73b3dae067",
       "lines": 46,
       "imports": [],
       "symbols": [
@@ -28752,7 +29329,7 @@
     {
       "app": "@hots/calc-kit",
       "path": "1.Frontend/packages/calc-kit/src/cbm/validateOrderLoad.js",
-      "sha256": "21dd4f3b4dd19d22c89a29d669cf7e5f7dbaf922facb3d2975270ee32a1a1839",
+      "sha256": "ff920977724320aac87172acf08d5cebbe5a1c9a0ae20b168e242907eeaff47f",
       "lines": 53,
       "imports": [],
       "symbols": [
@@ -28774,7 +29351,7 @@
     {
       "app": "@hots/calc-kit",
       "path": "1.Frontend/packages/calc-kit/src/index.js",
-      "sha256": "9710fe5454346e0acd70e6e420691a31b6085a294773ae1c1e3057f445412a45",
+      "sha256": "811022bdbec2408d988bc7e4714e1330ab4bfb6a56c8273141a8b1b7ba75ca96",
       "lines": 17,
       "imports": [
         "./cbm/cbmCalculator.js",
@@ -28792,7 +29369,7 @@
     {
       "app": "@hots/calc-kit",
       "path": "1.Frontend/packages/calc-kit/src/rules/approvalThreshold.js",
-      "sha256": "a096cc75d21fa69082f8cccd7279e04599a6af1a3b95d64ec76d3d37c965d11d",
+      "sha256": "fcc573c71b7ff10909b4a957a250925ae65deb0a951e1c7b17b2a1c9242314ad",
       "lines": 65,
       "imports": [],
       "symbols": [
@@ -28815,7 +29392,7 @@
     {
       "app": "@hots/engine-client",
       "path": "1.Frontend/packages/engine-client/src/content.ts",
-      "sha256": "27ae0eb7c17bd445392b237b1535ac937a9a72d0e7453d7fb7ebac8b0ff96161",
+      "sha256": "b237d6da12226c240d345c4e0e6e7ea6b008c5d1c38194299af8f73a255afbf0",
       "lines": 10,
       "imports": [
         "axios",
@@ -28833,7 +29410,7 @@
     {
       "app": "@hots/engine-client",
       "path": "1.Frontend/packages/engine-client/src/core/request.ts",
-      "sha256": "8eb8a0bd4a68f547e445d762f4289b7b23e4b4dd4df0bc47e69168c50d6217e0",
+      "sha256": "3ddb32d94a9402133af87cc62c0f330082e0d42ec5651d088e89e0abbbaa72cb",
       "lines": 92,
       "imports": [
         "axios"
@@ -28854,7 +29431,7 @@
     {
       "app": "@hots/engine-client",
       "path": "1.Frontend/packages/engine-client/src/event/campaigns.ts",
-      "sha256": "109bdca59d04ee4f9cdd06ed955f3fb2a2e8013bf2fcd0b529293534f8a31a5a",
+      "sha256": "0d61aa18217ab53aa96183fe69b2b7c11955097feb352a4ad8845379ee454241",
       "lines": 89,
       "imports": [
         "../core/request",
@@ -28885,7 +29462,7 @@
     {
       "app": "@hots/engine-client",
       "path": "1.Frontend/packages/engine-client/src/event/index.ts",
-      "sha256": "b78cf65fb1211decd7ef142b83273dc8f53f571cc2bdb5fd3ad1209e570f46e2",
+      "sha256": "7eda02ad4057bc8f0d2d85184ebeb8d9a839caa83f3da5342072f01e3220456c",
       "lines": 32,
       "imports": [
         "axios",
@@ -28906,7 +29483,7 @@
     {
       "app": "@hots/engine-client",
       "path": "1.Frontend/packages/engine-client/src/event/pools.ts",
-      "sha256": "bfb72d5a09c7455ee75242ce996ff6683f38bb256c32681e574c7ef53dc5f3d3",
+      "sha256": "c21da83056f01e9d885a2ddf2bcf2e7f8cab4d8635854c0c2539edb2f0611b07",
       "lines": 79,
       "imports": [
         "../core/request"
@@ -28932,7 +29509,7 @@
     {
       "app": "@hots/engine-client",
       "path": "1.Frontend/packages/engine-client/src/event/submissions.ts",
-      "sha256": "812a0ca2df82a8d55b4352cf050c67c3c1412d9202842f5d5f654c3e1f5eb966",
+      "sha256": "01f59cff72ce92b4608c2223cb8abdc7c2863b98d756b38864b646ab7601a174",
       "lines": 36,
       "imports": [
         "axios",
@@ -28953,7 +29530,7 @@
     {
       "app": "@hots/engine-client",
       "path": "1.Frontend/packages/engine-client/src/event/types.ts",
-      "sha256": "3ab0b536c0d84be38972d6b578ee4d1aed709399e08161d9e8d4946b57dfb6f0",
+      "sha256": "5885227e82b27a65c2c2ac19fdd9f25d8d0cc71123fa0e7c120839958b7e06dc",
       "lines": 32,
       "imports": [],
       "symbols": [],
@@ -28962,7 +29539,7 @@
     {
       "app": "@hots/engine-client",
       "path": "1.Frontend/packages/engine-client/src/event/winnersAndTeam.ts",
-      "sha256": "d2d77f0f31ae0076df6c19795635dcdd5afc10869c06cc9dc365e4da1629d217",
+      "sha256": "7179487046d7d32f5dc94d7cb03a2b72ae7d9ad06ca21b1b202d9073c223e287",
       "lines": 31,
       "imports": [
         "axios",
@@ -28986,7 +29563,7 @@
     {
       "app": "@hots/engine-client",
       "path": "1.Frontend/packages/engine-client/src/form/index.ts",
-      "sha256": "8c5b8c19b1c7ad08253ea6f2c1ab1c40261c567c31fd4973991ad6ad3a01da6d",
+      "sha256": "3cd93279f3023c4ca0e7b7df55522a2d08785afeeb9133c610da0689dfcd3a3b",
       "lines": 109,
       "imports": [
         "axios",
@@ -29017,7 +29594,7 @@
     {
       "app": "@hots/engine-client",
       "path": "1.Frontend/packages/engine-client/src/form/types.ts",
-      "sha256": "594847fc94ff1892591485b5565a6acc41edf892dfc5b74a666c29d1301a5ff9",
+      "sha256": "6c8a1b5d3c50350bcc6f55cbb5ec4230cab838d326f51f050c3ad60e7f23f3bb",
       "lines": 87,
       "imports": [
         "@hots/dynamic-form"
@@ -29028,7 +29605,7 @@
     {
       "app": "@hots/engine-client",
       "path": "1.Frontend/packages/engine-client/src/hots/prefs.ts",
-      "sha256": "b6fb8fa6134a46bd2f505c2d8df80cb6e6eb71929b64cc7270633d9744673b79",
+      "sha256": "cbbf2859c2dc70cdb07ffc250411192fd68ff36464de5572f15b91576fa83ee4",
       "lines": 23,
       "imports": [
         "axios",
@@ -29043,7 +29620,7 @@
     {
       "app": "@hots/engine-client",
       "path": "1.Frontend/packages/engine-client/src/hots/trigger.ts",
-      "sha256": "aba10bd0b4f52939658dcdbfb074331fe40f47acf0bc354b98d5e901e7a4726d",
+      "sha256": "d07245a13e7330a8bbfa6f2edaa4e2de0130b7e6f1c9f2bed798480b1e2883c7",
       "lines": 66,
       "imports": [
         "axios",
@@ -29059,7 +29636,7 @@
     {
       "app": "@hots/engine-client",
       "path": "1.Frontend/packages/engine-client/src/hots/workflow.ts",
-      "sha256": "e789428ae2268762c0e4dd49663800c351cafda5949379c60e982686b8cbe6d7",
+      "sha256": "fbe7309175f936ea5a828d75a37dde0708e05d4d8d61fef80c2780e9fd0d0097",
       "lines": 26,
       "imports": [
         "axios",
@@ -29075,7 +29652,7 @@
     {
       "app": "@hots/engine-client",
       "path": "1.Frontend/packages/engine-client/src/index.ts",
-      "sha256": "c87efa18f9197b917285dd896be4d32d6a19e49fd711b8855223fe9f33afabc6",
+      "sha256": "7c28982a83db53407ce8acb43cc306e9f7a3a0f931ba67cce59b08e9e4efc35e",
       "lines": 51,
       "imports": [
         "axios",
@@ -29096,7 +29673,7 @@
     {
       "app": "@hots/eslint-config",
       "path": "1.Frontend/packages/eslint-config/index.js",
-      "sha256": "942a2e127498f66a43d67fbfe78f1896bf8dfd831180f19d83ac869b183b5a84",
+      "sha256": "02909587c2b5c933908d4e6bc0217aacb7121563a6d767dd0158fa3533792430",
       "lines": 66,
       "imports": [
         "@hots/eslint-config"
@@ -29112,7 +29689,7 @@
     {
       "app": "@hots/geo-kit",
       "path": "1.Frontend/packages/geo-kit/src/index.ts",
-      "sha256": "4b0b731d90caaa794588ff4a6f1d45b74e1f2f8dc2b91efa67eb3e079093c639",
+      "sha256": "f5a0b0ce5eb43968e54f820d60c9a3c899f4b6d1b8841a854e059bc56634b8d9",
       "lines": 69,
       "imports": [
         "./data/countries.geo.json"
@@ -29136,7 +29713,7 @@
     {
       "app": "@hots/import-kit",
       "path": "1.Frontend/packages/import-kit/src/core/columns.js",
-      "sha256": "53b1cbc48745bb1bf215b437bfe492c7c1ce164137b483bf8dc0a572d90709e3",
+      "sha256": "e6156d8bd82ec5395e6d7b869eb018e8235b1a2fa3b60ea5fd5c0e0eaf90610a",
       "lines": 50,
       "imports": [],
       "symbols": [
@@ -29158,7 +29735,7 @@
     {
       "app": "@hots/import-kit",
       "path": "1.Frontend/packages/import-kit/src/core/fingerprint.js",
-      "sha256": "6a043852fb0aab81ba741505c24ded9426125fd85effe47fef8aad317c0a726d",
+      "sha256": "297c3123443097647aa4ba1e6c78bc04cb6dfed4ea423d0b2355507890da8411",
       "lines": 57,
       "imports": [],
       "symbols": [
@@ -29181,7 +29758,7 @@
     {
       "app": "@hots/import-kit",
       "path": "1.Frontend/packages/import-kit/src/core/header.js",
-      "sha256": "73752c04f4547ed077f9ac3c2c31c1e7433918f14d8081dbcfd17b71df9b82a4",
+      "sha256": "b110402f17c653317e7d13513c2b7641800e8479bdcc79a3c914de7c12bccf11",
       "lines": 34,
       "imports": [],
       "symbols": [
@@ -29203,7 +29780,7 @@
     {
       "app": "@hots/import-kit",
       "path": "1.Frontend/packages/import-kit/src/core/rules.js",
-      "sha256": "0f6082b4adb582284ae9c64b5ca4f2433d05f8c0bed80a88f6e97bf982063c9d",
+      "sha256": "d9348a494463ef16048033feb97e3530bff0e5f989cb6cc1dc5316da9c9d5b40",
       "lines": 59,
       "imports": [],
       "symbols": [
@@ -29222,7 +29799,7 @@
     {
       "app": "@hots/import-kit",
       "path": "1.Frontend/packages/import-kit/src/core/transforms.js",
-      "sha256": "3eb18478435bd36c373453a07233a910997b0433695b8fd761d21093c14856c3",
+      "sha256": "46fdb9da654b2a82a7df5b1d76ae342d7c010a1c2fad6a616a1e7e6a035c185c",
       "lines": 113,
       "imports": [],
       "symbols": [
@@ -29255,7 +29832,7 @@
     {
       "app": "@hots/import-kit",
       "path": "1.Frontend/packages/import-kit/src/engine/applyTemplate.js",
-      "sha256": "f05d9ea1e7bbb47f9b9b93d2485753a64f4e01a36d0d67d9be1337b8e901b0a8",
+      "sha256": "07149f98dfc78663e33c1bafc79566660d14ee7733f2ddd745bdfc86700f4389",
       "lines": 278,
       "imports": [
         "../core/columns.js",
@@ -29327,7 +29904,7 @@
     {
       "app": "@hots/import-kit",
       "path": "1.Frontend/packages/import-kit/src/engine/validateTemplate.js",
-      "sha256": "3da51e31f435be8e2b4dd9c03bc1e6967220328e90c6ebc4a4a43166cfb493e2",
+      "sha256": "6a34096b880700592a0c7f83bd3c471b36acfb1c98abd74539f076141911e825",
       "lines": 90,
       "imports": [
         "../core/transforms.js",
@@ -29355,7 +29932,7 @@
     {
       "app": "@hots/import-kit",
       "path": "1.Frontend/packages/import-kit/src/enrich/dailyStock.js",
-      "sha256": "7992d7f36fb081a514b6f9466efb65bcfe87dcd53ab0a98a61f704f1517b2fcc",
+      "sha256": "eed5974f4257a788f2adc849b78701c1f00f4fc18af9b27806a08979cf90aaf1",
       "lines": 187,
       "imports": [],
       "symbols": [
@@ -29406,7 +29983,7 @@
     {
       "app": "@hots/import-kit",
       "path": "1.Frontend/packages/import-kit/src/index.js",
-      "sha256": "e33a6f787487e795e724a2ecc0a44c77ed8b43759f9f9cd6a3e1c86312ac4c72",
+      "sha256": "537ada7ccc65007927be29c0ac335557a84ce01c6b4b49a049e131036a88dce5",
       "lines": 25,
       "imports": [
         "./core/columns.js",
@@ -29424,7 +30001,7 @@
     {
       "app": "@hots/page-engine",
       "path": "1.Frontend/packages/page-engine/src/index.ts",
-      "sha256": "befc417f4d76598420abb36655b0774f82dfa0bec5a270a87caa6b06c8006d08",
+      "sha256": "c52bf49a1dea7ed8563fa162eb8b65c64907b57fb756c38987664452e6e4a6e8",
       "lines": 5,
       "imports": [
         "./layout/responsiveLayout",
@@ -29436,7 +30013,7 @@
     {
       "app": "@hots/page-engine",
       "path": "1.Frontend/packages/page-engine/src/layout/responsiveLayout.ts",
-      "sha256": "531c7599354226c1d1f67959e86fc5506050a89b488d7ee7d67a2e856086bc6f",
+      "sha256": "68b6008b6c27e9ef7469369fe370c830b95bcace62797f58eb1e47bdf5829466",
       "lines": 100,
       "imports": [],
       "symbols": [
@@ -29462,7 +30039,7 @@
     {
       "app": "@hots/page-engine",
       "path": "1.Frontend/packages/page-engine/src/style/parseCustomCss.ts",
-      "sha256": "47b2f73d32a685e882a04d55a5780b789ede09b25202a2af5eb866376f7eea26",
+      "sha256": "4db67c77b37cecb0cf6a19f46c2ac26faa77e9f72e18512d7884c02849b01752",
       "lines": 62,
       "imports": [],
       "symbols": [
@@ -29486,7 +30063,7 @@
     {
       "app": "@hots/table-engine",
       "path": "1.Frontend/packages/table-engine/src/ReusableTableEngine.tsx",
-      "sha256": "ffff3a595a07272ee71bc3b98e23885d650940e0153ab30e9583045acb72aa31",
+      "sha256": "51adcf1b1d4d122666e2132c26f7a0ec85845bad0a1242f80ee5159fb084df9b",
       "lines": 54,
       "imports": [
         "@hots/ui-kit",
@@ -29509,7 +30086,7 @@
     {
       "app": "@hots/table-engine",
       "path": "1.Frontend/packages/table-engine/src/cells/EditableCell.tsx",
-      "sha256": "896dcf5e5cb6c3b4aa827d5b28b693cc76029fb5cfc34a56f368bf800a871d12",
+      "sha256": "7d0ce2a4e8f969fb7982c90011536f1153ce079a50cc4d25dc0ff5f7d176c5b8",
       "lines": 72,
       "imports": [
         "react",
@@ -29527,7 +30104,7 @@
     {
       "app": "@hots/table-engine",
       "path": "1.Frontend/packages/table-engine/src/controls/ColumnFilterInput.tsx",
-      "sha256": "f66fe36d172aa57ace8788d0c14a17547720c1696c0b438c0792b68e375416e8",
+      "sha256": "523392131da5982d4c633ce047d2ca84840f7dd21c21826cc496d30e0da101b0",
       "lines": 114,
       "imports": [
         "react",
@@ -29546,7 +30123,7 @@
     {
       "app": "@hots/table-engine",
       "path": "1.Frontend/packages/table-engine/src/controls/ColumnSelectFilterInput.tsx",
-      "sha256": "1f51dd2a3f463531d6a2507a660fd2f9bc0540d7966a87d8a2c8a31c44bc0c8f",
+      "sha256": "7022a1701b737e6426f751ccc194470a8b7ecd7c5ba1a732346619fd4597070d",
       "lines": 78,
       "imports": [
         "react",
@@ -29563,7 +30140,7 @@
     {
       "app": "@hots/table-engine",
       "path": "1.Frontend/packages/table-engine/src/controls/HexRoundColorPicker.tsx",
-      "sha256": "feafa7503a367c3476e9b63ee82d2746851ea87fa7b145f1a885ca63defbe945",
+      "sha256": "3ec01bbf86b91865f0386407716216fcd4b68a2e0b3c4f4c0eca535be64eeed0",
       "lines": 126,
       "imports": [
         "react",
@@ -29582,7 +30159,7 @@
     {
       "app": "@hots/table-engine",
       "path": "1.Frontend/packages/table-engine/src/export.ts",
-      "sha256": "322a242dfd305b479d523a037c2a2dba77a69ade161a5572f3c9ff48086ef55d",
+      "sha256": "62dadd023d7672ec56052c8493350da7ea89259cfbb933ce0091a701238c8632",
       "lines": 23,
       "imports": [],
       "symbols": [
@@ -29597,7 +30174,7 @@
     {
       "app": "@hots/table-engine",
       "path": "1.Frontend/packages/table-engine/src/index.ts",
-      "sha256": "507a2c95b3fe829cc29a1fff8b5e057dfb42970863184c26a55a385bb97ec6af",
+      "sha256": "16dc7c3409b4c8ad837a4eb46ae2e5ac2ca6868720c82be7d352f8880576962a",
       "lines": 4,
       "imports": [
         "./ReusableTableEngine",
@@ -29609,7 +30186,7 @@
     {
       "app": "@hots/table-engine",
       "path": "1.Frontend/packages/table-engine/src/parts/footer/PaginationBar.tsx",
-      "sha256": "bafb320e0ca01b012b217f4788fd4f5be4ba78a5a6c6b584a29938f1cefea891",
+      "sha256": "7087297b4ad8ea0831b044dd8cd0aea9ca230919a72337bd0417b844ac8917b7",
       "lines": 100,
       "imports": [
         "@hots/ui-kit",
@@ -29624,7 +30201,7 @@
     {
       "app": "@hots/table-engine",
       "path": "1.Frontend/packages/table-engine/src/parts/header/HeaderBar.tsx",
-      "sha256": "a64561d62e8c559b2cac054e99af30823cba52ce849a44795215918599947316",
+      "sha256": "0e8829a437d92c0d9893662dc877abcdac551e602ee7835e424569ae8ba6f40b",
       "lines": 191,
       "imports": [
         "@hots/ui-kit",
@@ -29640,7 +30217,7 @@
     {
       "app": "@hots/table-engine",
       "path": "1.Frontend/packages/table-engine/src/parts/menus/CellContextMenu.tsx",
-      "sha256": "71d9480205fb67d97232184c7f9f2130713fe0103327e86f55632334f051c757",
+      "sha256": "266b21ae8ef0c1cdcfa3b70b1f16b5bb325c0e3e5d172dd3dc824468c195cf5e",
       "lines": 218,
       "imports": [
         "react-dom",
@@ -29658,7 +30235,7 @@
     {
       "app": "@hots/table-engine",
       "path": "1.Frontend/packages/table-engine/src/parts/menus/RenameViewDialog.tsx",
-      "sha256": "b43bf4e79207d8616c96894b538baaec61303b52c8dde3c1cefd9d45aeb23eef",
+      "sha256": "7ee4a9f8c1fbec11c0916bf33e537ba145a4906d023f5689bd4d85b39ea40eff",
       "lines": 88,
       "imports": [
         "react-dom",
@@ -29674,7 +30251,7 @@
     {
       "app": "@hots/table-engine",
       "path": "1.Frontend/packages/table-engine/src/parts/menus/ViewContextMenu.tsx",
-      "sha256": "ed30f4a62f9748091404672a60768416cdd3ad8025451310413c3cab4ffb47d2",
+      "sha256": "c43e1da542b42ad99849cc2237e169eec6fa5420f7f6e9164ef2189f2855c5c4",
       "lines": 115,
       "imports": [
         "react-dom",
@@ -29690,7 +30267,7 @@
     {
       "app": "@hots/table-engine",
       "path": "1.Frontend/packages/table-engine/src/parts/table/TableSection.tsx",
-      "sha256": "95b3c3aba5cd0ba1fefcc9136737bd1dc860aa3f663477acf4519f4ec95ebc6e",
+      "sha256": "b7c28b8443aca2a14ce865f02fcb9832bb840e25ba5e74ac822de8771421fca4",
       "lines": 400,
       "imports": [
         "react",
@@ -29726,7 +30303,7 @@
     {
       "app": "@hots/table-engine",
       "path": "1.Frontend/packages/table-engine/src/parts/toolbar/Toolbar.tsx",
-      "sha256": "04ce119cbcbd03347eac9750ce0fa2b5970e5dd6dc0ad3d819716a714a7cc74d",
+      "sha256": "fb13b570089db9de1786618b75d72a2cddb03be2fde3d8fd7a49e737ba55fb2f",
       "lines": 543,
       "imports": [
         "@hots/ui-kit",
@@ -29749,7 +30326,7 @@
     {
       "app": "@hots/table-engine",
       "path": "1.Frontend/packages/table-engine/src/state/useColumnOrder.ts",
-      "sha256": "e3bcbcb7ee69417afbade2a82c7bbfc7eb4b47e145ae740c7856a8c2dcaf0428",
+      "sha256": "ec750c9e4d5bbbdf58124d57c6fbd5385e4e66f267d35ee6da95902f05ce06ab",
       "lines": 71,
       "imports": [
         "react",
@@ -29773,7 +30350,7 @@
     {
       "app": "@hots/table-engine",
       "path": "1.Frontend/packages/table-engine/src/state/useTableEngine.ts",
-      "sha256": "4b5cd533059cc2c494d34ad7251f3c666dc30a2db1db996ef1205cbedeb11364",
+      "sha256": "2dff43a5ceb3e7cf9f60cd1c581a9ca339964357cc8657ae35b93ba5ef01d270",
       "lines": 675,
       "imports": [
         "react",
@@ -29861,7 +30438,7 @@
     {
       "app": "@hots/table-engine",
       "path": "1.Frontend/packages/table-engine/src/state/useTableGrouping.ts",
-      "sha256": "1d00eb78591704c3efe31fd3ee4a8847bdbbf84ffa1829954fc61ab0924d618b",
+      "sha256": "79a76308951a8b33809d82337f129ebf6fb920e49a5880514d7ee8bc352ed720",
       "lines": 59,
       "imports": [
         "react",
@@ -29885,7 +30462,7 @@
     {
       "app": "@hots/table-engine",
       "path": "1.Frontend/packages/table-engine/src/state/useTableSelection.ts",
-      "sha256": "8bb951875a24d373c738dfd10e7cee7e2250079d80eda45da72a261a672a37ba",
+      "sha256": "ea3c33c21aeba0d62aee3364b7f1ec7f86c4f6febc96d57b307d2b0cba61c066",
       "lines": 72,
       "imports": [
         "react",
@@ -29916,7 +30493,7 @@
     {
       "app": "@hots/table-engine",
       "path": "1.Frontend/packages/table-engine/src/types.ts",
-      "sha256": "4512497c202d64a8ed8d0c28de2fc788226ab6040880c415e8031b6a8b437566",
+      "sha256": "9fa6a4be17a6e96449d1491c2637bed2ab617878424e6ad75b6bb63a12092b0d",
       "lines": 117,
       "imports": [
         "react"
@@ -29927,7 +30504,7 @@
     {
       "app": "@hots/tracking-kit",
       "path": "1.Frontend/packages/tracking-kit/src/index.ts",
-      "sha256": "0d62b2ce36beab63a1563e1865eaf11bebfa7d32532316f2dd8bbe56b7ad9cd0",
+      "sha256": "001297e9de64ce5c6134883cd5f94a660a0926b7e2576cca3036cb981d93ac18",
       "lines": 18,
       "imports": [
         "./normalizer/containerTrackingNormalizer.js",
@@ -29945,7 +30522,7 @@
     {
       "app": "@hots/tracking-kit",
       "path": "1.Frontend/packages/tracking-kit/src/normalizer/containerTrackingNormalizer.js",
-      "sha256": "514b548bd3d0596acb2ee6d3d11e06dc4d90215c7b42d7b0dcee706d452baaf9",
+      "sha256": "60c96cef68aec6bf327a929732c41185980742f55e907add3ab38c3f91b975bc",
       "lines": 655,
       "imports": [],
       "symbols": [
@@ -30027,7 +30604,7 @@
     {
       "app": "@hots/tracking-kit",
       "path": "1.Frontend/packages/tracking-kit/src/normalizer/types.ts",
-      "sha256": "6ee56b88bbdeee35fb0df002675f3cf85af7a457ff50e93ace5bafb3f5a587fa",
+      "sha256": "2c206c2ab90208f639d23fc301b3b6d31f9f592a1ffbae1a32eb7957c0e5d3a9",
       "lines": 91,
       "imports": [],
       "symbols": [],
@@ -30036,7 +30613,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/CardCollapsible.tsx",
-      "sha256": "fa080ae56d6c8dbe8222aebc5e6fcc0fa6b58cb113906ced747cbadee6010faf",
+      "sha256": "bf4a4042bc403bb2abb22551277b460d6d2b8dafdfb1526e0fe00fd113ef1a46",
       "lines": 74,
       "imports": [
         "react",
@@ -30052,7 +30629,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/FormSkeleton.tsx",
-      "sha256": "152dacbeeabc5ef7652d296685781b1cf5561db2a000c66e3b0863495ea78c61",
+      "sha256": "96fb936c880a3af2d5669b189b64e35c107f51ce2541608ea7eea4f4ecf77ba0",
       "lines": 58,
       "imports": [
         "react",
@@ -30067,7 +30644,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/RichTextEditor.tsx",
-      "sha256": "3e7930191cd88e7cb0d837e8e9a2bb18f688681cd31e2ed2b970445c69a62df2",
+      "sha256": "9d2024e559d1fb92a2cb05dcec42eb18df27b85b8e8527cbd184f9466d84449a",
       "lines": 406,
       "imports": [
         "react",
@@ -30101,7 +30678,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/TicketPagination.tsx",
-      "sha256": "01642248d12796fc6e114b8d8d13ef67805db8551beaf5b878aaa5e6c83d0d5f",
+      "sha256": "00c0477bc9035d6c22bffb1f5af1ff0f96380535d45af810aaad952db702d904",
       "lines": 119,
       "imports": [
         "react",
@@ -30121,7 +30698,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/UserStatusBadge.tsx",
-      "sha256": "161ec433749299b57801a8e28aa24e4a706a823fb4b4ef67e17d66cd92629d73",
+      "sha256": "ef89d912c4c5f3932cb681052f54320501d3af611231b9305389a26b79f58678",
       "lines": 22,
       "imports": [
         "react",
@@ -30135,7 +30712,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/accordion.tsx",
-      "sha256": "c178db817f45fd84f28a1d0d991fbe177403d19a6337e12326583641fc36e701",
+      "sha256": "18cc0961ae67c47173782628e78d4ad2c7d3d11be262e7e6c398578acdbf8386",
       "lines": 57,
       "imports": [
         "react",
@@ -30154,7 +30731,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/alert-dialog.tsx",
-      "sha256": "01256dae347ef26898c9bc7d98428fdbccd941b5699a8e9d53313605916e844b",
+      "sha256": "4b324689bbd69a142d9218d1fec312387b6d5b16bc1ce30e3e7a9978644c704e",
       "lines": 135,
       "imports": [
         "react",
@@ -30180,7 +30757,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/alert.tsx",
-      "sha256": "68077eaaf7d3aa15378bd860199b319a20a0e43cb195cc7575de660f3e58928b",
+      "sha256": "5a57a20eb53f0517cd43b27baed40f8cc7c9ac23c6b3e6e8672c8186696b1732",
       "lines": 60,
       "imports": [
         "react",
@@ -30198,7 +30775,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/aspect-ratio.tsx",
-      "sha256": "08b0aa0b05efc573c7d63363c03e83d4b101bfeb54140764e96ddea30659cfcc",
+      "sha256": "62f29cd87c19f52d403dc2d17823849db2c8cbd541c9f96de20ef13e58d379db",
       "lines": 6,
       "imports": [
         "@radix-ui/react-aspect-ratio"
@@ -30211,7 +30788,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/avatar.tsx",
-      "sha256": "14162f1617defe62b0c55e3e26f0bea2c132580326223a40afc8393b65cd39f7",
+      "sha256": "fbf967fecd8784c80e4b6c3c39dd3998957786cb883b4a3cf16ba59be2a561ab",
       "lines": 49,
       "imports": [
         "react",
@@ -30228,7 +30805,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/badge.tsx",
-      "sha256": "bc555ef39888e7fcbe7ce79b8f0c5fbfba525a08ac13decc86b020a870852970",
+      "sha256": "dd5e5bebec339d878dff7283134f6f3f733e53d339d79d6b5dfcc0284500f09c",
       "lines": 38,
       "imports": [
         "react",
@@ -30244,7 +30821,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/breadcrumb.tsx",
-      "sha256": "56c36af5b440ea44c689838004a9b3e928ae249f922d8340cd9e807aea9db528",
+      "sha256": "f74fa34f5cde4483c54f640f5b38e3cc7dfddb1a0897bff7b9d5e66c40bfbd26",
       "lines": 116,
       "imports": [
         "react",
@@ -30267,7 +30844,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/button.tsx",
-      "sha256": "b5c31327bb6e7b938d9b4188a66e72760e905660af37d59f9e5af473aabb7364",
+      "sha256": "b0cad3192b84d8a78e3940609a4be3d8bbc4593797c5a3842234d4965d8f5d1d",
       "lines": 57,
       "imports": [
         "react",
@@ -30285,7 +30862,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/calendar.tsx",
-      "sha256": "6f2d97f9cf1dcfafb4b5681662aac338c0cedcc6dd98fd2de7013f1fb4c13a5a",
+      "sha256": "ddfa7a39049a48e5be91d7f66e1e55d4622cd7e2921c681fbac73a8850854f6d",
       "lines": 65,
       "imports": [
         "react",
@@ -30302,7 +30879,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/card.tsx",
-      "sha256": "d8cc2745f6194deaaa64d39c85850eaa6e6f21d9088a03a1acaeab5381b4ab10",
+      "sha256": "4d205b2194a24b8a8416ee9bb2068e7d59989425a358b3c182053c94ea8b973a",
       "lines": 81,
       "imports": [
         "react",
@@ -30321,7 +30898,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/carousel.tsx",
-      "sha256": "0a874b4f4986a73a5441c9b552ba2dfa2f33ba53511edfdde3677d2a30384ef8",
+      "sha256": "91e790c08da25467e7a9a054bb6b2dda824df8cc928d24109c7b56e9f0302819",
       "lines": 261,
       "imports": [
         "react",
@@ -30349,7 +30926,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/chart.tsx",
-      "sha256": "9613d2a94726fbfbbb683144e18cc51c812b47e765c5166dbb7f1bdb02370669",
+      "sha256": "87db8b61681cbc6c67390bd3de88cf1618be274859e5d4e3fea23f4f82cb14a2",
       "lines": 364,
       "imports": [
         "react",
@@ -30387,7 +30964,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/checkbox.tsx",
-      "sha256": "d69a28686c5c3562641ac353c81a275bbc49831cddb22213e5fd6980f92dbbb3",
+      "sha256": "fc7d9b7667ac682db2b32adff86a1e1395a41cf059cb980f87f6ac03d3d1de5a",
       "lines": 29,
       "imports": [
         "react",
@@ -30403,7 +30980,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/collapsible.tsx",
-      "sha256": "6f5be8ba164c177759bf63cc25ad4d49391f162f6784ba624d72e5d5c0c0dde2",
+      "sha256": "a204a41111b93ca714e5e0a84e7ea09520f7783f2706bf00ecb2bcad5a0659fd",
       "lines": 10,
       "imports": [
         "@radix-ui/react-collapsible"
@@ -30418,7 +30995,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/combobox.tsx",
-      "sha256": "e6e71d5c0fa0fbb2b1d35b569a0bb6582731996a6fde0efcb3f52859f4903d47",
+      "sha256": "cafec7f6ba6d6e61fda39465832659716666700734ac454c506d0d8d43f38240",
       "lines": 97,
       "imports": [
         "react",
@@ -30437,7 +31014,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/command.tsx",
-      "sha256": "59a7b552dddd39e527f2579be1590b6efbd19c7e19626200fc929c146b732727",
+      "sha256": "3fe158a050ccef59f7a1610b7b5bf1b7c75f262620bd9e6063a62eea08373776",
       "lines": 154,
       "imports": [
         "react",
@@ -30463,7 +31040,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/context-menu.tsx",
-      "sha256": "5fd8c3eb6d74f4f4ba46da9ec3aa844c119e4f91400396cd2a47ee1eb885c810",
+      "sha256": "f1969d0a9534ac9ecb73a988e1cea59ac250b62f22ea6789ff7233d8fa1b3a63",
       "lines": 199,
       "imports": [
         "react",
@@ -30493,7 +31070,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/date-range-picker.tsx",
-      "sha256": "23d0035cf41d6e8f1ff0a2c7764b58f86a481115e15f4ed311571070a0f25827",
+      "sha256": "9eb1a5e71985bd2d69f0b180d6d7d180c37aaff1eb49cca1a0a9dcf4f86911bf",
       "lines": 68,
       "imports": [
         "react",
@@ -30513,7 +31090,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/dialog.tsx",
-      "sha256": "b401ea3d59f21f05c1fff9560acd4edcaca84c404786bc0d84f8f97de6afe189",
+      "sha256": "fae35cb6c7c738f315044179911d779ada8cbbd5d6be63c9202973df6969579e",
       "lines": 122,
       "imports": [
         "react",
@@ -30538,7 +31115,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/drawer.tsx",
-      "sha256": "6a3483e43fde36c596e6f1f87b9b41ec3e60cb4f5a7fa74e4d6722013108b9dc",
+      "sha256": "95802ab66ce6619a28dc7cc1ad5dc7981fa315aab01ed1a542761ba15efbbddc",
       "lines": 117,
       "imports": [
         "react",
@@ -30562,7 +31139,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/dropdown-menu.tsx",
-      "sha256": "a70cbce78b9376adb6a9336f0c4e7c8d8943396df36094c0e9072a040d17e52f",
+      "sha256": "745210b148f5895934e460cca82bc309b10a830c9b029da1689f068deb5ffde0",
       "lines": 199,
       "imports": [
         "react",
@@ -30592,7 +31169,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/form.tsx",
-      "sha256": "8430a4445f7b19fb6302a23cf02d0f63f674b57f11a15ef7d2d065805c9dc13e",
+      "sha256": "c69e6f8b0ea5091bdef34e11bfc61162cffdd696c253e04f46cb0df3d7363c56",
       "lines": 177,
       "imports": [
         "react",
@@ -30624,7 +31201,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/hots-suggestion-select.tsx",
-      "sha256": "0b3717e9a17208a1bf0a8251c95f8e71ca1b540884074546ad9a37aa9bebdf14",
+      "sha256": "34585f8568da320784154f975ada0fd3a2985b8d13b785f160bde2282273ca94",
       "lines": 304,
       "imports": [
         "react",
@@ -30652,7 +31229,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/hover-card.tsx",
-      "sha256": "1cd9e712faf93fcd6b4cd983b1e7ec310af06d0d5818d4ede2fc573bc8459282",
+      "sha256": "5861e132fb53e6f91e39a6235a3a30f7928c2e99bcfd09ac0962243002c25f93",
       "lines": 28,
       "imports": [
         "react",
@@ -30669,7 +31246,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/input-otp.tsx",
-      "sha256": "fe53121d9bd40a018d700712e1fa2152102a8a1c0c8d5051618f36e9261e1830",
+      "sha256": "4ab5f87316b76f0c9df8080ffb1198e55b36abc88bfd2e97ea18037764dae9ec",
       "lines": 70,
       "imports": [
         "react",
@@ -30689,7 +31266,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/input.tsx",
-      "sha256": "0f0e50d965f6457d7087ec1538ba5bc79eb584dcbd9319c9a1242e8ee5fcb55d",
+      "sha256": "aba9ab676e0b057deabef442a57bb9fdc96ab5d5bfad142eea211fbb84323b68",
       "lines": 24,
       "imports": [
         "react",
@@ -30703,7 +31280,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/label.tsx",
-      "sha256": "4962d751c6246a1aba296f2c655593a4eb89c2d022212232c55b24c6df4b4903",
+      "sha256": "859001995d3146fd3cbca20fbd0516ed8a1f6a1e6b901eb1c145fcd5f9c159d3",
       "lines": 25,
       "imports": [
         "react",
@@ -30720,7 +31297,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/loading-spinner.tsx",
-      "sha256": "36315f6be2764105221d94e1dc1c54243d299e05314b9ac9a94b002f33739685",
+      "sha256": "270f33bf186301ce6f95aa0061d62ed738524f7d5402fe9a92047dabf10672dc",
       "lines": 29,
       "imports": [
         "react",
@@ -30735,7 +31312,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/menubar.tsx",
-      "sha256": "081851f2756dd6d6855f939e4c89d135b3424f924d5de30218388c35b3631a7c",
+      "sha256": "36f0e5601d255b0eb59293d906c2e14894856e4c6fe27d0f3f9ca152c0a76ac5",
       "lines": 235,
       "imports": [
         "react",
@@ -30766,7 +31343,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/multi-combobox.tsx",
-      "sha256": "7edabbffbc43909b75d7edb211b016409a025d209ad416162dfa2d8c8a9d47e7",
+      "sha256": "b9e51df18bfa7bfed3dba92f992b58f50ef98008e98ef0a2c5c8a02509a12844",
       "lines": 130,
       "imports": [
         "react",
@@ -30787,7 +31364,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/navigation-menu.tsx",
-      "sha256": "b7b04e1cdd538fae10dcdc2f92011612a33ce4cede751c88d8211a5d2726b0b6",
+      "sha256": "cb475921e64bc7cbef6e8519bae901010e3127d054eade34e21318dee427a1b7",
       "lines": 129,
       "imports": [
         "react",
@@ -30812,7 +31389,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/pagination.tsx",
-      "sha256": "0cc3e1fbc4b250606b4137c8af1f1b23a3339744ca13ed0a4799ad73460dd930",
+      "sha256": "93adfce6ed6bd9c1978c584a1ce75d192800c3b2265971aac582adab470409b1",
       "lines": 118,
       "imports": [
         "react",
@@ -30834,7 +31411,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/popover.tsx",
-      "sha256": "1772e858f53b2e0dd14c98b9da22731a4ab29d9364d8d47fac47b87873ed925b",
+      "sha256": "e0286e76898bfa61029beb5cb5a3121eb9413c7b382ce22cae93c9a0bde23ef4",
       "lines": 30,
       "imports": [
         "react",
@@ -30851,7 +31428,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/progress.tsx",
-      "sha256": "b3ffada5ff26d82c573cfc30e93a50716944f78aba6fc36d90a1bb8a9bc68f2c",
+      "sha256": "7f9e55359a9a4956a139e391be08423850a23704632e971038eadd9663d4b4af",
       "lines": 29,
       "imports": [
         "react",
@@ -30866,7 +31443,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/radio-group.tsx",
-      "sha256": "23eee1423e8c11fb3ff2143eed5bde6e45846cbe03f9ac5d4158a03060bfc112",
+      "sha256": "81048c36807421ae84e1788a7de36575c7b19954de6aa1b0ad7c90c172d15491",
       "lines": 43,
       "imports": [
         "react",
@@ -30883,7 +31460,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/resizable.tsx",
-      "sha256": "55fceaec0ab584b579da1ab19fb6cbbc3d622cba3fcab5a52c1a2412836f2e54",
+      "sha256": "f96d00737424b58aab5d986a95394411200a28d1acd4ac78fe15bf2a34c873fa",
       "lines": 44,
       "imports": [
         "lucide-react",
@@ -30900,7 +31477,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/scroll-area.tsx",
-      "sha256": "4f03f69a9d4df19bf3322e51ff8a10c776bdbfb2c521d876e48d208f94e14c4a",
+      "sha256": "b0688b52503b72ee3cbf3e504d2c04d688423b9846a4944d2d9c1111cccec222",
       "lines": 47,
       "imports": [
         "react",
@@ -30916,7 +31493,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/select.tsx",
-      "sha256": "be322684a0872452dcf7aaac5183c4530e1eef372c7ed3ce8510aea44e9e3d36",
+      "sha256": "a2e2eb8e21a0a6d5d62c48336c010de55b5d4355679d51c9523b2bc34f399665",
       "lines": 159,
       "imports": [
         "react",
@@ -30941,7 +31518,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/separator.tsx",
-      "sha256": "f7633493b87c06c39cf016aba0054680a17fd23a601abd7740cdbd592553222e",
+      "sha256": "6cfbe6d91c0c146f009c9801c5fb9386eb68ae8a58abf83b65dc5677c6543d1c",
       "lines": 30,
       "imports": [
         "react",
@@ -30956,7 +31533,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/sheet.tsx",
-      "sha256": "88e67ec8abbbc210b57ace9dbb14d04771a9b854cc55e6f0912f42b364574377",
+      "sha256": "195c41c1d4cfc3ae332feaae92db8a671dd1e5876571ca1141b86d7e1e5f62c7",
       "lines": 132,
       "imports": [
         "@radix-ui/react-dialog",
@@ -30983,7 +31560,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/sidebar.tsx",
-      "sha256": "dc0c2ad1ec01eec4ed533e3c4bdd28fb9e422f3cac7ecabfc7bf73b96f9a258f",
+      "sha256": "1fc08f867d94eb8470a1803c7e0050f62a0b95e5d10b51eb71e51babe9a322fa",
       "lines": 784,
       "imports": [
         "react",
@@ -31054,7 +31631,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/skeleton.tsx",
-      "sha256": "2a68439f6125f88627b1a7bcc82d11c0c03d44836f01cd3ee13423cb9627c256",
+      "sha256": "594c9524045429f19923a4afe3f44458820726a165a3340ed8bb593ce9926925",
       "lines": 16,
       "imports": [
         "../lib/utils"
@@ -31067,7 +31644,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/slider.tsx",
-      "sha256": "6e9f4f46776fb66feef0bd9e746cec0785ed30ff98227f787d65a0fdb12960d0",
+      "sha256": "32bbb66dad74049b24a8e2d3adbb2175529cc436e977fe6c97ea792b0da568c7",
       "lines": 27,
       "imports": [
         "react",
@@ -31082,7 +31659,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/sonner.tsx",
-      "sha256": "6e4ffdc133896e398b222f113f2bbee62d4615c6dcd92102d73c94138d8ae3de",
+      "sha256": "09c79304c810c7b9158db73bd4a2261be4f1bf6a5be4d11b7dc2e0322acf04fe",
       "lines": 30,
       "imports": [
         "next-themes",
@@ -31096,7 +31673,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/switch.tsx",
-      "sha256": "84b42d407db29facee5d208eee1b02d4434a451c3a9abf1ae4db4358decc33c4",
+      "sha256": "18423a234ff9c4df5ef514640fc5639aa00cbccf805747ed89766d0e47c2b4eb",
       "lines": 28,
       "imports": [
         "react",
@@ -31111,7 +31688,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/table.tsx",
-      "sha256": "eb76abce55494082f2301e251c60b4d67f6925897ac4149d8d5e4811fbf712b5",
+      "sha256": "7418a7e95f9cc088ddbc1d152ff5e0f6d632730c272facd569e889f946d8a8eb",
       "lines": 118,
       "imports": [
         "react",
@@ -31132,7 +31709,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/tabs.tsx",
-      "sha256": "4205a02374943be801f7e019467589535b23453649d8258363284841aa4e8acb",
+      "sha256": "2a7195424d987b206e9b1a77e457af1d58eb1cc9955569fd12cfdf23489731a7",
       "lines": 55,
       "imports": [
         "react",
@@ -31150,7 +31727,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/textarea.tsx",
-      "sha256": "a75e94adfbec1fb2423a2517e5ae1748d2531c31c6aff17a280a8b1a5743d5b3",
+      "sha256": "1f5294f5a19ebbd4c6a6cebe98d1d4de759ec0c488a8c4b5cc33c50089183861",
       "lines": 25,
       "imports": [
         "react",
@@ -31164,7 +31741,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/time-picker.tsx",
-      "sha256": "320d29bde15d45c239f84b263806d8a1420ce1337fcd1c77d49a450632fc38b1",
+      "sha256": "d0ce433cfb2f87d680eb2d238820b10750b7b98a599f707dd719c78f668e1e65",
       "lines": 131,
       "imports": [
         "react",
@@ -31187,7 +31764,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/toggle-group.tsx",
-      "sha256": "64705c1fb5ef57219851c85b21c2f9d501b66f6f31b66974615849585db36cfe",
+      "sha256": "ff031d099545d57476366e72b9eb8d8757782a59439fa9bfc8c545e46a5885c0",
       "lines": 60,
       "imports": [
         "react",
@@ -31207,7 +31784,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/toggle.tsx",
-      "sha256": "e4b416ede5444c9dd59753d64d1fae53e7e7856c856456f6c61e48b76813522d",
+      "sha256": "eb243e6ebed0f30284d071d064c8be62063183cef403dd3d8a9a05fbfc1b1c46",
       "lines": 44,
       "imports": [
         "react",
@@ -31224,7 +31801,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/components/tooltip.tsx",
-      "sha256": "2b3b0dc8d8ce6241608bc5410436f02cbc07e3f83768170fa8d3910b618911ac",
+      "sha256": "22997fb5ff506543ffef6fbfdaec6e71c4779abc535550489217cd81234e1d3c",
       "lines": 30,
       "imports": [
         "react",
@@ -31258,7 +31835,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/index.ts",
-      "sha256": "32ae8be7d0d5745b30edaa9ebbc049d04ddc40d305dde063779ed60e5b48c2ac",
+      "sha256": "b4dcc59be990ff1a4a0f6b26957297754590cb3198d6166488b25cffbaef4ea7",
       "lines": 61,
       "imports": [
         "./lib/utils",
@@ -31341,7 +31918,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/media/PdfViewer.tsx",
-      "sha256": "97ffdf8edd85f2fc3d845a8382601ac7fa70d4f0541ac6dc1e315c1612c332af",
+      "sha256": "52a61a98cb8c6fc29adbb5805578913e8372c884bfc4d5a8c238fe82dc8ba44a",
       "lines": 49,
       "imports": [
         "react",
@@ -31361,7 +31938,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/media/XlsxPreview.tsx",
-      "sha256": "99390714c11cd48a45e6ba00843a5db5665f75aaf330147daad94c5e455b432b",
+      "sha256": "cb0ce0c36affcd48fb578ea4fe0efe8108f879cfc9e2a9e4b1700405a7c21652",
       "lines": 89,
       "imports": [
         "react",
@@ -31388,7 +31965,7 @@
     {
       "app": "@hots/ui-kit",
       "path": "1.Frontend/packages/ui-kit/src/media/index.ts",
-      "sha256": "c4bd70a09d696fcc75d309fb8b271a7b12764490f13f21c9445b9e09cd67f3e9",
+      "sha256": "3d21d2f9e7d53a1894b856d74aa6e8e2e8ddfb8146ba53eb0a077bb4f78abe2f",
       "lines": 4,
       "imports": [
         "./PdfViewer",
@@ -31400,7 +31977,7 @@
     {
       "app": "@hots/workflow-policy-kit",
       "path": "1.Frontend/packages/workflow-policy-kit/src/approvalTimeoutPolicy.generated.js",
-      "sha256": "d396a0a87d7722d85e9e674483d98ed40e256bdc66d64653f8031581569f0032",
+      "sha256": "33fc1890eec3aec2e459f315fba8e275afb46376db1fb668f827e0f370e8fa5f",
       "lines": 253,
       "imports": [],
       "symbols": [
@@ -31486,7 +32063,7 @@
     {
       "app": "@hots/workflow-policy-kit",
       "path": "1.Frontend/packages/workflow-policy-kit/src/index.js",
-      "sha256": "130029b7c26da081858ddcce5c2b98daa24191138452ba2f39dc1be1e8980b4d",
+      "sha256": "413bbc99df9ed3e621f5c1a24ed02c6aeceac6ea05516907dfe0df2ef0a8a136",
       "lines": 41,
       "imports": [
         "./approvalTimeoutPolicy.generated.js"
@@ -31509,7 +32086,7 @@
     {
       "app": "@hots/workflow-policy-kit",
       "path": "1.Frontend/packages/workflow-policy-kit/src/react/TimeoutPolicyEditor.tsx",
-      "sha256": "8b5cacf498dc380286e354a4f930e1f28c53e3d395676a3d86fadc641c843bd7",
+      "sha256": "82a6e25c7a610b713669f33c0f8f4f0c06c58a9eb550845e1f9189de92b7392b",
       "lines": 164,
       "imports": [
         "react",
@@ -31538,7 +32115,7 @@
     {
       "app": "@hots/workflow-policy-kit",
       "path": "1.Frontend/packages/workflow-policy-kit/src/react/index.ts",
-      "sha256": "a84a00baa3f163ae3e2273163fa381d9996b3cedb4376055b6754999726317f4",
+      "sha256": "32489c008f4b7b9653dff14e3e6b1364ca6a2167541d3d682078112a99067a13",
       "lines": 4,
       "imports": [
         "./TimeoutPolicyEditor"
@@ -31549,7 +32126,7 @@
     {
       "app": "@hots/transaction-kit",
       "path": "2.Backend/packages/transaction-kit/src/index.js",
-      "sha256": "fd5ef19ad40f3243a48c1be6b2dda0f611c56743b977102d2e74cf27410ef1da",
+      "sha256": "55bfb02120a67086ddc6976372a2fd902b78ff5c601217c38e9113829aa7b556",
       "lines": 76,
       "imports": [
         "../packages/transaction-kit",
@@ -31582,7 +32159,7 @@
     {
       "app": "@hots/transaction-kit",
       "path": "2.Backend/packages/transaction-kit/src/kernel/engine.js",
-      "sha256": "0b5045b2dd2f157c2a0986f216c5c3e119086de8ae846abb8f22c6c37110504c",
+      "sha256": "2d5f420f2c93bc0ab6e38a1e5755b458331ecd3a5d5d7c05139bbe93ebe22b5d",
       "lines": 128,
       "imports": [
         "./errors"
@@ -31610,7 +32187,7 @@
     {
       "app": "@hots/transaction-kit",
       "path": "2.Backend/packages/transaction-kit/src/kernel/errors.js",
-      "sha256": "375161842b1f64a4ab017b85e02215d042f0dfae340228abf83fda56f46b87d6",
+      "sha256": "ba040c1ac70fae66f4e74d4af4ecb427c9029f1f5c001bd0693440a547e2b7c4",
       "lines": 39,
       "imports": [],
       "symbols": [
@@ -31631,7 +32208,7 @@
     {
       "app": "@hots/transaction-kit",
       "path": "2.Backend/packages/transaction-kit/src/kernel/idempotency.js",
-      "sha256": "58e9fe4a26c3c6194e4ac96e8c541e2b9971be5a17de5712992d911487f3f6a4",
+      "sha256": "27961a7daffb1e685b1754189905dc1be3e94f8bd39ddb7e67b1c29814fd4f41",
       "lines": 37,
       "imports": [],
       "symbols": [
@@ -31646,7 +32223,7 @@
     {
       "app": "@hots/transaction-kit",
       "path": "2.Backend/packages/transaction-kit/src/kernel/locks.js",
-      "sha256": "b4a238b7ebac75c4056b6f5bba017fc6a8187568ea34dde1cf5fc21e7e95f90a",
+      "sha256": "ea3a79cabfc7fbc3da90dcc13a6ddfd6b8ae2cec3f21d31469dbdc983912c1fe",
       "lines": 38,
       "imports": [
         "./errors"
@@ -31660,7 +32237,7 @@
     {
       "app": "@hots/transaction-kit",
       "path": "2.Backend/packages/transaction-kit/src/kernel/mysqlAdapter.js",
-      "sha256": "3473d6d393d6bef0fad9dcf9bd642d45befaa212abb11535b8550da1409e93e1",
+      "sha256": "affc66eb0d38682a5d82ebc15bffde0c75c953757a74b03aecdda243f534a3cb",
       "lines": 30,
       "imports": [],
       "symbols": [
@@ -31674,7 +32251,7 @@
     {
       "app": "@hots/transaction-kit",
       "path": "2.Backend/packages/transaction-kit/src/kernel/outbox.js",
-      "sha256": "414b765edb033f22b81e0f7a47099136c6b8acf505834364129373ec037f88a7",
+      "sha256": "49d9805ac88d92c0b8a6b5733d5fb5a36e474be909c83033cf0bfb7064fb7c95",
       "lines": 74,
       "imports": [
         "./idempotency",
@@ -31699,7 +32276,7 @@
     {
       "app": "@hots/transaction-kit",
       "path": "2.Backend/packages/transaction-kit/src/kernel/problem.js",
-      "sha256": "fcae547ab93449cbb3a20da8a04d7a58b77431bbb5d04d4438389cb6c8ec59a8",
+      "sha256": "4005c56c1dec623b07f3cdeb912328d704abdd5139055ec306a5b4536085fecf",
       "lines": 60,
       "imports": [
         "./errors"
@@ -31721,7 +32298,7 @@
     {
       "app": "@hots/transaction-kit",
       "path": "2.Backend/packages/transaction-kit/src/kernel/sequence.js",
-      "sha256": "9f38308ec5994721889f1edec947fca370e9e2aa230d8d5bb8b20c8495ba0fe9",
+      "sha256": "0bb4068ee87b0354251a7d6ca2379702448121fcab26f0e9ba009c9a23b99a63",
       "lines": 30,
       "imports": [
         "./locks"
@@ -31736,7 +32313,7 @@
     {
       "app": "@hots/transaction-kit",
       "path": "2.Backend/packages/transaction-kit/src/ledger/stockLedger.js",
-      "sha256": "fe0ad6b6a46959216f7a4e44ac2f4bc822c4848317eed212f4ca14499561793c",
+      "sha256": "1e89c2e8cd94102c531094a2328f9f34d25451e10d048a2cf66e2847b2ee5337",
       "lines": 116,
       "imports": [
         "../kernel/errors"
@@ -31766,7 +32343,7 @@
     {
       "app": "@hots/transaction-kit",
       "path": "2.Backend/packages/transaction-kit/src/stores/hotsResourceStore.js",
-      "sha256": "4ea9636852944b34d504c88a19b46db63815401b3c5e83d95ebe79389ad21375",
+      "sha256": "08a1f0218b26f7d6da7a4ddda9de81d52a0214257f3b52c1d460caea6c4b0260",
       "lines": 56,
       "imports": [
         "../kernel/idempotency"
@@ -31789,7 +32366,7 @@
     {
       "app": "@hots/transaction-kit",
       "path": "2.Backend/packages/transaction-kit/src/stores/memory.js",
-      "sha256": "a065f7d60939765ca3c2cc7f18fffda4d41886dfdad64f668f7044470bcd985b",
+      "sha256": "a4e5f04b6bbb57258800d42f9fa98224da666ed76d3b0d7b5f2181f9ac271d35",
       "lines": 206,
       "imports": [],
       "symbols": [
@@ -31852,7 +32429,7 @@
     {
       "app": "@hots/transaction-kit",
       "path": "2.Backend/packages/transaction-kit/src/types/eorder/orderSubmit.js",
-      "sha256": "6ca3aab7ec89f72cd3e52ce2e88d84f6b2891280854c328a978e191ac7b81385",
+      "sha256": "88ffa4c5b1f81fcf70d5090955e9ad9d846f9aea27ac0afa7bdb4049548aa513",
       "lines": 83,
       "imports": [
         "../../kernel/errors",
@@ -31877,7 +32454,7 @@
     {
       "app": "@hots/transaction-kit",
       "path": "2.Backend/packages/transaction-kit/src/types/event/couponClaim.js",
-      "sha256": "ed72b1e7c69ce8072bf929bde9250cf97c75ff7a646a72207eda090c5483d1ed",
+      "sha256": "855d496bce14304cf0f7bef5f62a44211199b0ec1d0228cff54d5980e557d968",
       "lines": 70,
       "imports": [
         "../../kernel/errors",
@@ -31901,7 +32478,7 @@
     {
       "app": "@hots/transaction-kit",
       "path": "2.Backend/packages/transaction-kit/src/types/form/formSubmission.js",
-      "sha256": "28f2691e8b14800f19699d55ec81f3d404dcd83633905c2568e670a9403c15cb",
+      "sha256": "36500465bb4329d94498e689975b6f4296c1c00bb66f63e196ed26f8c1c2c3ac",
       "lines": 94,
       "imports": [
         "../../kernel/errors",
@@ -31927,7 +32504,7 @@
     {
       "app": "@hots/transaction-kit",
       "path": "2.Backend/packages/transaction-kit/src/types/hots/inventoryMovement.js",
-      "sha256": "8edbc38e895a6afd509f94cb6b98dd1e461621dd52ee92cb963774187908d3df",
+      "sha256": "df106d5a21b7741c860a2feb4dfd2210b18bd04a29b3eadbdcb748eebd24e8be",
       "lines": 40,
       "imports": [
         "../../kernel/errors",
@@ -31945,7 +32522,7 @@
     {
       "app": "@hots/transaction-kit",
       "path": "2.Backend/packages/transaction-kit/src/types/hots/posmIssue.js",
-      "sha256": "c9a2aecf3d43e8177f9d211d137a7565176b8c4d53dc864b7c27f78fcbf1d1eb",
+      "sha256": "bf5e81745db47f06574ff770f18ca5d60c17a1e8c76c9578d66c19c5f57a39d4",
       "lines": 73,
       "imports": [
         "../../kernel/errors",
@@ -31967,7 +32544,7 @@
     {
       "app": "@hots/domain-kit",
       "path": "1.Frontend/packages/domain-kit/src/attributes.ts",
-      "sha256": "43bcf9ab4376d8b77fb8daf1e846c6e9267d1469f51e58ca8ac74566f8ebbd9e",
+      "sha256": "fd0b2d44451f69618a5f7cedaf24ed123639ad8a60027b6dd1963c4c3d026c9f",
       "lines": 28,
       "imports": [
         "./validation.ts"
@@ -31982,7 +32559,7 @@
     {
       "app": "@hots/domain-kit",
       "path": "1.Frontend/packages/domain-kit/src/commands.ts",
-      "sha256": "0d3098e8a072af940704504817f1609b2c2de41b0aa1dbb3cac593807239577a",
+      "sha256": "c82426d225166e6bcc5654d22c9874b83a218deb4a8fb7b053206a5061035534",
       "lines": 86,
       "imports": [
         "./events.ts"
@@ -32012,7 +32589,7 @@
     {
       "app": "@hots/domain-kit",
       "path": "1.Frontend/packages/domain-kit/src/configuration.ts",
-      "sha256": "e019dee1b6326981cdc50a25249754d587c023d6354c35484655a92c55698da8",
+      "sha256": "1c013aef3b0c52425f1810f1e007c1be065bd0a3f8fd0ea6b44db246009554cf",
       "lines": 52,
       "imports": [
         "./commands.ts"
@@ -32037,7 +32614,7 @@
     {
       "app": "@hots/domain-kit",
       "path": "1.Frontend/packages/domain-kit/src/events.ts",
-      "sha256": "6baf7ee1413f07e7436d1a0245d45a33e1f95b0999237264e4f3214b9c9862b2",
+      "sha256": "a0676e92486c1cacbf80eb4266b9f1ec8c733871fd04d681c02a56e7168ea88f",
       "lines": 57,
       "imports": [
         "./commands.ts"
@@ -32061,7 +32638,7 @@
     {
       "app": "@hots/domain-kit",
       "path": "1.Frontend/packages/domain-kit/src/index.ts",
-      "sha256": "e88b7300c7506c65efbecab3107f5a809896bb8d6df0ba01b806c380028b032a",
+      "sha256": "8bf683bac3f7fcebbb6e1bc69c098882528fe6d6aa4619b53211dc7d7d84e589",
       "lines": 9,
       "imports": [
         "./validation.ts",
@@ -32079,7 +32656,7 @@
     {
       "app": "@hots/domain-kit",
       "path": "1.Frontend/packages/domain-kit/src/policies.ts",
-      "sha256": "e13ed4578992ede77a5fbced2920e42cbc1f55a9b905511ed743947aa4b3115e",
+      "sha256": "75e1a1b592a090c83e17013273ed1d507cb11e2527a1a0b4702ad4aa92f35586",
       "lines": 95,
       "imports": [],
       "symbols": [
@@ -32108,7 +32685,7 @@
     {
       "app": "@hots/domain-kit",
       "path": "1.Frontend/packages/domain-kit/src/projections.ts",
-      "sha256": "de422d5bdacbbe737e69931c6e66c367a61fce7b59bfea5cd2ae5e0352d91122",
+      "sha256": "b6df8532ccfb7ca28e51f1106d53e37632e8af0ebdc2ae8f0bbab9704f0b5ed8",
       "lines": 28,
       "imports": [
         "./commands.ts"
@@ -32124,7 +32701,7 @@
     {
       "app": "@hots/domain-kit",
       "path": "1.Frontend/packages/domain-kit/src/relations.ts",
-      "sha256": "c59ea29b87d990a6643932c51665732b0398564394f513813d218ce83504a239",
+      "sha256": "db7f5721a260d39be60423fc4f2ee77c82362ff2f9f57b0d510c80399947d581",
       "lines": 63,
       "imports": [
         "./validation.ts"
@@ -32156,7 +32733,7 @@
     {
       "app": "@hots/domain-kit",
       "path": "1.Frontend/packages/domain-kit/src/validation.ts",
-      "sha256": "2b1567e859bdb19f2bb4786256d6c0431c93cf4ecc1acdb6a1f1c9b1caf10a99",
+      "sha256": "51b87b56ff90cd509d3054be53982265284df6556819553e8df7c93ee32c0c42",
       "lines": 61,
       "imports": [],
       "symbols": [
@@ -32182,7 +32759,7 @@
     {
       "app": "@hots/scheduling-kit",
       "path": "1.Frontend/packages/scheduling-kit/src/availability.ts",
-      "sha256": "3e37a5741e75f5253128ccb6c259e515e66d0980350a1a88aaeee5ae8a93a396",
+      "sha256": "292fc7b6b91ef3afd6d35226a3997baa0a8f4bbb3cf3c63d2339340627f63652",
       "lines": 83,
       "imports": [
         "./types.ts"
@@ -32217,7 +32794,7 @@
     {
       "app": "@hots/scheduling-kit",
       "path": "1.Frontend/packages/scheduling-kit/src/dates.ts",
-      "sha256": "86ef1fda77b909f5a9fc755d215ca0a5bbd2eb8400e2168f9d31d6f01b9f8118",
+      "sha256": "fe0f81d2f5edc3593429cdd290dd7f257e593a0595f4ed3bb0e8e63696505c36",
       "lines": 85,
       "imports": [],
       "symbols": [
@@ -32258,7 +32835,7 @@
     {
       "app": "@hots/scheduling-kit",
       "path": "1.Frontend/packages/scheduling-kit/src/index.ts",
-      "sha256": "8bd8882271bed96457b51dfe3864d2fb949ebbd041e014f056ab7a4158f9e6d8",
+      "sha256": "80d023dfd11fd9ecfe43d1ab881d8d97e34f51c60e625ea494e955f688ff35c0",
       "lines": 7,
       "imports": [
         "./types.ts",
@@ -32273,7 +32850,7 @@
     {
       "app": "@hots/scheduling-kit",
       "path": "1.Frontend/packages/scheduling-kit/src/stay.ts",
-      "sha256": "0018d8878cd304114fba143f985ba9b0812f6272e9630e92084321e2d17c73aa",
+      "sha256": "4db7c72ea2478ce9e59d89a4bf229de582dfe6cede5d86ba1222fc615274b3ea",
       "lines": 14,
       "imports": [],
       "symbols": [
@@ -32288,7 +32865,7 @@
     {
       "app": "@hots/scheduling-kit",
       "path": "1.Frontend/packages/scheduling-kit/src/types.ts",
-      "sha256": "bb521105214ba8ce29408fe2437707285c0e0b3ec7e29a9048b9eabe24de8db8",
+      "sha256": "1f0dd05f2a8109924ccdc18fb6ed9cdfe7c90738c4ccb0b8f9436cf009f5eab4",
       "lines": 16,
       "imports": [],
       "symbols": [],
@@ -32297,7 +32874,7 @@
     {
       "app": "@hots/scheduling-kit",
       "path": "1.Frontend/packages/scheduling-kit/src/workdays.ts",
-      "sha256": "b51603b12cce33d81cff49d92dc430fd500e018ccce10cc747fc6438fcee694e",
+      "sha256": "6c453e049feedddc8631a1ab9f1b7b1a236b5e41e45d54d3af2c7fa3ca2f9487",
       "lines": 75,
       "imports": [
         "./dates.ts"
@@ -32324,7 +32901,7 @@
     {
       "app": "@hots/notification-kit",
       "path": "2.Backend/packages/notification-kit/src/engine.js",
-      "sha256": "4225acbdb150d84b317f4d8362c70e23e41481362ee8efbad89de83a3b4d8339",
+      "sha256": "e3fd163635ce63d839ce153d673836cb0890da2a75e157c85963406542b8b1cf",
       "lines": 47,
       "imports": [
         "./scope"
@@ -32346,7 +32923,7 @@
     {
       "app": "@hots/notification-kit",
       "path": "2.Backend/packages/notification-kit/src/index.js",
-      "sha256": "695ee22fba94b330b092f6399a36e2932a9590f8e052e8a4976bf00ac1dde361",
+      "sha256": "3279b91ee4d22e8f31a9da1e941a16176a25212494b4aba60d5bed3a99049364",
       "lines": 3,
       "imports": [
         "./scope",
@@ -32359,7 +32936,7 @@
     {
       "app": "@hots/notification-kit",
       "path": "2.Backend/packages/notification-kit/src/scope.js",
-      "sha256": "221a54cb169cc70f4344e68fca9011bcd28432702fe0b688b761e1f4418fc73e",
+      "sha256": "f0ab31f17c4e0cdaf7df8e53fd9e26db57cd5dc4e7a25eaca46a7f51d76b5d19",
       "lines": 14,
       "imports": [],
       "symbols": [
@@ -32372,7 +32949,7 @@
     {
       "app": "@hots/notification-kit",
       "path": "2.Backend/packages/notification-kit/src/transport.js",
-      "sha256": "28e619c9fc78d9f1d16adfc426a0e8861651914d0b157c1930ee8a663a41552e",
+      "sha256": "ca0f64062e2487de449d2b375515c54efef9bbe69fc63f94444faa843f0fdb21",
       "lines": 76,
       "imports": [
         "./scope"

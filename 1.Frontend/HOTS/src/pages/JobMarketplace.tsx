@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Briefcase, Building2, CalendarDays, CheckCircle2, ChevronRight, Filter, MapPin, Megaphone, Search, ShieldCheck, Smartphone, Users, Zap } from 'lucide-react';
+import { Briefcase, Building2, CalendarDays, CheckCircle2, ChevronRight, MapPin, Megaphone, Search, ShieldCheck, Smartphone, Users, Zap } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAppSelector } from '@/hooks/useAppSelector';
 import { useToast } from '@/hooks/use-toast';
@@ -15,6 +15,7 @@ const JobMarketplace: React.FC = () => {
   const [myRequests, setMyRequests] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [niche, setNiche] = useState('');
   const [activeTab, setActiveTab] = useState('market');
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -65,13 +66,13 @@ const JobMarketplace: React.FC = () => {
   };
 
   const filteredJobs = useMemo(() => {
-    const q = search.toLowerCase();
-    return jobs.filter((job) =>
+    const q = search.trim().toLowerCase();
+    return jobs.filter((job) => (!niche || job.category_name === niche) &&
       [job.title, job.brand_name, job.platform_name, job.category_name]
         .filter(Boolean)
         .some((v) => String(v).toLowerCase().includes(q))
     );
-  }, [jobs, search]);
+  }, [jobs, search, niche]);
 
   const stats = {
     total: jobs.length,
@@ -164,20 +165,21 @@ const JobMarketplace: React.FC = () => {
             <Input 
               value={search} 
               onChange={(e) => setSearch(e.target.value)} 
-              placeholder="Search jobs..." 
+              placeholder="Cari judul, brand, atau platform"
               className="pl-10 h-11 bg-slate-50 border-slate-200 focus:ring-emerald-500/20"
             />
           </div>
-          <Button variant="outline" className="h-11 border-slate-200">
-            <Filter className="mr-2 h-4 w-4" />Filter
-          </Button>
+          <select aria-label="Filter niche" className="max-w-[45%] rounded-md border px-2" value={niche} onChange={event => setNiche(event.target.value)}>
+            <option value="">Semua niche</option>
+            {Array.from(new Set(jobs.map(job => job.category_name).filter((name): name is string => Boolean(name)))).sort().map(name => <option key={name}>{name}</option>)}
+          </select>
         </div>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
         <TabsList className="bg-slate-100 p-1 mb-6 rounded-xl">
-          <TabsTrigger value="market" className="rounded-lg px-6 py-2 transition-all">Explore Marketplace</TabsTrigger>
-          <TabsTrigger value="my_jobs" className="rounded-lg px-6 py-2 transition-all">My Activities</TabsTrigger>
+          <TabsTrigger value="market" className="rounded-lg px-6 py-2 transition-all">Cari Job</TabsTrigger>
+          <TabsTrigger value="my_jobs" className="rounded-lg px-6 py-2 transition-all">Job Saya</TabsTrigger>
         </TabsList>
 
         <TabsContent value="market" className="mt-0">
@@ -226,9 +228,10 @@ const JobMarketplace: React.FC = () => {
                         <Button 
                           variant="outline" 
                           className="border-emerald-200 text-emerald-700 hover:bg-emerald-50"
+                          disabled={job.job_status !== 'open' || myRequests.some(request => request.job_id === job.job_id && ['requested', 'picked'].includes(request.pickup_status))}
                           onClick={() => handleTakeJob(job.job_id)}
                         >
-                          Join
+                          Ajukan lamaran
                         </Button>
                       )}
                       <Button 
@@ -254,12 +257,14 @@ const JobMarketplace: React.FC = () => {
            <div className="py-20 text-center border-2 border-dashed border-slate-200 rounded-3xl bg-slate-50/50">
              <div className="max-w-md mx-auto space-y-4">
                 <Zap className="h-12 w-12 text-slate-300 mx-auto" />
-                <h3 className="text-lg font-bold">Monitor your active requests.</h3>
-                <p className="text-sm text-slate-500">
-                  {isPIC 
-                    ? "Manage campaigns where you are assigned as PIC. Tracking will appear here." 
-                    : "Requests you've joined and assignments currently in progress will be visible in this tab."}
-                </p>
+                <h3 className="text-lg font-bold">Lamaran saya</h3>
+                {myRequests.length === 0 && <p>Belum ada lamaran.</p>}
+                {myRequests.map(request => (
+                  <div key={request.pickup_id} className="text-left">
+                    <Button variant="link" onClick={() => navigate(`/job-marketplace/detail/${request.job_id}`)}>{request.title}</Button>
+                    <span>{({ requested: 'Menunggu review', picked: 'Slot dikonfirmasi', released: 'Dilepas', cancelled: 'Dibatalkan' } as Record<string, string>)[request.pickup_status] || request.pickup_status}</span>
+                  </div>
+                ))}
                 <Button variant="outline" onClick={() => navigate('/my-assignments')}>
                   Go to Assignments Hub
                 </Button>

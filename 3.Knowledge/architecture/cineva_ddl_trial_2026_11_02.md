@@ -47,6 +47,16 @@ Batas: identitas dummy (hq-1, hq-2, creator-1, creator-2) dipetakan ke user id l
 - **Indeks knowledge:** konflik merge pada `KNOWLEDGE_INDEX.md` diselesaikan dengan menggabungkan kedua sisi, ditambah tautan dokumen baru.
 - Uji akhir: frontend 41, backend 10 (MySQL nyata), domain-kit 23, scheduling-kit 27, semuanya lulus; alur penilaian dan mock dicek di browser (penilaian dari UI tercatat di server).
 
+## Rekonstruksi file SQL (1 Desember 2026)
+
+Tiga file SQL yang dirujuk catatan ini (`01_stub_parents.sql`, `02_cineva_tables.sql`, `99_drop_cineva_tables.sql`) **tidak ada di checkout**. Atas permintaan pengguna, file itu **disusun ulang dari `repository.mjs`** (semua kolom dan query), asersi `run_trial.cjs` (20 tabel, 27 foreign key `fk_cineva_*`, kode error per constraint, `INSERT ... VALUES` posisional yang mengunci jumlah kolom), dan keputusan desain di atas (tanpa cascade, uang `bigint unsigned`, `timestamp(3)`). Setiap file diberi header **"DERIVED, NOT AUTHORITATIVE"**.
+
+Status: **turunan, bukan DDL yang disetujui pemilik.** Tipe dan panjang kolom adalah inferensi. Hanya untuk database uji `cineva_trial` / `cineva_trial_test` di loopback; tidak boleh diterapkan ke `hots`. Jika file asli ditemukan, file asli yang berlaku dan hasil rekonstruksi ini dibandingkan lalu dibuang.
+
+Hasil pada MySQL 8.4.3 (instance sekali pakai, port 3307): `run_trial.cjs` **19 dari 19**; tes layanan `app/modules/cineva-campaigns/test/service.test.mjs` **10 dari 10** (perintah: `node --experimental-strip-types --test ...`, karena service mengimpor paket TypeScript bersama dan `npm run test:cineva` biasa gagal di Node 22.12 dengan `ERR_UNKNOWN_FILE_EXTENSION`). Percobaan pertama menghasilkan 9 dari 10: **`t_cineva_cancellation.deposit_forfeited` saya tebak `tinyint(1)`, padahal service menyimpan nominal rupiah** (`outcome.depositForfeited`, tes mengharapkan 1.000.000), sehingga insert ditolak dan route mengembalikan 500. Kolom diperbaiki menjadi `bigint unsigned NOT NULL DEFAULT 0`. Uji DDL asli tidak menangkap ini karena tidak mengisi kolom tersebut, jadi uji DDL saja tidak cukup untuk memvalidasi tipe.
+
+Yang masih tebakan: panjang `varchar` (id 64, judul 200, URL 2048, alasan 1000), `smallint unsigned` untuk `days`, enum `fulfillment` (`pending|ordered|received`), `proof_kind` (`text|png|jpeg`), status late submission (`pending|approved|rejected`), `continue_cooperation` (`yes|no`), `party` dan `penalty_payee` sebagai `varchar` bebas karena kebijakan dapat dikonfigurasi, dan indeks tambahan yang saya pilih dari pola query. Belum diuji di MySQL 8.0.20 (versi produksi hots).
+
 ## Batas verifikasi
 
 - Server produksi hots adalah MySQL 8.0.20 (baseline); uji dijalankan di 8.4.9. Fitur yang dipakai (CHECK) tersedia sejak 8.0.16, tetapi **belum diuji di 8.0.20**.

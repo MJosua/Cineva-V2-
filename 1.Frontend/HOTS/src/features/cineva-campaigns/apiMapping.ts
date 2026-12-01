@@ -135,6 +135,7 @@ export function planCampaignCalls(previous: Campaign, next: Campaign, identities
   const oldPlan = previous.stagePlan, plan = next.stagePlan;
   if (!plan && oldPlan) throw new Error('Menghapus kalender tahap belum didukung API percobaan.');
   if (!same(previous.jobRules ?? {}, next.jobRules ?? {})) throw new Error('Pengaturan per job belum didukung API percobaan.');
+  if (!same(previous.budget ?? null, next.budget ?? null)) throw new Error('Budget campaign belum didukung API percobaan.');
   if (!same(oldPlan?.reopens ?? [], plan?.reopens ?? [])) throw new Error('Membuka ulang tahap belum didukung API percobaan.');
   if (plan) {
     if (!oldPlan || oldPlan.templateId !== plan.templateId || oldPlan.startDate !== plan.startDate || !same(oldPlan.holidays, plan.holidays))
@@ -152,6 +153,7 @@ export function planCampaignCalls(previous: Campaign, next: Campaign, identities
 }
 
 export function planCreateBody(row: Campaign) {
+  if (row.budget) throw new Error('Budget campaign belum didukung API percobaan.');
   if (Object.keys(row.jobRules ?? {}).length) throw new Error('Pengaturan per job belum didukung API percobaan; kosongkan biaya SOW, usia, dokumen, dan ACC storyline.');
   return {
     title: row.title, brand: row.brand, brief: row.brief, objective: row.objective, audience: row.audience, messaging: row.messaging,

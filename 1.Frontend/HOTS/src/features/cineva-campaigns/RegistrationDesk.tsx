@@ -16,6 +16,7 @@ export function RegistrationDesk({ campaign, actor, repository = registrationRep
   useEffect(() => repository.subscribe(() => refresh(value => value + 1)), [repository]);
   const [form, setForm] = useState({ name: '', city: '', age: '', gender: 'Wanita', whatsapp: '', occupation: '', ig: '', igF: '', igN: '', tt: '', ttF: '', ttN: '' });
   const [message, setMessage] = useState(''), [error, setError] = useState(''), [filter, setFilter] = useState<RegistrationStatus | 'semua'>('semua'), [pic, setPic] = useState(''), [open, setOpen] = useState(false);
+  const [notes, setNotes] = useState<Record<string, string>>({});
   const rows = repository.list(actor, campaign.id), dupes = actor.product === 'hq' ? duplicatesOf(rows) : [];
   const dupeOf = (id: string) => dupes.filter(match => match.ids.includes(id));
   const nameOf = (id: string) => rows.find(row => row.id === id)?.name ?? id;
@@ -62,10 +63,10 @@ export function RegistrationDesk({ campaign, actor, repository = registrationRep
             <td className="p-1">{tt ? `@${tt.username} · ${tt.followers?.toLocaleString('id-ID') ?? '-'} · ${tt.niche}` : '-'}</td>
             <td className="p-1">{row.whatsapp}</td><td className="p-1">{statusLabels[row.status]}</td><td className="p-1">{row.pic ?? '-'}</td>
             <td className="p-1"><div className="flex gap-1"><Button size="sm" variant="outline" onClick={() => act(() => repository.decide(actor, row.id, 'acc', pic, '', new Date().toISOString()))}>ACC</Button>
-              <Button size="sm" variant="outline" onClick={() => act(() => repository.decide(actor, row.id, 'ditolak', pic, '', new Date().toISOString()))}>Tolak</Button></div></td>
+              <Input aria-label={`Alasan penolakan untuk ${row.name}`} placeholder="Alasan untuk KOL" maxLength={500} value={notes[row.id] ?? row.note ?? ''} onChange={e => setNotes({ ...notes, [row.id]: e.target.value })}/><Button size="sm" variant="outline" onClick={() => act(() => repository.decide(actor, row.id, 'ditolak', pic, notes[row.id] ?? row.note ?? '', new Date().toISOString()))}>Tolak</Button></div></td>
           </tr>; })}</tbody></table></div>
       <p className="text-xs text-muted-foreground">ACC di sini belum otomatis membuat talent assignment; tambahkan lewat "Tambah talent assignment". Data contoh sintetis.</p>
     </>}
-    {actor.product === 'creator' && rows.map(row => <p key={row.id} className="text-sm">Pendaftaran Anda ({row.name}) · status {statusLabels[row.status]}</p>)}
+    {actor.product === 'creator' && rows.map(row => <p key={row.id} className="text-sm">Pendaftaran Anda ({row.name}) · status {statusLabels[row.status]}{row.status === 'ditolak' && row.note && <span className="block">Alasan: {row.note}</span>}</p>)}
   </section>;
 }

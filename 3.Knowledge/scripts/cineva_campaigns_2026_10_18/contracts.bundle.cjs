@@ -1027,9 +1027,9 @@ var require_react_development = __commonJS({
             return children;
           }
           var result = [];
-          var count = 0;
+          var count2 = 0;
           mapIntoArray(children, result, "", "", function(child) {
-            return func.call(context, child, count++);
+            return func.call(context, child, count2++);
           });
           return result;
         }
@@ -2006,14 +2006,14 @@ var require_react_development = __commonJS({
               var thenableResult = result;
               var wasAwaited = false;
               var thenable = {
-                then: function(resolve, reject) {
+                then: function(resolve2, reject) {
                   wasAwaited = true;
                   thenableResult.then(function(returnValue2) {
                     popActScope(prevActScopeDepth);
                     if (actScopeDepth === 0) {
-                      recursivelyFlushAsyncActWork(returnValue2, resolve, reject);
+                      recursivelyFlushAsyncActWork(returnValue2, resolve2, reject);
                     } else {
-                      resolve(returnValue2);
+                      resolve2(returnValue2);
                     }
                   }, function(error2) {
                     popActScope(prevActScopeDepth);
@@ -2043,20 +2043,20 @@ var require_react_development = __commonJS({
                   ReactCurrentActQueue.current = null;
                 }
                 var _thenable = {
-                  then: function(resolve, reject) {
+                  then: function(resolve2, reject) {
                     if (ReactCurrentActQueue.current === null) {
                       ReactCurrentActQueue.current = [];
-                      recursivelyFlushAsyncActWork(returnValue, resolve, reject);
+                      recursivelyFlushAsyncActWork(returnValue, resolve2, reject);
                     } else {
-                      resolve(returnValue);
+                      resolve2(returnValue);
                     }
                   }
                 };
                 return _thenable;
               } else {
                 var _thenable2 = {
-                  then: function(resolve, reject) {
-                    resolve(returnValue);
+                  then: function(resolve2, reject) {
+                    resolve2(returnValue);
                   }
                 };
                 return _thenable2;
@@ -2072,7 +2072,7 @@ var require_react_development = __commonJS({
             actScopeDepth = prevActScopeDepth;
           }
         }
-        function recursivelyFlushAsyncActWork(returnValue, resolve, reject) {
+        function recursivelyFlushAsyncActWork(returnValue, resolve2, reject) {
           {
             var queue = ReactCurrentActQueue.current;
             if (queue !== null) {
@@ -2081,16 +2081,16 @@ var require_react_development = __commonJS({
                 enqueueTask(function() {
                   if (queue.length === 0) {
                     ReactCurrentActQueue.current = null;
-                    resolve(returnValue);
+                    resolve2(returnValue);
                   } else {
-                    recursivelyFlushAsyncActWork(returnValue, resolve, reject);
+                    recursivelyFlushAsyncActWork(returnValue, resolve2, reject);
                   }
                 });
               } catch (error2) {
                 reject(error2);
               }
             } else {
-              resolve(returnValue);
+              resolve2(returnValue);
             }
           }
         }
@@ -3113,17 +3113,291 @@ var require_jsx_runtime = __commonJS({
   }
 });
 
-// 3.Knowledge/scripts/cineva_campaigns_2026_10_18/execution.test.ts
+// 3.Knowledge/scripts/cineva_campaigns_2026_10_18/assessment.test.ts
 var import_node_test = __toESM(require("node:test"));
 var import_strict = __toESM(require("node:assert/strict"));
 
-// 1.Frontend/HOTS/src/features/cineva-campaigns/execution.ts
-function readExecution(assignment) {
-  return assignment.execution ?? { revision: 0, product: { choice: "unselected", fulfillment: "pending" }, deliverables: {} };
+// 1.Frontend/HOTS/src/features/cineva-campaigns/assessment.ts
+var METRICS = ["likes", "comments", "shares", "saves", "reposts"];
+var count = (value) => value !== null && Number.isFinite(value) && value >= 0;
+function interactions(post2) {
+  let total = 0;
+  for (const key of METRICS) {
+    const value = post2[key];
+    if (!count(value)) return null;
+    total += value;
+  }
+  return total;
 }
-function getDeliveryExecution(assignment, deliverableId) {
-  if (!assignment.deliverables.some((item) => item.id === deliverableId)) throw new Error("Deliverable tidak ditemukan pada assignment.");
-  return readExecution(assignment).deliverables[deliverableId] ?? { status: "not_submitted", drafts: [], reviews: [] };
+function postEngagementRate(post2) {
+  const total = interactions(post2);
+  if (total === null || !count(post2.views) || post2.views <= 0) return null;
+  return total / post2.views * 100;
+}
+function percentile(sorted, p) {
+  if (!sorted.length) throw new Error("Data kosong.");
+  const position = (sorted.length - 1) * p, low = Math.floor(position), high = Math.ceil(position);
+  return sorted[low] + (sorted[high] - sorted[low]) * (position - low);
+}
+function describe(values) {
+  const data = values.filter((value) => typeof value === "number" && Number.isFinite(value)).sort((a, b) => a - b);
+  if (!data.length) return null;
+  const n = data.length, mean = data.reduce((sum, value) => sum + value, 0) / n;
+  const sd = n < 2 ? null : Math.sqrt(data.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (n - 1));
+  return { n, mean, median: percentile(data, 0.5), sd, min: data[0], max: data[n - 1], q1: percentile(data, 0.25), q3: percentile(data, 0.75) };
+}
+function histogram(values, edges) {
+  if (edges.length < 2 || edges.some((edge, index) => index > 0 && edge <= edges[index - 1])) throw new Error("Batas bin harus naik ketat dan minimal dua.");
+  const bins = edges.slice(0, -1).map((from, index) => ({ from, to: edges[index + 1], count: 0, label: `${from}\u2013${edges[index + 1]}` }));
+  for (const value of values) {
+    if (!Number.isFinite(value) || value < edges[0] || value > edges[edges.length - 1]) continue;
+    const index = bins.findIndex((bin, i) => value >= bin.from && (value < bin.to || i === bins.length - 1));
+    if (index >= 0) bins[index].count += 1;
+  }
+  return bins;
+}
+function bandFor(value, bands) {
+  if (value === null || !bands?.length) return null;
+  const found = [...bands].sort((a, b) => b.min - a.min).find((band) => value >= band.min);
+  return found?.label ?? null;
+}
+var NEAR_RATIO = 0.75;
+function goalProgress(goal, actual, nearRatio = NEAR_RATIO) {
+  if (!Number.isFinite(goal.target) || goal.target <= 0) throw new Error("Target tujuan harus lebih dari 0.");
+  if (actual === null || !Number.isFinite(actual)) return { goal, actual: null, ratio: null, status: "unavailable" };
+  const ratio = actual / goal.target;
+  return { goal, actual, ratio, status: ratio >= 1 ? "achieved" : ratio >= nearRatio ? "near" : "behind" };
+}
+function buildAssessment(posts, goals, bands) {
+  const rows2 = posts.map((post2) => ({ creatorKey: post2.creatorKey, creatorLabel: post2.creatorLabel, live: post2.live, views: count(post2.views) ? post2.views : null, interactions: interactions(post2), er: postEngagementRate(post2) }));
+  const sum = (values) => {
+    const usable = values.filter((value) => value !== null);
+    return usable.length ? usable.reduce((a, b) => a + b, 0) : null;
+  };
+  const live = rows2.filter((row) => row.live), erValues = rows2.map((row) => row.er);
+  const erStats = describe(erValues);
+  const totals = { views: sum(rows2.map((row) => row.views)), interactions: sum(rows2.map((row) => row.interactions)), postsLive: live.length, creators: new Set(rows2.map((row) => row.creatorKey)).size };
+  const completed = new Set(live.filter((row) => row.er !== null).map((row) => row.creatorKey)).size;
+  const actualFor = {
+    posts_live: totals.postsLive,
+    total_views: totals.views,
+    total_interactions: totals.interactions,
+    avg_er: erStats?.mean ?? null,
+    median_er: erStats?.median ?? null,
+    creators_completed: completed
+  };
+  const bandLabels = bands?.length ? [...bands].sort((a, b) => b.min - a.min).map((band) => band.label) : null;
+  const bandCounts = bandLabels ? [...bandLabels.map((label) => ({ label, count: rows2.filter((row) => bandFor(row.er, bands) === label).length })), { label: "Di bawah ambang", count: rows2.filter((row) => row.er !== null && bandFor(row.er, bands) === null).length }] : null;
+  return {
+    rows: rows2,
+    views: describe(rows2.map((row) => row.views)),
+    interactions: describe(rows2.map((row) => row.interactions)),
+    er: erStats,
+    totals,
+    unavailable: { er: rows2.filter((row) => row.er === null).length, views: rows2.filter((row) => row.views === null).length },
+    goals: goals.map((goal) => goalProgress(goal, actualFor[goal.metric])),
+    bandCounts
+  };
+}
+function formatNumber(value, digits = 2) {
+  if (value === null || value === void 0 || !Number.isFinite(value)) return "belum tersedia";
+  const [whole, fraction] = value.toFixed(digits).split(".");
+  return `${whole.replace(/\B(?=(\d{3})+(?!\d))/g, ".")}${fraction ? `,${fraction}` : ""}`;
+}
+
+// 1.Frontend/HOTS/src/features/cineva-campaigns/assessmentSample.ts
+var rows = [
+  // likes, comments, shares, saves, reposts, views, sheetEr
+  [20, 4, 0, 0, 3, 244, 11.06557377],
+  [21, 9, 0, 0, 7, 406, 9.113300493],
+  [56, 0, 0, 0, 2, 1641, 3.534430225],
+  [8, 0, 0, 0, 1, 190, 4.736842105],
+  [15, 0, 0, 1, 2, 511, 3.522504892],
+  [9, 0, 0, 0, 1, 191, 5.235602094],
+  [18, 0, 0, 1, 0, 1538, 1.235370611],
+  [10, 1, 0, 0, 0, 312, 3.525641026],
+  [13, 0, 0, 0, 0, 225, 5.777777778],
+  [11, 0, 0, 0, 0, 223, 4.932735426],
+  [51, 2, 0, 1, 0, 1228, 4.397394137],
+  [2, 1, 1, 1, 1, 118, 5.084745763],
+  [21, 6, 1, 0, 2, 561, 5.347593583],
+  [29, 14, 0, 0, 2, 967, 4.653567735],
+  [18, 6, 3, 3, 8, 546, 6.95970696],
+  [33, 1, 0, 0, 3, 792, 4.671717172],
+  [46, 7, 0, 0, 9, 400, 15.5],
+  [33, 12, 1, 0, 21, 151, 44.37086093],
+  [3, 2, 2, 0, 2, 87, 10.34482759],
+  [18, 3, 4, 2, 4, 141, 21.9858156]
+];
+var sampleSheetEr = rows.map((row) => row[6]);
+var samplePosts = rows.map(([likes, comments, shares, saves, reposts, views], index) => ({
+  creatorKey: `kreator-${index + 1}`,
+  creatorLabel: `Kreator ${String(index + 1).padStart(2, "0")}`,
+  live: true,
+  likes,
+  comments,
+  shares,
+  saves,
+  reposts,
+  views
+}));
+var sampleGoals = [
+  { id: "g-posts", metric: "posts_live", target: 24, label: "Semua talent terpilih memposting" },
+  { id: "g-views", metric: "total_views", target: 15e3, label: "Jangkauan total" },
+  { id: "g-er", metric: "avg_er", target: 5, label: "Engagement di atas rata-rata kategori" },
+  { id: "g-done", metric: "creators_completed", target: 20, label: "Kreator menuntaskan posting dan insight" }
+];
+var sampleBands = [{ label: "Awesome", min: 10 }, { label: "Baik", min: 3 }, { label: "Cukup", min: 0 }];
+
+// 3.Knowledge/scripts/cineva_campaigns_2026_10_18/assessment.test.ts
+var close = (a, b, tolerance = 1e-6) => import_strict.default.ok(a !== null && Math.abs(a - b) <= tolerance, `${a} vs ${b}`);
+var post = (patch = {}) => ({ creatorKey: "a", creatorLabel: "Kreator 01", live: true, likes: 10, comments: 2, shares: 1, saves: 1, reposts: 0, views: 200, ...patch });
+(0, import_node_test.default)("ER is views-based and matches every ER cached in the reference sheet", () => {
+  import_strict.default.equal(samplePosts.length, 20);
+  samplePosts.forEach((item, index) => close(postEngagementRate(item), sampleSheetEr[index]));
+  close(postEngagementRate(post()), 7);
+});
+(0, import_node_test.default)("missing data is unavailable, never zero", () => {
+  import_strict.default.equal(postEngagementRate(post({ views: 0 })), null);
+  import_strict.default.equal(postEngagementRate(post({ views: null })), null);
+  import_strict.default.equal(postEngagementRate(post({ saves: null })), null);
+  import_strict.default.equal(interactions(post({ comments: null })), null);
+  import_strict.default.equal(postEngagementRate(post({ likes: -1 })), null);
+  import_strict.default.equal(postEngagementRate(post({ views: Number.NaN })), null);
+  import_strict.default.equal(describe([]), null);
+  import_strict.default.equal(describe([null, void 0, Number.NaN]), null);
+});
+(0, import_node_test.default)("descriptive statistics follow Excel/SPSS conventions", () => {
+  const stats = describe([2, 4, 4, 4, 5, 5, 7, 9]);
+  import_strict.default.equal(stats.n, 8);
+  close(stats.mean, 5);
+  close(stats.median, 4.5);
+  close(stats.sd, Math.sqrt(32 / 7));
+  import_strict.default.deepEqual([stats.min, stats.max, stats.q1, stats.q3], [2, 9, 4, 5.5]);
+  import_strict.default.equal(describe([5]).sd, null, "one value has no sample deviation");
+  close(percentile([1, 2, 3, 4], 0.5), 2.5);
+  import_strict.default.throws(() => percentile([], 0.5));
+  import_strict.default.deepEqual(describe([3, null, 1, 2]).n, 3, "null values are left out");
+});
+(0, import_node_test.default)("histogram uses fixed edges, includes the top edge in the last bin, and rejects bad edges", () => {
+  const bins = histogram([0, 1, 5, 9.99, 10, 25, 44.4, 50], [0, 5, 10, 50]);
+  import_strict.default.deepEqual(bins.map((bin) => bin.count), [2, 2, 4]);
+  import_strict.default.deepEqual(histogram([-1, 60], [0, 10, 50]).map((bin) => bin.count), [0, 0], "out-of-range values are not counted");
+  import_strict.default.throws(() => histogram([1], [0]));
+  import_strict.default.throws(() => histogram([1], [0, 5, 5]));
+});
+(0, import_node_test.default)("engagement bands exist only when the admin sets thresholds", () => {
+  import_strict.default.equal(bandFor(11, void 0), null);
+  import_strict.default.equal(bandFor(11, []), null);
+  import_strict.default.equal(bandFor(null, sampleBands), null);
+  import_strict.default.equal(bandFor(11.06, sampleBands), "Awesome");
+  import_strict.default.equal(bandFor(9.11, sampleBands), "Baik");
+  import_strict.default.equal(bandFor(1.24, sampleBands), "Cukup");
+  import_strict.default.equal(bandFor(1.24, [{ label: "Baik", min: 3 }]), null, "below every threshold stays uncategorised");
+  import_strict.default.equal(bandFor(5, [{ label: "Cukup", min: 0 }, { label: "Awesome", min: 10 }, { label: "Baik", min: 3 }]), "Baik", "order of the bands does not matter");
+});
+(0, import_node_test.default)("goal progress separates achieved, near, behind, and unavailable", () => {
+  const goal = { id: "g", metric: "total_views", target: 100 };
+  import_strict.default.equal(goalProgress(goal, 100).status, "achieved");
+  import_strict.default.equal(goalProgress(goal, 250).status, "achieved");
+  import_strict.default.equal(goalProgress(goal, 75).status, "near");
+  import_strict.default.equal(goalProgress(goal, 74.9).status, "behind");
+  import_strict.default.equal(goalProgress(goal, 0).status, "behind");
+  import_strict.default.deepEqual(goalProgress(goal, null), { goal, actual: null, ratio: null, status: "unavailable" });
+  import_strict.default.equal(goalProgress(goal, 80, 0.9).status, "behind", "the near threshold is a parameter");
+  import_strict.default.throws(() => goalProgress({ ...goal, target: 0 }, 1));
+  import_strict.default.throws(() => goalProgress({ ...goal, target: Number.NaN }, 1));
+});
+(0, import_node_test.default)("assessment over the reference posts: totals, goals, bands, and unavailable counts", () => {
+  const report = buildAssessment(samplePosts, sampleGoals, sampleBands);
+  import_strict.default.equal(report.totals.postsLive, 20);
+  import_strict.default.equal(report.totals.creators, 20);
+  import_strict.default.equal(report.totals.views, samplePosts.reduce((sum, item) => sum + (item.views ?? 0), 0));
+  close(report.er.mean, sampleSheetEr.reduce((sum, value) => sum + value, 0) / 20);
+  const byId = Object.fromEntries(report.goals.map((result) => [result.goal.id, result]));
+  import_strict.default.equal(byId["g-posts"].status, "near", "20 of 24 posts is 83%");
+  import_strict.default.equal(byId["g-done"].status, "achieved");
+  import_strict.default.equal(byId["g-views"].actual, report.totals.views);
+  import_strict.default.equal(byId["g-views"].status, "behind", "about 11k views against the example target of 15k");
+  import_strict.default.deepEqual(report.bandCounts, [{ label: "Awesome", count: 5 }, { label: "Baik", count: 14 }, { label: "Cukup", count: 1 }, { label: "Di bawah ambang", count: 0 }]);
+  import_strict.default.deepEqual(report.unavailable, { er: 0, views: 0 });
+  import_strict.default.equal(buildAssessment(samplePosts, sampleGoals).bandCounts, null, "no thresholds, no categories");
+});
+(0, import_node_test.default)("assessment keeps incomplete posts out of the statistics and says so", () => {
+  const report = buildAssessment([post({ creatorKey: "a" }), post({ creatorKey: "b", views: 0 }), post({ creatorKey: "c", live: false, saves: null })], [
+    { id: "er", metric: "avg_er", target: 5 },
+    { id: "done", metric: "creators_completed", target: 3 },
+    { id: "live", metric: "posts_live", target: 3 },
+    { id: "none", metric: "median_er", target: 1 }
+  ]);
+  import_strict.default.equal(report.er.n, 1);
+  import_strict.default.deepEqual(report.unavailable, { er: 2, views: 0 }, "zero views is a real value, only its ER is unavailable");
+  import_strict.default.equal(report.goals.find((result) => result.goal.id === "done").actual, 1, "only a live post with a readable ER counts as completed");
+  import_strict.default.equal(report.goals.find((result) => result.goal.id === "live").actual, 2);
+  const empty = buildAssessment([], [{ id: "v", metric: "total_views", target: 10 }, { id: "p", metric: "posts_live", target: 10 }]);
+  import_strict.default.equal(empty.goals[0].status, "unavailable", "no data is unavailable, not zero");
+  import_strict.default.equal(empty.goals[1].actual, 0, "a count of posts is a real zero");
+  import_strict.default.equal(empty.er, null);
+});
+(0, import_node_test.default)("numbers use Indonesian formatting and never print NaN", () => {
+  import_strict.default.equal(formatNumber(11064.5678), "11.064,57");
+  import_strict.default.equal(formatNumber(7, 0), "7");
+  import_strict.default.equal(formatNumber(0.5, 1), "0,5");
+  for (const bad of [null, void 0, Number.NaN, Infinity]) import_strict.default.equal(formatNumber(bad), "belum tersedia");
+});
+
+// 3.Knowledge/scripts/cineva_campaigns_2026_10_18/budget.test.ts
+var import_node_test2 = __toESM(require("node:test"));
+var import_strict2 = __toESM(require("node:assert/strict"));
+
+// 1.Frontend/HOTS/src/features/cineva-campaigns/budgetModel.ts
+var MAX_TARGET_TALENTS = 1e3;
+var money = (value, min) => typeof value === "number" && Number.isSafeInteger(value) && value >= min;
+function budgetCap(budget) {
+  if (budget.capAmount !== void 0) return budget.capAmount;
+  if (budget.clientRatePerTalent !== void 0) return budget.clientRatePerTalent * budget.targetTalents;
+  return null;
+}
+function assertBudget(budget) {
+  if (!budget || typeof budget !== "object" || Array.isArray(budget)) throw new Error("Budget campaign tidak valid.");
+  if (!Number.isSafeInteger(budget.targetTalents) || budget.targetTalents < 1 || budget.targetTalents > MAX_TARGET_TALENTS)
+    throw new Error(`Jumlah talent target harus 1 sampai ${MAX_TARGET_TALENTS}.`);
+  if (budget.clientRatePerTalent !== void 0 && !money(budget.clientRatePerTalent, 1)) throw new Error("Tarif client per talent harus rupiah bulat lebih dari 0.");
+  if (budget.capAmount !== void 0 && !money(budget.capAmount, 1)) throw new Error("Plafon budget harus rupiah bulat lebih dari 0.");
+  if (budget.plannedCreatorRate !== void 0 && !money(budget.plannedCreatorRate, 0)) throw new Error("Alokasi kreator harus rupiah bulat non-negatif.");
+  for (const key of ["countMarketing", "countProductBenefit"])
+    if (budget[key] !== void 0 && typeof budget[key] !== "boolean") throw new Error("Pengaturan budget tidak valid.");
+  if (budget.clientRatePerTalent === void 0 && budget.capAmount === void 0) throw new Error("Isi tarif client per talent atau plafon budget.");
+  const cap = budgetCap(budget);
+  if (cap === null || !Number.isSafeInteger(cap)) throw new Error("Plafon budget terlalu besar.");
+  if (budget.plannedCreatorRate !== void 0 && !Number.isSafeInteger(budget.plannedCreatorRate * budget.targetTalents)) throw new Error("Alokasi kreator terlalu besar.");
+  return budget;
+}
+
+// 1.Frontend/packages/domain-kit/src/policies.ts
+function evaluateGate(required, satisfied) {
+  if (!Array.isArray(required) || !required.length || required.some((key) => typeof key !== "string" || !key.trim()) || new Set(required).size !== required.length)
+    throw new RangeError("A gate needs at least one unique, non-empty requirement key.");
+  const have = new Set(Symbol.iterator in Object(satisfied) ? [...satisfied] : Object.entries(satisfied).filter(([, value]) => value === true).map(([key]) => key));
+  const ok = required.filter((key) => have.has(key));
+  const missing = required.filter((key) => !have.has(key));
+  return { open: missing.length === 0, satisfied: ok, missing };
+}
+
+// 1.Frontend/HOTS/src/features/cineva-services/policies.ts
+var contentApprovalKeys = ["client", "owner"];
+var approvalLabels = { client: "persetujuan client", owner: "kesepakatan owner Cineva" };
+var creatorPaymentKeys = ["post_live", "insight_submitted", "obligations_complete"];
+var contentApprovalGate = (approvedBy, required = contentApprovalKeys) => evaluateGate(required, approvedBy);
+var creatorPaymentGate = (done, required = creatorPaymentKeys) => evaluateGate(required, done);
+
+// 1.Frontend/HOTS/src/features/cineva-campaigns/execution.ts
+function readExecution(assignment2) {
+  return assignment2.execution ?? { revision: 0, product: { choice: "unselected", fulfillment: "pending" }, deliverables: {} };
+}
+function getDeliveryExecution(assignment2, deliverableId) {
+  if (!assignment2.deliverables.some((item) => item.id === deliverableId)) throw new Error("Deliverable tidak ditemukan pada assignment.");
+  return readExecution(assignment2).deliverables[deliverableId] ?? { status: "not_submitted", drafts: [], reviews: [] };
 }
 function validHttpUrl(value) {
   try {
@@ -3144,71 +3418,77 @@ function dateOnly(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || !Number.isFinite(Date.parse(value + "T00:00:00Z")) || (/* @__PURE__ */ new Date(value + "T00:00:00Z")).toISOString().slice(0, 10) !== value) throw new Error("Tanggal posting tidak valid.");
   return value;
 }
-function assertOwner(assignment, actor, product) {
-  if (actor.product !== product || product === "creator" && actor.id !== assignment.creatorId)
+function assertOwner(assignment2, actor, product) {
+  if (actor.product !== product || product === "creator" && actor.id !== assignment2.creatorId)
     throw new Error(product === "creator" ? "Tindakan ini milik Creator yang ditugaskan." : "QC dan proses produk ditangani HQ pemilik campaign.");
 }
-function currentExecution(assignment, expectedRevision) {
-  const current = readExecution(assignment);
+function currentExecution(assignment2, expectedRevision) {
+  const current = readExecution(assignment2);
   if (!Number.isSafeInteger(current.revision) || current.revision < 0 || current.revision !== expectedRevision)
     throw new Error("Progress assignment berubah. Baca kondisi terbaru sebelum menyimpan.");
   return current;
 }
-function save(assignment, execution) {
-  return { ...assignment, execution: { ...execution, revision: execution.revision + 1 } };
+function save(assignment2, execution) {
+  return { ...assignment2, execution: { ...execution, revision: execution.revision + 1 } };
 }
-function saveDelivery(assignment, execution, id, delivery) {
-  return save(assignment, { ...execution, deliverables: { ...execution.deliverables, [id]: delivery } });
+function saveDelivery(assignment2, execution, id, delivery) {
+  return save(assignment2, { ...execution, deliverables: { ...execution.deliverables, [id]: delivery } });
 }
-function chooseProduct(assignment, actor, products2, productId, expectedRevision) {
-  assertOwner(assignment, actor, "creator");
-  const current = currentExecution(assignment, expectedRevision), product = products2.find((item) => item.id === productId);
+function chooseProduct(assignment2, actor, products2, productId, expectedRevision) {
+  assertOwner(assignment2, actor, "creator");
+  const current = currentExecution(assignment2, expectedRevision), product = products2.find((item) => item.id === productId);
   if (!product) throw new Error("Pilih produk dari katalog campaign ini.");
   if (current.product.fulfillment !== "pending") throw new Error("Pilihan produk terkunci setelah diproses HQ.");
-  if (current.product.productId === productId) return assignment;
-  return save(assignment, { ...current, product: { choice: "selected", productId, name: product.name, variant: product.variant, fulfillment: "pending" } });
+  if (current.product.productId === productId) return assignment2;
+  return save(assignment2, { ...current, product: { choice: "selected", productId, name: product.name, variant: product.variant, fulfillment: "pending" } });
 }
-function progressFulfillment(assignment, actor, next, expectedRevision) {
-  if (actor.product === "creator") assertOwner(assignment, actor, "creator");
-  else assertOwner(assignment, actor, "hq");
-  const current = currentExecution(assignment, expectedRevision);
+function progressFulfillment(assignment2, actor, next, expectedRevision) {
+  if (actor.product === "creator") assertOwner(assignment2, actor, "creator");
+  else assertOwner(assignment2, actor, "hq");
+  const current = currentExecution(assignment2, expectedRevision);
   if (current.product.choice !== "selected") throw new Error("Creator harus memilih produk terlebih dahulu.");
   if (next === "ordered" && (actor.product !== "hq" || current.product.fulfillment !== "pending")) throw new Error("HQ memproses produk terpilih satu kali.");
   if (next === "received" && current.product.fulfillment !== "ordered") throw new Error("Produk harus diproses sebelum diterima.");
-  return save(assignment, { ...current, product: { ...current.product, fulfillment: next } });
+  return save(assignment2, { ...current, product: { ...current.product, fulfillment: next } });
 }
-function submitDraft(assignment, actor, deliverableId, input, expectedRevision, at2 = (/* @__PURE__ */ new Date()).toISOString()) {
-  assertOwner(assignment, actor, "creator");
-  const current = currentExecution(assignment, expectedRevision), delivery = getDeliveryExecution(assignment, deliverableId);
+function submitDraft(assignment2, actor, deliverableId, input, expectedRevision, at2 = (/* @__PURE__ */ new Date()).toISOString()) {
+  assertOwner(assignment2, actor, "creator");
+  const current = currentExecution(assignment2, expectedRevision), delivery = getDeliveryExecution(assignment2, deliverableId);
   if (!["not_submitted", "revision_requested"].includes(delivery.status) || delivery.posting) throw new Error("Tunggu QC atau permintaan revisi sebelum mengirim draft baru.");
   if (input.note.length > 2e3) throw new Error("Catatan draft maksimal 2.000 karakter.");
   const draft = { version: (delivery.drafts.at(-1)?.version ?? 0) + 1, url: validHttpUrl(input.url), note: input.note.trim(), submittedAt: timestamp(at2) };
-  return saveDelivery(assignment, current, deliverableId, { ...delivery, status: "submitted", drafts: [...delivery.drafts, draft] });
+  return saveDelivery(assignment2, current, deliverableId, { ...delivery, status: "submitted", drafts: [...delivery.drafts, draft] });
 }
-function reviewDraft(assignment, actor, deliverableId, input, expectedRevision, at2 = (/* @__PURE__ */ new Date()).toISOString()) {
-  assertOwner(assignment, actor, "hq");
-  const current = currentExecution(assignment, expectedRevision), delivery = getDeliveryExecution(assignment, deliverableId), draft = delivery.drafts.at(-1);
+function reviewDraft(assignment2, actor, deliverableId, input, expectedRevision, at2 = (/* @__PURE__ */ new Date()).toISOString()) {
+  assertOwner(assignment2, actor, "hq");
+  const current = currentExecution(assignment2, expectedRevision), delivery = getDeliveryExecution(assignment2, deliverableId), draft = delivery.drafts.at(-1);
   if (delivery.status !== "submitted" || !draft || draft.version !== input.draftVersion) throw new Error("Draft QC berubah atau sudah diputuskan. Muat draft terbaru.");
   if (!["revision_requested", "approved"].includes(input.decision) || input.note.length > 2e3 || input.decision === "revision_requested" && !input.note.trim())
     throw new Error("Keputusan QC valid dan alasan revisi wajib diisi (maksimal 2.000 karakter).");
   const reviewedAt = timestamp(at2);
   if (Date.parse(reviewedAt) < Date.parse(draft.submittedAt)) throw new Error("Waktu QC tidak boleh mendahului pengiriman draft.");
-  return saveDelivery(assignment, current, deliverableId, { ...delivery, status: input.decision, reviews: [
+  let approvals;
+  if (input.decision === "approved") {
+    const gate = contentApprovalGate(input.approvals ?? []);
+    if (!gate.open) throw new Error(`Persetujuan belum lengkap: ${gate.missing.map((key) => approvalLabels[key] ?? key).join(" dan ")}.`);
+    approvals = [...contentApprovalKeys];
+  }
+  return saveDelivery(assignment2, current, deliverableId, { ...delivery, status: input.decision, reviews: [
     ...delivery.reviews,
-    { draftVersion: draft.version, decision: input.decision, note: input.note.trim(), reviewedAt, actor: actor.id }
+    { draftVersion: draft.version, decision: input.decision, note: input.note.trim(), reviewedAt, actor: actor.id, ...approvals ? { approvals } : {} }
   ] });
 }
-function recordPosting(assignment, actor, deliverableId, input, expectedRevision) {
-  assertOwner(assignment, actor, "creator");
-  const current = currentExecution(assignment, expectedRevision), delivery = getDeliveryExecution(assignment, deliverableId);
-  const target = assignment.deliverables.find((item) => item.id === deliverableId);
+function recordPosting(assignment2, actor, deliverableId, input, expectedRevision) {
+  assertOwner(assignment2, actor, "creator");
+  const current = currentExecution(assignment2, expectedRevision), delivery = getDeliveryExecution(assignment2, deliverableId);
+  const target = assignment2.deliverables.find((item) => item.id === deliverableId);
   if (!target.postingRequired || target.outputOwner === "brand") throw new Error("Output brand/non-posting tidak memerlukan publikasi akun Creator.");
   if (delivery.status !== "approved" || delivery.reviews.at(-1)?.decision !== "approved") throw new Error("Posting hanya setelah draft disetujui QC.");
   if (delivery.posting) throw new Error("URL posting sudah disimpan.");
   const postedAt = dateOnly(input.postedAt), approval = delivery.reviews.at(-1);
   const approvedDate = new Date(approval.reviewedAt).toLocaleDateString("sv-SE", { timeZone: "Asia/Jakarta" });
   if (postedAt < approvedDate) throw new Error("Tanggal posting tidak boleh mendahului persetujuan QC.");
-  return saveDelivery(assignment, current, deliverableId, { ...delivery, posting: { url: validHttpUrl(input.url), postedAt } });
+  return saveDelivery(assignment2, current, deliverableId, { ...delivery, posting: { url: validHttpUrl(input.url), postedAt } });
 }
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);
@@ -3235,102 +3515,203 @@ function assertExecutionMutation(previous, next, actor, products2) {
       replay = submitDraft(previous, actor, id, { url: draft.url, note: draft.note }, before.revision, draft.submittedAt);
     } else if (delivery.reviews.length === old.reviews.length + 1) {
       const review = delivery.reviews.at(-1);
-      replay = reviewDraft(previous, actor, id, { decision: review.decision, note: review.note, draftVersion: review.draftVersion }, before.revision, review.reviewedAt);
+      replay = reviewDraft(previous, actor, id, { decision: review.decision, note: review.note, draftVersion: review.draftVersion, approvals: review.approvals }, before.revision, review.reviewedAt);
     } else if (!old.posting && delivery.posting) replay = recordPosting(previous, actor, id, delivery.posting, before.revision);
   }
   if (!replay || !same(replay.execution, after)) throw new Error("Perubahan execution melewati alur produk, draft, QC atau posting yang diizinkan.");
 }
 
-// 3.Knowledge/scripts/cineva_campaigns_2026_10_18/execution.test.ts
-var creator = { id: "creator-1", product: "creator" };
-var hq = { id: "hq-1", product: "hq" };
-var products = [{ id: "sku-one", name: "Produk sintetis", variant: "Varian A", referenceValue: 1e5 }];
-var at = "2026-10-18T03:00:00.000Z";
-var reviewAt = "2026-10-18T04:00:00.000Z";
-function fixture() {
-  return { id: "assignment-one", creatorId: creator.id, creatorName: "Creator dummy", batchId: "batch-one", socialProfiles: [], deliverables: [
-    { id: "post", title: "Reels dummy", platform: "Instagram", deadline: "2026-10-22", postingRequired: true, outputOwner: "creator" },
-    { id: "brand", title: "Raw video dummy", platform: "Brand", deadline: "2026-10-22", postingRequired: false, outputOwner: "brand" }
-  ] };
+// 1.Frontend/HOTS/src/features/cineva-campaigns/paymentGate.ts
+var paymentGateLabels = {
+  post_live: "Semua posting wajib sudah tayang",
+  insight_submitted: "Insight sudah dicatat untuk setiap posting",
+  obligations_complete: "Semua deliverable Creator sudah disetujui QC"
+};
+function assignmentPaymentGate(assignment2) {
+  const posting = assignment2.deliverables.filter((item) => item.postingRequired);
+  const own = assignment2.deliverables.filter((item) => item.outputOwner !== "brand");
+  const run = assignment2.execution?.deliverables ?? {};
+  const insights = assignment2.finance?.insights ?? [];
+  return creatorPaymentGate({
+    post_live: posting.every((item) => Boolean(run[item.id]?.posting?.postedAt)),
+    insight_submitted: posting.every((item) => insights.some((snapshot) => snapshot.deliverableId === item.id)),
+    obligations_complete: own.length > 0 && own.every((item) => run[item.id]?.status === "approved")
+  });
 }
-function submitted(id = "post") {
-  return submitDraft(fixture(), creator, id, { url: "https://example.test/draft", note: "Draft dummy" }, 0, at);
-}
-function approved(id = "post") {
-  return reviewDraft(submitted(id), hq, id, { decision: "approved", note: "QC dummy", draftVersion: 1 }, 1, reviewAt);
-}
-(0, import_node_test.default)("Choice and fulfillment remain independent of deliverable and payout state", () => {
-  const empty = fixture(), selected = chooseProduct(empty, creator, products, "sku-one", 0);
-  import_strict.default.equal(readExecution(empty).product.choice, "unselected");
-  import_strict.default.equal(readExecution(selected).product.fulfillment, "pending");
-  import_strict.default.equal(getDeliveryExecution(selected, "post").status, "not_submitted");
-  import_strict.default.throws(() => progressFulfillment(selected, creator, "ordered", 1));
-  const ordered = progressFulfillment(selected, hq, "ordered", 1);
-  import_strict.default.throws(() => chooseProduct(ordered, creator, products, "sku-one", 2));
-  const received = progressFulfillment(ordered, creator, "received", 2);
-  import_strict.default.equal(readExecution(received).product.fulfillment, "received");
-  import_strict.default.equal(received.finance, void 0);
-  import_strict.default.throws(() => progressFulfillment(received, hq, "received", 3));
-});
-(0, import_node_test.default)("Creator draft -> HQ revision -> newer draft -> QC approval preserves version history", () => {
-  const first = submitted();
-  const revised = reviewDraft(first, hq, "post", { decision: "revision_requested", note: "Perbaiki outro", draftVersion: 1 }, 1, reviewAt);
-  const second = submitDraft(revised, creator, "post", { url: "https://example.test/draft-v2", note: "Outro diperbaiki" }, 2, "2026-10-18T05:00:00Z");
-  import_strict.default.throws(() => reviewDraft(second, hq, "post", { decision: "approved", note: "", draftVersion: 1 }, 3));
-  const approvedRow = reviewDraft(second, hq, "post", { decision: "approved", note: "", draftVersion: 2 }, 3, "2026-10-18T06:00:00Z");
-  const delivery = getDeliveryExecution(approvedRow, "post");
-  import_strict.default.equal(delivery.status, "approved");
-  import_strict.default.equal(delivery.drafts.length, 2);
-  import_strict.default.equal(delivery.reviews.length, 2);
-  import_strict.default.equal(getDeliveryExecution(first, "post").reviews.length, 0);
-});
-(0, import_node_test.default)("Posting requires QC approved creator output, valid URL/date and is stored separately", () => {
-  import_strict.default.throws(() => recordPosting(submitted(), creator, "post", { url: "https://example.test/post", postedAt: "2026-10-18" }, 1));
-  const ready = approved();
-  import_strict.default.throws(() => recordPosting(ready, creator, "post", { url: "javascript:alert(1)", postedAt: "2026-10-18" }, 2));
-  import_strict.default.throws(() => recordPosting(ready, creator, "post", { url: "https://example.test/post", postedAt: "2026-02-31" }, 2));
-  import_strict.default.throws(() => recordPosting(ready, creator, "post", { url: "https://example.test/post", postedAt: "2026-10-17" }, 2));
-  const posted = recordPosting(ready, creator, "post", { url: "https://example.test/post", postedAt: "2026-10-19" }, 2);
-  import_strict.default.equal(getDeliveryExecution(posted, "post").status, "approved");
-  import_strict.default.equal(getDeliveryExecution(posted, "post").posting?.postedAt, "2026-10-19");
-  import_strict.default.throws(() => recordPosting(posted, creator, "post", { url: "https://example.test/new", postedAt: "2026-10-19" }, 3));
-  import_strict.default.throws(() => recordPosting(approved("brand"), creator, "brand", { url: "https://example.test/post", postedAt: "2026-10-19" }, 2));
-});
-(0, import_node_test.default)("Creator identity, HQ QC role and stale execution revisions are enforced", () => {
-  import_strict.default.throws(() => submitDraft(fixture(), { ...creator, id: "creator-2" }, "post", { url: "https://example.test/draft", note: "" }, 0));
-  import_strict.default.throws(() => submitDraft(fixture(), hq, "post", { url: "https://example.test/draft", note: "" }, 0));
-  import_strict.default.throws(() => reviewDraft(submitted(), creator, "post", { decision: "approved", note: "", draftVersion: 1 }, 1));
-  import_strict.default.throws(() => reviewDraft(submitted(), hq, "post", { decision: "revision_requested", note: "", draftVersion: 1 }, 1));
-  import_strict.default.throws(() => reviewDraft(submitted(), hq, "post", { decision: "approved", note: "", draftVersion: 1 }, 0), /berubah/);
-  import_strict.default.throws(() => reviewDraft(submitted(), hq, "post", { decision: "approved", note: "", draftVersion: 1 }, 1, "2026-10-17T00:00:00Z"));
-  import_strict.default.throws(() => submitDraft(fixture(), creator, "post", { url: "https://example.test/draft", note: "" }, 0, "2026-02-31T03:00:00Z"));
-  import_strict.default.throws(() => getDeliveryExecution(fixture(), "unknown"));
-});
-(0, import_node_test.default)("HTTP(S) URLs reject executable/file schemes, credentials and malformed values", () => {
-  for (const value of ["javascript:alert(1)", "file:///tmp/a", "/relative/path", "not a url", "https://user:pass@example.test"]) import_strict.default.throws(() => validHttpUrl(value));
-  import_strict.default.equal(validHttpUrl(" https://example.test/path "), "https://example.test/path");
-});
-(0, import_node_test.default)("Repository execution guard replays legal actions and rejects forged QC/history or fulfillment", () => {
-  const row = fixture(), selected = chooseProduct(row, creator, products, "sku-one", 0);
-  import_strict.default.doesNotThrow(() => assertExecutionMutation(row, selected, creator, products));
-  const ordered = progressFulfillment(selected, hq, "ordered", 1);
-  import_strict.default.throws(() => assertExecutionMutation(selected, ordered, creator, products));
-  import_strict.default.doesNotThrow(() => assertExecutionMutation(selected, ordered, hq, products));
-  const first = submitted(), review = approved();
-  import_strict.default.doesNotThrow(() => assertExecutionMutation(row, first, creator, products));
-  import_strict.default.throws(() => assertExecutionMutation(first, review, creator, products));
-  import_strict.default.doesNotThrow(() => assertExecutionMutation(first, review, hq, products));
-  const forged = structuredClone(review);
-  forged.execution.revision++;
-  forged.execution.deliverables.post.drafts[0].url = "https://example.test/rewrite";
-  import_strict.default.throws(() => assertExecutionMutation(review, forged, creator, products));
-  const deleted = { ...review, execution: void 0 };
-  import_strict.default.throws(() => assertExecutionMutation(review, deleted, creator, products));
-});
 
-// 3.Knowledge/scripts/cineva_campaigns_2026_10_18/finance.test.ts
-var import_node_test2 = __toESM(require("node:test"));
-var import_strict2 = __toESM(require("node:assert/strict"));
+// 1.Frontend/HOTS/src/features/cineva-campaigns/finance.ts
+var metricNames = ["likes", "comments", "shares", "saves", "reposts", "views"];
+var readFinance = (assignment2) => assignment2.finance ?? {
+  feeAmount: 0,
+  marketingAmount: 0,
+  productBenefitAmount: 0,
+  processing: false,
+  payments: [],
+  insights: []
+};
+var amountValid = (amount) => Number.isSafeInteger(amount) && amount >= 0;
+function financeDate(value) {
+  const stamp = /* @__PURE__ */ new Date(value + "T00:00:00Z");
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(stamp.getTime()) && stamp.toISOString().slice(0, 10) === value;
+}
+function assertHQ(actor) {
+  if (actor.product !== "hq") throw new Error("Hanya HQ tujuan dapat mencatat keuangan campaign.");
+}
+var update = (assignment2, finance) => ({ ...assignment2, finance });
+var totalPaid = (finance) => finance.payments.reduce((sum, payment) => sum + payment.amount, 0);
+function payoutStatus(finance) {
+  const paid = totalPaid(finance);
+  if (finance.feeAmount > 0 && paid === finance.feeAmount) return "paid";
+  if (paid > 0) return "partial";
+  return finance.processing ? "processing" : finance.requested ? "requested" : "not_requested";
+}
+function configureFinance(assignment2, actor, amounts) {
+  assertHQ(actor);
+  if (![amounts.feeAmount, amounts.marketingAmount, amounts.productBenefitAmount].every(amountValid)) throw new Error("Nominal harus rupiah bulat non-negatif.");
+  const finance = readFinance(assignment2);
+  if (amounts.feeAmount < totalPaid(finance)) throw new Error("Fee tidak boleh kurang dari payout yang sudah dibayar.");
+  return update(assignment2, { ...finance, ...amounts });
+}
+function requestPayout(assignment2, actor, id) {
+  if (actor.product !== "creator" || actor.id !== assignment2.creatorId) throw new Error("Hanya Creator pemilik assignment dapat mengajukan payout.");
+  const finance = readFinance(assignment2);
+  if (!id.trim() || finance.feeAmount <= totalPaid(finance)) throw new Error("Tidak ada sisa fee untuk diajukan.");
+  if (finance.requested) return assignment2;
+  const gate = assignmentPaymentGate(assignment2);
+  if (!gate.open) throw new Error(`Syarat payout belum lengkap: ${gate.missing.map((key) => paymentGateLabels[key] ?? key).join("; ")}.`);
+  return update(assignment2, { ...finance, requested: { id, requestedBy: actor.id } });
+}
+function processPayout(assignment2, actor) {
+  assertHQ(actor);
+  const finance = readFinance(assignment2);
+  if (!finance.requested || finance.feeAmount <= totalPaid(finance)) throw new Error("Payout belum diajukan atau sudah lunas.");
+  return update(assignment2, { ...finance, processing: true });
+}
+function recordPayout(assignment2, actor, payment) {
+  assertHQ(actor);
+  const finance = readFinance(assignment2), existing = finance.payments.find((item) => item.id === payment.id);
+  const nextPayment = { ...payment, evidence: payment.evidence.trim() };
+  if (existing) {
+    if (JSON.stringify(existing) !== JSON.stringify(nextPayment)) throw new Error("ID payout sudah digunakan dengan rincian berbeda.");
+    return assignment2;
+  }
+  if (!payment.id.trim() || !finance.requested || !amountValid(payment.amount) || payment.amount <= 0 || !financeDate(payment.paidAt) || !nextPayment.evidence)
+    throw new Error("Payout memerlukan pengajuan, nominal positif, tanggal dan referensi bukti.");
+  const paid = totalPaid(finance) + payment.amount;
+  if (!Number.isSafeInteger(paid) || paid > finance.feeAmount) throw new Error("Payout melebihi sisa fee Creator.");
+  return update(assignment2, { ...finance, processing: paid < finance.feeAmount, payments: [...finance.payments, nextPayment] });
+}
+function engagementRate(metrics2) {
+  if (!metricNames.every((key) => metrics2[key] !== null && Number.isSafeInteger(metrics2[key]) && metrics2[key] >= 0) || !metrics2.views) return null;
+  const numerator = metricNames.filter((key) => key !== "views").reduce((sum, key) => sum + metrics2[key], 0);
+  return Number.isSafeInteger(numerator) ? numerator / metrics2.views * 100 : null;
+}
+function recordInsight(assignment2, actor, snapshot) {
+  if (actor.product !== "hq" && actor.id !== assignment2.creatorId) throw new Error("Insight hanya milik assignment ini.");
+  const deliverable = assignment2.deliverables.find((item) => item.id === snapshot.deliverableId);
+  const postedAt = getDeliveryExecution(assignment2, snapshot.deliverableId).posting?.postedAt;
+  if (!deliverable?.postingRequired || !postedAt || !financeDate(postedAt) || !financeDate(snapshot.capturedAt) || snapshot.capturedAt < postedAt)
+    throw new Error("Insight memerlukan post dan tanggal pengambilan sesudah publikasi.");
+  if (!snapshot.id.trim() || !metricNames.every((key) => snapshot.metrics[key] === null || amountValid(snapshot.metrics[key])))
+    throw new Error("Metrik insight harus bilangan bulat non-negatif atau belum tersedia.");
+  const finance = readFinance(assignment2), existing = finance.insights.find((item) => item.id === snapshot.id);
+  if (existing) {
+    if (JSON.stringify(existing) !== JSON.stringify(snapshot)) throw new Error("Snapshot insight tidak dapat diubah. Buat snapshot baru.");
+    return assignment2;
+  }
+  return update(assignment2, { ...finance, insights: [...finance.insights, { ...snapshot, metrics: { ...snapshot.metrics } }] });
+}
+function insightReminder(postedAt, today, snapshots, deliverableId) {
+  if (!postedAt || !financeDate(postedAt) || !financeDate(today)) return { dueAt: null, due: false };
+  const date = /* @__PURE__ */ new Date(postedAt + "T00:00:00Z");
+  date.setUTCDate(date.getUTCDate() + 7);
+  const dueAt = date.toISOString().slice(0, 10);
+  return { dueAt, due: today >= dueAt && !snapshots.some((item) => item.deliverableId === deliverableId && item.capturedAt >= dueAt) };
+}
+function assertFinanceMutation(previous, next, actor) {
+  const before = readFinance(previous), after = readFinance(next);
+  const same3 = (left, right) => JSON.stringify(left) === JSON.stringify(right);
+  if (same3(before, after)) return;
+  if (actor.product !== "hq" && actor.id !== previous.creatorId) throw new Error("Keuangan assignment tidak tersedia.");
+  const prefix = (oldItems, newItems) => newItems.length >= oldItems.length && oldItems.every((item, index) => same3(item, newItems[index]));
+  if (!prefix(before.payments, after.payments) || !prefix(before.insights, after.insights)) throw new Error("Riwayat payout dan insight tidak boleh diubah atau dihapus.");
+  if (actor.product === "creator") {
+    if (!same3([before.feeAmount, before.marketingAmount, before.productBenefitAmount, before.processing, before.payments], [after.feeAmount, after.marketingAmount, after.productBenefitAmount, after.processing, after.payments]))
+      throw new Error("Creator tidak dapat mengubah nominal atau pembayaran HQ.");
+    if (!same3(before.requested, after.requested)) {
+      if (before.requested || !after.requested || !same3(readFinance(requestPayout(previous, actor, after.requested.id)).requested, after.requested))
+        throw new Error("Pengajuan payout tidak valid.");
+    }
+  } else {
+    if (!same3(before.requested, after.requested)) throw new Error("HQ tidak dapat mengubah pengajuan payout Creator.");
+    configureFinance(previous, actor, { feeAmount: after.feeAmount, marketingAmount: after.marketingAmount, productBenefitAmount: after.productBenefitAmount });
+    let checked = { ...previous, finance: { ...before, feeAmount: after.feeAmount, marketingAmount: after.marketingAmount, productBenefitAmount: after.productBenefitAmount } };
+    for (const payment of after.payments.slice(before.payments.length)) checked = recordPayout(checked, actor, payment);
+    if (!same3(readFinance(checked).payments, after.payments)) throw new Error("ID payout harus unik dan rincian harus valid.");
+    if (after.processing !== before.processing && after.payments.length === before.payments.length) {
+      if (!after.processing) throw new Error("Status diproses tidak dapat dihapus tanpa pembayaran.");
+      processPayout(previous, actor);
+    }
+    if (after.payments.length > before.payments.length && after.processing !== readFinance(checked).processing) throw new Error("Status payout tidak sesuai ledger.");
+  }
+  let checkedInsights = previous;
+  for (const snapshot of after.insights.slice(before.insights.length)) checkedInsights = recordInsight(checkedInsights, actor, snapshot);
+  if (readFinance(checkedInsights).insights.length !== after.insights.length) throw new Error("ID snapshot insight harus unik.");
+}
+
+// 1.Frontend/HOTS/src/features/cineva-campaigns/budget.ts
+var statusOf = (amount, cap) => amount > cap ? "over" : amount === cap ? "at_cap" : "within";
+function budgetSummary(campaign2) {
+  const budget = campaign2.budget;
+  if (!budget) return null;
+  const cap = budgetCap(budget);
+  if (cap === null) return null;
+  let committed = 0, paid = 0, unsetRates = 0, feeTotal = 0, feeCount = 0;
+  for (const assignment2 of campaign2.assignments) {
+    const finance = readFinance(assignment2);
+    committed += finance.feeAmount + (budget.countMarketing ? finance.marketingAmount : 0) + (budget.countProductBenefit ? finance.productBenefitAmount : 0);
+    paid += totalPaid(finance);
+    if (finance.feeAmount === 0) unsetRates += 1;
+    else {
+      feeTotal += finance.feeAmount;
+      feeCount += 1;
+    }
+  }
+  const confirmed = campaign2.assignments.length;
+  const projected = budget.plannedCreatorRate === void 0 ? null : committed + unsetRates * budget.plannedCreatorRate;
+  const clientRevenue = budget.clientRatePerTalent === void 0 ? null : Math.min(cap, budget.clientRatePerTalent * confirmed);
+  const margin = clientRevenue === null ? null : clientRevenue - committed;
+  return {
+    cap,
+    targetTalents: budget.targetTalents,
+    confirmed,
+    openSlots: Math.max(0, budget.targetTalents - confirmed),
+    unsetRates,
+    committed,
+    paid,
+    remaining: cap - committed,
+    utilization: committed / cap * 100,
+    status: statusOf(committed, cap),
+    averageFee: feeCount ? feeTotal / feeCount : null,
+    plannedCreatorCost: budget.plannedCreatorRate === void 0 ? null : budget.plannedCreatorRate * budget.targetTalents,
+    projected,
+    projectedStatus: projected === null ? null : statusOf(projected, cap),
+    clientRevenue,
+    margin,
+    marginPercent: margin === null || !clientRevenue ? null : margin / clientRevenue * 100
+  };
+}
+var rupiah = (value) => `Rp${String(Math.abs(value)).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`;
+function assertBudgetChange(before, after) {
+  const next = budgetSummary(after), previous = budgetSummary(before);
+  if (!next) {
+    if (previous && previous.committed > 0) throw new Error("Budget tidak boleh dihapus setelah ada fee yang disepakati.");
+    return;
+  }
+  if (next.status !== "over") return;
+  if (!previous || next.committed > previous.committed || next.cap < previous.cap)
+    throw new Error(`Fee yang disepakati ${rupiah(next.committed)} melebihi plafon budget ${rupiah(next.cap)} (selisih ${rupiah(next.committed - next.cap)}).`);
+}
 
 // 1.Frontend/packages/app-core/src/sse.ts
 var import_react = __toESM(require_react(), 1);
@@ -3372,8 +3753,227 @@ var import_react2 = __toESM(require_react(), 1);
 var import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
 var HotsCoreContext = (0, import_react2.createContext)(null);
 
+// 1.Frontend/packages/scheduling-kit/src/dates.ts
+var DAY = 864e5;
+function dateOrdinal(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new RangeError("Expected YYYY-MM-DD.");
+  const epoch = Date.parse(value + "T00:00:00Z");
+  if (!Number.isFinite(epoch) || new Date(epoch).toISOString().slice(0, 10) !== value) throw new RangeError("Invalid calendar date.");
+  return epoch / DAY;
+}
+function dateFromOrdinal(day) {
+  if (!Number.isSafeInteger(day)) throw new RangeError("Invalid date ordinal.");
+  const date = new Date(day * DAY);
+  if (!Number.isFinite(date.getTime())) throw new RangeError("Date out of range.");
+  const key = date.toISOString().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) throw new RangeError("Date out of supported year range.");
+  return key;
+}
+function addDays(date, amount) {
+  if (!Number.isSafeInteger(amount)) throw new RangeError("Day increment must be an integer.");
+  return dateFromOrdinal(dateOrdinal(date) + amount);
+}
+function weekday(date) {
+  return new Date(dateOrdinal(date) * DAY).getUTCDay();
+}
+
+// 1.Frontend/packages/scheduling-kit/src/workdays.ts
+var MAX_WORKING_DAYS = 3660;
+var DEFAULT_WORK_WEEK = [1, 2, 3, 4, 5];
+function resolve(calendar) {
+  if (!calendar || !Array.isArray(calendar.holidays)) throw new RangeError("A holiday list is required (use an empty list for none).");
+  const week = calendar.workWeek ?? DEFAULT_WORK_WEEK;
+  if (!week.length || week.some((day) => !Number.isInteger(day) || day < 0 || day > 6)) throw new RangeError("Invalid work week.");
+  calendar.holidays.forEach(dateOrdinal);
+  return { week: new Set(week), holidays: new Set(calendar.holidays) };
+}
+function addWorkingDays(start, days, calendar) {
+  const { week, holidays } = resolve(calendar);
+  dateOrdinal(start);
+  if (!Number.isSafeInteger(days) || days < 0 || days > MAX_WORKING_DAYS) throw new RangeError(`Working days must be an integer from 0 to ${MAX_WORKING_DAYS}.`);
+  let cursor = start;
+  for (let left = days; left > 0; ) {
+    cursor = addDays(cursor, 1);
+    if (week.has(weekday(cursor)) && !holidays.has(cursor)) left--;
+  }
+  return cursor;
+}
+function evaluateExtension(request, used, limits) {
+  if (!Number.isSafeInteger(limits?.maxTotalDays) || limits.maxTotalDays < 0) throw new RangeError("maxTotalDays must be a non-negative integer.");
+  if (limits.maxRequests !== void 0 && (!Number.isSafeInteger(limits.maxRequests) || limits.maxRequests < 0)) throw new RangeError("maxRequests must be a non-negative integer.");
+  const issues = [], add = (code, path, message) => issues.push({ code, path, message });
+  const maxReason = limits.maxReasonLength ?? 2e3, kinds = limits.proofKinds ?? ["png", "jpeg", "text"];
+  const reason = typeof request.reason === "string" ? request.reason.trim() : "";
+  if (!reason || reason.length > maxReason) add("reason_required", "reason", `Reason is required (max ${maxReason} characters).`);
+  if (!Number.isSafeInteger(request.days) || request.days < 1) add("days_invalid", "days", "Extension must be a whole number of at least 1 day.");
+  else {
+    const already = used.reduce((sum, item) => sum + item.days, 0);
+    if (already + request.days > limits.maxTotalDays) add("total_limit", "days", `Extension exceeds ${limits.maxTotalDays} days in total (${already} already used).`);
+  }
+  if (limits.maxRequests !== void 0 && used.length >= limits.maxRequests) add("request_limit", "request", `Only ${limits.maxRequests} extension request(s) are allowed.`);
+  const proof = request.proof;
+  if (!proof) {
+    if (limits.requireProof ?? true) add("proof_required", "proof", "Proof is required.");
+  } else if (!kinds.includes(proof.kind)) add("proof_kind_not_allowed", "proof.kind", "Proof type is not allowed.");
+  else if (proof.kind === "text") {
+    if (typeof proof.text !== "string" || !proof.text.trim() || proof.text.length > maxReason) add("proof_invalid", "proof.text", "Text proof must be non-empty and within the length limit.");
+  } else {
+    const pattern = proof.kind === "png" ? /\.png$/i : /\.jpe?g$/i;
+    if (typeof proof.fileName !== "string" || !pattern.test(proof.fileName.trim()) || !Number.isSafeInteger(proof.sizeBytes) || proof.sizeBytes < 1) add("proof_invalid", "proof", "Image proof must be a non-empty file with a matching extension.");
+  }
+  return { ok: issues.length === 0, issues };
+}
+
+// 1.Frontend/HOTS/src/features/cineva-services/rules.ts
+var defaultServiceRules = {
+  version: "CLIENT-2026-11-01",
+  crewMinimum: { videographer: 7e5, photographer: 7e5, editor_basic: 5e5, editor_pro: 1e6 },
+  standardHours: 6,
+  serviceHours: { open: 9, close: 18 },
+  serviceDays: [1, 2, 3, 4, 5],
+  classThresholds: { sedangFrom: 5e6, profesionalAbove: 1e8 },
+  overtime: { kecil: { min: 1e5, max: 3e5 }, sedangFrom: 3e5, bands: null },
+  paymentWorkingDays: 14,
+  holidays: null
+};
+var isRupiah = (n) => Number.isSafeInteger(n) && n >= 0;
+var isDate = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value + "T00:00:00Z")) && (/* @__PURE__ */ new Date(value + "T00:00:00Z")).toISOString().slice(0, 10) === value;
+function assertServiceRules(rules) {
+  const { crewMinimum, serviceHours, serviceDays, classThresholds, overtime, holidays } = rules;
+  if (!rules.version.trim()) throw new Error("Aturan layanan harus memiliki versi.");
+  if (!Object.values(crewMinimum).every(isRupiah) || !Number.isSafeInteger(rules.standardHours) || rules.standardHours < 1)
+    throw new Error("Rate minimum crew harus rupiah bulat non-negatif dan jam standar minimal 1.");
+  if (!Number.isInteger(serviceHours.open) || !Number.isInteger(serviceHours.close) || serviceHours.open < 0 || serviceHours.close > 24 || serviceHours.open >= serviceHours.close)
+    throw new Error("Jam layanan tidak valid.");
+  if (!serviceDays.every((day) => Number.isInteger(day) && day >= 0 && day <= 6) || new Set(serviceDays).size !== serviceDays.length)
+    throw new Error("Hari layanan tidak valid.");
+  if (!isRupiah(classThresholds.sedangFrom) || !isRupiah(classThresholds.profesionalAbove) || classThresholds.sedangFrom >= classThresholds.profesionalAbove)
+    throw new Error("Ambang kelas project tidak valid.");
+  if (![overtime.kecil.min, overtime.kecil.max, overtime.sedangFrom].every(isRupiah) || overtime.kecil.min > overtime.kecil.max)
+    throw new Error("Biaya tambahan kru tidak valid.");
+  if (overtime.bands && (!overtime.bands.every((band) => isRupiah(band.minBudget) && isRupiah(band.ratePerHour)) || new Set(overtime.bands.map((band) => band.minBudget)).size !== overtime.bands.length))
+    throw new Error("Pita lembur harus rupiah bulat dengan batas budget unik.");
+  if (!Number.isSafeInteger(rules.paymentWorkingDays) || rules.paymentWorkingDays < 0) throw new Error("Jumlah hari kerja payment tidak valid.");
+  if (holidays && !holidays.every(isDate)) throw new Error("Daftar libur harus berformat YYYY-MM-DD yang valid.");
+  return rules;
+}
+function workingDayHolidays(rules) {
+  assertServiceRules(rules);
+  if (!rules.holidays) throw new Error("Daftar libur belum diisi client; isi dulu (boleh kosong secara eksplisit).");
+  return new Set(rules.holidays);
+}
+function addWorkingDays2(start, days, rules = defaultServiceRules) {
+  if (!isDate(start) || !Number.isSafeInteger(days) || days < 0) throw new Error("Tanggal mulai dan jumlah hari kerja harus valid.");
+  return addWorkingDays(start, days, { holidays: [...workingDayHolidays(rules)] });
+}
+
+// 1.Frontend/HOTS/src/features/cineva-campaigns/stages.ts
+var defaultExtensionRules = { maxTotalDays: 4, maxRequests: 2 };
+var maxExtensionDaysPerRequest = 2;
+var defaultStageTemplates = [
+  { id: "reguler-bulanan", name: "Reguler bulanan", stages: [
+    { key: "talent", label: "Dealing dan approval talent", days: 7, dayKind: "calendar" },
+    { key: "barang", label: "Pembelian dan pengiriman barang", days: 7, dayKind: "calendar" },
+    { key: "konten", label: "Pembuatan konten", days: 4, dayKind: "calendar" },
+    { key: "payment", label: "Pembayaran", days: 14, dayKind: "working" }
+  ] },
+  { id: "non-barang-30", name: "Non-barang 30 hari", stages: [
+    { key: "talent_sampai_beres", label: "Cari talent sampai beres", days: 30, dayKind: "calendar" },
+    { key: "payment", label: "Pembayaran", days: 14, dayKind: "working" }
+  ] },
+  /** Contoh nyata client (assessment Vape Liquid IC 100, 2 Nov 2026): 7 Okt listing s/d 11 Nov payment serentak. Hari kalender agar tanggalnya sama persis. */
+  { id: "kol-produk-ic100", name: "KOL produk (pola IC 100)", stages: [
+    { key: "listing", label: "Listing", days: 1, dayKind: "calendar" },
+    { key: "info_lolos", label: "Info lolos", days: 1, dayKind: "calendar" },
+    { key: "checkout", label: "CO / pengiriman produk", days: 2, dayKind: "calendar" },
+    { key: "drafting", label: "Drafting", days: 10, dayKind: "calendar" },
+    { key: "posting", label: "Posting", days: 2, dayKind: "calendar" },
+    { key: "insight", label: "Insight H+7", days: 7, dayKind: "calendar" },
+    { key: "payment", label: "Payment serentak", days: 13, dayKind: "calendar" }
+  ] }
+];
+var isDate2 = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value + "T00:00:00Z")) && (/* @__PURE__ */ new Date(value + "T00:00:00Z")).toISOString().slice(0, 10) === value;
+function addDays2(date, days) {
+  if (!isDate2(date) || !Number.isSafeInteger(days)) throw new Error("Tanggal dan jumlah hari harus valid.");
+  const next = /* @__PURE__ */ new Date(date + "T00:00:00Z");
+  next.setUTCDate(next.getUTCDate() + days);
+  return next.toISOString().slice(0, 10);
+}
+function assertStageTemplate(template) {
+  const keys = template.stages.map((stage) => stage.key);
+  if (!template.id.trim() || !template.name.trim() || !template.stages.length) throw new Error("Template tahap harus punya id, nama, dan minimal satu tahap.");
+  if (keys.some((key) => !key.trim()) || new Set(keys).size !== keys.length) throw new Error("Kunci tahap harus unik dan tidak kosong.");
+  if (template.stages.some((stage) => !stage.label.trim() || !Number.isSafeInteger(stage.days) || stage.days < 1 || !["calendar", "working"].includes(stage.dayKind)))
+    throw new Error("Tahap harus punya label, durasi bulat minimal 1 hari, dan jenis hari valid.");
+  return template;
+}
+function buildStageCalendar(template, startDate, rules = defaultServiceRules, extensions = []) {
+  assertStageTemplate(template);
+  if (!isDate2(startDate)) throw new Error("Tanggal mulai campaign tidak valid.");
+  for (const item of extensions) if (!template.stages.some((stage) => stage.key === item.stageKey)) throw new Error("Perpanjangan mengacu ke tahap yang tidak ada.");
+  const result = [];
+  let cursor = startDate;
+  for (const stage of template.stages) {
+    const planned = stage.dayKind === "working" ? addWorkingDays2(cursor, stage.days, rules) : addDays2(cursor, stage.days - 1);
+    const extra = extensions.filter((item) => item.stageKey === stage.key).reduce((sum, item) => sum + item.days, 0);
+    const end = addDays2(planned, extra);
+    result.push({ key: stage.key, label: stage.label, start: cursor, end });
+    cursor = addDays2(end, 1);
+  }
+  return result;
+}
+var findStageTemplate = (id) => defaultStageTemplates.find((template) => template.id === id);
+function assertStagePlan(plan) {
+  const template = findStageTemplate(plan.templateId);
+  if (!template) throw new Error("Template tahap campaign tidak dikenal.");
+  if (!isDate2(plan.startDate)) throw new Error("Tanggal mulai campaign tidak valid.");
+  if (!Array.isArray(plan.holidays) || !plan.holidays.every((day) => typeof day === "string" && isDate2(day))) throw new Error("Daftar libur harus berformat YYYY-MM-DD yang valid.");
+  if (!Array.isArray(plan.extensions)) throw new Error("Riwayat perpanjangan tidak valid.");
+  plan.extensions.forEach((item, index) => validateExtension(item, plan.extensions.slice(0, index), template));
+  if (plan.reopens !== void 0) {
+    if (!Array.isArray(plan.reopens)) throw new Error("Riwayat pembukaan ulang tidak valid.");
+    const calendar = buildStageCalendar(template, plan.startDate, { ...defaultServiceRules, holidays: plan.holidays }, plan.extensions);
+    plan.reopens.forEach((item) => assertStageReopen(item, calendar));
+  }
+  return plan;
+}
+function validateExtension(request, used, template, limits = defaultExtensionRules) {
+  assertStageTemplate(template);
+  if (!template.stages.some((stage) => stage.key === request.stageKey)) throw new Error("Pilih tahap yang ada pada template campaign.");
+  if (Number.isSafeInteger(request.days) && request.days > maxExtensionDaysPerRequest) throw new Error(`Satu izin paling lama ${maxExtensionDaysPerRequest} hari berturut-turut; ajukan izin terpisah di waktu berbeda.`);
+  const issue = evaluateExtension(request, used, limits).issues[0];
+  if (issue) {
+    const messages = {
+      reason_required: "Alasan perpanjangan wajib diisi (maksimal 2.000 karakter).",
+      days_invalid: "Perpanjangan minimal 1 hari bulat.",
+      total_limit: `Perpanjangan melebihi batas ${limits.maxTotalDays} hari per campaign (terpakai ${used.reduce((sum, item) => sum + item.days, 0)}).`,
+      request_limit: `Perpanjangan hanya boleh diajukan ${limits.maxRequests} kali per campaign.`,
+      proof_required: "Bukti wajib berupa PNG, JPEG, atau teks.",
+      proof_kind_not_allowed: "Bukti wajib berupa PNG, JPEG, atau teks.",
+      proof_invalid: issue.path === "proof.text" ? "Bukti teks wajib diisi (maksimal 2.000 karakter)." : "Bukti gambar harus berkas PNG atau JPEG yang tidak kosong."
+    };
+    throw new Error(messages[issue.code] ?? "Pengajuan perpanjangan tidak valid.");
+  }
+  return { ...request, reason: request.reason.trim() };
+}
+function assertStageReopen(reopen, calendar) {
+  if (!calendar.some((stage) => stage.key === reopen.stageKey)) throw new Error("Pembukaan ulang mengacu ke tahap yang tidak ada.");
+  if (reopen.openedBy !== "pic_campaign") throw new Error("Hanya PIC campaign yang boleh membuka ulang tahap.");
+  if (reopen.clientApproved !== true) throw new Error("Pembukaan ulang tahap wajib disetujui klien.");
+  if (!isDate2(reopen.until)) throw new Error("Batas pembukaan ulang tidak valid.");
+  if (!reopen.reason?.trim()) throw new Error("Alasan pembukaan ulang wajib diisi.");
+  return reopen;
+}
+
 // 1.Frontend/HOTS/src/features/cineva-campaigns/model.ts
-var isHQOwner = (actor, campaign) => actor.product === "hq" && actor.id === campaign.ownerId;
+function assertJobRules(rules) {
+  if (rules.sowFee !== void 0 && (!Number.isSafeInteger(rules.sowFee) || rules.sowFee < 0)) throw new Error("Biaya per SOW harus rupiah bulat non-negatif.");
+  if (rules.minAge !== void 0 && (!Number.isSafeInteger(rules.minAge) || rules.minAge < 13 || rules.minAge > 100)) throw new Error("Syarat usia minimum harus 13 sampai 100 tahun.");
+  for (const key of ["requireLegalDoc", "requireIdCard", "storylineApprovalRequired"])
+    if (rules[key] !== void 0 && typeof rules[key] !== "boolean") throw new Error("Pengaturan job tidak valid.");
+  return rules;
+}
+var isHQOwner = (actor, campaign2) => actor.product === "hq" && actor.id === campaign2.ownerId;
 function validDate(value) {
   const date = /* @__PURE__ */ new Date(value + "T00:00:00Z");
   return /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
@@ -3386,21 +3986,75 @@ function validateCampaign(row) {
     throw new Error("ID batch, assignment dan milestone harus unik.");
   if (row.batches.some((batch) => !batch.name.trim()) || row.milestones.some((item) => !item.title.trim() || !validDate(item.deadline)))
     throw new Error("Nama batch dan deadline milestone harus valid.");
-  for (const assignment of row.assignments) {
-    if (!row.batches.some((batch) => batch.id === assignment.batchId) || !["creator-1", "creator-2"].includes(assignment.creatorId) || !assignment.creatorName.trim())
+  for (const assignment2 of row.assignments) {
+    if (!row.batches.some((batch) => batch.id === assignment2.batchId) || !["creator-1", "creator-2"].includes(assignment2.creatorId) || !assignment2.creatorName.trim())
       throw new Error("Batch dan identitas assignment tidak valid.");
-    if (!unique(assignment.deliverables.map((item) => item.id)) || assignment.deliverables.some((item) => !item.title.trim() || !item.platform.trim() || !validDate(item.deadline)))
+    if (!unique(assignment2.deliverables.map((item) => item.id)) || assignment2.deliverables.some((item) => !item.title.trim() || !item.platform.trim() || !validDate(item.deadline)))
       throw new Error("Deliverable dan deadline harus valid.");
-    if (assignment.socialProfiles.some((profile) => !profile.platform.trim() || !profile.handle.trim() || !validDate(profile.capturedAt) || profile.followers !== null && (!Number.isSafeInteger(profile.followers) || profile.followers < 0)))
+    if (assignment2.socialProfiles.some((profile) => !profile.platform.trim() || !profile.handle.trim() || !validDate(profile.capturedAt) || profile.followers !== null && (!Number.isSafeInteger(profile.followers) || profile.followers < 0)))
       throw new Error("Snapshot akun sosial tidak valid.");
   }
   if (!unique(row.products.map((item) => item.id)) || row.products.some((item) => !item.name.trim() || !Number.isSafeInteger(item.referenceValue) || item.referenceValue < 0))
     throw new Error("Produk campaign tidak valid.");
+  if (row.stagePlan) assertStagePlan(row.stagePlan);
+  if (row.jobRules) assertJobRules(row.jobRules);
+  if (row.budget) assertBudget(row.budget);
+  if (row.ratingCriteria && (!unique(row.ratingCriteria.map((item) => item.id)) || row.ratingCriteria.some((item) => !item.label.trim())))
+    throw new Error("Butir penilaian tidak valid.");
 }
 
 // 1.Frontend/HOTS/src/features/cineva-campaigns/seed.ts
+var ic100Talent = [
+  ["Kreator IC-01", 1229, "Lifestyle", "Fresh Lemon"],
+  ["Kreator IC-02", 1402, "Lifestyle", "Fresh Lemon"],
+  ["Kreator IC-03", 941, "Lifestyle", "Strawberry (Smooth Berry)"],
+  ["Kreator IC-04", 1158, "Lifestyle, Beauty, Foodies", "Strawberry (Smooth Berry)"],
+  ["Kreator IC-05", 2631, "Lifestyle, Reviewer, Art", "Grape Burst"],
+  ["Kreator IC-06", 1030, "Lifestyle", "Red Apple"],
+  ["Kreator IC-07", 682, "Lifestyle, Foodies", "Mango"],
+  ["Kreator IC-08", 2871, "Lifestyle, Fashion", "Fresh Lemon"]
+];
+function ic100Workflow(i) {
+  const submissions = [{ version: 1, text: "Scene 1: morning run di taman, VO energik. Scene 2: istirahat, keluarkan IC 100 Fresh Lemon. Teks: #ISEENOLIMIT. CTA: dapatkan di vapestore terdekat, MSRP Rp110.000.", submittedAt: "2026-10-10T08:00:00.000Z" }];
+  const reviews = i === 0 ? [{ version: 1, decision: "approved", note: 'Tambahkan "anti cepat gosong".', reviewer: "kol_manager", reviewedAt: "2026-10-11T03:00:00.000Z", actor: "hq-1" }] : i === 1 ? [{ version: 1, decision: "revision_requested", note: "Sebutkan MSRP dan where to buy di akhir.", reviewer: "client", reviewedAt: "2026-10-11T04:00:00.000Z", actor: "hq-1" }] : [];
+  return {
+    address: { recipient: `Kreator IC-0${i + 1}`, phone: "081200000000", full: "Alamat disamarkan untuk demo", savedAt: "2026-10-09T05:00:00.000Z" },
+    receipt: { receivedAt: "2026-10-12T07:00:00.000Z" },
+    storyline: { submissions, reviews }
+  };
+}
+function ic100Campaign() {
+  const products2 = ["Fresh Lemon", "Strawberry (Smooth Berry)", "Grape Burst", "Red Apple", "Mango"].map((name, i) => ({ id: `ic100-${i + 1}`, name, variant: "Saltnic 30mg 30ml", referenceValue: 11e4 }));
+  return {
+    id: "campaign-ic100",
+    ownerId: "hq-1",
+    title: "Campaign Vape Liquid IC 100",
+    brand: "Vape Liquid IC 100",
+    objective: "Liquid ramah di cartridge, anti cepat gosong; rasa buah natural dan dinginnya me-recharge mood.",
+    audience: "Anak muda, vaper",
+    messaging: "Filosofi #ISEENOLIMIT: nikmati liquid IC 100 setiap momen tanpa batas.",
+    brief: "Kategori creator: fashion, OOTD, lifestyle, place to go, vaper/pod. Platform Instagram dan TikTok. Benefit: 1 pcs liquid (nilai Rp110.000) + fee Rp100.000. SOW: 1x Reels/TikTok (owning) + 1x checkout produk (dibayar brand). Budget marketing Rp30.000 per creator.",
+    milestones: [{ id: "drafting", title: "Draft konten", deadline: "2026-10-20" }, { id: "posting", title: "Posting", deadline: "2026-10-22" }, { id: "insight", title: "Insight H+7", deadline: "2026-10-29" }],
+    batches: [{ id: "ic100-b1", name: "Talent terpilih" }],
+    products: products2,
+    jobRules: { sowFee: 1e5, storylineApprovalRequired: true },
+    stagePlan: { templateId: "kol-produk-ic100", startDate: "2026-10-07", holidays: [], extensions: [] },
+    assignments: ic100Talent.map(([creatorName, views, niche, product], i) => ({
+      id: `ic100-a${i + 1}`,
+      batchId: "ic100-b1",
+      creatorId: i % 2 ? "creator-2" : "creator-1",
+      creatorName,
+      socialProfiles: [{ platform: "Instagram", handle: `@kreator_ic_${String(i + 1).padStart(2, "0")}`, followers: null, capturedAt: "2026-10-29" }],
+      deliverables: [
+        { id: "reels", title: `1x Reels/TikTok owning \xB7 ${product} \xB7 niche ${niche} \xB7 ${views} views (insight)`, platform: "Instagram", postingRequired: true, deadline: "2026-10-22" },
+        { id: "checkout", title: "1x checkout produk (dibayar brand)", platform: "Brand asset", postingRequired: false, deadline: "2026-10-10" }
+      ],
+      ...i < 3 ? { workflow: ic100Workflow(i) } : {}
+    }))
+  };
+}
 function campaignSeed() {
-  return ["hq-1", "hq-2"].map((ownerId, index) => ({
+  return [ic100Campaign(), ...["hq-1", "hq-2"].map((ownerId, index) => ({
     id: `campaign-demo-${index + 1}`,
     ownerId,
     title: `Campaign Studio Dummy ${index + 1}`,
@@ -3420,125 +4074,61 @@ function campaignSeed() {
       socialProfiles: [{ platform: "Instagram", handle: `@creator_dummy_${i + 1}`, followers: i ? null : 1200, capturedAt: "2026-10-18" }],
       deliverables: [{ id: "output-1", title: "Video ulasan dummy", platform: "Instagram", postingRequired: true, deadline: "2026-10-27" }, { id: "output-2", title: "Konten untuk brand", platform: "Brand asset", postingRequired: false, deadline: "2026-10-27" }]
     }))
-  }));
+  }))];
 }
 
-// 1.Frontend/HOTS/src/features/cineva-campaigns/finance.ts
-var metricNames = ["likes", "comments", "shares", "saves", "reposts", "views"];
-var readFinance = (assignment) => assignment.finance ?? {
-  feeAmount: 0,
-  marketingAmount: 0,
-  productBenefitAmount: 0,
-  processing: false,
-  payments: [],
-  insights: []
+// 1.Frontend/HOTS/src/features/cineva-campaigns/rating.ts
+var same2 = (left, right) => JSON.stringify(left) === JSON.stringify(right);
+var assertHQ2 = (actor) => {
+  if (actor.product !== "hq") throw new Error("Hanya HQ yang dapat mengelola penilaian.");
 };
-var amountValid = (amount) => Number.isSafeInteger(amount) && amount >= 0;
-function financeDate(value) {
-  const stamp = /* @__PURE__ */ new Date(value + "T00:00:00Z");
-  return /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(stamp.getTime()) && stamp.toISOString().slice(0, 10) === value;
-}
-function assertHQ(actor) {
-  if (actor.product !== "hq") throw new Error("Hanya HQ tujuan dapat mencatat keuangan campaign.");
-}
-var update = (assignment, finance) => ({ ...assignment, finance });
-var totalPaid = (finance) => finance.payments.reduce((sum, payment) => sum + payment.amount, 0);
-function payoutStatus(finance) {
-  const paid = totalPaid(finance);
-  if (finance.feeAmount > 0 && paid === finance.feeAmount) return "paid";
-  if (paid > 0) return "partial";
-  return finance.processing ? "processing" : finance.requested ? "requested" : "not_requested";
-}
-function configureFinance(assignment, actor, amounts) {
-  assertHQ(actor);
-  if (![amounts.feeAmount, amounts.marketingAmount, amounts.productBenefitAmount].every(amountValid)) throw new Error("Nominal harus rupiah bulat non-negatif.");
-  const finance = readFinance(assignment);
-  if (amounts.feeAmount < totalPaid(finance)) throw new Error("Fee tidak boleh kurang dari payout yang sudah dibayar.");
-  return update(assignment, { ...finance, ...amounts });
-}
-function requestPayout(assignment, actor, id) {
-  if (actor.product !== "creator" || actor.id !== assignment.creatorId) throw new Error("Hanya Creator pemilik assignment dapat mengajukan payout.");
-  const finance = readFinance(assignment);
-  if (!id.trim() || finance.feeAmount <= totalPaid(finance)) throw new Error("Tidak ada sisa fee untuk diajukan.");
-  if (finance.requested) return assignment;
-  return update(assignment, { ...finance, requested: { id, requestedBy: actor.id } });
-}
-function processPayout(assignment, actor) {
-  assertHQ(actor);
-  const finance = readFinance(assignment);
-  if (!finance.requested || finance.feeAmount <= totalPaid(finance)) throw new Error("Payout belum diajukan atau sudah lunas.");
-  return update(assignment, { ...finance, processing: true });
-}
-function recordPayout(assignment, actor, payment) {
-  assertHQ(actor);
-  const finance = readFinance(assignment), existing = finance.payments.find((item) => item.id === payment.id);
-  const nextPayment = { ...payment, evidence: payment.evidence.trim() };
-  if (existing) {
-    if (JSON.stringify(existing) !== JSON.stringify(nextPayment)) throw new Error("ID payout sudah digunakan dengan rincian berbeda.");
-    return assignment;
+function recordRating(assignment2, criteria, actor, input, at2 = (/* @__PURE__ */ new Date()).toISOString()) {
+  assertHQ2(actor);
+  if (!criteria.length) throw new Error("Susun butir penilaian campaign lebih dulu.");
+  if (!input.id.trim() || (assignment2.ratings ?? []).some((item) => item.id === input.id)) throw new Error("ID penilaian harus unik.");
+  const comment = (input.comment ?? "").trim();
+  if (comment.length > 2e3) throw new Error("Komentar maksimal 2.000 karakter.");
+  if (input.continueCooperation !== void 0 && !["yes", "no"].includes(input.continueCooperation)) throw new Error("Pilihan lanjut kerja sama tidak valid.");
+  for (const criterion of criteria) {
+    const value = input.scores[criterion.id];
+    if (!Number.isInteger(value) || value < 1 || value > 5) throw new Error(`Nilai "${criterion.label}" harus bilangan bulat 1 sampai 5.`);
   }
-  if (!payment.id.trim() || !finance.requested || !amountValid(payment.amount) || payment.amount <= 0 || !financeDate(payment.paidAt) || !nextPayment.evidence)
-    throw new Error("Payout memerlukan pengajuan, nominal positif, tanggal dan referensi bukti.");
-  const paid = totalPaid(finance) + payment.amount;
-  if (!Number.isSafeInteger(paid) || paid > finance.feeAmount) throw new Error("Payout melebihi sisa fee Creator.");
-  return update(assignment, { ...finance, processing: paid < finance.feeAmount, payments: [...finance.payments, nextPayment] });
+  if (Object.keys(input.scores).some((id) => !criteria.some((item) => item.id === id))) throw new Error("Ada butir penilaian yang bukan milik campaign ini.");
+  const rating = { id: input.id, ratedBy: actor.id, ratedAt: at2, scores: { ...input.scores }, comment, ...input.continueCooperation ? { continueCooperation: input.continueCooperation } : {} };
+  return { ...assignment2, ratings: [...assignment2.ratings ?? [], rating] };
 }
-function engagementRate(metrics2) {
-  if (!metricNames.every((key) => metrics2[key] !== null && Number.isSafeInteger(metrics2[key]) && metrics2[key] >= 0) || !metrics2.views) return null;
-  const numerator = metricNames.filter((key) => key !== "views").reduce((sum, key) => sum + metrics2[key], 0);
-  return Number.isSafeInteger(numerator) ? numerator / metrics2.views * 100 : null;
-}
-function recordInsight(assignment, actor, snapshot) {
-  if (actor.product !== "hq" && actor.id !== assignment.creatorId) throw new Error("Insight hanya milik assignment ini.");
-  const deliverable = assignment.deliverables.find((item) => item.id === snapshot.deliverableId);
-  const postedAt = getDeliveryExecution(assignment, snapshot.deliverableId).posting?.postedAt;
-  if (!deliverable?.postingRequired || !postedAt || !financeDate(postedAt) || !financeDate(snapshot.capturedAt) || snapshot.capturedAt < postedAt)
-    throw new Error("Insight memerlukan post dan tanggal pengambilan sesudah publikasi.");
-  if (!snapshot.id.trim() || !metricNames.every((key) => snapshot.metrics[key] === null || amountValid(snapshot.metrics[key])))
-    throw new Error("Metrik insight harus bilangan bulat non-negatif atau belum tersedia.");
-  const finance = readFinance(assignment), existing = finance.insights.find((item) => item.id === snapshot.id);
-  if (existing) {
-    if (JSON.stringify(existing) !== JSON.stringify(snapshot)) throw new Error("Snapshot insight tidak dapat diubah. Buat snapshot baru.");
-    return assignment;
-  }
-  return update(assignment, { ...finance, insights: [...finance.insights, { ...snapshot, metrics: { ...snapshot.metrics } }] });
-}
-function insightReminder(postedAt, today, snapshots, deliverableId) {
-  if (!postedAt || !financeDate(postedAt) || !financeDate(today)) return { dueAt: null, due: false };
-  const date = /* @__PURE__ */ new Date(postedAt + "T00:00:00Z");
-  date.setUTCDate(date.getUTCDate() + 7);
-  const dueAt = date.toISOString().slice(0, 10);
-  return { dueAt, due: today >= dueAt && !snapshots.some((item) => item.deliverableId === deliverableId && item.capturedAt >= dueAt) };
-}
-function assertFinanceMutation(previous, next, actor) {
-  const before = readFinance(previous), after = readFinance(next);
-  const same2 = (left, right) => JSON.stringify(left) === JSON.stringify(right);
+function assertRatingMutation(previous, next, actor, criteria) {
+  const before = previous.ratings ?? [], after = next.ratings ?? [];
   if (same2(before, after)) return;
-  if (actor.product !== "hq" && actor.id !== previous.creatorId) throw new Error("Keuangan assignment tidak tersedia.");
-  const prefix = (oldItems, newItems) => newItems.length >= oldItems.length && oldItems.every((item, index) => same2(item, newItems[index]));
-  if (!prefix(before.payments, after.payments) || !prefix(before.insights, after.insights)) throw new Error("Riwayat payout dan insight tidak boleh diubah atau dihapus.");
-  if (actor.product === "creator") {
-    if (!same2([before.feeAmount, before.marketingAmount, before.productBenefitAmount, before.processing, before.payments], [after.feeAmount, after.marketingAmount, after.productBenefitAmount, after.processing, after.payments]))
-      throw new Error("Creator tidak dapat mengubah nominal atau pembayaran HQ.");
-    if (!same2(before.requested, after.requested)) {
-      if (before.requested || !after.requested || !same2(readFinance(requestPayout(previous, actor, after.requested.id)).requested, after.requested))
-        throw new Error("Pengajuan payout tidak valid.");
-    }
-  } else {
-    if (!same2(before.requested, after.requested)) throw new Error("HQ tidak dapat mengubah pengajuan payout Creator.");
-    configureFinance(previous, actor, { feeAmount: after.feeAmount, marketingAmount: after.marketingAmount, productBenefitAmount: after.productBenefitAmount });
-    let checked = { ...previous, finance: { ...before, feeAmount: after.feeAmount, marketingAmount: after.marketingAmount, productBenefitAmount: after.productBenefitAmount } };
-    for (const payment of after.payments.slice(before.payments.length)) checked = recordPayout(checked, actor, payment);
-    if (!same2(readFinance(checked).payments, after.payments)) throw new Error("ID payout harus unik dan rincian harus valid.");
-    if (after.processing !== before.processing && after.payments.length === before.payments.length) {
-      if (!after.processing) throw new Error("Status diproses tidak dapat dihapus tanpa pembayaran.");
-      processPayout(previous, actor);
-    }
-    if (after.payments.length > before.payments.length && after.processing !== readFinance(checked).processing) throw new Error("Status payout tidak sesuai ledger.");
-  }
-  let checkedInsights = previous;
-  for (const snapshot of after.insights.slice(before.insights.length)) checkedInsights = recordInsight(checkedInsights, actor, snapshot);
-  if (readFinance(checkedInsights).insights.length !== after.insights.length) throw new Error("ID snapshot insight harus unik.");
+  assertHQ2(actor);
+  if (after.length !== before.length + 1 || !same2(after.slice(0, before.length), before)) throw new Error("Riwayat penilaian tidak boleh diubah atau dihapus.");
+  const added = after[after.length - 1];
+  const replay = recordRating(previous, criteria, actor, { id: added.id, scores: added.scores, comment: added.comment, continueCooperation: added.continueCooperation }, added.ratedAt);
+  if (!same2(replay.ratings, after)) throw new Error("Penilaian tidak valid.");
+}
+
+// 1.Frontend/HOTS/src/features/cineva-campaigns/workflow.ts
+var readWorkflow = (assignment2) => assignment2.workflow ?? {};
+function storylineStatus(assignment2) {
+  const story = readWorkflow(assignment2).storyline, latest = story?.submissions.at(-1);
+  if (!story || !latest) return "not_submitted";
+  const reviews = story.reviews.filter((item) => item.version === latest.version);
+  if (reviews.some((item) => item.decision === "revision_requested")) return "revision_requested";
+  return reviews.some((item) => item.reviewer === "kol_manager" && item.decision === "approved") ? "approved" : "submitted";
+}
+function assertWorkflowMutation(previous, next, actor) {
+  const before = readWorkflow(previous), after = readWorkflow(next);
+  if (JSON.stringify(before) === JSON.stringify(after)) return;
+  const prefix = (a = [], b = []) => b.length >= a.length && a.every((item, i) => JSON.stringify(item) === JSON.stringify(b[i]));
+  if (!prefix(before.storyline?.submissions, after.storyline?.submissions) || !prefix(before.storyline?.reviews, after.storyline?.reviews)) throw new Error("Riwayat storyline tidak boleh diubah.");
+  if (before.receipt && (after.receipt?.receivedAt !== before.receipt.receivedAt || before.receipt.issue && JSON.stringify(after.receipt.issue) !== JSON.stringify(before.receipt.issue))) throw new Error("Riwayat penerimaan produk tidak boleh diubah.");
+  if (actor.product === "hq" && (JSON.stringify(before.address) !== JSON.stringify(after.address) || JSON.stringify(before.receipt) !== JSON.stringify(after.receipt) || (after.storyline?.submissions.length ?? 0) !== (before.storyline?.submissions.length ?? 0))) throw new Error("HQ hanya mencatat review storyline.");
+  if (actor.product === "creator" && (after.storyline?.reviews.length ?? 0) !== (before.storyline?.reviews.length ?? 0)) throw new Error("Creator tidak dapat mereview storyline.");
+}
+function assertStorylineGate(previous, next, campaign2) {
+  if (!campaign2.jobRules?.storylineApprovalRequired) return;
+  const drafts = (row) => Object.values(readExecution(row).deliverables).reduce((sum, item) => sum + item.drafts.length, 0);
+  if (drafts(next) > drafts(previous) && storylineStatus(previous) !== "approved") throw new Error("Storyline wajib di-ACC KOL Manager sebelum menyetor draft konten.");
 }
 
 // 1.Frontend/HOTS/src/features/cineva-campaigns/repository.ts
@@ -3549,20 +4139,20 @@ function createCampaignRepository(storage) {
     if (!["hq", "creator"].includes(actor.product) || ![`${actor.product}-1`, `${actor.product}-2`].includes(actor.id)) throw new Error("Identitas dummy tidak dikenal.");
   };
   const read = () => {
-    const saved = storage.get(key), rows = saved === null || saved === void 0 ? campaignSeed() : saved;
+    const saved = storage.get(key), rows2 = saved === null || saved === void 0 ? campaignSeed() : saved;
     try {
-      if (!Array.isArray(rows)) throw new Error();
-      rows.forEach(validateCampaign);
+      if (!Array.isArray(rows2)) throw new Error();
+      rows2.forEach(validateCampaign);
     } catch {
       throw new Error("Data campaign dummy tidak valid. Jangan menimpa data; periksa penyimpanan browser.");
     }
-    return clone(rows);
+    return clone(rows2);
   };
-  const write = (rows) => {
-    rows.forEach(validateCampaign);
+  const write = (rows2) => {
+    rows2.forEach(validateCampaign);
     const previous = read();
-    storage.set(key, rows);
-    if (JSON.stringify(storage.get(key)) !== JSON.stringify(rows)) {
+    storage.set(key, rows2);
+    if (JSON.stringify(storage.get(key)) !== JSON.stringify(rows2)) {
       storage.set(key, previous);
       throw new Error("Campaign dummy belum tersimpan.");
     }
@@ -3570,7 +4160,7 @@ function createCampaignRepository(storage) {
   };
   const visible = (row, actor) => isHQOwner(actor, row) || actor.product === "creator" && row.assignments.some((item) => item.creatorId === actor.id);
   const assertNewAssignments = (assignments) => {
-    if (assignments.some((item) => item.execution !== void 0 || item.finance !== void 0))
+    if (assignments.some((item) => item.execution !== void 0 || item.finance !== void 0 || item.ratings !== void 0 || item.workflow !== void 0))
       throw new Error("Assignment baru harus tanpa progress atau ledger; gunakan tindakan operasional setelah dibuat.");
   };
   const project = (row, actor) => {
@@ -3578,8 +4168,10 @@ function createCampaignRepository(storage) {
     if (actor.product === "creator") {
       copy.assignments = copy.assignments.filter((item) => item.creatorId === actor.id).map((item) => {
         if (item.finance) delete item.finance.marketingAmount;
+        delete item.ratings;
         return item;
       });
+      delete copy.budget;
       const ownBatches = new Set(copy.assignments.map((item) => item.batchId));
       copy.batches = copy.batches.filter((batch) => ownBatches.has(batch.id));
     }
@@ -3606,31 +4198,32 @@ function createCampaignRepository(storage) {
       assertActor(actor);
       if (!isHQOwner(actor, row)) throw new Error("Hanya HQ pemilik dapat membuat campaign.");
       assertNewAssignments(row.assignments);
-      const rows = read();
-      if (rows.some((item) => item.id === row.id)) throw new Error("ID campaign sudah ada.");
-      write([...rows, clone(row)]);
+      const rows2 = read();
+      if (rows2.some((item) => item.id === row.id)) throw new Error("ID campaign sudah ada.");
+      write([...rows2, clone(row)]);
     },
     mutate(actor, id, update2, expectedRevision) {
       assertActor(actor);
-      const rows = read(), row = rows.find((item) => item.id === id);
+      const rows2 = read(), row = rows2.find((item) => item.id === id);
       if (!row || !isHQOwner(actor, row)) throw new Error("Hanya HQ pemilik dapat mengubah campaign.");
       if (expectedRevision !== void 0 && (row.revision ?? 0) !== expectedRevision) throw new Error("Campaign berubah. Muat kondisi terbaru.");
       const next = update2(clone(row));
       if (next.id !== row.id || next.ownerId !== row.ownerId) throw new Error("Identitas campaign tidak boleh berubah.");
-      if (row.assignments.some((assignment) => JSON.stringify(next.assignments.find((item) => item.id === assignment.id)) !== JSON.stringify(assignment)))
+      if (row.assignments.some((assignment2) => JSON.stringify(next.assignments.find((item) => item.id === assignment2.id)) !== JSON.stringify(assignment2)))
         throw new Error("Assignment existing hanya diubah melalui tindakan assignment.");
       assertNewAssignments(next.assignments.filter((item) => !row.assignments.some((previous) => previous.id === item.id)));
-      write(rows.map((item) => item.id === id ? { ...clone(next), revision: (row.revision ?? 0) + 1 } : item));
+      assertBudgetChange(row, next);
+      write(rows2.map((item) => item.id === id ? { ...clone(next), revision: (row.revision ?? 0) + 1 } : item));
     },
     updateAssignment(actor, id, assignmentId, update2, expectedRevision) {
       assertActor(actor);
-      const rows = read(), campaign = rows.find((item) => item.id === id), assignment = campaign?.assignments.find((item) => item.id === assignmentId);
-      if (!campaign || !assignment || !(isHQOwner(actor, campaign) || actor.product === "creator" && assignment.creatorId === actor.id)) throw new Error("Assignment tidak tersedia.");
-      if (expectedRevision !== void 0 && (campaign.revision ?? 0) !== expectedRevision) throw new Error("Campaign berubah. Muat kondisi terbaru.");
-      const next = update2(clone(assignment));
-      if (next.id !== assignment.id || next.creatorId !== assignment.creatorId || next.batchId !== assignment.batchId) throw new Error("Identitas assignment tidak boleh berubah.");
-      if (assignment.execution || assignment.finance) {
-        if (assignment.deliverables.some((deliverable) => JSON.stringify(next.deliverables.find((item) => item.id === deliverable.id)) !== JSON.stringify(deliverable)))
+      const rows2 = read(), campaign2 = rows2.find((item) => item.id === id), assignment2 = campaign2?.assignments.find((item) => item.id === assignmentId);
+      if (!campaign2 || !assignment2 || !(isHQOwner(actor, campaign2) || actor.product === "creator" && assignment2.creatorId === actor.id)) throw new Error("Assignment tidak tersedia.");
+      if (expectedRevision !== void 0 && (campaign2.revision ?? 0) !== expectedRevision) throw new Error("Campaign berubah. Muat kondisi terbaru.");
+      const next = update2(clone(assignment2));
+      if (next.id !== assignment2.id || next.creatorId !== assignment2.creatorId || next.batchId !== assignment2.batchId) throw new Error("Identitas assignment tidak boleh berubah.");
+      if (assignment2.execution || assignment2.finance) {
+        if (assignment2.deliverables.some((deliverable) => JSON.stringify(next.deliverables.find((item) => item.id === deliverable.id)) !== JSON.stringify(deliverable)))
           throw new Error("Output yang memiliki progress atau ledger harus dipertahankan; tambahkan output baru.");
       }
       if (actor.product === "creator") {
@@ -3638,27 +4231,300 @@ function createCampaignRepository(storage) {
           const copy = clone(value);
           delete copy.execution;
           delete copy.finance;
+          delete copy.workflow;
           return copy;
         };
-        if (JSON.stringify(stable(next)) !== JSON.stringify(stable(assignment))) throw new Error("Creator hanya dapat memperbarui pelaksanaan assignment sendiri.");
+        if (JSON.stringify(stable(next)) !== JSON.stringify(stable(assignment2))) throw new Error("Creator hanya dapat memperbarui pelaksanaan assignment sendiri.");
       }
-      assertExecutionMutation(assignment, next, actor, campaign.products);
-      assertFinanceMutation(assignment, next, actor);
-      write(rows.map((item) => item.id === id ? { ...item, revision: (item.revision ?? 0) + 1, assignments: item.assignments.map((current) => current.id === assignmentId ? clone(next) : current) } : item));
+      assertExecutionMutation(assignment2, next, actor, campaign2.products);
+      assertFinanceMutation(assignment2, next, actor);
+      assertWorkflowMutation(assignment2, next, actor);
+      assertStorylineGate(assignment2, next, campaign2);
+      assertRatingMutation(assignment2, next, actor, campaign2.ratingCriteria ?? []);
+      assertBudgetChange(campaign2, { ...campaign2, assignments: campaign2.assignments.map((current) => current.id === assignmentId ? next : current) });
+      write(rows2.map((item) => item.id === id ? { ...item, revision: (item.revision ?? 0) + 1, assignments: item.assignments.map((current) => current.id === assignmentId ? clone(next) : current) } : item));
     }
   };
 }
-var campaignRepository = createCampaignRepository(createAppStorage("cineva_campaigns_dummy_v1"));
+var campaignRepository = createCampaignRepository(createAppStorage("cineva_campaigns_dummy_v2"));
+
+// 1.Frontend/HOTS/src/features/cineva-campaigns/apiMapping.ts
+var trialIdentities = (() => {
+  const users = { "hq-1": 10, "hq-2": 11, "creator-1": 20, "creator-2": 21 };
+  const reverse = new Map(Object.entries(users).map(([id, userId]) => [userId, id]));
+  return {
+    toFrontend: (userId) => reverse.get(userId) ?? `user-${userId}`,
+    toUserId: (id) => {
+      if (!(id in users)) throw new Error(`Identitas ${id} tidak dikenal oleh API percobaan.`);
+      return users[id];
+    }
+  };
+})();
+function planCreateBody(row) {
+  if (row.budget) throw new Error("Budget campaign belum didukung API percobaan.");
+  if (Object.keys(row.jobRules ?? {}).length) throw new Error("Pengaturan per job belum didukung API percobaan; kosongkan biaya SOW, usia, dokumen, dan ACC storyline.");
+  return {
+    title: row.title,
+    brand: row.brand,
+    brief: row.brief,
+    objective: row.objective,
+    audience: row.audience,
+    messaging: row.messaging,
+    batches: row.batches.map((item) => ({ name: item.name })),
+    milestones: row.milestones.map((item) => ({ title: item.title, deadline: item.deadline })),
+    products: row.products.map((item) => ({ name: item.name, variant: item.variant, referenceValue: item.referenceValue }))
+  };
+}
+
+// 3.Knowledge/scripts/cineva_campaigns_2026_10_18/budget.test.ts
+var hq = { id: "hq-1", product: "hq" };
+var creator = { id: "creator-1", product: "creator" };
+var assignment = (index, fee, extra = {}) => ({
+  id: `a${index}`,
+  batchId: "b",
+  creatorId: "creator-1",
+  creatorName: `Kreator ${index}`,
+  socialProfiles: [],
+  deliverables: [],
+  finance: {
+    feeAmount: fee,
+    marketingAmount: extra.marketing ?? 0,
+    productBenefitAmount: extra.product ?? 0,
+    processing: false,
+    insights: [],
+    payments: extra.paid ? [{ id: `p${index}`, amount: extra.paid, paidAt: "2026-12-01", evidence: "ref" }] : []
+  }
+});
+var campaign = (budget, assignments) => ({
+  id: "c",
+  ownerId: "hq-1",
+  title: "T",
+  brand: "B",
+  brief: "b",
+  objective: "o",
+  audience: "a",
+  messaging: "m",
+  milestones: [],
+  batches: [{ id: "b", name: "B" }],
+  products: [],
+  assignments,
+  ...budget ? { budget } : {}
+});
+var fees = (count2, fee, from = 1) => Array.from({ length: count2 }, (_, i) => assignment(from + i, fee));
+(0, import_node_test2.default)("budget validation: counts, money, and a required ceiling", () => {
+  import_strict2.default.doesNotThrow(() => assertBudget({ targetTalents: 20, clientRatePerTalent: 15e5, plannedCreatorRate: 1e6 }));
+  import_strict2.default.doesNotThrow(() => assertBudget({ targetTalents: 20, capAmount: 25e6 }));
+  for (const bad of [
+    { targetTalents: 0, capAmount: 1 },
+    { targetTalents: 1.5, capAmount: 1 },
+    { targetTalents: 1001, capAmount: 1 },
+    { targetTalents: 5 },
+    { targetTalents: 5, capAmount: 0 },
+    { targetTalents: 5, capAmount: -1 },
+    { targetTalents: 5, clientRatePerTalent: 10.5 },
+    { targetTalents: 5, capAmount: 100, plannedCreatorRate: -1 },
+    { targetTalents: 5, capAmount: 100, countMarketing: "ya" },
+    { targetTalents: 1e3, clientRatePerTalent: Number.MAX_SAFE_INTEGER },
+    null,
+    []
+  ]) import_strict2.default.throws(() => assertBudget(bad), void 0, JSON.stringify(bad));
+  import_strict2.default.equal(budgetCap({ targetTalents: 20, clientRatePerTalent: 15e5 }), 3e7);
+  import_strict2.default.equal(budgetCap({ targetTalents: 20, clientRatePerTalent: 15e5, capAmount: 25e6 }), 25e6, "an explicit ceiling wins");
+});
+(0, import_node_test2.default)("example 1: client Rp1,5jt per talent x 20, creators Rp1jt: ceiling 30jt, cost 20jt, margin 10jt", () => {
+  const summary = budgetSummary(campaign({ targetTalents: 20, clientRatePerTalent: 15e5, plannedCreatorRate: 1e6 }, fees(20, 1e6)));
+  import_strict2.default.equal(summary.cap, 3e7);
+  import_strict2.default.equal(summary.committed, 2e7);
+  import_strict2.default.equal(summary.remaining, 1e7);
+  import_strict2.default.equal(summary.clientRevenue, 3e7);
+  import_strict2.default.equal(summary.margin, 1e7);
+  import_strict2.default.ok(Math.abs(summary.marginPercent - 33.3333) < 1e-3);
+  import_strict2.default.equal(summary.status, "within");
+  import_strict2.default.deepEqual([summary.confirmed, summary.openSlots, summary.unsetRates], [20, 0, 0]);
+  import_strict2.default.equal(summary.plannedCreatorCost, 2e7);
+});
+(0, import_node_test2.default)("example 2: budget 25jt, creators differ, final 23,7jt: the remaining 1,3jt is visible", () => {
+  const rows2 = [...fees(10, 12e5), ...fees(10, 117e4, 11)];
+  const summary = budgetSummary(campaign({ targetTalents: 20, capAmount: 25e6 }, rows2));
+  import_strict2.default.equal(summary.committed, 237e5);
+  import_strict2.default.equal(summary.remaining, 13e5);
+  import_strict2.default.ok(Math.abs(summary.utilization - 94.8) < 1e-9);
+  import_strict2.default.equal(summary.status, "within");
+  import_strict2.default.equal(summary.clientRevenue, null, "without a client rate the revenue is not guessed");
+  import_strict2.default.equal(summary.margin, null);
+  import_strict2.default.ok(Math.abs(summary.averageFee - 1185e3) < 1e-6, "rates differ per creator and the average says so");
+});
+(0, import_node_test2.default)("rates that are not agreed yet are projected from the planned allocation, not assumed", () => {
+  const rows2 = [...fees(15, 1e6), ...fees(5, 0, 16)];
+  const summary = budgetSummary(campaign({ targetTalents: 20, capAmount: 25e6, plannedCreatorRate: 15e5 }, rows2));
+  import_strict2.default.equal(summary.unsetRates, 5);
+  import_strict2.default.equal(summary.committed, 15e6, "only agreed fees are committed");
+  import_strict2.default.equal(summary.projected, 225e5);
+  import_strict2.default.equal(summary.projectedStatus, "within");
+  const tight = budgetSummary(campaign({ targetTalents: 20, capAmount: 2e7, plannedCreatorRate: 15e5 }, rows2));
+  import_strict2.default.equal(tight.projected, 225e5);
+  import_strict2.default.equal(tight.projectedStatus, "over", "the projection warns before the ceiling is actually crossed");
+  import_strict2.default.equal(tight.status, "within");
+  import_strict2.default.equal(budgetSummary(campaign({ targetTalents: 20, capAmount: 25e6 }, rows2)).projected, null, "no planned allocation, no projection");
+});
+(0, import_node_test2.default)("marketing and product value count as Cineva cost only when the budget says so", () => {
+  const rows2 = [assignment(1, 1e6, { marketing: 1e5, product: 11e4, paid: 4e5 })];
+  const base = { targetTalents: 5, capAmount: 1e7 };
+  import_strict2.default.equal(budgetSummary(campaign(base, rows2)).committed, 1e6);
+  import_strict2.default.equal(budgetSummary(campaign({ ...base, countMarketing: true }, rows2)).committed, 11e5);
+  import_strict2.default.equal(budgetSummary(campaign({ ...base, countMarketing: true, countProductBenefit: true }, rows2)).committed, 121e4);
+  import_strict2.default.equal(budgetSummary(campaign(base, rows2)).paid, 4e5, "cash paid is tracked separately from the commitment");
+});
+(0, import_node_test2.default)("cap status, open slots, revenue cap, and no budget", () => {
+  import_strict2.default.equal(budgetSummary(campaign({ targetTalents: 5, capAmount: 5e6 }, fees(5, 1e6))).status, "at_cap");
+  const over = budgetSummary(campaign({ targetTalents: 5, capAmount: 4e6 }, fees(5, 1e6)));
+  import_strict2.default.deepEqual([over.status, over.remaining], ["over", -1e6]);
+  import_strict2.default.equal(budgetSummary(campaign({ targetTalents: 5, capAmount: 9e6 }, fees(2, 1e6))).openSlots, 3);
+  import_strict2.default.equal(budgetSummary(campaign({ targetTalents: 2, capAmount: 9e6 }, fees(4, 1e6))).openSlots, 0, "never negative");
+  const capped = budgetSummary(campaign({ targetTalents: 10, clientRatePerTalent: 2e6, capAmount: 5e6 }, fees(4, 1e6)));
+  import_strict2.default.equal(capped.clientRevenue, 5e6, "the client never pays beyond the ceiling");
+  import_strict2.default.equal(budgetSummary(campaign(void 0, fees(2, 1e6))), null);
+  const empty = budgetSummary(campaign({ targetTalents: 5, capAmount: 5e6 }, []));
+  import_strict2.default.deepEqual([empty.committed, empty.averageFee, empty.utilization], [0, null, 0]);
+});
+(0, import_node_test2.default)("the ceiling is hard for increases and decreases stay possible", () => {
+  const budget = { targetTalents: 20, capAmount: 25e6 };
+  const ok = campaign(budget, [...fees(10, 12e5), ...fees(10, 117e4, 11)]);
+  const raise = campaign(budget, [...fees(10, 12e5), ...fees(9, 117e4, 11), assignment(20, 297e4)]);
+  import_strict2.default.throws(() => assertBudgetChange(ok, raise), /Rp25\.500\.000 melebihi plafon budget Rp25\.000\.000 \(selisih Rp500\.000\)/);
+  import_strict2.default.doesNotThrow(() => assertBudgetChange(ok, campaign(budget, [...fees(10, 12e5), ...fees(9, 117e4, 11), assignment(20, 13e5)])), "still within the ceiling");
+  const already = campaign({ targetTalents: 5, capAmount: 4e6 }, fees(5, 1e6));
+  import_strict2.default.doesNotThrow(() => assertBudgetChange(already, { ...already, title: "diubah" }), "an unrelated change on an over-cap campaign is allowed");
+  import_strict2.default.doesNotThrow(() => assertBudgetChange(already, campaign(already.budget, fees(5, 9e5))), "lowering fees is allowed even while over the ceiling");
+  import_strict2.default.throws(() => assertBudgetChange(already, campaign(already.budget, fees(5, 11e5))), /melebihi plafon/);
+  import_strict2.default.throws(() => assertBudgetChange(ok, { ...ok, budget: { ...budget, capAmount: 2e7 } }), /melebihi plafon/, "the ceiling cannot be lowered below what is agreed");
+  import_strict2.default.doesNotThrow(() => assertBudgetChange(ok, { ...ok, budget: { ...budget, capAmount: 3e7 } }));
+  import_strict2.default.throws(() => assertBudgetChange(ok, { ...ok, budget: void 0 }), /tidak boleh dihapus/);
+  import_strict2.default.doesNotThrow(() => assertBudgetChange(campaign(budget, []), campaign(void 0, [])), "a budget with nothing agreed can be removed");
+});
+(0, import_node_test2.default)("repository: only the owning HQ sees and sets the budget, and the ceiling is enforced on fees", () => {
+  let data;
+  const repo = createCampaignRepository({ get() {
+    return structuredClone(data);
+  }, set(_key, next) {
+    data = structuredClone(next);
+  } });
+  const id = "campaign-demo-1", revision = () => repo.get(id, hq).revision ?? 0;
+  repo.mutate(hq, id, (row) => ({ ...row, budget: { targetTalents: 2, capAmount: 1e6, clientRatePerTalent: 6e5 } }), revision());
+  import_strict2.default.equal(repo.get(id, hq).budget?.capAmount, 1e6);
+  import_strict2.default.equal(repo.get(id, creator).budget, void 0, "the creator projection never carries the client budget or margin");
+  import_strict2.default.throws(() => repo.mutate(hq, id, (row) => ({ ...row, budget: { targetTalents: 0, capAmount: 1 } }), revision()), /talent target/);
+  const ids = repo.get(id, hq).assignments.map((item) => item.id);
+  repo.updateAssignment(hq, id, ids[0], (current) => configureFinance(current, hq, { feeAmount: 6e5, marketingAmount: 0, productBenefitAmount: 0 }));
+  import_strict2.default.throws(() => repo.updateAssignment(hq, id, ids[1], (current) => configureFinance(current, hq, { feeAmount: 5e5, marketingAmount: 0, productBenefitAmount: 0 })), /melebihi plafon budget Rp1\.000\.000/);
+  repo.updateAssignment(hq, id, ids[1], (current) => configureFinance(current, hq, { feeAmount: 4e5, marketingAmount: 0, productBenefitAmount: 0 }));
+  import_strict2.default.equal(budgetSummary(repo.get(id, hq)).status, "at_cap");
+  import_strict2.default.throws(() => repo.mutate(hq, id, (row) => ({ ...row, budget: { ...row.budget, capAmount: 9e5 } }), revision()), /melebihi plafon/);
+});
+(0, import_node_test2.default)("the trial API does not pretend to store a budget", () => {
+  import_strict2.default.throws(() => planCreateBody({ ...campaign({ targetTalents: 2, capAmount: 1e6 }, []) }), /Budget campaign belum didukung API/);
+});
+
+// 3.Knowledge/scripts/cineva_campaigns_2026_10_18/execution.test.ts
+var import_node_test3 = __toESM(require("node:test"));
+var import_strict3 = __toESM(require("node:assert/strict"));
+var creator2 = { id: "creator-1", product: "creator" };
+var hq2 = { id: "hq-1", product: "hq" };
+var products = [{ id: "sku-one", name: "Produk sintetis", variant: "Varian A", referenceValue: 1e5 }];
+var at = "2026-10-18T03:00:00.000Z";
+var reviewAt = "2026-10-18T04:00:00.000Z";
+function fixture() {
+  return { id: "assignment-one", creatorId: creator2.id, creatorName: "Creator dummy", batchId: "batch-one", socialProfiles: [], deliverables: [
+    { id: "post", title: "Reels dummy", platform: "Instagram", deadline: "2026-10-22", postingRequired: true, outputOwner: "creator" },
+    { id: "brand", title: "Raw video dummy", platform: "Brand", deadline: "2026-10-22", postingRequired: false, outputOwner: "brand" }
+  ] };
+}
+function submitted(id = "post") {
+  return submitDraft(fixture(), creator2, id, { url: "https://example.test/draft", note: "Draft dummy" }, 0, at);
+}
+function approved(id = "post") {
+  return reviewDraft(submitted(id), hq2, id, { decision: "approved", note: "QC dummy", draftVersion: 1, approvals: ["client", "owner"] }, 1, reviewAt);
+}
+(0, import_node_test3.default)("Choice and fulfillment remain independent of deliverable and payout state", () => {
+  const empty = fixture(), selected = chooseProduct(empty, creator2, products, "sku-one", 0);
+  import_strict3.default.equal(readExecution(empty).product.choice, "unselected");
+  import_strict3.default.equal(readExecution(selected).product.fulfillment, "pending");
+  import_strict3.default.equal(getDeliveryExecution(selected, "post").status, "not_submitted");
+  import_strict3.default.throws(() => progressFulfillment(selected, creator2, "ordered", 1));
+  const ordered = progressFulfillment(selected, hq2, "ordered", 1);
+  import_strict3.default.throws(() => chooseProduct(ordered, creator2, products, "sku-one", 2));
+  const received = progressFulfillment(ordered, creator2, "received", 2);
+  import_strict3.default.equal(readExecution(received).product.fulfillment, "received");
+  import_strict3.default.equal(received.finance, void 0);
+  import_strict3.default.throws(() => progressFulfillment(received, hq2, "received", 3));
+});
+(0, import_node_test3.default)("Creator draft -> HQ revision -> newer draft -> QC approval preserves version history", () => {
+  const first = submitted();
+  const revised = reviewDraft(first, hq2, "post", { decision: "revision_requested", note: "Perbaiki outro", draftVersion: 1 }, 1, reviewAt);
+  const second = submitDraft(revised, creator2, "post", { url: "https://example.test/draft-v2", note: "Outro diperbaiki" }, 2, "2026-10-18T05:00:00Z");
+  import_strict3.default.throws(() => reviewDraft(second, hq2, "post", { decision: "approved", note: "", draftVersion: 1 }, 3));
+  const approvedRow = reviewDraft(second, hq2, "post", { decision: "approved", note: "", draftVersion: 2, approvals: ["client", "owner"] }, 3, "2026-10-18T06:00:00Z");
+  const delivery = getDeliveryExecution(approvedRow, "post");
+  import_strict3.default.equal(delivery.status, "approved");
+  import_strict3.default.equal(delivery.drafts.length, 2);
+  import_strict3.default.equal(delivery.reviews.length, 2);
+  import_strict3.default.equal(getDeliveryExecution(first, "post").reviews.length, 0);
+});
+(0, import_node_test3.default)("Posting requires QC approved creator output, valid URL/date and is stored separately", () => {
+  import_strict3.default.throws(() => recordPosting(submitted(), creator2, "post", { url: "https://example.test/post", postedAt: "2026-10-18" }, 1));
+  const ready = approved();
+  import_strict3.default.throws(() => recordPosting(ready, creator2, "post", { url: "javascript:alert(1)", postedAt: "2026-10-18" }, 2));
+  import_strict3.default.throws(() => recordPosting(ready, creator2, "post", { url: "https://example.test/post", postedAt: "2026-02-31" }, 2));
+  import_strict3.default.throws(() => recordPosting(ready, creator2, "post", { url: "https://example.test/post", postedAt: "2026-10-17" }, 2));
+  const posted = recordPosting(ready, creator2, "post", { url: "https://example.test/post", postedAt: "2026-10-19" }, 2);
+  import_strict3.default.equal(getDeliveryExecution(posted, "post").status, "approved");
+  import_strict3.default.equal(getDeliveryExecution(posted, "post").posting?.postedAt, "2026-10-19");
+  import_strict3.default.throws(() => recordPosting(posted, creator2, "post", { url: "https://example.test/new", postedAt: "2026-10-19" }, 3));
+  import_strict3.default.throws(() => recordPosting(approved("brand"), creator2, "brand", { url: "https://example.test/post", postedAt: "2026-10-19" }, 2));
+});
+(0, import_node_test3.default)("Creator identity, HQ QC role and stale execution revisions are enforced", () => {
+  import_strict3.default.throws(() => submitDraft(fixture(), { ...creator2, id: "creator-2" }, "post", { url: "https://example.test/draft", note: "" }, 0));
+  import_strict3.default.throws(() => submitDraft(fixture(), hq2, "post", { url: "https://example.test/draft", note: "" }, 0));
+  import_strict3.default.throws(() => reviewDraft(submitted(), creator2, "post", { decision: "approved", note: "", draftVersion: 1 }, 1));
+  import_strict3.default.throws(() => reviewDraft(submitted(), hq2, "post", { decision: "revision_requested", note: "", draftVersion: 1 }, 1));
+  import_strict3.default.throws(() => reviewDraft(submitted(), hq2, "post", { decision: "approved", note: "", draftVersion: 1 }, 0), /berubah/);
+  import_strict3.default.throws(() => reviewDraft(submitted(), hq2, "post", { decision: "approved", note: "", draftVersion: 1 }, 1, "2026-10-17T00:00:00Z"));
+  import_strict3.default.throws(() => submitDraft(fixture(), creator2, "post", { url: "https://example.test/draft", note: "" }, 0, "2026-02-31T03:00:00Z"));
+  import_strict3.default.throws(() => getDeliveryExecution(fixture(), "unknown"));
+});
+(0, import_node_test3.default)("HTTP(S) URLs reject executable/file schemes, credentials and malformed values", () => {
+  for (const value of ["javascript:alert(1)", "file:///tmp/a", "/relative/path", "not a url", "https://user:pass@example.test"]) import_strict3.default.throws(() => validHttpUrl(value));
+  import_strict3.default.equal(validHttpUrl(" https://example.test/path "), "https://example.test/path");
+});
+(0, import_node_test3.default)("Repository execution guard replays legal actions and rejects forged QC/history or fulfillment", () => {
+  const row = fixture(), selected = chooseProduct(row, creator2, products, "sku-one", 0);
+  import_strict3.default.doesNotThrow(() => assertExecutionMutation(row, selected, creator2, products));
+  const ordered = progressFulfillment(selected, hq2, "ordered", 1);
+  import_strict3.default.throws(() => assertExecutionMutation(selected, ordered, creator2, products));
+  import_strict3.default.doesNotThrow(() => assertExecutionMutation(selected, ordered, hq2, products));
+  const first = submitted(), review = approved();
+  import_strict3.default.doesNotThrow(() => assertExecutionMutation(row, first, creator2, products));
+  import_strict3.default.throws(() => assertExecutionMutation(first, review, creator2, products));
+  import_strict3.default.doesNotThrow(() => assertExecutionMutation(first, review, hq2, products));
+  const forged = structuredClone(review);
+  forged.execution.revision++;
+  forged.execution.deliverables.post.drafts[0].url = "https://example.test/rewrite";
+  import_strict3.default.throws(() => assertExecutionMutation(review, forged, creator2, products));
+  const deleted = { ...review, execution: void 0 };
+  import_strict3.default.throws(() => assertExecutionMutation(review, deleted, creator2, products));
+});
 
 // 3.Knowledge/scripts/cineva_campaigns_2026_10_18/finance.test.ts
-var hq2 = { id: "hq-1", product: "hq" };
-var creator2 = { id: "creator-1", product: "creator" };
+var import_node_test4 = __toESM(require("node:test"));
+var import_strict4 = __toESM(require("node:assert/strict"));
+var hq3 = { id: "hq-1", product: "hq" };
+var creator3 = { id: "creator-1", product: "creator" };
 var metrics = { likes: 10, comments: 2, shares: 3, saves: 4, reposts: 1, views: 200 };
 function fixture2() {
   return {
     id: "talent-dummy",
     batchId: "batch-dummy",
-    creatorId: creator2.id,
+    creatorId: creator3.id,
     creatorName: "Creator dummy",
     socialProfiles: [],
     deliverables: [{ id: "post-dummy", title: "Dummy post", platform: "Instagram", postingRequired: true, deadline: "2026-10-10" }],
@@ -3667,117 +4533,126 @@ function fixture2() {
     } }
   };
 }
-(0, import_node_test2.default)("Creator cash fee, marketing and non-cash benefit remain separate from paid ledger", () => {
-  let assignment = configureFinance(fixture2(), hq2, { feeAmount: 3e5, marketingAmount: 9e4, productBenefitAmount: 45e4 });
-  assignment = requestPayout(assignment, creator2, "request-dummy");
-  import_strict2.default.equal(payoutStatus(readFinance(assignment)), "requested");
-  import_strict2.default.equal(totalPaid(readFinance(assignment)), 0);
-  assignment = processPayout(assignment, hq2);
-  import_strict2.default.equal(payoutStatus(readFinance(assignment)), "processing");
-  import_strict2.default.equal(totalPaid(readFinance(assignment)), 0);
-  assignment = recordPayout(assignment, hq2, { id: "payment-dummy", amount: 1e5, paidAt: "2026-10-12", evidence: "Dummy proof A" });
-  import_strict2.default.equal(payoutStatus(readFinance(assignment)), "partial");
-  import_strict2.default.equal(totalPaid(readFinance(assignment)), 1e5);
-  assignment = recordPayout(assignment, hq2, { id: "payment-dummy-2", amount: 2e5, paidAt: "2026-10-13", evidence: "Dummy proof B" });
-  import_strict2.default.equal(payoutStatus(readFinance(assignment)), "paid");
-  import_strict2.default.equal(readFinance(assignment).productBenefitAmount, 45e4);
+var withInsight = (a) => recordInsight(a, creator3, { id: "insight-gate", deliverableId: "post-dummy", capturedAt: "2026-10-17", metrics });
+(0, import_node_test4.default)("Creator cash fee, marketing and non-cash benefit remain separate from paid ledger", () => {
+  let assignment2 = configureFinance(withInsight(fixture2()), hq3, { feeAmount: 3e5, marketingAmount: 9e4, productBenefitAmount: 45e4 });
+  assignment2 = requestPayout(assignment2, creator3, "request-dummy");
+  import_strict4.default.equal(payoutStatus(readFinance(assignment2)), "requested");
+  import_strict4.default.equal(totalPaid(readFinance(assignment2)), 0);
+  assignment2 = processPayout(assignment2, hq3);
+  import_strict4.default.equal(payoutStatus(readFinance(assignment2)), "processing");
+  import_strict4.default.equal(totalPaid(readFinance(assignment2)), 0);
+  assignment2 = recordPayout(assignment2, hq3, { id: "payment-dummy", amount: 1e5, paidAt: "2026-10-12", evidence: "Dummy proof A" });
+  import_strict4.default.equal(payoutStatus(readFinance(assignment2)), "partial");
+  import_strict4.default.equal(totalPaid(readFinance(assignment2)), 1e5);
+  assignment2 = recordPayout(assignment2, hq3, { id: "payment-dummy-2", amount: 2e5, paidAt: "2026-10-13", evidence: "Dummy proof B" });
+  import_strict4.default.equal(payoutStatus(readFinance(assignment2)), "paid");
+  import_strict4.default.equal(readFinance(assignment2).productBenefitAmount, 45e4);
 });
-(0, import_node_test2.default)("Payout validates owner, HQ permissions, proof, date, exact retry and remaining fee", () => {
-  const configured = configureFinance(fixture2(), hq2, { feeAmount: 3e5, marketingAmount: 0, productBenefitAmount: 0 });
-  import_strict2.default.throws(() => requestPayout(configured, { ...creator2, id: "creator-2" }, "request"));
-  import_strict2.default.throws(() => configureFinance(configured, creator2, { feeAmount: 1, marketingAmount: 0, productBenefitAmount: 0 }));
-  const assignment = requestPayout(configured, creator2, "request-dummy");
+(0, import_node_test4.default)("Payout validates owner, HQ permissions, proof, date, exact retry and remaining fee", () => {
+  const configured = configureFinance(withInsight(fixture2()), hq3, { feeAmount: 3e5, marketingAmount: 0, productBenefitAmount: 0 });
+  import_strict4.default.throws(() => requestPayout(configured, { ...creator3, id: "creator-2" }, "request"));
+  import_strict4.default.throws(() => configureFinance(configured, creator3, { feeAmount: 1, marketingAmount: 0, productBenefitAmount: 0 }));
+  const assignment2 = requestPayout(configured, creator3, "request-dummy");
   const payment = { id: "payment", amount: 1e5, paidAt: "2026-10-12", evidence: "Dummy proof" };
   for (const invalid of [{ ...payment, amount: Infinity }, { ...payment, amount: -1 }, { ...payment, amount: 300001 }, { ...payment, evidence: " " }, { ...payment, paidAt: "2026-02-31" }])
-    import_strict2.default.throws(() => recordPayout(assignment, hq2, invalid));
-  import_strict2.default.throws(() => recordPayout(assignment, creator2, payment));
-  const paid = recordPayout(assignment, hq2, payment);
-  import_strict2.default.equal(readFinance(recordPayout(paid, hq2, payment)).payments.length, 1);
-  import_strict2.default.throws(() => recordPayout(paid, hq2, { ...payment, amount: 1 }));
-  import_strict2.default.throws(() => configureFinance(paid, hq2, { feeAmount: 1, marketingAmount: 0, productBenefitAmount: 0 }));
-  import_strict2.default.equal(readFinance(assignment).payments.length, 0);
+    import_strict4.default.throws(() => recordPayout(assignment2, hq3, invalid));
+  import_strict4.default.throws(() => recordPayout(assignment2, creator3, payment));
+  const paid = recordPayout(assignment2, hq3, payment);
+  import_strict4.default.equal(readFinance(recordPayout(paid, hq3, payment)).payments.length, 1);
+  import_strict4.default.throws(() => recordPayout(paid, hq3, { ...payment, amount: 1 }));
+  import_strict4.default.throws(() => configureFinance(paid, hq3, { feeAmount: 1, marketingAmount: 0, productBenefitAmount: 0 }));
+  import_strict4.default.equal(readFinance(assignment2).payments.length, 0);
 });
-(0, import_node_test2.default)("Engagement uses views percentage points and does not invent values for missing metrics", () => {
-  import_strict2.default.equal(engagementRate(metrics), 10);
-  import_strict2.default.equal(engagementRate({ ...metrics, views: 0 }), null);
-  import_strict2.default.equal(engagementRate({ ...metrics, views: null }), null);
-  import_strict2.default.equal(engagementRate({ ...metrics, shares: null }), null);
-  import_strict2.default.equal(engagementRate({ ...metrics, likes: NaN }), null);
+(0, import_node_test4.default)("Engagement uses views percentage points and does not invent values for missing metrics", () => {
+  import_strict4.default.equal(engagementRate(metrics), 10);
+  import_strict4.default.equal(engagementRate({ ...metrics, views: 0 }), null);
+  import_strict4.default.equal(engagementRate({ ...metrics, views: null }), null);
+  import_strict4.default.equal(engagementRate({ ...metrics, shares: null }), null);
+  import_strict4.default.equal(engagementRate({ ...metrics, likes: NaN }), null);
 });
-(0, import_node_test2.default)("Insight stores independent immutable snapshots, validates own post and rejects rewritten IDs", () => {
-  const assignment = fixture2(), input = { id: "insight-dummy", deliverableId: "post-dummy", capturedAt: "2026-10-17", metrics: { ...metrics } };
-  const next = recordInsight(assignment, creator2, input);
+(0, import_node_test4.default)("Insight stores independent immutable snapshots, validates own post and rejects rewritten IDs", () => {
+  const assignment2 = fixture2(), input = { id: "insight-dummy", deliverableId: "post-dummy", capturedAt: "2026-10-17", metrics: { ...metrics } };
+  const next = recordInsight(assignment2, creator3, input);
   input.metrics.likes = 999;
-  import_strict2.default.equal(readFinance(next).insights[0].metrics.likes, 10);
-  import_strict2.default.equal(readFinance(assignment).insights.length, 0);
-  import_strict2.default.throws(() => recordInsight(next, creator2, input));
-  import_strict2.default.throws(() => recordInsight(assignment, { ...creator2, id: "creator-2" }, input));
-  import_strict2.default.throws(() => recordInsight(assignment, creator2, { ...input, capturedAt: "2026-10-09" }));
-  import_strict2.default.throws(() => recordInsight({ ...assignment, execution: void 0 }, creator2, input));
-  import_strict2.default.throws(() => recordInsight(assignment, creator2, { ...input, metrics: { ...metrics, views: Infinity } }));
+  import_strict4.default.equal(readFinance(next).insights[0].metrics.likes, 10);
+  import_strict4.default.equal(readFinance(assignment2).insights.length, 0);
+  import_strict4.default.throws(() => recordInsight(next, creator3, input));
+  import_strict4.default.throws(() => recordInsight(assignment2, { ...creator3, id: "creator-2" }, input));
+  import_strict4.default.throws(() => recordInsight(assignment2, creator3, { ...input, capturedAt: "2026-10-09" }));
+  import_strict4.default.throws(() => recordInsight({ ...assignment2, execution: void 0 }, creator3, input));
+  import_strict4.default.throws(() => recordInsight(assignment2, creator3, { ...input, metrics: { ...metrics, views: Infinity } }));
 });
-(0, import_node_test2.default)("Insight H+7 is date-stable and requires a snapshot on or after the due date", () => {
-  import_strict2.default.equal(financeDate("2026-02-31"), false);
-  import_strict2.default.equal(financeDate("nonsense"), false);
-  import_strict2.default.deepEqual(insightReminder("2026-10-10", "2026-10-16", [], "post"), { dueAt: "2026-10-17", due: false });
-  import_strict2.default.equal(insightReminder("2026-10-10", "2026-10-17", [], "post").due, true);
-  import_strict2.default.equal(insightReminder(void 0, "2026-10-17", [], "post").due, false);
+(0, import_node_test4.default)("Insight H+7 is date-stable and requires a snapshot on or after the due date", () => {
+  import_strict4.default.equal(financeDate("2026-02-31"), false);
+  import_strict4.default.equal(financeDate("nonsense"), false);
+  import_strict4.default.deepEqual(insightReminder("2026-10-10", "2026-10-16", [], "post"), { dueAt: "2026-10-17", due: false });
+  import_strict4.default.equal(insightReminder("2026-10-10", "2026-10-17", [], "post").due, true);
+  import_strict4.default.equal(insightReminder(void 0, "2026-10-17", [], "post").due, false);
   const snapshots = [{ id: "insight", deliverableId: "post", capturedAt: "2026-10-16", metrics }];
-  import_strict2.default.equal(insightReminder("2026-10-10", "2026-10-17", snapshots, "post").due, true);
-  import_strict2.default.equal(insightReminder("2026-10-10", "2026-10-17", [{ ...snapshots[0], capturedAt: "2026-10-17" }], "post").due, false);
-  import_strict2.default.equal(insightReminder("2026-12-28", "2027-01-04", [], "post").dueAt, "2027-01-04");
+  import_strict4.default.equal(insightReminder("2026-10-10", "2026-10-17", snapshots, "post").due, true);
+  import_strict4.default.equal(insightReminder("2026-10-10", "2026-10-17", [{ ...snapshots[0], capturedAt: "2026-10-17" }], "post").due, false);
+  import_strict4.default.equal(insightReminder("2026-12-28", "2027-01-04", [], "post").dueAt, "2027-01-04");
 });
-(0, import_node_test2.default)("Repository mutation guard rejects financial bypass and rewritten/deleted/duplicated history", () => {
-  const base = configureFinance(fixture2(), hq2, { feeAmount: 1e5, marketingAmount: 100, productBenefitAmount: 300 });
-  const requested = requestPayout(base, creator2, "request");
-  import_strict2.default.doesNotThrow(() => assertFinanceMutation(base, requested, creator2));
-  import_strict2.default.throws(() => assertFinanceMutation(base, { ...base, finance: { ...readFinance(base), feeAmount: 1 } }, creator2));
-  import_strict2.default.throws(() => assertFinanceMutation(base, requested, hq2));
-  const paid = recordPayout(requested, hq2, { id: "paid", amount: 1e5, paidAt: "2026-10-12", evidence: "Dummy proof" });
-  import_strict2.default.doesNotThrow(() => assertFinanceMutation(requested, paid, hq2));
-  import_strict2.default.throws(() => assertFinanceMutation(paid, requested, hq2));
-  import_strict2.default.throws(() => assertFinanceMutation(requested, paid, creator2));
-  import_strict2.default.throws(() => assertFinanceMutation(paid, { ...paid, finance: { ...readFinance(paid), payments: [...readFinance(paid).payments, readFinance(paid).payments[0]] } }, hq2));
-  const insight = recordInsight(base, creator2, { id: "snap", deliverableId: "post-dummy", capturedAt: "2026-10-17", metrics });
-  import_strict2.default.doesNotThrow(() => assertFinanceMutation(base, insight, creator2));
-  import_strict2.default.throws(() => assertFinanceMutation(insight, base, hq2));
+(0, import_node_test4.default)("Repository mutation guard rejects financial bypass and rewritten/deleted/duplicated history", () => {
+  const base = configureFinance(withInsight(fixture2()), hq3, { feeAmount: 1e5, marketingAmount: 100, productBenefitAmount: 300 });
+  const requested = requestPayout(base, creator3, "request");
+  import_strict4.default.doesNotThrow(() => assertFinanceMutation(base, requested, creator3));
+  import_strict4.default.throws(() => assertFinanceMutation(base, { ...base, finance: { ...readFinance(base), feeAmount: 1 } }, creator3));
+  import_strict4.default.throws(() => assertFinanceMutation(base, requested, hq3));
+  const paid = recordPayout(requested, hq3, { id: "paid", amount: 1e5, paidAt: "2026-10-12", evidence: "Dummy proof" });
+  import_strict4.default.doesNotThrow(() => assertFinanceMutation(requested, paid, hq3));
+  import_strict4.default.throws(() => assertFinanceMutation(paid, requested, hq3));
+  import_strict4.default.throws(() => assertFinanceMutation(requested, paid, creator3));
+  import_strict4.default.throws(() => assertFinanceMutation(paid, { ...paid, finance: { ...readFinance(paid), payments: [...readFinance(paid).payments, readFinance(paid).payments[0]] } }, hq3));
+  const insight = recordInsight(base, creator3, { id: "snap", deliverableId: "post-dummy", capturedAt: "2026-10-17", metrics });
+  import_strict4.default.doesNotThrow(() => assertFinanceMutation(base, insight, creator3));
+  import_strict4.default.throws(() => assertFinanceMutation(insight, base, hq3));
 });
-(0, import_node_test2.default)("Repository persists HQ amounts, Creator request and partial payout while keeping projection private", () => {
+(0, import_node_test4.default)("Repository persists HQ amounts, Creator request and partial payout while keeping projection private", () => {
   let data;
   const repo = createCampaignRepository({ get() {
     return structuredClone(data);
   }, set(_key, next) {
     data = structuredClone(next);
   } });
-  const campaign = repo.getCampaigns(hq2)[0], assignment = campaign.assignments[0];
-  const readHQ = () => repo.get(campaign.id, hq2).assignments.find((item) => item.id === assignment.id);
-  repo.updateAssignment(hq2, campaign.id, assignment.id, (current) => configureFinance(current, hq2, { feeAmount: 3e5, marketingAmount: 9e4, productBenefitAmount: 45e4 }));
-  import_strict2.default.equal(readFinance(readHQ()).feeAmount, 3e5);
-  import_strict2.default.equal(readFinance(readHQ()).marketingAmount, 9e4);
-  const projected = repo.get(campaign.id, creator2);
-  import_strict2.default.equal(projected.assignments.length, 1);
-  import_strict2.default.equal(Object.hasOwn(readFinance(projected.assignments[0]), "marketingAmount"), false);
-  repo.updateAssignment(creator2, campaign.id, assignment.id, (current) => requestPayout(current, creator2, "request-integration"));
-  import_strict2.default.equal(totalPaid(readFinance(readHQ())), 0);
-  import_strict2.default.equal(payoutStatus(readFinance(readHQ())), "requested");
-  repo.updateAssignment(hq2, campaign.id, assignment.id, (current) => processPayout(current, hq2));
-  import_strict2.default.equal(totalPaid(readFinance(readHQ())), 0);
+  const campaign2 = repo.getCampaigns(hq3).find((row) => row.id === "campaign-demo-1"), assignment2 = campaign2.assignments[0];
+  const readHQ = () => repo.get(campaign2.id, hq3).assignments.find((item) => item.id === assignment2.id);
+  const rev = () => readExecution(readHQ()).revision, url = "https://example.test/x";
+  for (const id of ["output-1", "output-2"]) {
+    repo.updateAssignment(creator3, campaign2.id, assignment2.id, (current) => submitDraft(current, creator3, id, { url, note: "Draft dummy" }, readExecution(current).revision, "2026-10-08T03:00:00.000Z"));
+    repo.updateAssignment(hq3, campaign2.id, assignment2.id, (current) => reviewDraft(current, hq3, id, { decision: "approved", note: "", draftVersion: 1, approvals: ["client", "owner"] }, readExecution(current).revision, "2026-10-09T03:00:00.000Z"));
+  }
+  repo.updateAssignment(creator3, campaign2.id, assignment2.id, (current) => recordPosting(current, creator3, "output-1", { url, postedAt: "2026-10-10" }, readExecution(current).revision));
+  repo.updateAssignment(creator3, campaign2.id, assignment2.id, (current) => recordInsight(current, creator3, { id: "insight-integration", deliverableId: "output-1", capturedAt: "2026-10-17", metrics }));
+  import_strict4.default.ok(rev() > 0);
+  repo.updateAssignment(hq3, campaign2.id, assignment2.id, (current) => configureFinance(current, hq3, { feeAmount: 3e5, marketingAmount: 9e4, productBenefitAmount: 45e4 }));
+  import_strict4.default.equal(readFinance(readHQ()).feeAmount, 3e5);
+  import_strict4.default.equal(readFinance(readHQ()).marketingAmount, 9e4);
+  const projected = repo.get(campaign2.id, creator3);
+  import_strict4.default.equal(projected.assignments.length, 1);
+  import_strict4.default.equal(Object.hasOwn(readFinance(projected.assignments[0]), "marketingAmount"), false);
+  repo.updateAssignment(creator3, campaign2.id, assignment2.id, (current) => requestPayout(current, creator3, "request-integration"));
+  import_strict4.default.equal(totalPaid(readFinance(readHQ())), 0);
+  import_strict4.default.equal(payoutStatus(readFinance(readHQ())), "requested");
+  repo.updateAssignment(hq3, campaign2.id, assignment2.id, (current) => processPayout(current, hq3));
+  import_strict4.default.equal(totalPaid(readFinance(readHQ())), 0);
   const payment = { id: "payment-integration", amount: 1e5, paidAt: "2026-10-12", evidence: "Dummy reference" };
-  repo.updateAssignment(hq2, campaign.id, assignment.id, (current) => recordPayout(current, hq2, payment));
-  import_strict2.default.equal(totalPaid(readFinance(readHQ())), 1e5);
-  import_strict2.default.equal(payoutStatus(readFinance(readHQ())), "partial");
-  import_strict2.default.equal(readFinance(readHQ()).marketingAmount, 9e4);
-  import_strict2.default.equal(readFinance(readHQ()).productBenefitAmount, 45e4);
-  import_strict2.default.equal(Object.hasOwn(readFinance(repo.get(campaign.id, creator2).assignments[0]), "marketingAmount"), false);
-  import_strict2.default.throws(() => repo.updateAssignment(hq2, campaign.id, assignment.id, (current) => ({ ...current, finance: { ...readFinance(current), payments: [] } })));
-  import_strict2.default.throws(() => repo.updateAssignment(creator2, campaign.id, assignment.id, (current) => ({ ...current, finance: { ...readFinance(current), feeAmount: 999 } })));
+  repo.updateAssignment(hq3, campaign2.id, assignment2.id, (current) => recordPayout(current, hq3, payment));
+  import_strict4.default.equal(totalPaid(readFinance(readHQ())), 1e5);
+  import_strict4.default.equal(payoutStatus(readFinance(readHQ())), "partial");
+  import_strict4.default.equal(readFinance(readHQ()).marketingAmount, 9e4);
+  import_strict4.default.equal(readFinance(readHQ()).productBenefitAmount, 45e4);
+  import_strict4.default.equal(Object.hasOwn(readFinance(repo.get(campaign2.id, creator3).assignments[0]), "marketingAmount"), false);
+  import_strict4.default.throws(() => repo.updateAssignment(hq3, campaign2.id, assignment2.id, (current) => ({ ...current, finance: { ...readFinance(current), payments: [] } })));
+  import_strict4.default.throws(() => repo.updateAssignment(creator3, campaign2.id, assignment2.id, (current) => ({ ...current, finance: { ...readFinance(current), feeAmount: 999 } })));
 });
 
 // 3.Knowledge/scripts/cineva_campaigns_2026_10_18/foundation.test.ts
-var import_node_test3 = __toESM(require("node:test"));
-var import_strict3 = __toESM(require("node:assert/strict"));
-var hq3 = { id: "hq-1", product: "hq" };
-var creator3 = { id: "creator-1", product: "creator" };
+var import_node_test5 = __toESM(require("node:test"));
+var import_strict5 = __toESM(require("node:assert/strict"));
+var hq4 = { id: "hq-1", product: "hq" };
+var creator4 = { id: "creator-1", product: "creator" };
 function fixture3() {
   let saved, fail = false;
   const storage = { get: () => structuredClone(saved), set: (_key, value) => {
@@ -3787,62 +4662,63 @@ function fixture3() {
     fail = true;
   } };
 }
-(0, import_node_test3.default)("Campaign HQ ownership and Creator assignment projection isolate both actors", () => {
+(0, import_node_test5.default)("Campaign HQ ownership and Creator assignment projection isolate both actors", () => {
   const { repo } = fixture3();
-  import_strict3.default.equal(repo.getCampaigns(hq3).length, 1);
-  import_strict3.default.equal(repo.getCampaigns({ id: "hq-2", product: "hq" }).length, 1);
-  const campaigns = repo.getCampaigns(creator3);
-  import_strict3.default.equal(campaigns.length, 2);
-  import_strict3.default.ok(campaigns.every((row) => row.assignments.length === 1 && row.assignments[0].creatorId === creator3.id));
-  import_strict3.default.throws(() => repo.get("campaign-demo-1", { id: "hq-2", product: "hq" }));
-  import_strict3.default.throws(() => repo.mutate(creator3, "campaign-demo-1", (row) => row));
-  import_strict3.default.throws(() => repo.updateAssignment(creator3, "campaign-demo-1", "assignment-1-2", (row) => row));
+  import_strict5.default.equal(repo.getCampaigns(hq4).length, 2);
+  import_strict5.default.equal(repo.getCampaigns({ id: "hq-2", product: "hq" }).length, 1);
+  const campaigns = repo.getCampaigns(creator4);
+  import_strict5.default.equal(campaigns.length, 3);
+  import_strict5.default.ok(campaigns.every((row) => row.assignments.length >= 1 && row.assignments.every((item) => item.creatorId === creator4.id)));
+  import_strict5.default.ok(campaigns.filter((row) => row.id.startsWith("campaign-demo")).every((row) => row.assignments.length === 1));
+  import_strict5.default.throws(() => repo.get("campaign-demo-1", { id: "hq-2", product: "hq" }));
+  import_strict5.default.throws(() => repo.mutate(creator4, "campaign-demo-1", (row) => row));
+  import_strict5.default.throws(() => repo.updateAssignment(creator4, "campaign-demo-1", "assignment-1-2", (row) => row));
 });
-(0, import_node_test3.default)("Persistence reload, stale campaign revisions, identity changes and rejected storage writes", () => {
+(0, import_node_test5.default)("Persistence reload, stale campaign revisions, identity changes and rejected storage writes", () => {
   const { repo, storage, fail } = fixture3();
-  repo.mutate(hq3, "campaign-demo-1", (row) => ({ ...row, title: "Campaign revised" }), 0);
-  import_strict3.default.equal(createCampaignRepository(storage).get("campaign-demo-1", hq3).title, "Campaign revised");
-  import_strict3.default.throws(() => repo.mutate(hq3, "campaign-demo-1", (row) => ({ ...row, title: "Stale overwrite" }), 0));
-  import_strict3.default.throws(() => repo.mutate(hq3, "campaign-demo-1", (row) => ({ ...row, ownerId: "hq-2" }), 1));
+  repo.mutate(hq4, "campaign-demo-1", (row) => ({ ...row, title: "Campaign revised" }), 0);
+  import_strict5.default.equal(createCampaignRepository(storage).get("campaign-demo-1", hq4).title, "Campaign revised");
+  import_strict5.default.throws(() => repo.mutate(hq4, "campaign-demo-1", (row) => ({ ...row, title: "Stale overwrite" }), 0));
+  import_strict5.default.throws(() => repo.mutate(hq4, "campaign-demo-1", (row) => ({ ...row, ownerId: "hq-2" }), 1));
   fail();
-  import_strict3.default.throws(() => repo.mutate(hq3, "campaign-demo-1", (row) => ({ ...row, title: "Not stored" }), 1));
-  import_strict3.default.equal(repo.get("campaign-demo-1", hq3).title, "Campaign revised");
+  import_strict5.default.throws(() => repo.mutate(hq4, "campaign-demo-1", (row) => ({ ...row, title: "Not stored" }), 1));
+  import_strict5.default.equal(repo.get("campaign-demo-1", hq4).title, "Campaign revised");
 });
-(0, import_node_test3.default)("Campaign validation preserves unknown followers and rejects invalid references/date/quantity", () => {
-  const campaign = campaignSeed()[0];
-  validateCampaign(campaign);
-  import_strict3.default.equal(campaign.assignments[1].socialProfiles[0].followers, null);
-  import_strict3.default.equal(validDate("2026-02-31"), false);
-  import_strict3.default.equal(validDate("2026-99-01"), false);
-  const bad = structuredClone(campaign);
+(0, import_node_test5.default)("Campaign validation preserves unknown followers and rejects invalid references/date/quantity", () => {
+  const campaign2 = campaignSeed()[0];
+  validateCampaign(campaign2);
+  import_strict5.default.equal(campaign2.assignments[1].socialProfiles[0].followers, null);
+  import_strict5.default.equal(validDate("2026-02-31"), false);
+  import_strict5.default.equal(validDate("2026-99-01"), false);
+  const bad = structuredClone(campaign2);
   bad.assignments[0].batchId = "foreign";
-  import_strict3.default.throws(() => validateCampaign(bad));
-  const count = structuredClone(campaign);
-  count.assignments[0].socialProfiles[0].followers = -1;
-  import_strict3.default.throws(() => validateCampaign(count));
+  import_strict5.default.throws(() => validateCampaign(bad));
+  const count2 = structuredClone(campaign2);
+  count2.assignments[0].socialProfiles[0].followers = -1;
+  import_strict5.default.throws(() => validateCampaign(count2));
 });
-(0, import_node_test3.default)("Malformed saved campaign state produces actionable error and is never replaced with seed", () => {
+(0, import_node_test5.default)("Malformed saved campaign state produces actionable error and is never replaced with seed", () => {
   let writes = 0;
   const repo = createCampaignRepository({ get: () => ({ invalid: true }), set: () => {
     writes++;
   } });
-  import_strict3.default.throws(() => repo.getCampaigns(hq3), /Data campaign dummy tidak valid/);
-  import_strict3.default.equal(writes, 0);
+  import_strict5.default.throws(() => repo.getCampaigns(hq4), /Data campaign dummy tidak valid/);
+  import_strict5.default.equal(writes, 0);
 });
-(0, import_node_test3.default)("New campaign or assignment cannot smuggle progress or paid ledger into master writes", () => {
-  const { repo } = fixture3(), campaign = campaignSeed()[0];
-  const assignment = configureFinance(campaign.assignments[0], hq3, { feeAmount: 500, marketingAmount: 0, productBenefitAmount: 0 });
-  import_strict3.default.throws(() => repo.create(hq3, { ...campaign, id: "new-campaign", assignments: [assignment] }), /Assignment baru/);
-  import_strict3.default.throws(() => repo.mutate(hq3, campaign.id, (row) => ({ ...row, assignments: [...row.assignments, { ...assignment, id: "smuggled" }] }), 0), /Assignment baru/);
-  import_strict3.default.equal(repo.get(campaign.id, hq3).assignments.length, 2);
+(0, import_node_test5.default)("New campaign or assignment cannot smuggle progress or paid ledger into master writes", () => {
+  const { repo } = fixture3(), campaign2 = campaignSeed().find((row) => row.id === "campaign-demo-1");
+  const assignment2 = configureFinance(campaign2.assignments[0], hq4, { feeAmount: 500, marketingAmount: 0, productBenefitAmount: 0 });
+  import_strict5.default.throws(() => repo.create(hq4, { ...campaign2, id: "new-campaign", assignments: [assignment2] }), /Assignment baru/);
+  import_strict5.default.throws(() => repo.mutate(hq4, campaign2.id, (row) => ({ ...row, assignments: [...row.assignments, { ...assignment2, id: "smuggled" }] }), 0), /Assignment baru/);
+  import_strict5.default.equal(repo.get(campaign2.id, hq4).assignments.length, 2);
 });
-(0, import_node_test3.default)("Assignment outputs become immutable once operations start; new output remains additive", () => {
+(0, import_node_test5.default)("Assignment outputs become immutable once operations start; new output remains additive", () => {
   const { repo } = fixture3();
-  repo.updateAssignment(hq3, "campaign-demo-1", "assignment-1-1", (row) => configureFinance(row, hq3, { feeAmount: 500, marketingAmount: 0, productBenefitAmount: 0 }), 0);
-  import_strict3.default.throws(() => repo.updateAssignment(hq3, "campaign-demo-1", "assignment-1-1", (row) => ({ ...row, deliverables: row.deliverables.slice(1) }), 1), /Output/);
-  import_strict3.default.throws(() => repo.updateAssignment(hq3, "campaign-demo-1", "assignment-1-1", (row) => ({ ...row, deliverables: row.deliverables.map((item) => ({ ...item, postingRequired: false })) }), 1), /Output/);
-  repo.updateAssignment(hq3, "campaign-demo-1", "assignment-1-1", (row) => ({ ...row, deliverables: [...row.deliverables, { id: "extra", title: "Asset tambahan", platform: "Brand", postingRequired: false, deadline: "2026-10-28" }] }), 1);
-  import_strict3.default.equal(repo.get("campaign-demo-1", hq3).assignments[0].deliverables.length, 3);
+  repo.updateAssignment(hq4, "campaign-demo-1", "assignment-1-1", (row) => configureFinance(row, hq4, { feeAmount: 500, marketingAmount: 0, productBenefitAmount: 0 }), 0);
+  import_strict5.default.throws(() => repo.updateAssignment(hq4, "campaign-demo-1", "assignment-1-1", (row) => ({ ...row, deliverables: row.deliverables.slice(1) }), 1), /Output/);
+  import_strict5.default.throws(() => repo.updateAssignment(hq4, "campaign-demo-1", "assignment-1-1", (row) => ({ ...row, deliverables: row.deliverables.map((item) => ({ ...item, postingRequired: false })) }), 1), /Output/);
+  repo.updateAssignment(hq4, "campaign-demo-1", "assignment-1-1", (row) => ({ ...row, deliverables: [...row.deliverables, { id: "extra", title: "Asset tambahan", platform: "Brand", postingRequired: false, deadline: "2026-10-28" }] }), 1);
+  import_strict5.default.equal(repo.get("campaign-demo-1", hq4).assignments[0].deliverables.length, 3);
 });
 /*! Bundled license information:
 

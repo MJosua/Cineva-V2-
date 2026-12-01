@@ -13,7 +13,7 @@ function fixture(): TalentAssignment {
   ] };
 }
 function submitted(id = 'post') { return submitDraft(fixture(), creator, id, { url: 'https://example.test/draft', note: 'Draft dummy' }, 0, at); }
-function approved(id = 'post') { return reviewDraft(submitted(id), hq, id, { decision: 'approved', note: 'QC dummy', draftVersion: 1 }, 1, reviewAt); }
+function approved(id = 'post') { return reviewDraft(submitted(id), hq, id, { decision: 'approved', note: 'QC dummy', draftVersion: 1, approvals: ['client', 'owner'] }, 1, reviewAt); }
 
 test('Choice and fulfillment remain independent of deliverable and payout state', () => {
   const empty = fixture(), selected = chooseProduct(empty, creator, products, 'sku-one', 0);
@@ -33,7 +33,7 @@ test('Creator draft -> HQ revision -> newer draft -> QC approval preserves versi
   const revised = reviewDraft(first, hq, 'post', { decision: 'revision_requested', note: 'Perbaiki outro', draftVersion: 1 }, 1, reviewAt);
   const second = submitDraft(revised, creator, 'post', { url: 'https://example.test/draft-v2', note: 'Outro diperbaiki' }, 2, '2026-10-18T05:00:00Z');
   assert.throws(() => reviewDraft(second, hq, 'post', { decision: 'approved', note: '', draftVersion: 1 }, 3));
-  const approvedRow = reviewDraft(second, hq, 'post', { decision: 'approved', note: '', draftVersion: 2 }, 3, '2026-10-18T06:00:00Z');
+  const approvedRow = reviewDraft(second, hq, 'post', { decision: 'approved', note: '', draftVersion: 2, approvals: ['client', 'owner'] }, 3, '2026-10-18T06:00:00Z');
   const delivery = getDeliveryExecution(approvedRow, 'post');
   assert.equal(delivery.status, 'approved'); assert.equal(delivery.drafts.length, 2); assert.equal(delivery.reviews.length, 2);
   assert.equal(getDeliveryExecution(first, 'post').reviews.length, 0);

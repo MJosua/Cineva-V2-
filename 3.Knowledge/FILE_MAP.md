@@ -1,13 +1,13 @@
 # Cineva file map
 
-Generated: 2026-11-02T15:17:36.994Z. Static extraction only; route paths can be relative to mount prefixes.
+Generated: 2026-12-01T15:31:39.530Z. Static extraction only; route paths can be relative to mount prefixes.
 
 | Area | Root | Source files | App map |
 |---|---|---:|---|
 | @hots/tenant-contracts | 1.Frontend/packages/tenant-contracts | 3 | [APP_MAP](../1.Frontend/packages/tenant-contracts/APP_MAP.md) |
 | @hots/tenant-client | 1.Frontend/packages/tenant-client | 3 | [APP_MAP](../1.Frontend/packages/tenant-client/APP_MAP.md) |
 | @hots/tenant-server | 2.Backend/packages/tenant-server | 11 | [APP_MAP](../2.Backend/packages/tenant-server/APP_MAP.md) |
-| cineva-frontend | 1.Frontend/HOTS | 589 | [APP_MAP](../1.Frontend/HOTS/APP_MAP.md) |
+| cineva-frontend | 1.Frontend/HOTS | 605 | [APP_MAP](../1.Frontend/HOTS/APP_MAP.md) |
 | cineva-backend | 2.Backend/Integrated-API | 239 | [APP_MAP](../2.Backend/Integrated-API/APP_MAP.md) |
 | @hots/dynamic-form | 1.Frontend/dynamic-form | 10 | [APP_MAP](../1.Frontend/dynamic-form/APP_MAP.md) |
 | @hots/service-form-runtime | 1.Frontend/service-form-runtime | 5 | [APP_MAP](../1.Frontend/service-form-runtime/APP_MAP.md) |
@@ -82,6 +82,7 @@ Generated: 2026-11-02T15:17:36.994Z. Static extraction only; route paths can be 
 - [@hots/transaction-kit](../2.Backend/packages/transaction-kit/docs/README.md)
 - [Cineva knowledge entry point](KNOWLEDGE_INDEX.md)
 - [Preview tiga akun referensi Excel](architecture/account_reference_2026_10_18.md)
+- [Flow campaign dari sisi admin, logika budget, dan brief sourcing](architecture/cineva_admin_campaign_flow_2026_12_01.md)
 - [Aturan batch J: pembatalan, jendela tahap, pendaftar ganda (2 Nov 2026)](architecture/cineva_batch_j_rules_2026_11_02.md)
 - [Cineva Campaign Operations](architecture/cineva_campaign_operations_2026_10_18.md)
 - [Peta kode Cineva dan kesenjangan terhadap requirement client (1 Nov 2026)](architecture/cineva_code_map_vs_requirements_2026_11_01.md)
@@ -102,6 +103,7 @@ Generated: 2026-11-02T15:17:36.994Z. Static extraction only; route paths can be 
 - [Cineva folder separation and retrieval index](architecture/folder_restructure_2026_10_14.md)
 - [Generic domain and scheduling packages — 19 October 2026](architecture/generic_packages_2026_10_19.md)
 - [HOTS dan Cineva: fondasi, kandidat upstream, dan batas kesiapan](architecture/hots_cineva_capability_review_2026_10_19.md)
+- [Rancangan PE — HOTS Cineva KOL Management](architecture/hots_cineva_kol_rancangan_pe_2026_12_01.md)
 - [HOTS Kantor follow-ups — notes only](architecture/hots_reference_followups_2026_10_14.md)
 - [Rencana pemenuhan requirement Cineva A/B dari voice note](architecture/implementation_plan_voice_2026_10_18.md)
 - [Crosscheck Excel live lokal](architecture/live_excel_reference_2026_10_18.md)
@@ -111,6 +113,7 @@ Generated: 2026-11-02T15:17:36.994Z. Static extraction only; route paths can be 
 - [Promote domain and scheduling packages to HOTS — 19 October 2026](architecture/package_promotion_2026_10_19.md)
 - [Existing Cineva capabilities promoted to Kantor — 29 October 2026](architecture/package_promotion_2026_10_29.md)
 - [Upgrade approval remark dan Latest PIC PAR](architecture/par_approval_pic_2026_10_22.md)
+- [Pertanyaan terbuka untuk dijawab (1 Desember 2026)](architecture/pertanyaan_terbuka_2026_12_01.md)
 - [Backlog capability reusable HOTS dari Cineva dan Meetingbook](architecture/reusable_module_backlog_2026_10_19.md)
 - [Cineva reusable package integration](architecture/reusable_packages_2026_10_14.md)
 - [SaaS pilot: database additive, hierarchy and HOTS ticket isolation](architecture/saas_pilot_activation_2026_10_21.md)

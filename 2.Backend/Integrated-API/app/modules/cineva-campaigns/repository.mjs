@@ -180,12 +180,12 @@ export const insertDeliverable = (conn, assignmentId, d) => conn.query(
   [d.id, assignmentId, d.title, d.platform, d.postingRequired ? 1 : 0, d.deadline, d.outputOwner]);
 export const setAssignmentProduct = (conn, assignmentId, productId) => conn.query("UPDATE t_cineva_assignment SET product_id = ?, fulfillment = 'pending' WHERE assignment_id = ?", [productId, assignmentId]);
 export const setFulfillment = (conn, assignmentId, value) => conn.query('UPDATE t_cineva_assignment SET fulfillment = ? WHERE assignment_id = ?', [value, assignmentId]);
-export async function listAssignmentIds(conn, scope, campaignId, { creatorUserId = null, limit = 100 } = {}) {
+export async function listAssignmentIds(conn, scope, campaignId, { creatorUserId = null, limit = 100, offset = 0 } = {}) {
   const creator = creatorUserId === null ? '' : ' AND a.creator_user_id = ?';
   const [rows] = await conn.query(
     `SELECT a.assignment_id AS id FROM t_cineva_assignment a JOIN t_cineva_campaign c ON c.campaign_id = a.campaign_id
-      WHERE a.campaign_id = ? AND c.program_id = ? AND c.company_id = ?${creator} ORDER BY a.created_at, a.assignment_id LIMIT ?`,
-    creatorUserId === null ? [campaignId, scope.programId, scope.companyId, limit] : [campaignId, scope.programId, scope.companyId, creatorUserId, limit]);
+      WHERE a.campaign_id = ? AND c.program_id = ? AND c.company_id = ?${creator} ORDER BY a.created_at, a.assignment_id LIMIT ? OFFSET ?`,
+    creatorUserId === null ? [campaignId, scope.programId, scope.companyId, limit, offset] : [campaignId, scope.programId, scope.companyId, creatorUserId, limit, offset]);
   return rows.map(row => row.id);
 }
 export async function assignmentInsights(conn, assignmentId) {

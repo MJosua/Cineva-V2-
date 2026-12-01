@@ -187,14 +187,15 @@ export function createService({ pool, config = defaultConfig, clock = () => new 
         return { ...(p.product === 'hq' ? { ...rest, marketingAmount } : rest), deliverables: detailed, payouts, insights, socialProfiles, ...(ratings ? { ratings } : {}), paid, remaining: assignment.feeAmount - paid, paymentGate: gate };
       });
     },
-    async listAssignments(p, campaignId) {
+    async listAssignments(p, campaignId, paging) {
+      const { limit, offset } = pageOf({ ...paging, limit: paging?.limit ?? config.maxPageSize });
       const ids = await withConnection(pool, async conn => {
         await requireCampaign(conn, p, campaignId);
-        return repo.listAssignmentIds(conn, scopeOf(p), campaignId, { creatorUserId: p.product === 'creator' ? p.userId : null, limit: config.maxPageSize });
+        return repo.listAssignmentIds(conn, scopeOf(p), campaignId, { creatorUserId: p.product === 'creator' ? p.userId : null, limit: limit + 1, offset });
       });
       const items = [];
-      for (const id of ids) items.push(await service.getAssignment(p, id));
-      return { items };
+      for (const id of ids.slice(0, limit)) items.push(await service.getAssignment(p, id));
+      return { items, page: { limit, offset, hasMore: ids.length > limit } };
     },
     async addBatch(p, campaignId, input) {
       const batch = { id: randomUUID(), name: text(input.name, 'Nama batch') };

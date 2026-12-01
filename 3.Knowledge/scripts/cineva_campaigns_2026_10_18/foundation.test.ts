@@ -12,11 +12,12 @@ function fixture() {
 }
 test('Campaign HQ ownership and Creator assignment projection isolate both actors', () => {
   const { repo } = fixture();
-  assert.equal(repo.getCampaigns(hq).length, 1);
+  assert.equal(repo.getCampaigns(hq).length, 2); // IC 100 + demo-1
   assert.equal(repo.getCampaigns({ id: 'hq-2', product: 'hq' }).length, 1);
   const campaigns = repo.getCampaigns(creator);
-  assert.equal(campaigns.length, 2);
-  assert.ok(campaigns.every(row => row.assignments.length === 1 && row.assignments[0].creatorId === creator.id));
+  assert.equal(campaigns.length, 3); // IC 100 + both demo campaigns
+  assert.ok(campaigns.every(row => row.assignments.length >= 1 && row.assignments.every(item => item.creatorId === creator.id)));
+  assert.ok(campaigns.filter(row => row.id.startsWith('campaign-demo')).every(row => row.assignments.length === 1));
   assert.throws(() => repo.get('campaign-demo-1', { id: 'hq-2', product: 'hq' }));
   assert.throws(() => repo.mutate(creator, 'campaign-demo-1', row => row));
   assert.throws(() => repo.updateAssignment(creator, 'campaign-demo-1', 'assignment-1-2', row => row));
@@ -45,7 +46,7 @@ test('Malformed saved campaign state produces actionable error and is never repl
   assert.equal(writes, 0);
 });
 test('New campaign or assignment cannot smuggle progress or paid ledger into master writes', () => {
-  const { repo } = fixture(), campaign = campaignSeed()[0];
+  const { repo } = fixture(), campaign = campaignSeed().find(row => row.id === 'campaign-demo-1')!;
   const assignment = configureFinance(campaign.assignments[0], hq, { feeAmount: 500, marketingAmount: 0, productBenefitAmount: 0 });
   assert.throws(() => repo.create(hq, { ...campaign, id: 'new-campaign', assignments: [assignment] }), /Assignment baru/);
   assert.throws(() => repo.mutate(hq, campaign.id, row => ({ ...row, assignments: [...row.assignments, { ...assignment, id: 'smuggled' }] }), 0), /Assignment baru/);

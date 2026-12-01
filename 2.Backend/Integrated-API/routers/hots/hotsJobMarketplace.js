@@ -6,6 +6,8 @@ const { decodeTokenHT } = require('../../config/encrypts');
 const JobMgmt = require('../../controller/hots_controller/jobmarketplace/JobManagementController');
 const JobClaim = require('../../controller/hots_controller/jobmarketplace/JobClaimController');
 const JobPIC = require('../../controller/hots_controller/jobmarketplace/JobPICController');
+const cinevaPilot = process.env.LOCAL_DB_NAME === 'job_marketplace_hots' && process.env.CINEVA_KOL_PILOT === '1';
+const applications = cinevaPilot ? require('../../controller/hots_controller/jobmarketplace/CinevaApplications') : null;
 const TalentProfile = require('../../controller/hots_controller/jobmarketplace/TalentProfileController');
 
 const authGuard = process.env.LOCAL_DISABLE_AUTH === '1'
@@ -46,12 +48,19 @@ route.get('/content-types', authGuard, JobMgmt.listContentTypes);
 route.post('/content-types', authGuard, JobMgmt.createContentType);
 
 // --- KOL FLOW (Take Job / Claim) ---
-route.post('/take-job', authGuard, JobClaim.takeJob);
+if (applications) route.post('/publish-job', authGuard, applications.publishJob);
+if (applications) route.get('/open-jobs', authGuard, applications.searchJobs);
+if (applications) route.get('/open-jobs/:job_id', authGuard, applications.jobDetail);
+if (applications) route.get('/my-applications', authGuard, applications.myApplications);
+if (applications) route.get('/admin-jobs', authGuard, applications.adminJobs);
+if (applications) route.get('/admin-applicants/:job_id', authGuard, applications.adminApplicants);
+route.post('/take-job', authGuard, applications?.takeJob || JobClaim.takeJob);
 route.get('/my-requests', authGuard, JobClaim.listMyRequests);
 
 // --- PIC FLOW (Applicants & Assignment Tracking) ---
 route.get('/applicants/:job_id?', authGuard, JobPIC.listApplicants);
-route.post('/approve-applicant', authGuard, JobPIC.approveApplicant);
+route.post('/approve-applicant', authGuard, applications?.approveApplicant || JobPIC.approveApplicant);
+if (applications) route.post('/reject-applicant', authGuard, applications.rejectApplicant);
 route.get('/assignments', authGuard, JobPIC.listAssignments);
 route.get('/content-logs', authGuard, JobPIC.listContentLogs);
 route.post('/content-logs', authGuard, JobPIC.createContentLog);

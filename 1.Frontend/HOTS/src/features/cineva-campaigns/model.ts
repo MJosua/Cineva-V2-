@@ -1,3 +1,4 @@
+import { assertBudget, type CampaignBudget } from './budgetModel.ts';
 import type { CreatorWorkflow } from './workflow';
 import type { Actor } from '../cineva-inquiries/domain';
 import type { AssignmentExecution } from './execution';
@@ -32,6 +33,8 @@ export interface Campaign {
   ratingCriteria?: RatingCriterion[];
   /** Aturan per job (batch J lanjutan). Semua opsional: campaign lama tetap valid. */
   jobRules?: CampaignJobRules;
+  /** Plafon dan target talent (budget.ts). Opsional dan additive; hanya HQ pemilik yang melihatnya. */
+  budget?: CampaignBudget;
 }
 /**
  * Client: biaya per SOW (satu kali suruhan pengerjaan) besarannya fleksibel per job; syarat usia fleksibel per job (legal/KTP bila brand meminta);
@@ -78,6 +81,7 @@ export function validateCampaign(row: Campaign) {
     throw new Error('Produk campaign tidak valid.');
   if (row.stagePlan) assertStagePlan(row.stagePlan);
   if (row.jobRules) assertJobRules(row.jobRules);
+  if (row.budget) assertBudget(row.budget);
   if (row.ratingCriteria && (!unique(row.ratingCriteria.map(item => item.id)) || row.ratingCriteria.some(item => !item.label.trim())))
     throw new Error('Butir penilaian tidak valid.');
 }

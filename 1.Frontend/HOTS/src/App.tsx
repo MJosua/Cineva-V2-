@@ -42,6 +42,7 @@ import ProtectedRoute from "./components/auth/ProtectedRoute";
 import { useDynamicServiceRoutes } from "./components/routing/DynamicServiceRoutes";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { CinevaProgram } from '@/features/cineva-shared/CinevaProgram';
+import KolPilotApp from '@/features/cineva-kol/KolPilotApp';
 import { CinevaVendorTheme } from '@/features/cineva-shared/CinevaVendorTheme';
 import WorkspacePage from '@/features/tenant-platform/WorkspacePage';
 import { HeaderProvider } from "@/contexts/HeaderContext";
@@ -161,6 +162,7 @@ const AppContentInner = () => {
 
         {/* Protected Routes */}
         <Route path="/cineva/*" element={<ProtectedRoute><CinevaProgram /></ProtectedRoute>} />
+        <Route path="/kol/*" element={<ProtectedRoute><KolPilotApp /></ProtectedRoute>} />
         {/* ✅ Optimized Layout Routes (Persistent Search & Sidebar) */}
         <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
           <Route path="/" element={<DashboardPage />} />

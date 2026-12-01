@@ -1,0 +1,22 @@
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { AdminDesk } from './AdminDesk';
+import { CatalogScreen } from './CatalogScreen';
+import { JobDetailScreen } from './JobDetailScreen';
+import { KolShell } from './KolShell';
+import { MyJobsScreen } from './MyJobsScreen';
+
+/** Mounted at /kol/* behind ProtectedRoute. Live API (hots_jobmarketplace pilot endpoints), not the dummy workspace. */
+export default function KolPilotApp() {
+  return (
+    <KolShell>
+      <Routes>
+        <Route index element={<Navigate to="jobs" replace />} />
+        <Route path="jobs" element={<CatalogScreen />} />
+        <Route path="jobs/:jobId" element={<JobDetailScreen />} />
+        <Route path="mine" element={<MyJobsScreen />} />
+        <Route path="admin" element={<AdminDesk />} />
+        <Route path="*" element={<Navigate to="jobs" replace />} />
+      </Routes>
+    </KolShell>
+  );
+}

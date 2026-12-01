@@ -25,9 +25,11 @@ const rows = async sql => (await pool.query(sql))[0];
 before(async () => {
   try {
     const admin = await mysql.createConnection({ ...base, multipleStatements: true });
+    const readSchema = name => fs.readFileSync(path.join(sqlDir, name), 'utf8');
+    const parents = readSchema('01_stub_parents.sql'), tables = readSchema('02_cineva_tables.sql');
     await admin.query(`DROP DATABASE IF EXISTS \`${DB}\`; CREATE DATABASE \`${DB}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; USE \`${DB}\`;`);
-    await admin.query(fs.readFileSync(path.join(sqlDir, '01_stub_parents.sql'), 'utf8'));
-    await admin.query(fs.readFileSync(path.join(sqlDir, '02_cineva_tables.sql'), 'utf8'));
+    await admin.query(parents);
+    await admin.query(tables);
     await admin.query("INSERT INTO m_company (company_id, company_name) VALUES (1,'Cineva'),(2,'Lain'); INSERT INTO m_company_program_list (program_id, system_name) VALUES (1,'Cineva'); INSERT INTO `user` (user_id, firstname) VALUES (10,'hq'),(11,'hq2'),(20,'creator'),(21,'creator2')");
     await admin.end();
     pool = mysql.createPool({ ...base, database: DB, connectionLimit: 5 });
