@@ -6,6 +6,8 @@ import { CampaignSourceDesk } from '../cineva-campaigns/CampaignSourceDesk';
 import { PlansMock } from '../cineva-hq/PlansMock';
 import { ExecutionPanel } from '../cineva-campaigns/ExecutionPanel';
 import { FinancePanel } from '../cineva-campaigns/FinancePanel';
+import { AssessmentReport } from '../cineva-campaigns/AssessmentReport';
+import { sampleBands, sampleGoals, samplePosts } from '../cineva-campaigns/assessmentSample';
 import type { Actor } from '../cineva-inquiries/domain';
 import { createAppStorage } from '@hots/app-core';
 import { demoIdentities } from '../cineva-inquiries/repository';
@@ -74,6 +76,7 @@ function WorkspaceScreen({ product, screen, basePath, actor, onIdentityChange }:
  {screen === 'clients' && product === 'hq' && <ClientsView />}{screen === 'estimator' && product === 'hq' && <EstimatorView />}
  {['services', 'support'].includes(screen) && <ServiceDesk actor={actor} onIdentityChange={onIdentityChange} supportOnly={screen === 'support'}/>}
  {screen === 'plans' && product === 'hq' && <PlansMock/>}
+ {screen === 'assessment' && product === 'hq' && <AssessmentReport preview title="Assessment Vape Liquid Sugoi Ice" brand="Vape Liquid Sugoi [ICE SERIES]" objective="SUGOI banget!" posts={samplePosts} goals={sampleGoals} bands={sampleBands}/>}
  {screen === 'campaigns' && <CampaignSourceDesk actor={actor} onIdentityChange={onIdentityChange} renderExecution={props => <ExecutionPanel {...props}/>} renderFinance={props => <FinancePanel {...props}/>}/>}
  {screen === 'calendar' && <CalendarView actorId={actor.id} onSelect={job => setSelected(job.id)}/>}{screen === 'payments' && <PaymentsView onSelect={job => setSelected(job.id)}/>}
  {screen === 'reminders' && product === 'creator' && <RemindersView onSelect={job => setSelected(job.id)}/>}{screen === 'assistant' && product === 'creator' && <AssistantView />}{screen === 'subscription' && product === 'creator' && <SubscriptionView />}

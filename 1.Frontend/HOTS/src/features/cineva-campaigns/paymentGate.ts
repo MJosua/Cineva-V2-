@@ -12,9 +12,12 @@ export const paymentGateLabels: Record<string, string> = {
   obligations_complete: 'Semua deliverable Creator sudah disetujui QC',
 };
 
+/** Pemilik output; sama dengan yang dipakai ExecutionPanel: bila tidak tertulis, wajib posting berarti Creator dan selain itu brand. */
+export const deliverableOwner = (item: TalentAssignment['deliverables'][number]): 'creator' | 'brand' => item.outputOwner ?? (item.postingRequired ? 'creator' : 'brand');
+
 export function assignmentPaymentGate(assignment: TalentAssignment) {
   const posting = assignment.deliverables.filter(item => item.postingRequired);
-  const own = assignment.deliverables.filter(item => item.outputOwner !== 'brand');
+  const own = assignment.deliverables.filter(item => deliverableOwner(item) !== 'brand');
   const run = assignment.execution?.deliverables ?? {};
   const insights = assignment.finance?.insights ?? [];
   return creatorPaymentGate({

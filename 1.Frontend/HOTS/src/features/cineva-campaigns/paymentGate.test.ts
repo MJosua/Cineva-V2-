@@ -28,3 +28,10 @@ test('Brand-owned output is not a Creator obligation, but an assignment without 
   assert.deepEqual(assignmentPaymentGate(brandOnly).missing, ['obligations_complete']);
   assert.equal(assignmentPaymentGate(base({ deliverables: [] })).open, false);
 });
+test('A non-posting deliverable without an explicit owner belongs to the brand and does not block payout (same rule as the execution panel)', () => {
+  const row = done();
+  row.deliverables.push({ id: 'checkout', title: 'Checkout produk (dibayar brand)', platform: 'Brand asset', postingRequired: false, deadline: '2026-11-10' });
+  assert.equal(assignmentPaymentGate(row).open, true, 'implicit brand output is not a creator obligation');
+  row.deliverables[1].outputOwner = 'creator';
+  assert.deepEqual(assignmentPaymentGate(row).missing, ['obligations_complete'], 'an explicit creator owner still has to be approved');
+});

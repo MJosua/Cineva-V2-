@@ -57,6 +57,9 @@ test('Registration validates age rule, WhatsApp, usernames, and flags duplicates
   assert.equal(repo.list({ id: 'creator-1', product: 'creator' }, 'campaign-ic100').length, 1);
   assert.throws(() => repo.decide({ id: 'creator-1', product: 'creator' }, result.row.id, 'acc', 'PIC', '', '2026-10-08T00:00:00Z'), /HQ/);
   assert.throws(() => repo.decide(hq, result.row.id, 'acc', ' ', '', '2026-10-08T00:00:00Z'), /PIC/);
+  assert.throws(() => repo.decide(hq, result.row.id, 'ditolak', 'PIC A', ' ', '2026-10-08T00:00:00Z'), /alasan/);
+  repo.decide(hq, result.row.id, 'ditolak', 'PIC A', 'Jadwal visit sudah penuh', '2026-10-08T00:00:00Z');
+  assert.equal(repo.list({ id: 'creator-1', product: 'creator' }, 'campaign-ic100')[0].note, 'Jadwal visit sudah penuh');
   repo.decide(hq, result.row.id, 'acc', 'PIC A', '', '2026-10-08T00:00:00Z');
   assert.equal(repo.list(hq, 'campaign-ic100').find(row => row.id === result.row.id)!.status, 'acc');
 });

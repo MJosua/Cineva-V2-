@@ -1,27 +1,309 @@
-✔ Choice and fulfillment remain independent of deliverable and payout state (1.4084ms)
-✔ Creator draft -> HQ revision -> newer draft -> QC approval preserves version history (1.7053ms)
-✔ Posting requires QC approved creator output, valid URL/date and is stored separately (18.2091ms)
-✔ Creator identity, HQ QC role and stale execution revisions are enforced (0.7895ms)
-✔ HTTP(S) URLs reject executable/file schemes, credentials and malformed values (0.2284ms)
-✔ Repository execution guard replays legal actions and rejects forged QC/history or fulfillment (9.9077ms)
-✔ Creator cash fee, marketing and non-cash benefit remain separate from paid ledger (0.7549ms)
-✔ Payout validates owner, HQ permissions, proof, date, exact retry and remaining fee (0.4998ms)
-✔ Engagement uses views percentage points and does not invent values for missing metrics (0.2997ms)
-✔ Insight stores independent immutable snapshots, validates own post and rejects rewritten IDs (0.7006ms)
-✔ Insight H+7 is date-stable and requires a snapshot on or after the due date (1.1057ms)
-✔ Repository mutation guard rejects financial bypass and rewritten/deleted/duplicated history (0.9345ms)
-✔ Repository persists HQ amounts, Creator request and partial payout while keeping projection private (5.1198ms)
-✔ Campaign HQ ownership and Creator assignment projection isolate both actors (1.0333ms)
-✔ Persistence reload, stale campaign revisions, identity changes and rejected storage writes (1.7534ms)
-✔ Campaign validation preserves unknown followers and rejects invalid references/date/quantity (0.7883ms)
-✔ Malformed saved campaign state produces actionable error and is never replaced with seed (0.1612ms)
-✔ New campaign or assignment cannot smuggle progress or paid ledger into master writes (0.6758ms)
-✔ Assignment outputs become immutable once operations start; new output remains additive (1.4301ms)
-ℹ tests 19
-ℹ suites 0
-ℹ pass 19
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 145.9826
+TAP version 13
+# Subtest: ER is views-based and matches every ER cached in the reference sheet
+ok 1 - ER is views-based and matches every ER cached in the reference sheet
+  ---
+  duration_ms: 2.8935
+  ...
+# Subtest: missing data is unavailable, never zero
+ok 2 - missing data is unavailable, never zero
+  ---
+  duration_ms: 0.3772
+  ...
+# Subtest: descriptive statistics follow Excel/SPSS conventions
+ok 3 - descriptive statistics follow Excel/SPSS conventions
+  ---
+  duration_ms: 1.4286
+  ...
+# Subtest: histogram uses fixed edges, includes the top edge in the last bin, and rejects bad edges
+ok 4 - histogram uses fixed edges, includes the top edge in the last bin, and rejects bad edges
+  ---
+  duration_ms: 0.4532
+  ...
+# Subtest: engagement bands exist only when the admin sets thresholds
+ok 5 - engagement bands exist only when the admin sets thresholds
+  ---
+  duration_ms: 0.3167
+  ...
+# Subtest: goal progress separates achieved, near, behind, and unavailable
+ok 6 - goal progress separates achieved, near, behind, and unavailable
+  ---
+  duration_ms: 0.6586
+  ...
+# Subtest: assessment over the reference posts: totals, goals, bands, and unavailable counts
+ok 7 - assessment over the reference posts: totals, goals, bands, and unavailable counts
+  ---
+  duration_ms: 1.7051
+  ...
+# Subtest: assessment keeps incomplete posts out of the statistics and says so
+ok 8 - assessment keeps incomplete posts out of the statistics and says so
+  ---
+  duration_ms: 0.4493
+  ...
+# Subtest: numbers use Indonesian formatting and never print NaN
+ok 9 - numbers use Indonesian formatting and never print NaN
+  ---
+  duration_ms: 0.7119
+  ...
+# Subtest: budget validation: counts, money, and a required ceiling
+ok 10 - budget validation: counts, money, and a required ceiling
+  ---
+  duration_ms: 1.3563
+  ...
+# Subtest: example 1: client Rp1,5jt per talent x 20, creators Rp1jt: ceiling 30jt, cost 20jt, margin 10jt
+ok 11 - example 1: client Rp1,5jt per talent x 20, creators Rp1jt: ceiling 30jt, cost 20jt, margin 10jt
+  ---
+  duration_ms: 1.0678
+  ...
+# Subtest: example 2: budget 25jt, creators differ, final 23,7jt: the remaining 1,3jt is visible
+ok 12 - example 2: budget 25jt, creators differ, final 23,7jt: the remaining 1,3jt is visible
+  ---
+  duration_ms: 0.3882
+  ...
+# Subtest: rates that are not agreed yet are projected from the planned allocation, not assumed
+ok 13 - rates that are not agreed yet are projected from the planned allocation, not assumed
+  ---
+  duration_ms: 0.378
+  ...
+# Subtest: marketing and product value count as Cineva cost only when the budget says so
+ok 14 - marketing and product value count as Cineva cost only when the budget says so
+  ---
+  duration_ms: 0.3136
+  ...
+# Subtest: cap status, open slots, revenue cap, and no budget
+ok 15 - cap status, open slots, revenue cap, and no budget
+  ---
+  duration_ms: 0.289
+  ...
+# Subtest: the ceiling is hard for increases and decreases stay possible
+ok 16 - the ceiling is hard for increases and decreases stay possible
+  ---
+  duration_ms: 1.0344
+  ...
+# Subtest: repository: only the owning HQ sees and sets the budget, and the ceiling is enforced on fees
+ok 17 - repository: only the owning HQ sees and sets the budget, and the ceiling is enforced on fees
+  ---
+  duration_ms: 14.8025
+  ...
+# Subtest: the trial API does not pretend to store a budget
+ok 18 - the trial API does not pretend to store a budget
+  ---
+  duration_ms: 0.2347
+  ...
+# Subtest: admin fee per talent: Cece budget Rp4.000.000 already includes Rp30.000 per KOL (client note, 2 Dec 2026)
+ok 19 - admin fee per talent: Cece budget Rp4.000.000 already includes Rp30.000 per KOL (client note, 2 Dec 2026)
+  ---
+  duration_ms: 0.3566
+  ...
+# Subtest: handling percent: a budget outside the usual campaign total pays 25-30% (client note, 2 Dec 2026)
+ok 20 - handling percent: a budget outside the usual campaign total pays 25-30% (client note, 2 Dec 2026)
+  ---
+  duration_ms: 0.3495
+  ...
+# Subtest: grade boundaries follow the approved table and are inclusive at the lower edge
+ok 21 - grade boundaries follow the approved table and are inclusive at the lower edge
+  ---
+  duration_ms: 0.432
+  ...
+# Subtest: grade uses the mean of the latest 10 posts and flags fewer than 10 as insufficient
+ok 22 - grade uses the mean of the latest 10 posts and flags fewer than 10 as insufficient
+  ---
+  duration_ms: 0.1465
+  ...
+# Subtest: missing or invalid ER is dropped, never counted as zero
+ok 23 - missing or invalid ER is dropped, never counted as zero
+  ---
+  duration_ms: 0.1221
+  ...
+# Subtest: thresholds can be changed by an admin but must descend
+ok 24 - thresholds can be changed by an admin but must descend
+  ---
+  duration_ms: 0.1785
+  ...
+# Subtest: Choice and fulfillment remain independent of deliverable and payout state
+ok 25 - Choice and fulfillment remain independent of deliverable and payout state
+  ---
+  duration_ms: 0.4193
+  ...
+# Subtest: Creator draft -> HQ revision -> newer draft -> QC approval preserves version history
+ok 26 - Creator draft -> HQ revision -> newer draft -> QC approval preserves version history
+  ---
+  duration_ms: 0.8582
+  ...
+# Subtest: Posting requires QC approved creator output, valid URL/date and is stored separately
+ok 27 - Posting requires QC approved creator output, valid URL/date and is stored separately
+  ---
+  duration_ms: 16.7954
+  ...
+# Subtest: Creator identity, HQ QC role and stale execution revisions are enforced
+ok 28 - Creator identity, HQ QC role and stale execution revisions are enforced
+  ---
+  duration_ms: 0.819
+  ...
+# Subtest: HTTP(S) URLs reject executable/file schemes, credentials and malformed values
+ok 29 - HTTP(S) URLs reject executable/file schemes, credentials and malformed values
+  ---
+  duration_ms: 0.25
+  ...
+# Subtest: Repository execution guard replays legal actions and rejects forged QC/history or fulfillment
+ok 30 - Repository execution guard replays legal actions and rejects forged QC/history or fulfillment
+  ---
+  duration_ms: 1.8033
+  ...
+# Subtest: Creator cash fee, marketing and non-cash benefit remain separate from paid ledger
+ok 31 - Creator cash fee, marketing and non-cash benefit remain separate from paid ledger
+  ---
+  duration_ms: 0.7144
+  ...
+# Subtest: Payout validates owner, HQ permissions, proof, date, exact retry and remaining fee
+ok 32 - Payout validates owner, HQ permissions, proof, date, exact retry and remaining fee
+  ---
+  duration_ms: 0.4533
+  ...
+# Subtest: Engagement uses views percentage points and does not invent values for missing metrics
+ok 33 - Engagement uses views percentage points and does not invent values for missing metrics
+  ---
+  duration_ms: 0.1874
+  ...
+# Subtest: Insight stores independent immutable snapshots, validates own post and rejects rewritten IDs
+ok 34 - Insight stores independent immutable snapshots, validates own post and rejects rewritten IDs
+  ---
+  duration_ms: 0.2971
+  ...
+# Subtest: Insight H+7 is date-stable and requires a snapshot on or after the due date
+ok 35 - Insight H+7 is date-stable and requires a snapshot on or after the due date
+  ---
+  duration_ms: 0.2564
+  ...
+# Subtest: Repository mutation guard rejects financial bypass and rewritten/deleted/duplicated history
+ok 36 - Repository mutation guard rejects financial bypass and rewritten/deleted/duplicated history
+  ---
+  duration_ms: 0.6976
+  ...
+# Subtest: Repository persists HQ amounts, Creator request and partial payout while keeping projection private
+ok 37 - Repository persists HQ amounts, Creator request and partial payout while keeping projection private
+  ---
+  duration_ms: 24.2878
+  ...
+# Subtest: Campaign HQ ownership and Creator assignment projection isolate both actors
+ok 38 - Campaign HQ ownership and Creator assignment projection isolate both actors
+  ---
+  duration_ms: 2.7369
+  ...
+# Subtest: Persistence reload, stale campaign revisions, identity changes and rejected storage writes
+ok 39 - Persistence reload, stale campaign revisions, identity changes and rejected storage writes
+  ---
+  duration_ms: 3.444
+  ...
+# Subtest: Campaign validation preserves unknown followers and rejects invalid references/date/quantity
+ok 40 - Campaign validation preserves unknown followers and rejects invalid references/date/quantity
+  ---
+  duration_ms: 0.5034
+  ...
+# Subtest: Malformed saved campaign state produces actionable error and is never replaced with seed
+ok 41 - Malformed saved campaign state produces actionable error and is never replaced with seed
+  ---
+  duration_ms: 0.206
+  ...
+# Subtest: New campaign or assignment cannot smuggle progress or paid ledger into master writes
+ok 42 - New campaign or assignment cannot smuggle progress or paid ledger into master writes
+  ---
+  duration_ms: 0.7844
+  ...
+# Subtest: Assignment outputs become immutable once operations start; new output remains additive
+ok 43 - Assignment outputs become immutable once operations start; new output remains additive
+  ---
+  duration_ms: 4.0199
+  ...
+# Subtest: Cineva ICS calendar generator (RFC 5545)
+    # Subtest: generates valid CRLF VCALENDAR with exclusive DTEND for multi-day events and VALARM
+    ok 1 - generates valid CRLF VCALENDAR with exclusive DTEND for multi-day events and VALARM
+      ---
+      duration_ms: 0.743
+      ...
+    # Subtest: folds lines longer than 75 octets and escapes special characters
+    ok 2 - folds lines longer than 75 octets and escapes special characters
+      ---
+      duration_ms: 0.4955
+      ...
+    # Subtest: builds multi-task KOL events across campaigns and excludes brand-owned outputs
+    ok 3 - builds multi-task KOL events across campaigns and excludes brand-owned outputs
+      ---
+      duration_ms: 1.0704
+      ...
+    # Subtest: builds Admin approval events in aggregated mode (multi-day + multi-task) and per_task mode
+    ok 4 - builds Admin approval events in aggregated mode (multi-day + multi-task) and per_task mode
+      ---
+      duration_ms: 1.7675
+      ...
+    # Subtest: handles Admin aggregated mode without stagePlan by spanning min..max task deadlines
+    ok 5 - handles Admin aggregated mode without stagePlan by spanning min..max task deadlines
+      ---
+      duration_ms: 0.1996
+      ...
+    # Subtest: rejects invalid dates and deduplicates identical UIDs
+    ok 6 - rejects invalid dates and deduplicates identical UIDs
+      ---
+      duration_ms: 0.3492
+      ...
+    1..6
+ok 44 - Cineva ICS calendar generator (RFC 5545)
+  ---
+  duration_ms: 5.0822
+  type: 'suite'
+  ...
+# Subtest: Cineva late-submission penalty (2-10% of agreed fee + product replacement)
+    # Subtest: computes 2% and 10% boundary deductions accurately
+    ok 1 - computes 2% and 10% boundary deductions accurately
+      ---
+      duration_ms: 0.2479
+      ...
+    # Subtest: adds product replacement cost when brandSentProduct is true and tracks remainingDebt if deduction exceeds fee
+    ok 2 - adds product replacement cost when brandSentProduct is true and tracks remainingDebt if deduction exceeds fee
+      ---
+      duration_ms: 0.1682
+      ...
+    # Subtest: rejects out-of-range percentages, non-integers, negative amounts, and product cost without brand shipment
+    ok 3 - rejects out-of-range percentages, non-integers, negative amounts, and product cost without brand shipment
+      ---
+      duration_ms: 0.2034
+      ...
+    1..3
+ok 45 - Cineva late-submission penalty (2-10% of agreed fee + product replacement)
+  ---
+  duration_ms: 0.7411
+  type: 'suite'
+  ...
+# Subtest: a draft submit is detected as the draft action
+ok 46 - a draft submit is detected as the draft action
+  ---
+  duration_ms: 0.2853
+  ...
+# Subtest: creator actions are open inside the stage window and locked after it closes
+ok 47 - creator actions are open inside the stage window and locked after it closes
+  ---
+  duration_ms: 0.945
+  ...
+# Subtest: only the PIC reopening (with client approval) lets a creator act after closing
+ok 48 - only the PIC reopening (with client approval) lets a creator act after closing
+  ---
+  duration_ms: 0.7384
+  ...
+# Subtest: HQ, campaigns without a plan, and unmapped templates are never locked
+ok 49 - HQ, campaigns without a plan, and unmapped templates are never locked
+  ---
+  duration_ms: 0.2186
+  ...
+# Subtest: repository enforces the window on a real creator submit
+ok 50 - repository enforces the window on a real creator submit
+  ---
+  duration_ms: 5.5827
+  ...
+1..50
+# tests 57
+# suites 2
+# pass 57
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 244.7025

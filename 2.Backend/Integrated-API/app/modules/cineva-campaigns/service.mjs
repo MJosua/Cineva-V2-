@@ -9,7 +9,11 @@ export class CampaignError extends Error {
   constructor(code, status = 400, message = code, details) { super(message); this.code = code; this.status = status; this.details = details; }
 }
 const fail = (code, status, message, details) => { throw new CampaignError(code, status, message, details); };
-const isDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(value + 'T00:00:00Z').toISOString().slice(0, 10) === value;
+const isDate = value => {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(value + 'T00:00:00Z');
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+};
 const isMoney = value => Number.isSafeInteger(value) && value >= 0;
 const text = (value, label, max = 255) => {
   if (typeof value !== 'string' || !value.trim() || value.trim().length > max) fail('VALIDATION', 422, `${label} wajib diisi (maksimal ${max} karakter).`);
@@ -178,7 +182,8 @@ export function createService({ pool, config = defaultConfig, clock = () => new 
         const detailed = [];
         for (const item of deliverables) {
           const state = await repo.deliveryState(conn, item.id);
-          detailed.push({ ...item, status: state.status, drafts: state.drafts, reviews: state.reviews, posting: state.posting });
+          const lateRequests = await repo.listLateRequests(conn, item.id);
+          detailed.push({ ...item, status: state.status, drafts: state.drafts, reviews: state.reviews, posting: state.posting, lateRequests });
         }
         const payouts = await repo.listPayouts(conn, id), paid = payouts.reduce((sum, item) => sum + item.amount, 0), gate = await paymentGate(conn, id);
         const insights = await repo.assignmentInsights(conn, id), socialProfiles = await repo.assignmentProfiles(conn, id);
@@ -187,14 +192,15 @@ export function createService({ pool, config = defaultConfig, clock = () => new 
         return { ...(p.product === 'hq' ? { ...rest, marketingAmount } : rest), deliverables: detailed, payouts, insights, socialProfiles, ...(ratings ? { ratings } : {}), paid, remaining: assignment.feeAmount - paid, paymentGate: gate };
       });
     },
-    async listAssignments(p, campaignId) {
+    async listAssignments(p, campaignId, paging) {
+      const { limit, offset } = pageOf({ ...paging, limit: paging?.limit ?? config.maxPageSize });
       const ids = await withConnection(pool, async conn => {
         await requireCampaign(conn, p, campaignId);
-        return repo.listAssignmentIds(conn, scopeOf(p), campaignId, { creatorUserId: p.product === 'creator' ? p.userId : null, limit: config.maxPageSize });
+        return repo.listAssignmentIds(conn, scopeOf(p), campaignId, { creatorUserId: p.product === 'creator' ? p.userId : null, limit: limit + 1, offset });
       });
       const items = [];
-      for (const id of ids) items.push(await service.getAssignment(p, id));
-      return { items };
+      for (const id of ids.slice(0, limit)) items.push(await service.getAssignment(p, id));
+      return { items, page: { limit, offset, hasMore: ids.length > limit } };
     },
     async addBatch(p, campaignId, input) {
       const batch = { id: randomUUID(), name: text(input.name, 'Nama batch') };
@@ -444,13 +450,15 @@ export function createService({ pool, config = defaultConfig, clock = () => new 
       return outcome;
     },
     async requestLateSubmission(p, deliverableId, input) {
-      const reason = text(input.reason, 'Alasan', 2000);
+      const reason = text(input.reason, 'Alasan', 1000);
       const result = await withTransaction(pool, async conn => {
         const deliverable = await requireDeliverable(conn, p, deliverableId);
         ownerCreator(p, deliverable);
         await repo.lockDeliverable(conn, deliverableId);
         const state = await repo.deliveryState(conn, deliverableId);
         if (state.status === 'approved' || state.posting) fail('LATE_NOT_NEEDED', 409, 'Draft sudah disetujui.');
+        const existing = await repo.listLateRequests(conn, deliverableId);
+        if (existing.some(item => item.status === 'pending')) fail('LATE_ALREADY_PENDING', 409, 'Pengajuan izin terlambat sebelumnya masih menunggu keputusan admin.');
         return { campaignId: deliverable.campaignId, id: await repo.insertLateRequest(conn, deliverableId, String(p.userId), reason) };
       });
       emit(result.campaignId, 'late_request');

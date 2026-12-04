@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARCOVA — Mission Sheets & Operations Workspace | Cineva Creative House</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            cineva: {
+              gold: '#C59B43',
+              goldDark: '#9A762B',
+              goldLight: '#E0BE70',
+              obsidian: '#0D0F12',
+              charcoal: '#15181E',
+              slateDark: '#1E232B',
+              stone: '#F6F5F2'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(197, 155, 67, 0.65); }
+
+    .btn-cineva {
+      background-color: #C59B43;
+      color: #FFFFFF;
+      transition: all 0.2s ease;
+    }
+    .btn-cineva:hover {
+      background-color: #A88232;
+      transform: translateY(-1px);
+    }
+
+    .nav-active {
+      background-color: rgba(197, 155, 67, 0.14);
+      color: #9A762B;
+      border-left: 3px solid #C59B43;
+      font-weight: 600;
+    }
+    .dark .nav-active {
+      color: #E0BE70;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view { animation: fadeSlide 0.22s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-cineva-stone text-zinc-900 dark:bg-cineva-obsidian dark:text-zinc-100 font-sans antialiased selection:bg-amber-500/20">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Mobile Sidebar Overlay -->
+  <div id="mobile-overlay" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+  <div class="flex min-h-screen w-full overflow-x-hidden">
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 shrink-0 bg-white dark:bg-cineva-charcoal border-r border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0">
+      <div class="p-4 flex flex-col gap-4 overflow-y-auto">
+        <!-- Brand Emblem & Wordmark -->
+        <div class="flex items-center justify-between px-1 pt-1">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-zinc-950 border border-[#C59B43]/50 flex items-center justify-center shadow-sm shrink-0">
+              <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="cinevaGold" x1="12" y1="52" x2="46" y2="18" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#8A6305"/>
+                    <stop offset="50%" stop-color="#C59B43"/>
+                    <stop offset="100%" stop-color="#EBD18D"/>
+                  </linearGradient>
+                </defs>
+                <path d="M35 12L52 29L43 38L26 21L35 12Z" fill="#FFFFFF"/>
+                <rect x="37" y="21" width="5" height="5" transform="rotate(45 37 21)" fill="#09090B"/>
+                <path d="M26 21L43 38L30 51L14 50L13 34L26 21Z" fill="url(#cinevaGold)"/>
+                <path d="M21 43L31 33" stroke="#09090B" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-display font-extrabold tracking-wider text-base text-zinc-900 dark:text-white">ARCOVA</span>
+                <span class="text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#C59B43]/15 text-[#9A762B] dark:text-[#E0BE70]">SHEETS</span>
+              </div>
+              <p class="text-[10px] tracking-widest uppercase text-zinc-500 dark:text-zinc-400 font-medium">Cineva Creative House</p>
+            </div>
+          </div>
+          <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Sync / Import Google Sheets Primary CTA -->
+        <button onclick="openSyncSheetModal()" class="btn-cineva w-full py-2.5 px-4 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 shadow-xs cursor-pointer">
+          <i class="fa-solid fa-file-excel"></i>
+          <span>Import / Paste TSV / Sync Sheet</span>
+        </button>
+
+        <!-- Main Navigation -->
+        <nav class="flex flex-col gap-1 mt-1">
+          <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-1">Mission & Studio Ops</p>
+
+          <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-btn nav-active flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-left transition-colors cursor-pointer">
+            <i class="fa-solid fa-chart-pie w-4 text-center"></i>
+            <span>Dashboard Overview</span>
+          </button>
+
+          <button data-tab="missions" onclick="switchTab('missions')" class="nav-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-xs text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 text-left transition-colors cursor-pointer">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-table-list w-4 text-center"></i>
+              <span>Campaign & Mission Sheets</span>
+            </span>
+            <span id="nav-kol-active-count" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#C59B43]/15 text-[#9A762B] dark:text-[#E0BE70]">12</span>
+          </button>
+
+          <button data-tab="roster" onclick="switchTab('roster')" class="nav-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-xs text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 text-left transition-colors cursor-pointer">
+            <span class="flex items-center gap-3">
+              <i class="fa-solid fa-users w-4 text-center"></i>
+              <span>Master List KOL (48 Slot)</span>
+            </span>
+            <span id="nav-roster-count" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">48</span>
+          </button>
+
+          <button data-tab="studio" onclick="switchTab('studio')" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 text-left transition-colors cursor-pointer">
+            <i class="fa-solid fa-clapperboard w-4 text-center"></i>
+            <span>Produksi Film & Iklan</span>
+          </button>
+
+          <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mt-3 mb-1">Laporan & Kontrol</p>
+
+          <button data-tab="analytics" onclick="switchTab('analytics')" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 text-left transition-colors cursor-pointer">
+            <i class="fa-solid fa-chart-line w-4 text-center"></i>
+            <span>Analytics & Export CSV</span>
+          </button>
+
+          <button data-tab="finance" onclick="switchTab('finance')" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 text-left transition-colors cursor-pointer">
+            <i class="fa-solid fa-wallet w-4 text-center"></i>
+            <span>Keuangan, DP & Barter</span>
+          </button>
+
+          <button data-tab="settings" onclick="switchTab('settings')" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 text-left transition-colors cursor-pointer">
+            <i class="fa-solid fa-sliders w-4 text-center"></i>
+            <span>Settings & Sheet Source</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Card: Active Spreadsheet Info -->
+      <div class="p-3.5 border-t border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/60">
+        <div class="p-2.5 rounded-xl bg-white dark:bg-cineva-slateDark border border-zinc-200/80 dark:border-zinc-700/80 mb-2.5">
+          <div class="flex items-center justify-between text-[10px] font-bold text-emerald-600 dark:text-emerald-400 mb-1">
+            <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> CONNECTED SHEET</span>
+            <span>6 ZONES</span>
+          </div>
+          <p class="text-[11px] font-bold text-zinc-800 dark:text-zinc-100 truncate">Triple A Sustenance — GoFood</p>
+          <p class="text-[10px] text-zinc-400 truncate">Grade B (Nano - Macro) • ID: 1J2BAYVe...</p>
+        </div>
+        <div class="flex items-center gap-2.5 px-1">
+          <div class="w-8 h-8 rounded-full bg-zinc-950 border border-[#C59B43] text-[#E0BE70] text-xs font-bold flex items-center justify-center shrink-0">CC</div>
+          <div class="truncate">
+            <p class="text-xs font-bold text-zinc-800 dark:text-zinc-200 truncate">Founder — Cineva Creative</p>
+            <p class="text-[10px] italic text-zinc-500 truncate">"Every Frame Has a Soul"</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header Bar with Role-Based Access Switcher -->
+      <header class="sticky top-0 z-20 bg-white/90 dark:bg-cineva-charcoal/90 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 id="header-title" class="font-display text-base sm:text-lg font-bold text-zinc-900 dark:text-white tracking-tight">Dashboard Overview</h1>
+              <span class="hidden md:inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#C59B43]/15 text-[#9A762B] dark:text-[#E0BE70]">
+                GoFood Regional Campaign
+              </span>
+            </div>
+            <p class="text-[11px] text-zinc-500 dark:text-zinc-400 hidden sm:block">ARCOVA Mission Sheets • Every Frame Has a Soul</p>
+          </div>
+        </div>
+
+        <!-- Role-Based Access Pill & Quick Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Role Switcher (Inspired by Mission Sheets Access Columns) -->
+          <div class="flex items-center bg-zinc-100 dark:bg-zinc-900 p-1 rounded-xl border border-zinc-200/70 dark:border-zinc-800 overflow-x-auto max-w-full">
+            <button onclick="setRoleAccess('FOUNDER')" id="role-FOUNDER" class="role-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer bg-white dark:bg-cineva-charcoal text-zinc-900 dark:text-white shadow-xs">
+              All Access (Founder)
+            </button>
+            <button onclick="setRoleAccess('Y247')" id="role-Y247" class="role-pill px-2.5 py-1 rounded-lg text-[11px] font-medium text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 transition-all cursor-pointer">
+              Akses Y24/7 (Zone)
+            </button>
+            <button onclick="setRoleAccess('MG_KOL')" id="role-MG_KOL" class="role-pill px-2.5 py-1 rounded-lg text-[11px] font-medium text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 transition-all cursor-pointer">
+              Akses MG / KOL
+            </button>
+            <button onclick="setRoleAccess('CLIENT')" id="role-CLIENT" class="role-pill px-2.5 py-1 rounded-lg text-[11px] font-medium text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 transition-all cursor-pointer">
+              Akses Client
+            </button>
+          </div>
+
+          <!-- Dark / Light Mode Toggle -->
+          <button onclick="toggleDarkMode()" title="Ganti Tema Light / Dark" class="p-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:border-[#C59B43] transition-colors cursor-pointer">
+            <i id="theme-icon" class="fa-solid fa-moon text-xs"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Role Context Banner -->
+      <div id="role-banner" class="bg-[#C59B43]/10 border-b border-[#C59B43]/25 px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 text-zinc-800 dark:text-zinc-200">
+          <i class="fa-solid fa-shield-halved text-[#C59B43]"></i>
+          <span id="role-banner-text"><strong>Mode Founder (All Access):</strong> Menampilkan seluruh kolom finansial rate card, draft STL, feedback client, dan studio produksi.</span>
+        </div>
+        <span class="text-[11px] font-semibold text-[#9A762B] dark:text-[#E0BE70]">Campaign: Triple A Sustenance — GoFood</span>
+      </div>
+
+      <!-- MAIN DYNAMIC WORKSPACE -->
+      <main id="app-content" class="flex-1 p-4 sm:p-6 max-w-[1600px] w-full mx-auto">
+        <!-- Rendered dynamically -->
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL BACKDROP -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4 overflow-y-auto">
+    <div id="modal-box" class="bg-white dark:bg-cineva-charcoal border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl max-w-3xl w-full p-6 relative animate-view my-auto">
+      <!-- Dynamic Modal Body -->
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. REAL EXTRACTED DATA FROM "ACROVA - Mission Sheets KOL Triple A Sustenance"
+    // =========================================================================
+    const STORAGE_KEY = 'arcova_cineva_triple_a_v2';
+
+    const REAL_MISSION_ROWS = [
+      {
+        id: 'MS-01',
+        no: 1,
+        name: 'Aristiono',
+        handle: '@aristiono.id',
+        zone: 'Yogya',
+        tier: 'Nano',
+        sow: '1 Reels & 1 VT',
+        product: 'Gofood',
+        rateReels: 300000,
+        rateVT: 250000,
+        totalRate: 550000,
+        status: 'Locked - Done Lengkap',
+        draftStatus: 'Approved Client',
+        postDate: '7 November 2026',
+        storyline: 'Judul: Pesan makan pakai GoFood — POV anak kos Jogja lapar tengah malam tapi tetap hemat ongkir & cepat sampai.',
+        feedbackSTL: 'OK — Hook 3 detik pertama sudah kuat, lanjut produksi.',
+        caption: 'Laper jam segini ga perlu ribet keluar kos, tinggal klik GoFood langsung meluncur! #GoFood #JogjaKuliner',
+        feedbackClient: 'OK — Penulisan GoFood dan harga promo sudah sesuai brief.',
+        linkScreenshotPromo: 'https://drive.google.com/file/d/promo-aristiono-jogja',
+        linkDraft: 'https://drive.google.com/file/d/draft-aristiono-reels-vt',
+        linkPost: 'https://www.instagram.com/reel/aristiono-gofood',
+        linkPembelian: 'https://gofood.link/a/order-jogja-01',
+        views: 645,
+        likes: 47,
+        comments: 32,
+        saves: 2,
+        shares: 0
+      },
+      {
+        id: 'MS-02',
+        no: 2,
+        name: 'Aka Kasep',
+        handle: '@akakasep.bdg',
+        zone: 'Bandung',
+        tier: 'Lower Macro',
+        sow: '1 Reels',
+        product: 'Gofood',
+        rateReels: 1250000,
+        rateVT: 0,
+        totalRate: 1250000,
+        status: 'Locked - Done Lengkap',
+        draftStatus: 'Revisi Minor Applied',
+        postDate: '8 November 2026',
+        storyline: 'KONSEP nostalgia sama bocil — Mengajak adik jajan menu favorit masa kecil lewat aplikasi GoFood sambil ngabuburit sore di Bandung.',
+        feedbackSTL: 'Alur komedi natural, pastikan UI aplikasi GoFood terlihat jelas saat checkout.',
+        caption: 'Nostalgia jajan bareng bocil paling anti drama ya lewat GoFood! #GoFoodBandung #TripleASustenance',
+        feedbackClient: 'Penulisan yang benar "GoFood" (huruf G dan F kapital, jangan "gofood" atau "Go-Food").',
+        linkScreenshotPromo: 'https://drive.google.com/file/d/promo-akakasep-bdg',
+        linkDraft: 'https://drive.google.com/file/d/draft-akakasep-reels',
+        linkPost: 'https://www.instagram.com/reel/akakasep-gofood',
+        linkPembelian: 'https://gofood.link/a/order-bandung-02',
+        views: 3498,
+        likes: 121,
+        comments: 1,
+        saves: 0,
+        shares: 0
+      },
+      {
+        id: 'MS-03',
+        no: 3,
+        name: 'Silvi Agustin',
+        handle: '@silviagustin.sby',
+        zone: 'Surabaya',
+        tier: 'Lower Micro',
+        sow: '1 Reels',
+        product: 'Gofood',
+        rateReels: 650000,
+        rateVT: 0,
+        totalRate: 650000,
+        status: 'Locked - Done Lengkap',
+        draftStatus: 'Approved Client',
+        postDate: '9 November 2026',
+        storyline: 'Ada yang sama ga sih, udah capek kerja seharian di Surabaya males masak tapi pengen makan enak & hemat?',
+        feedbackSTL: 'Tone relatable banget buat pekerja kantoran Surabaya. Approved!',
+        caption: 'Pulang kerja macet-macetan di Surabaya, solusinya langsung pesan makan malam via GoFood! #GoFoodSurabaya',
+        feedbackClient: 'Di closing penulisan supper/GoFood harap diperjelas & pastikan kapitalisasi GoFood konsisten.',
+        linkScreenshotPromo: 'https://drive.google.com/file/d/promo-silvi-sby',
+        linkDraft: 'https://drive.google.com/file/d/draft-silvi-reels',
+        linkPost: 'https://www.instagram.com/reel/silvi-gofood',
+        linkPembelian: 'https://gofood.link/a/order-surabaya-03',
+        views: 5204,
+        likes: 310,
+        comments: 12,
+        saves: 5,
+        shares: 131
+      },
+      {
+        id: 'MS-04',
+        no: 4,
+        name: 'Lina Rahayu',
+        handle: '@vel_linarahayu',
+        zone: 'Malang',
+        tier: 'Lower Micro',
+        sow: '1 VT',
+        product: 'Gofood',
+        rateReels: 0,
+        rateVT: 600000,
+        totalRate: 600000,
+        status: 'Locked - Done Lengkap',
+        draftStatus: 'Approved Client',
+        postDate: '8 November 2026',
+        storyline: 'Konten lifestyle teman nugas & hujan-hujan di Malang paling pas ditemani kuliner hangat yang dipesan lewat GoFood.',
+        feedbackSTL: 'Jangan mention kata promo (OK) — Gunakan diksi "Menu Hemat / Harga Spesial" sesuai guideline.',
+        caption: 'Hujan di Malang emang paling bener pesen makan anget di GoFood, praktis banget! #GoFoodMalang #KulinerMalang',
+        feedbackClient: 'OK — Sudah tidak ada kata "promo", visual makanan sangat menggugah selera.',
+        linkScreenshotPromo: 'https://drive.google.com/file/d/promo-lina-mlg',
+        linkDraft: 'https://drive.google.com/file/d/draft-lina-vt',
+        linkPost: 'https://www.tiktok.com/@vel_linarahayu/video/gofood',
+        linkPembelian: 'https://gofood.link/a/order-malang-04',
+        views: 14600,
+        likes: 330,
+        comments: 9,
+        saves: 20,
+        shares: 6
+      },
+      {
+        id: 'MS-05',
+        no: 5,
+        name: 'Glacellaa',
+        handle: '@ssen_glacella',
+        zone: 'Solo',
+        tier: 'Nano',
+        sow: '1 VT',
+        product: 'Gofood',
+        rateReels: 0,
+        rateVT: 250000,
+        totalRate: 250000,
+        status: 'Locked - Done Lengkap',
+        draftStatus: 'Approved Client',
+        postDate: '8 November 2026',
+        storyline: 'Close up duduk santai di kursi teras Solo sambil unboxing paket menu hemat GoFood yang harganya ramah kantong mahasiswa.',
+        feedbackSTL: 'Pesan menu murah — Tampilkan struk/layar checkout menu murah di detik ke-5.',
+        caption: 'Anak Solo wajib tau fitur Menu Murah di GoFood, makan kenyang ga bikin kantong bolong! #GoFoodSolo',
+        feedbackClient: 'OK — Highlight menu murah sudah sesuai ekspektasi brief.',
+        linkScreenshotPromo: 'https://drive.google.com/file/d/promo-glacella-solo',
+        linkDraft: 'https://drive.google.com/file/d/draft-glacella-vt',
+        linkPost: 'https://www.tiktok.com/@ssen_glacella/video/gofood',
+        linkPembelian: 'https://gofood.link/a/order-solo-05',
+        views: 107,
+        likes: 3,
+        comments: 0,
+        saves: 1,
+        shares: 0
+      },
+      {
+        id: 'MS-06',
+        no: 6,
+        name: 'Sevita Restianida',
+        handle: '@sevitarestia',
+        zone: 'Semarang',
+        tier: 'Lower Micro',
+        sow: '1 Reels',
+        product: 'Gofood',
+        rateReels: 650000,
+        rateVT: 0,
+        totalRate: 650000,
+        status: 'Locked - Done Lengkap',
+        draftStatus: 'Approved Client',
+        postDate: '8 November 2026',
+        storyline: 'ORDER Anti Ribet - SCENE 1: Transisi cepat dari meja kerja ke meja makan saat pesanan GoFood tiba tepat waktu di Semarang.',
+        feedbackSTL: 'Highlight juga Menu Murah di text overlay scene 2 agar pesan tersampaikan jelas.',
+        caption: 'Order makan siang anti ribet di Semarang? GoFood selalu jadi andalan dengan pilihan Menu Murah! #GoFoodSemarang',
+        feedbackClient: 'OK — Transisi rapi dan penulisan GoFood sudah benar.',
+        linkScreenshotPromo: 'https://drive.google.com/file/d/promo-sevita-smg',
+        linkDraft: 'https://drive.google.com/file/d/draft-sevita-reels',
+        linkPost: 'https://www.instagram.com/reel/sevita-gofood',
+        linkPembelian: 'https://gofood.link/a/order-semarang-06',
+        views: 6074,
+        likes: 91,
+        comments: 10,
+        saves: 1,
+        shares: 0
+      },
+      // Tambahan baris regional dari roster 48 slot untuk kelengkapan filter tiap kota
+      {
+        id: 'MS-07',
+        no: 7,
+        name: 'Naufal Ramadhan',
+        handle: '@naufal.jogja',
+        zone: 'Yogya',
+        tier: 'Lower Micro',
+        sow: '1 Reels',
+        product: 'Gofood',
+        rateReels: 600000,
+        rateVT: 0,
+        totalRate: 600000,
+        status: 'Locked - Done Lengkap',
+        draftStatus: 'Approved Client',
+        postDate: '10 November 2026',
+        storyline: 'Kulineran malam sekitar Malioboro & Gejayan tanpa macet cukup buka GoFood.',
+        feedbackSTL: 'OK — Audio jernih & food shot menggugah selera.',
+        caption: 'Mager keluar kos di Jogja? Buka GoFood aja banyak pilihan hemat! #GoFoodJogja',
+        feedbackClient: 'OK',
+        linkScreenshotPromo: 'https://drive.google.com/file/d/promo-naufal-jogja',
+        linkDraft: 'https://drive.google.com/file/d/draft-naufal-reels',
+        linkPost: 'https://www.instagram.com/reel/naufal-gofood',
+        linkPembelian: 'https://gofood.link/a/order-jogja-07',
+        views: 4210,
+        likes: 198,
+        comments: 14,
+        saves: 11,
+        shares: 9
+      },
+      {
+        id: 'MS-08',
+        no: 8,
+        name: 'Teh Rini Kuliner',
+        handle: '@tehrini.bdg',
+        zone: 'Bandung',
+        tier: 'Lower Micro',
+        sow: '1 VT',
+        product: 'Gofood',
+        rateReels: 0,
+        rateVT: 650000,
+        totalRate: 650000,
+        status: 'Draft Review Client',
+        draftStatus: 'Menunggu ACC Client',
+        postDate: '12 November 2026',
+        storyline: 'Review jujur paket makan siang hemat di Dago Bandung via GoFood.',
+        feedbackSTL: 'Pastikan jangan sebut kata promo, ganti dengan Menu Hemat GoFood.',
+        caption: 'Makan siang enak di Bandung tetep hemat bareng GoFood! #GoFoodBandung',
+        feedbackClient: 'Pending review draft v2 (cek penulisan GoFood di end-card).',
+        linkScreenshotPromo: 'https://drive.google.com/file/d/promo-tehrini-bdg',
+        linkDraft: 'https://drive.google.com/file/d/draft-tehrini-vt',
+        linkPost: '-',
+        linkPembelian: 'https://gofood.link/a/order-bandung-08',
+        views: 0,
+        likes: 0,
+        comments: 0,
+        saves: 0,
+        shares: 0
+      },
+      {
+        id: 'MS-09',
+        no: 9,
+        name: 'Dimas Suroboyo',
+        handle: '@dimas.mangan',
+        zone: 'Surabaya',
+        tier: 'Nano',
+        sow: '1 VT',
+        product: 'Gofood',
+        rateReels: 0,
+        rateVT: 300000,
+        totalRate: 300000,
+        status: 'Locked - Done Lengkap',
+        draftStatus: 'Approved Client',
+        postDate: '10 November 2026',
+        storyline: 'Tantangan makan siang Rp 20 ribuan di Surabaya Barat pesan lewat GoFood.',
+        feedbackSTL: 'OK — Highlight Menu Murah sudah masuk.',
+        caption: 'Arek Suroboyo wajib cobain Menu Murah di GoFood! #GoFoodSurabaya',
+        feedbackClient: 'OK',
+        linkScreenshotPromo: 'https://drive.google.com/file/d/promo-dimas-sby',
+        linkDraft: 'https://drive.google.com/file/d/draft-dimas-vt',
+        linkPost: 'https://www.tiktok.com/@dimas.mangan/video/gofood',
+        linkPembelian: 'https://gofood.link/a/order-surabaya-09',
+        views: 2890,
+        likes: 145,
+        comments: 8,
+        saves: 6,
+        shares: 4
+      },
+      {
+        id: 'MS-10',
+        no: 10,
+        name: 'Raka Malang Food',
+        handle: '@rakamalang.eats',
+        zone: 'Malang',
+        tier: 'Nano',
+        sow: '1 Reels',
+        product: 'Gofood',
+        rateReels: 300000,
+        rateVT: 0,
+        totalRate: 300000,
+        status: 'Waiting Post',
+        draftStatus: 'Approved Client',
+        postDate: '14 November 2026',
+        storyline: 'Rekomendasi menu makan malam anak kuliahan Soekarno Hatta Malang via GoFood.',
+        feedbackSTL: 'OK — Siap tayang sesuai jadwal.',
+        caption: 'Nugas malem di Malang ditemenin GoFood! #GoFoodMalang',
+        feedbackClient: 'Approved untuk tayang.',
+        linkScreenshotPromo: 'https://drive.google.com/file/d/promo-raka-mlg',
+        linkDraft: 'https://drive.google.com/file/d/draft-raka-reels',
+        linkPost: '-',
+        linkPembelian: 'https://gofood.link/a/order-malang-10',
+        views: 0,
+        likes: 0,
+        comments: 0,
+        saves: 0,
+        shares: 0
+      },
+      {
+        id: 'MS-11',
+        no: 11,
+        name: 'Sekar Putri Solo',
+        handle: '@sekarputri.slo',
+        zone: 'Solo',
+        tier: 'Lower Micro',
+        sow: '1 Reels',
+        product: 'Gofood',
+        rateReels: 600000,
+        rateVT: 0,
+        totalRate: 600000,
+        status: 'Locked - Done Lengkap',
+        draftStatus: 'Approved Client',
+        postDate: '9 November 2026',
+        storyline: 'Sore santai di Laweyan Solo sambil jajan menu hemat GoFood bareng sahabat.',
+        feedbackSTL: 'OK — Tone aesthetic & pesan Menu Murah jelas.',
+        caption: 'Jajan sore di Solo paling praktis lewat GoFood! #GoFoodSolo',
+        feedbackClient: 'OK',
+        linkScreenshotPromo: 'https://drive.google.com/file/d/promo-sekar-solo',
+        linkDraft: 'https://drive.google.com/file/d/draft-sekar-reels',
+        linkPost: 'https://www.instagram.com/reel/sekar-gofood',
+        linkPembelian: 'https://gofood.link/a/order-solo-11',
+        views: 3150,
+        likes: 174,
+        comments: 11,
+        saves: 9,
+        shares: 5
+      },
+      {
+        id: 'MS-12',
+        no: 12,
+        name: 'Bagas Semarang',
+        handle: '@bagas.kulineran',
+        zone: 'Semarang',
+        tier: 'Nano',
+        sow: '1 VT',
+        product: 'Gofood',
+        rateReels: 0,
+        rateVT: 250000,
+        totalRate: 250000,
+        status: 'Draft Review Client',
+        draftStatus: 'Revisi Penulisan',
+        postDate: '13 November 2026',
+        storyline: 'Pesan makan siang anti panas terik Semarang lewat GoFood.',
+        feedbackSTL: 'Highlight Menu Murah di awal video.',
+        caption: 'Panas-panas di Semarang mending pesen GoFood aja! #GoFoodSemarang',
+        feedbackClient: 'Perbaiki penulisan GoFood di caption agar huruf F kapital.',
+        linkScreenshotPromo: 'https://drive.google.com/file/d/promo-bagas-smg',
+        linkDraft: 'https://drive.google.com/file/d/draft-bagas-vt',
+        linkPost: '-',
+        linkPembelian: 'https://gofood.link/a/order-semarang-12',
+        views: 0,
+        likes: 0,
+        comments: 0,
+        saves: 0,
+        shares: 0
+      }
+    ];
+
+    // Generate 48-Slot Master Roster KOL (combining real rows + regional roster up to 48 slots)
+    function generateMasterRoster48(missionRows) {
+      const zones = ['Yogya', 'Bandung', 'Surabaya', 'Malang', 'Solo', 'Semarang'];
+      const tiers = [
+        { tier: 'Nano', reels: 300000, vt: 250000, followers: 8500 },
+        { tier: 'Lower Micro', reels: 650000, vt: 600000, followers: 34000 },
+        { tier: 'Lower Macro', reels: 1250000, vt: 1100000, followers: 185000 }
+      ];
+      const extraNames = [
+        'Bima Prakoso', 'Dinda Kirana', 'Fajar Nugraha', 'Gita Permata', 'Hendra Wijaya', 'Intan Sari',
+        'Joko Susilo', 'Kartika Dewi', 'Lukman Hakim', 'Maya Anggraini', 'Nanda Saputra', 'Olivia Putri',
+        'Putra Pratama', 'Qory Sandioriva', 'Rizky Febrian', 'Salsa Bila', 'Taufik Hidayat', 'Ulfa Dwiyanti',
+        'Vina Panduwinata', 'Wahyu Setiawan', 'Xena Larasati', 'Yudha Pratama', 'Zahra Amalia', 'Aditama Putra',
+        'Bella Shofie', 'Cakra Khan', 'Desi Ratnasari', 'Eko Patrio', 'Fitri Carlina', 'Galih Ginanjar',
+        'Hesti Purwadinata', 'Indra Bekti', 'Jessica Iskandar', 'Kiki Saputri', 'Luna Maya', 'Maudy Ayunda'
+      ];
+
+      const roster = missionRows.map((r, idx) => ({
+        slotNo: idx + 1,
+        name: r.name,
+        handle: r.handle,
+        zone: r.zone,
+        tier: r.tier,
+        sow: r.sow,
+        rateReels: r.rateReels || 300000,
+        rateVT: r.rateVT || 250000,
+        lockStatus: 'Locked',
+        dataStatus: r.status === 'Locked - Done Lengkap' ? 'Done Lengkap' : r.status,
+        inMission: true
+      }));
+
+      for (let i = roster.length; i < 48; i++) {
+        const z = zones[i % zones.length];
+        const t = tiers[i % tiers.length];
+        const nm = extraNames[(i - missionRows.length) % extraNames.length];
+        roster.push({
+          slotNo: i + 1,
+          name: nm,
+          handle: '@' + nm.toLowerCase().replace(/\s+/g, '') + '.' + z.toLowerCase().slice(0, 3),
+          zone: z,
+          tier: t.tier,
+          sow: i % 2 === 0 ? '1 Reels' : '1 VT',
+          rateReels: t.reels,
+          rateVT: t.vt,
+          lockStatus: 'Locked',
+          dataStatus: i % 3 === 0 ? 'Done Lengkap' : (i % 3 === 1 ? 'Draft Review Client' : 'Waiting Post'),
+          inMission: false
+        });
+      }
+      return roster;
+    }
+
+    const DEFAULT_STATE = {
+      theme: 'light',
+      roleAccess: 'FOUNDER', // FOUNDER | Y247 | MG_KOL | CLIENT
+      campaignMeta: {
+        title: 'Triple A Sustenance — GoFood Regional Campaign',
+        product: 'Gofood',
+        classification: 'Grade B (Nano - Macro)',
+        sheetId: '1J2BAYVe53VrIEe9gviLwrXfsOW6iqEnvfDW0MNyfpg4',
+        totalBudget: 35000000
+      },
+      missionRows: REAL_MISSION_ROWS,
+      masterRoster: generateMasterRoster48(REAL_MISSION_ROWS),
+      filmProjects: [
+        {
+          id: 'FILM-01',
+          name: 'DVC Campaign 10 Juta — Brand Hero Commercial',
+          client: 'GoFood / Triple A Partner',
+          format: 'DVC / Digital Video Commercial (60s & 15s)',
+          stage: 'Post-Production',
+          progress: 75,
+          budgetTotal: 10000000,
+          budgetSpent: 7500000,
+          director: 'Raka Pratama',
+          dop: 'Dimas Adiputra',
+          editorTier: 'Editor Pro (Rp 1.000.000)',
+          revisionsUsed: 2,
+          revisionsMax: 3,
+          deliverables: '1x Master DVC 60s (16:9), 2x Vertical Cutdown 15s (9:16)',
+          notes: 'Offline cut ke-2 approved. Sedang finishing color grading & sound mixing.'
+        },
+        {
+          id: 'FILM-02',
+          name: 'TVC Kuliner Nusantara — "Rasa Lokal Tanpa Batas"',
+          client: 'Cineva Commercial Client',
+          format: 'TVC / Broadcast & Digital Cinema',
+          stage: 'Shooting',
+          progress: 50,
+          budgetTotal: 85000000,
+          budgetSpent: 48000000,
+          director: 'Raka Pratama',
+          dop: 'Bagus Santoso',
+          editorTier: 'Editor Pro + Colorist',
+          revisionsUsed: 0,
+          revisionsMax: 3,
+          deliverables: '1x TVC 30s, 1x TVC 15s, Key Visual Menu',
+          notes: 'Produksi 2 hari shooting (blok 6 jam/hari + gaffer lighting package).'
+        },
+        {
+          id: 'FILM-03',
+          name: 'Branded Short Film — "Jejak Rasa Kota"',
+          client: 'Nusantara Heritage',
+          format: 'Branded Short Film (10 Menit)',
+          stage: 'Pre-Production',
+          progress: 25,
+          budgetTotal: 120000000,
+          budgetSpent: 36000000,
+          director: 'Nadia Kusuma',
+          dop: 'Dimas Adiputra',
+          editorTier: 'Editor Pro + Foley Audio',
+          revisionsUsed: 0,
+          revisionsMax: 3,
+          deliverables: '1x Short Film 4K Master, BTS Documentary',
+          notes: 'Script lock & tech recce lokasi Yogya - Solo.'
+        },
+        {
+          id: 'FILM-04',
+          name: 'Social Reels Pack — UMKM Kuliner Regional',
+          client: 'Triple A Sustenance',
+          format: '6x Commercial Product Videos',
+          stage: 'Final Delivery',
+          progress: 100,
+          budgetTotal: 15000000,
+          budgetSpent: 15000000,
+          director: 'Fajar Nugroho',
+          dop: 'Hendra Wijaya',
+          editorTier: 'Editor Basic (Rp 500.000)',
+          revisionsUsed: 3,
+          revisionsMax: 3,
+          deliverables: '6x Vertical Reels 1080x1920 60fps',
+          notes: 'BAST ditandatangani & master file sudah diserahkan ke klien.'
+        }
+      ],
+      crewRateCard: [
+        { role: 'Videographer / Photographer (Blok 6 Jam)', person: 'Fajar Nugroho & Tim', rate: 700000, unit: 'mulai Rp 700.000 / 6 jam (Toleransi 30m)', status: 'Standby' },
+        { role: 'Editor Basic (Social / Reels / VT)', person: 'Reza Mahendra', rate: 500000, unit: '/ project (Termasuk 3x Free Revisi)', status: 'Active' },
+        { role: 'Editor Pro (DVC / TVC / Color Grading)', person: 'Bima Sakti', rate: 1000000, unit: '/ project (Termasuk 3x Free Revisi)', status: 'Editing' },
+        { role: 'Film Director & Creative Lead', person: 'Raka Pratama', rate: 5500000, unit: '/ hari shoot', status: 'On-Set' },
+        { role: 'Gaffer & Lighting Designer Package', person: 'Hendra Wijaya', rate: 2500000, unit: '/ hari shoot (incl. lighting rig)', status: 'On-Set' }
+      ],
+      transactions: [
+        { id: 'TRX-01', title: 'DP 50% Termin 1 — KOL Triple A Sustenance (GoFood)', category: 'Client Deposit (DP 30-50%)', amount: 17500000, date: '01 Nov 2026', status: 'Confirmed' },
+        { id: 'TRX-02', title: 'Pelunasan H+3 KOL Batch 1 (Aristiono, Aka Kasep, Silvi, Lina)', category: 'KOL Payout (H+3 s/d H+7)', amount: -3050000, date: '12 Nov 2026', status: 'Confirmed' },
+        { id: 'TRX-03', title: 'Deposit Barter / Reimbursement Pembelian Menu GoFood KOL', category: 'Deposit Barter / Reimburse', amount: -2400000, date: '13 Nov 2026', status: 'Confirmed' },
+        { id: 'TRX-04', title: 'DP 40% Produksi DVC Campaign 10 Juta', category: 'Client Deposit (DP 30-50%)', amount: 4000000, date: '15 Nov 2026', status: 'Confirmed' },
+        { id: 'TRX-05', title: 'Pelunasan H+3 KOL Batch 2 (Glacellaa, Sevita, Naufal, Sekar)', category: 'KOL Payout (H+3 s/d H+7)', amount: -2100000, date: '16 Nov 2026', status: 'Pending' }
+      ]
+    };
+
+    let state = loadState();
+    let currentTab = 'dashboard';
+    let missionSubTab = 'kol'; // 'kol' | 'film'
+    let zoneFilter = 'ALL';
+    let tierFilter = 'ALL';
+    let sowFilter = 'ALL';
+    let missionSearch = '';
+    let rosterZoneFilter = 'ALL';
+    let rosterSearch = '';
+    let zoneChartInstance = null;
+    let divisionChartInstance = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateSidebarBadges();
+    }
+
+    // =========================================================================
+    // 2. HELPERS & FORMATTING
+    // =========================================================================
+    function formatIDR(num) {
+      const abs = Math.abs(num || 0);
+      const str = 'Rp ' + abs.toLocaleString('id-ID');
+      return num < 0 ? '-' + str : str;
+    }
+
+    function formatNum(num) {
+      return (num || 0).toLocaleString('id-ID');
+    }
+
+    function calcER(row) {
+      if (!row.views || row.views <= 0) return 0;
+      const interactions = (row.likes || 0) + (row.comments || 0) + (row.saves || 0) + (row.shares || 0);
+      return ((interactions / row.views) * 100);
+    }
+
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg bg-zinc-950 text-white border border-[#C59B43]/60 text-xs font-medium animate-view';
+      el.innerHTML = `<i class="fa-solid fa-circle-check text-[#C59B43]"></i><span>${msg}</span>`;
+      c.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 250);
+      }, 3000);
+    }
+
+    function updateSidebarBadges() {
+      document.getElementById('nav-kol-active-count').textContent = state.missionRows.length;
+      document.getElementById('nav-roster-count').textContent = state.masterRoster.length;
+    }
+
+    // =========================================================================
+    // 3. ROLE-BASED ACCESS SWITCHER & THEME
+    // =========================================================================
+    function setRoleAccess(role) {
+      state.roleAccess = role;
+      saveState();
+
+      document.querySelectorAll('.role-pill').forEach(btn => {
+        btn.classList.remove('bg-white', 'dark:bg-cineva-charcoal', 'text-zinc-900', 'dark:text-white', 'shadow-xs', 'font-semibold');
+        btn.classList.add('text-zinc-500', 'font-medium');
+      });
+      const activeBtn = document.getElementById('role-' + role);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-white', 'dark:bg-cineva-charcoal', 'text-zinc-900', 'dark:text-white', 'shadow-xs', 'font-semibold');
+        activeBtn.classList.remove('text-zinc-500', 'font-medium');
+      }
+
+      const bannerTexts = {
+        FOUNDER: '<strong>All Access (Founder Cineva):</strong> Akses penuh ke Rate Card internal, Margin, Feedback STL & Client, dan Produksi Studio.',
+        Y247: '<strong>Akses Y24/7 (Zone Team):</strong> Fokus operasional regional (Yogya, Bandung, Surabaya, Malang, Solo, Semarang), tracking posting & link bukti beli.',
+        MG_KOL: '<strong>Akses MG / KOL:</strong> Fokus brief storyline, revisi STL & Client, jadwal tayang, serta link draft & live post.',
+        CLIENT: '<strong>Akses Client (GoFood / Brand):</strong> Tampilan bersih tanpa rate card internal; fokus review draft, feedback penulisan, & metrik performa (Views/ER%).'
+      };
+      document.getElementById('role-banner-text').innerHTML = bannerTexts[role] || bannerTexts.FOUNDER;
+      renderCurrentTab();
+    }
+
+    function toggleDarkMode() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+      if (currentTab === 'dashboard') setTimeout(initDashboardCharts, 30);
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      if (state.theme === 'dark') {
+        html.classList.add('dark');
+        icon.className = 'fa-solid fa-sun text-amber-400 text-xs';
+      } else {
+        html.classList.remove('dark');
+        icon.className = 'fa-solid fa-moon text-zinc-700 text-xs';
+      }
+    }
+
+    function toggleMobileSidebar(open) {
+      const sb = document.getElementById('sidebar');
+      const ov = document.getElementById('mobile-overlay');
+      if (open) { sb.classList.remove('-translate-x-full'); ov.classList.remove('hidden'); }
+      else { sb.classList.add('-translate-x-full'); ov.classList.add('hidden'); }
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.classList.add('nav-active');
+          btn.classList.remove('text-zinc-600', 'dark:text-zinc-300');
+        } else {
+          btn.classList.remove('nav-active');
+          btn.classList.add('text-zinc-600', 'dark:text-zinc-300');
+        }
+      });
+
+      const titles = {
+        dashboard: 'Dashboard Overview',
+        missions: 'Campaign & Mission Sheets Hub',
+        roster: 'Master List KOL Regional (48 Slot)',
+        studio: 'Produksi Film & Iklan (Studio Ops)',
+        analytics: 'Analytics & Export Laporan',
+        finance: 'Keuangan, Termin DP & Deposit Barter',
+        settings: 'Settings & Integrasi Spreadsheet'
+      };
+      document.getElementById('header-title').textContent = titles[tab] || 'ARCOVA';
+      toggleMobileSidebar(false);
+      renderCurrentTab();
+    }
+
+    // =========================================================================
+    // 4. VIEW RENDERERS
+    // =========================================================================
+    function renderCurrentTab() {
+      const main = document.getElementById('app-content');
+      main.innerHTML = '';
+      const wrap = document.createElement('div');
+      wrap.className = 'animate-view flex flex-col gap-6';
+
+      switch (currentTab) {
+        case 'dashboard': wrap.innerHTML = buildDashboardView(); break;
+        case 'missions': wrap.innerHTML = buildMissionsView(); break;
+        case 'roster': wrap.innerHTML = buildRosterView(); break;
+        case 'studio': wrap.innerHTML = buildStudioView(); break;
+        case 'analytics': wrap.innerHTML = buildAnalyticsView(); break;
+        case 'finance': wrap.innerHTML = buildFinanceView(); break;
+        case 'settings': wrap.innerHTML = buildSettingsView(); break;
+      }
+
+      main.appendChild(wrap);
+      if (currentTab === 'dashboard') {
+        setTimeout(initDashboardCharts, 30);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 1: DASHBOARD OVERVIEW
+    // -------------------------------------------------------------------------
+    function buildDashboardView() {
+      const rows = state.missionRows;
+      const totalViews = rows.reduce((a, r) => a + (r.views || 0), 0);
+      const totalLikes = rows.reduce((a, r) => a + (r.likes || 0), 0);
+      const totalComments = rows.reduce((a, r) => a + (r.comments || 0), 0);
+      const totalSaves = rows.reduce((a, r) => a + (r.saves || 0), 0);
+      const totalShares = rows.reduce((a, r) => a + (r.shares || 0), 0);
+      const totalInteractions = totalLikes + totalComments + totalSaves + totalShares;
+      const avgER = totalViews > 0 ? ((totalInteractions / totalViews) * 100).toFixed(2) : '0.00';
+
+      const kolSpend = rows.reduce((a, r) => a + (r.totalRate || 0), 0);
+      const filmBudget = state.filmProjects.reduce((a, f) => a + f.budgetTotal, 0);
+      const totalManagedBudget = state.campaignMeta.totalBudget + filmBudget;
+
+      const doneCount = rows.filter(r => r.status === 'Locked - Done Lengkap').length;
+      const completionPct = rows.length ? Math.round((doneCount / rows.length) * 100) : 0;
+
+      // Extract real revision feedback items from spreadsheet rows
+      const feedbackItems = rows.filter(r => (r.feedbackClient && r.feedbackClient !== 'OK') || (r.feedbackSTL && r.feedbackSTL !== 'OK'));
+
+      return `
+        <!-- Executive Hero Card -->
+        <div class="bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-zinc-950 border border-[#C59B43]/50 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-film text-[#C59B43] text-lg"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-[#9A762B] dark:text-[#E0BE70]">MISSION SHEETS ACTIVE</span>
+                <span class="text-zinc-300 dark:text-zinc-700">•</span>
+                <span class="text-xs font-medium text-zinc-500">${state.campaignMeta.classification}</span>
+              </div>
+              <h2 class="font-display text-lg sm:text-xl font-extrabold text-zinc-900 dark:text-white mt-0.5">${state.campaignMeta.title}</h2>
+              <p class="text-xs text-zinc-500 mt-0.5">6 Kota Regional: <strong class="text-zinc-700 dark:text-zinc-300">Yogya, Bandung, Surabaya, Malang, Solo, Semarang</strong> + Divisi Produksi Film & Iklan</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="switchTab('missions')" class="px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 text-xs font-semibold hover:border-[#C59B43] transition-colors cursor-pointer">
+              Buka Mission Sheets
+            </button>
+            <button onclick="openSyncSheetModal()" class="btn-cineva px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">
+              <i class="fa-solid fa-rotate mr-1.5"></i>Sync Data Excel
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Main KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-5">
+            <div class="flex items-center justify-between text-xs text-zinc-500 mb-2">
+              <span class="font-medium">Total Budget Terkelola</span>
+              <span class="w-8 h-8 rounded-xl bg-[#C59B43]/15 text-[#9A762B] dark:text-[#E0BE70] flex items-center justify-center"><i class="fa-solid fa-coins"></i></span>
+            </div>
+            <p class="font-display text-2xl font-extrabold text-zinc-900 dark:text-white">${formatIDR(totalManagedBudget)}</p>
+            <p class="text-[11px] text-zinc-400 mt-1.5">KOL GoFood: ${formatIDR(kolSpend)} • Film/DVC: ${formatIDR(filmBudget)}</p>
+          </div>
+
+          <div class="bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-5">
+            <div class="flex items-center justify-between text-xs text-zinc-500 mb-2">
+              <span class="font-medium">Total Views Kampanye</span>
+              <span class="w-8 h-8 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center"><i class="fa-solid fa-eye"></i></span>
+            </div>
+            <p class="font-display text-2xl font-extrabold text-zinc-900 dark:text-white">${formatNum(totalViews)} <span class="text-xs font-semibold text-emerald-600">Views</span></p>
+            <p class="text-[11px] text-zinc-400 mt-1.5">Top Performer: Lina Rahayu Malang (14.600 Views)</p>
+          </div>
+
+          <div class="bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-5">
+            <div class="flex items-center justify-between text-xs text-zinc-500 mb-2">
+              <span class="font-medium">Engagement Rate & Interaksi</span>
+              <span class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-heart"></i></span>
+            </div>
+            <p class="font-display text-2xl font-extrabold text-zinc-900 dark:text-white">${avgER}% <span class="text-xs font-semibold text-zinc-400">(${formatNum(totalInteractions)})</span></p>
+            <p class="text-[11px] text-zinc-400 mt-1.5">${formatNum(totalLikes)} Likes • ${formatNum(totalComments)} Com • ${formatNum(totalSaves)} Save • ${formatNum(totalShares)} Share</p>
+          </div>
+
+          <div class="bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-5">
+            <div class="flex items-center justify-between text-xs text-zinc-500 mb-2">
+              <span class="font-medium">Progress Completion</span>
+              <span class="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center"><i class="fa-solid fa-list-check"></i></span>
+            </div>
+            <p class="font-display text-2xl font-extrabold text-zinc-900 dark:text-white">${completionPct}% <span class="text-xs font-semibold text-zinc-400">(${doneCount}/${rows.length} KOL)</span></p>
+            <div class="w-full h-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 mt-2 overflow-hidden">
+              <div class="h-full rounded-full bg-[#C59B43]" style="width:${completionPct}%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row: Regional Zone Performance + Division Comparison -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+          <div class="xl:col-span-2 bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-display text-sm font-bold text-zinc-900 dark:text-white">Performa Views & Interaksi per Kota / Zone</h3>
+                <p class="text-xs text-zinc-500">Agregasi langsung dari 6 tab regional: Yogya, Bandung, Surabaya, Malang, Solo, Semarang</p>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">Chart.js Live</span>
+            </div>
+            <div class="h-64 w-full">
+              <canvas id="zonePerformanceChart"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-sm font-bold text-zinc-900 dark:text-white">Alokasi Layanan Cineva Creative</h3>
+              <p class="text-xs text-zinc-500 mb-4">KOL Activation vs Produksi Film, TVC & DVC</p>
+              <div class="h-48 w-full flex items-center justify-center">
+                <canvas id="divisionSplitChart"></canvas>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800 text-xs flex justify-between text-zinc-500">
+              <span>KOL Campaign: <strong class="text-zinc-800 dark:text-zinc-200">48 Slot</strong></span>
+              <span>Studio Film/Iklan: <strong class="text-[#9A762B] dark:text-[#E0BE70]">4 Proyek</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kindly Reminder & Client Feedback Tracker (Extracted from Sheet Columns) -->
+        <div class="bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#C59B43]"></span>
+              <div>
+                <h3 class="font-display text-sm font-bold text-zinc-900 dark:text-white">Kindly Reminder & Client / STL Feedback Tracker</h3>
+                <p class="text-xs text-zinc-500">Catatan kualitas konten & guideline brand langsung dari kolom <code class="text-[11px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded">Feedback STL</code> & <code class="text-[11px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded">Feedback Draft Client</code></p>
+              </div>
+            </div>
+            <button onclick="switchTab('missions')" class="text-xs font-semibold text-[#9A762B] dark:text-[#E0BE70] hover:underline cursor-pointer">Lihat Semua di Sheet →</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${feedbackItems.slice(0, 6).map(item => `
+              <div onclick="openKolWorkflowModal('${item.id}')" class="p-3.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 hover:border-[#C59B43] transition-all cursor-pointer">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-bold text-zinc-900 dark:text-white">${item.name} <span class="text-zinc-400 font-normal">(${item.zone})</span></span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#C59B43]/15 text-[#9A762B] dark:text-[#E0BE70]">${item.sow}</span>
+                </div>
+                <div class="space-y-1.5 text-[11px]">
+                  <p class="text-zinc-600 dark:text-zinc-300"><strong class="text-zinc-800 dark:text-zinc-100">Feedback STL:</strong> ${item.feedbackSTL}</p>
+                  <p class="text-amber-800 dark:text-amber-300 bg-amber-500/10 px-2 py-1 rounded-lg"><strong>Client Note:</strong> ${item.feedbackClient}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function initDashboardCharts() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const textColor = isDark ? '#A1A1AA' : '#52525B';
+      const gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+
+      const zones = ['Yogya', 'Bandung', 'Surabaya', 'Malang', 'Solo', 'Semarang'];
+      const viewsByZone = zones.map(z => state.missionRows.filter(r => r.zone === z).reduce((a, b) => a + (b.views || 0), 0));
+      const engByZone = zones.map(z => state.missionRows.filter(r => r.zone === z).reduce((a, b) => a + (b.likes || 0) + (b.comments || 0) + (b.saves || 0) + (b.shares || 0), 0));
+
+      const ctx1 = document.getElementById('zonePerformanceChart');
+      if (ctx1) {
+        if (zoneChartInstance) zoneChartInstance.destroy();
+        zoneChartInstance = new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels: zones,
+            datasets: [
+              {
+                label: 'Total Views',
+                data: viewsByZone,
+                backgroundColor: '#C59B43',
+                borderRadius: 6
+              },
+              {
+                label: 'Total Interaksi (Likes+Com+Save+Share)',
+                data: engByZone,
+                backgroundColor: isDark ? '#38BDF8' : '#18181B',
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { labels: { color: textColor, font: { size: 11, family: 'Inter' } } }
+            },
+            scales: {
+              x: { ticks: { color: textColor, font: { size: 11 } }, grid: { display: false } },
+              y: { ticks: { color: textColor, font: { size: 11 } }, grid: { color: gridColor } }
+            }
+          }
+        });
+      }
+
+      const ctx2 = document.getElementById('divisionSplitChart');
+      if (ctx2) {
+        if (divisionChartInstance) divisionChartInstance.destroy();
+        divisionChartInstance = new Chart(ctx2, {
+          type: 'doughnut',
+          data: {
+            labels: ['KOL Campaign (GoFood)', 'DVC / Commercial Video', 'TVC & Branded Film'],
+            datasets: [{
+              data: [35, 25, 40],
+              backgroundColor: ['#C59B43', '#18181B', '#71717A'],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '68%',
+            plugins: {
+              legend: { position: 'bottom', labels: { color: textColor, font: { size: 10 }, boxWidth: 10 } }
+            }
+          }
+        });
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 2: CAMPAIGN & MISSION SHEETS HUB (KOL + FILM/TVC)
+    // -------------------------------------------------------------------------
+    function buildMissionsView() {
+      const zones = ['ALL', 'Yogya', 'Bandung', 'Surabaya', 'Malang', 'Solo', 'Semarang'];
+      const filtered = state.missionRows.filter(r => {
+        if (zoneFilter !== 'ALL' && r.zone !== zoneFilter) return false;
+        if (tierFilter !== 'ALL' && r.tier !== tierFilter) return false;
+        if (sowFilter !== 'ALL' && !r.sow.includes(sowFilter)) return false;
+        if (missionSearch && !r.name.toLowerCase().includes(missionSearch) && !r.storyline.toLowerCase().includes(missionSearch)) return false;
+        return true;
+      });
+
+      const showFinancials = state.roleAccess === 'FOUNDER';
+
+      return `
+        <!-- Sub-Tab Switcher: KOL Mission Sheets vs Produksi Film & Iklan -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="inline-flex rounded-xl bg-white dark:bg-cineva-charcoal border border-zinc-200 dark:border-zinc-800 p-1 self-start">
+            <button onclick="missionSubTab='kol'; renderCurrentTab()" class="px-4 py-2 rounded-lg text-xs font-bold cursor-pointer transition-all ${missionSubTab==='kol'?'btn-cineva':'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'}">
+              <i class="fa-solid fa-table mr-1.5"></i>KOL Mission Sheets (Triple A Sustenance)
+            </button>
+            <button onclick="missionSubTab='film'; renderCurrentTab()" class="px-4 py-2 rounded-lg text-xs font-bold cursor-pointer transition-all ${missionSubTab==='film'?'btn-cineva':'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'}">
+              <i class="fa-solid fa-video mr-1.5"></i>Produksi Film & Iklan (${state.filmProjects.length})
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            ${missionSubTab === 'kol' ? `
+              <button onclick="openAddKolMissionModal()" class="btn-cineva px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">
+                + Tambah KOL ke Sheet
+              </button>
+            ` : `
+              <button onclick="switchTab('studio')" class="btn-cineva px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">
+                Buka Studio Pipeline
+              </button>
+            `}
+          </div>
+        </div>
+
+        ${missionSubTab === 'kol' ? `
+          <!-- Regional City Tabs (Mimicking Google Sheet Bottom Tabs) -->
+          <div class="bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-4 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-100 dark:border-zinc-800">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${zones.map(z => {
+                  const count = z === 'ALL' ? state.missionRows.length : state.missionRows.filter(r => r.zone === z).length;
+                  return `
+                    <button onclick="zoneFilter='${z}'; renderCurrentTab()" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${zoneFilter===z ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900' : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:border-[#C59B43]'}">
+                      ${z === 'ALL' ? 'All Zones' : z} <span class="opacity-70 ml-1">(${count})</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              <span class="text-[11px] font-medium text-zinc-400">Produk: <strong class="text-zinc-700 dark:text-zinc-200">Gofood</strong> • Klik baris untuk edit metrik & link bukti</span>
+            </div>
+
+            <!-- Secondary Filters -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input type="text" value="${missionSearch}" onkeyup="missionSearch=this.value.toLowerCase(); renderCurrentTab()" placeholder="Cari nama KOL atau storyline..." class="px-3 py-2 text-xs rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:border-[#C59B43]" />
+              <select onchange="tierFilter=this.value; renderCurrentTab()" class="px-3 py-2 text-xs rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700">
+                <option value="ALL" ${tierFilter==='ALL'?'selected':''}>Semua Tier (Nano - Macro)</option>
+                <option value="Nano" ${tierFilter==='Nano'?'selected':''}>Nano</option>
+                <option value="Lower Micro" ${tierFilter==='Lower Micro'?'selected':''}>Lower Micro</option>
+                <option value="Lower Macro" ${tierFilter==='Lower Macro'?'selected':''}>Lower Macro</option>
+              </select>
+              <select onchange="sowFilter=this.value; renderCurrentTab()" class="px-3 py-2 text-xs rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700">
+                <option value="ALL" ${sowFilter==='ALL'?'selected':''}>Semua SOW</option>
+                <option value="1 Reels" ${sowFilter==='1 Reels'?'selected':''}>1 Reels</option>
+                <option value="1 VT" ${sowFilter==='1 VT'?'selected':''}>1 VT (TikTok)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Mission Sheets Data Table -->
+          <div class="bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-xs">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="bg-zinc-50 dark:bg-zinc-900/80 border-b border-zinc-200 dark:border-zinc-800 text-[10px] uppercase tracking-wider text-zinc-500">
+                  <tr>
+                    <th class="p-3">No</th>
+                    <th class="p-3">Nama & Domisili</th>
+                    <th class="p-3">Tier & SOW</th>
+                    ${showFinancials ? '<th class="p-3 text-right">Rate Card</th>' : ''}
+                    <th class="p-3 min-w-[230px]">Storyline & Feedback STL</th>
+                    <th class="p-3 min-w-[180px]">Status & Feedback Client</th>
+                    <th class="p-3">Tgl Post</th>
+                    <th class="p-3 text-right">Views</th>
+                    <th class="p-3 text-right">Likes</th>
+                    <th class="p-3 text-right">Com</th>
+                    <th class="p-3 text-right">Save</th>
+                    <th class="p-3 text-right">Share</th>
+                    <th class="p-3 text-right">ER%</th>
+                    <th class="p-3 text-right">Workflow</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                  ${filtered.map(r => {
+                    const er = calcER(r).toFixed(2);
+                    return `
+                      <tr class="hover:bg-zinc-50/90 dark:hover:bg-zinc-800/40 transition-colors">
+                        <td class="p-3 font-semibold text-zinc-400">${r.no}</td>
+                        <td class="p-3">
+                          <p class="font-bold text-zinc-900 dark:text-white">${r.name}</p>
+                          <p class="text-[11px] text-zinc-500">${r.handle} • <span class="font-semibold text-[#9A762B] dark:text-[#E0BE70]">${r.zone}</span></p>
+                        </td>
+                        <td class="p-3">
+                          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 block w-fit mb-1">${r.tier}</span>
+                          <span class="text-[11px] font-medium text-zinc-500">${r.sow} (${r.product})</span>
+                        </td>
+                        ${showFinancials ? `<td class="p-3 text-right font-bold text-zinc-800 dark:text-zinc-200 whitespace-nowrap">${formatIDR(r.totalRate)}</td>` : ''}
+                        <td class="p-3">
+                          <p class="text-zinc-800 dark:text-zinc-200 line-clamp-2 font-medium">${r.storyline}</p>
+                          <p class="text-[10px] text-emerald-700 dark:text-emerald-400 mt-1"><i class="fa-solid fa-check-circle mr-1"></i>STL: ${r.feedbackSTL}</p>
+                        </td>
+                        <td class="p-3">
+                          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold inline-block mb-1 ${r.status==='Locked - Done Lengkap' ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-amber-500/15 text-amber-800 dark:text-amber-300'}">${r.status}</span>
+                          <p class="text-[10px] text-zinc-500 line-clamp-2">${r.feedbackClient}</p>
+                        </td>
+                        <td class="p-3 whitespace-nowrap text-zinc-600 dark:text-zinc-300">${r.postDate}</td>
+                        <td class="p-3 text-right font-bold text-zinc-900 dark:text-white">${formatNum(r.views)}</td>
+                        <td class="p-3 text-right">${formatNum(r.likes)}</td>
+                        <td class="p-3 text-right">${formatNum(r.comments)}</td>
+                        <td class="p-3 text-right">${formatNum(r.saves)}</td>
+                        <td class="p-3 text-right">${formatNum(r.shares)}</td>
+                        <td class="p-3 text-right font-bold text-[#9A762B] dark:text-[#E0BE70]">${er}%</td>
+                        <td class="p-3 text-right">
+                          <button onclick="openKolWorkflowModal('${r.id}')" class="px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:border-[#C59B43] font-semibold whitespace-nowrap cursor-pointer">
+                            Detail / Edit
+                          </button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : `
+          <!-- Sub-tab 2: Produksi Film & Iklan Cards -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            ${state.filmProjects.map(fp => {
+              const pct = Math.round((fp.budgetSpent / fp.budgetTotal) * 100);
+              return `
+                <div class="bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-5 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                      <div>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#C59B43]/15 text-[#9A762B] dark:text-[#E0BE70]">${fp.format}</span>
+                        <h3 class="font-display text-base font-bold text-zinc-900 dark:text-white mt-1">${fp.name}</h3>
+                        <p class="text-xs text-zinc-400">Client: ${fp.client} • Director: ${fp.director}</p>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900">${fp.stage}</span>
+                    </div>
+                    <p class="text-xs text-zinc-600 dark:text-zinc-300 mb-3">${fp.notes}</p>
+                    <div class="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-100 dark:border-zinc-800 text-xs space-y-2 mb-3">
+                      <div class="flex justify-between">
+                        <span class="text-zinc-500">Deliverables:</span>
+                        <span class="font-semibold text-right">${fp.deliverables}</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-zinc-500">Revisi Client (Maks ${fp.revisionsMax}x Gratis):</span>
+                        <span class="font-bold text-[#9A762B] dark:text-[#E0BE70]">${fp.revisionsUsed} / ${fp.revisionsMax} Terpakai</span>
+                      </div>
+                      ${showFinancials ? `
+                        <div class="flex justify-between">
+                          <span class="text-zinc-500">Anggaran Produksi (${pct}%):</span>
+                          <span class="font-bold">${formatIDR(fp.budgetSpent)} / ${formatIDR(fp.budgetTotal)}</span>
+                        </div>
+                      ` : ''}
+                    </div>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                    <div class="h-full rounded-full bg-[#C59B43]" style="width:${fp.progress}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 3: MASTER LIST KOL (48 SLOT REGIONAL ROSTER)
+    // -------------------------------------------------------------------------
+    function buildRosterView() {
+      const zones = ['ALL', 'Yogya', 'Bandung', 'Surabaya', 'Malang', 'Solo', 'Semarang'];
+      const filtered = state.masterRoster.filter(r => {
+        if (rosterZoneFilter !== 'ALL' && r.zone !== rosterZoneFilter) return false;
+        if (rosterSearch && !r.name.toLowerCase().includes(rosterSearch) && !r.handle.toLowerCase().includes(rosterSearch)) return false;
+        return true;
+      });
+      const showFinancials = state.roleAccess === 'FOUNDER';
+
+      return `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#9A762B] dark:text-[#E0BE70]">MASTER LIST KOL • GRADE B (NANO - MACRO)</span>
+            <h2 class="font-display text-xl font-extrabold text-zinc-900 dark:text-white">Database 48 Slot KOL Regional GoFood</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="text" value="${rosterSearch}" onkeyup="rosterSearch=this.value.toLowerCase(); renderCurrentTab()" placeholder="Cari nama atau @handle..." class="px-3.5 py-2 text-xs rounded-xl bg-white dark:bg-cineva-charcoal border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:border-[#C59B43]" />
+            <select onchange="rosterZoneFilter=this.value; renderCurrentTab()" class="px-3 py-2 text-xs rounded-xl bg-white dark:bg-cineva-charcoal border border-zinc-200 dark:border-zinc-700 font-semibold">
+              ${zones.map(z => `<option value="${z}" ${rosterZoneFilter===z?'selected':''}>${z==='ALL'?'Semua Kota (48 Slot)':z}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-xs">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-zinc-50 dark:bg-zinc-900/80 border-b border-zinc-200 dark:border-zinc-800 text-[10px] uppercase tracking-wider text-zinc-500">
+                <tr>
+                  <th class="p-3.5">Slot</th>
+                  <th class="p-3.5">Nama KOL & Handle</th>
+                  <th class="p-3.5">Domisili</th>
+                  <th class="p-3.5">Tier</th>
+                  <th class="p-3.5">SOW</th>
+                  ${showFinancials ? '<th class="p-3.5 text-right">Rate IG Reels</th><th class="p-3.5 text-right">Rate TikTok VT</th>' : ''}
+                  <th class="p-3.5">Status Lock</th>
+                  <th class="p-3.5">Status Data</th>
+                  <th class="p-3.5 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                ${filtered.map(r => `
+                  <tr class="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
+                    <td class="p-3.5 font-bold text-zinc-400">#${r.slotNo}</td>
+                    <td class="p-3.5">
+                      <p class="font-bold text-zinc-900 dark:text-white">${r.name}</p>
+                      <p class="text-[11px] text-zinc-400">${r.handle}</p>
+                    </td>
+                    <td class="p-3.5 font-semibold text-[#9A762B] dark:text-[#E0BE70]">${r.zone}</td>
+                    <td class="p-3.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-zinc-100 dark:bg-zinc-800">${r.tier}</span></td>
+                    <td class="p-3.5 font-medium">${r.sow}</td>
+                    ${showFinancials ? `
+                      <td class="p-3.5 text-right font-semibold">${formatIDR(r.rateReels)}</td>
+                      <td class="p-3.5 text-right font-semibold">${formatIDR(r.rateVT)}</td>
+                    ` : ''}
+                    <td class="p-3.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900">${r.lockStatus}</span></td>
+                    <td class="p-3.5">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.dataStatus==='Done Lengkap'?'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300':'bg-amber-500/15 text-amber-800 dark:text-amber-300'}">${r.dataStatus}</span>
+                    </td>
+                    <td class="p-3.5 text-right">
+                      ${r.inMission
+                        ? `<span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-check mr-1"></i>Aktif di Sheet</span>`
+                        : `<button onclick="promoteRosterToMission(${r.slotNo})" class="btn-cineva px-3 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">+ Add to Campaign</button>`
+                      }
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function promoteRosterToMission(slotNo) {
+      const item = state.masterRoster.find(r => r.slotNo === slotNo);
+      if (!item || item.inMission) return;
+      item.inMission = true;
+      state.missionRows.push({
+        id: 'MS-' + (state.missionRows.length + 1),
+        no: state.missionRows.length + 1,
+        name: item.name,
+        handle: item.handle,
+        zone: item.zone,
+        tier: item.tier,
+        sow: item.sow,
+        product: 'Gofood',
+        rateReels: item.sow.includes('Reels') ? item.rateReels : 0,
+        rateVT: item.sow.includes('VT') ? item.rateVT : 0,
+        totalRate: item.sow.includes('Reels') ? item.rateReels : item.rateVT,
+        status: item.dataStatus,
+        draftStatus: 'Draft Review',
+        postDate: '15 November 2026',
+        storyline: `Konten kuliner GoFood regional ${item.zone} bersama ${item.name}.`,
+        feedbackSTL: 'Highlight Menu Murah & hindari kata promo.',
+        caption: `Makan hemat di ${item.zone} pakai GoFood! #GoFood${item.zone}`,
+        feedbackClient: 'Menunggu review draft.',
+        linkScreenshotPromo: 'https://drive.google.com/file/d/promo-new',
+        linkDraft: 'https://drive.google.com/file/d/draft-new',
+        linkPost: '-',
+        linkPembelian: 'https://gofood.link/a/order-new',
+        views: 0, likes: 0, comments: 0, saves: 0, shares: 0
+      });
+      saveState();
+      renderCurrentTab();
+      showToast(`${item.name} (${item.zone}) berhasil ditambahkan ke Mission Sheets!`);
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 4: PRODUKSI FILM & IKLAN (STUDIO OPS & RATE CALCULATOR)
+    // -------------------------------------------------------------------------
+    function buildStudioView() {
+      const stages = ['Pre-Production', 'Shooting', 'Post-Production', 'Final Delivery'];
+      return `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#9A762B] dark:text-[#E0BE70]">CINEVA CREATIVE STUDIO</span>
+            <h2 class="font-display text-xl font-extrabold text-zinc-900 dark:text-white">Pipeline Produksi Film, TVC & DVC</h2>
+          </div>
+        </div>
+
+        <!-- 4-Stage Kanban Board -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+          ${stages.map(stage => {
+            const list = state.filmProjects.filter(f => f.stage === stage);
+            return `
+              <div class="bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between pb-2 border-b border-zinc-100 dark:border-zinc-800">
+                  <span class="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-200">${stage}</span>
+                  <span class="w-6 h-6 rounded-full bg-[#C59B43]/15 text-[#9A762B] dark:text-[#E0BE70] text-xs font-bold flex items-center justify-center">${list.length}</span>
+                </div>
+                ${list.map(fp => `
+                  <div class="p-3.5 rounded-xl border border-zinc-200/70 dark:border-zinc-700/70 bg-zinc-50/70 dark:bg-zinc-900/50 space-y-2">
+                    <span class="text-[10px] font-bold text-[#9A762B] dark:text-[#E0BE70]">${fp.format}</span>
+                    <h4 class="text-xs font-bold text-zinc-900 dark:text-white">${fp.name}</h4>
+                    <p class="text-[11px] text-zinc-500">${fp.deliverables}</p>
+                    <div class="flex items-center justify-between pt-2 border-t border-zinc-200/60 dark:border-zinc-800 text-[10px]">
+                      <span>Revisi: <strong>${fp.revisionsUsed}/${fp.revisionsMax}</strong></span>
+                      <select onchange="changeFilmStage('${fp.id}', this.value)" class="bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded px-1.5 py-0.5 font-semibold cursor-pointer">
+                        ${stages.map(s => `<option value="${s}" ${fp.stage===s?'selected':''}>${s}</option>`).join('')}
+                      </select>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Crew Rate Card & Overtime / Extra Revision Calculator -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+          <div class="xl:col-span-2 bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-5">
+            <h3 class="font-display text-sm font-bold text-zinc-900 dark:text-white mb-1">Standar Rate Card Crew & Editor Cineva Creative</h3>
+            <p class="text-xs text-zinc-500 mb-4">SOP Blok 6 Jam Shooting (toleransi setup/dismantle 30 menit) & 3x Free Revisi Editing.</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="border-b border-zinc-100 dark:border-zinc-800 text-[10px] uppercase text-zinc-400">
+                  <tr>
+                    <th class="py-2.5">Departemen / Role</th>
+                    <th class="py-2.5">Personil</th>
+                    <th class="py-2.5 text-right">Rate Standar</th>
+                    <th class="py-2.5 text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                  ${state.crewRateCard.map(c => `
+                    <tr>
+                      <td class="py-3 font-bold text-zinc-900 dark:text-white">${c.role}</td>
+                      <td class="py-3 text-zinc-500">${c.person}</td>
+                      <td class="py-3 text-right font-semibold text-[#9A762B] dark:text-[#E0BE70]">${formatIDR(c.rate)} <span class="block text-[10px] font-normal text-zinc-400">${c.unit}</span></td>
+                      <td class="py-3 text-right"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">${c.status}</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-[#9A762B] dark:text-[#E0BE70]">STUDIO SOP CALCULATOR</span>
+              <h3 class="font-display text-sm font-bold text-zinc-900 dark:text-white mt-0.5">Kalkulator Overtime & Revisi Ekstra</h3>
+              <p class="text-xs text-zinc-500 mt-1 mb-4">Toleransi setup/dismantle 30 menit. Overtime crew Rp 100.000/jam & revisi editor >3x Rp 500.000.</p>
+              <div class="space-y-3 text-xs">
+                <div>
+                  <label class="block font-semibold mb-1">Jam Overtime Crew (Rp 100.000 / jam)</label>
+                  <input type="number" id="ot-hours" value="2" min="0" oninput="updateStudioCalc()" class="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700" />
+                </div>
+                <div>
+                  <label class="block font-semibold mb-1">Revisi Editor Ekstra di atas 3x (Rp 500.000 / revisi)</label>
+                  <input type="number" id="ot-rev" value="1" min="0" oninput="updateStudioCalc()" class="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700" />
+                </div>
+                <div class="p-3.5 rounded-xl bg-[#C59B43]/15 border border-[#C59B43]/30">
+                  <p class="text-[11px] font-medium text-zinc-700 dark:text-zinc-300">Total Add-On Invoice:</p>
+                  <p id="ot-result" class="font-display text-xl font-extrabold text-[#9A762B] dark:text-[#E0BE70]">Rp 700.000</p>
+                </div>
+              </div>
+            </div>
+            <button onclick="recordStudioAddon()" class="btn-cineva w-full py-2.5 rounded-xl text-xs font-semibold mt-4 cursor-pointer">Catat ke Keuangan</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function changeFilmStage(id, stage) {
+      const f = state.filmProjects.find(x => x.id === id);
+      if (!f) return;
+      f.stage = stage;
+      const map = { 'Pre-Production': 25, 'Shooting': 50, 'Post-Production': 75, 'Final Delivery': 100 };
+      f.progress = map[stage] || 50;
+      saveState();
+      renderCurrentTab();
+      showToast(`Stage produksi "${f.name}" diperbarui ke ${stage}`);
+    }
+
+    function updateStudioCalc() {
+      const h = parseInt(document.getElementById('ot-hours')?.value || 0, 10);
+      const r = parseInt(document.getElementById('ot-rev')?.value || 0, 10);
+      const total = (h * 100000) + (r * 500000);
+      const el = document.getElementById('ot-result');
+      if (el) el.textContent = formatIDR(total);
+      return total;
+    }
+
+    function recordStudioAddon() {
+      const amt = updateStudioCalc();
+      if (amt <= 0) return;
+      state.transactions.unshift({
+        id: 'TRX-' + Date.now(),
+        title: 'Add-On Overtime Crew (Rp100rb/jam) & Revisi Editor (>3x)',
+        category: 'Client Deposit (DP 30-50%)',
+        amount: amt,
+        date: '26 Nov 2026',
+        status: 'Pending'
+      });
+      saveState();
+      showToast(`Add-On ${formatIDR(amt)} dicatat ke tab Keuangan!`);
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 5: ANALYTICS & EXPORT CSV
+    // -------------------------------------------------------------------------
+    function buildAnalyticsView() {
+      const zones = ['Yogya', 'Bandung', 'Surabaya', 'Malang', 'Solo', 'Semarang'];
+      return `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display text-xl font-extrabold text-zinc-900 dark:text-white">Analytics & Laporan Performa Regional</h2>
+            <p class="text-xs text-zinc-500">Ringkasan metrik per Kota & Export file .CSV siap buka di Excel / Google Sheets.</p>
+          </div>
+          <button onclick="exportMissionCSV()" class="btn-cineva px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 self-start cursor-pointer">
+            <i class="fa-solid fa-file-csv"></i>
+            <span>Download Laporan .CSV (Excel/Sheets)</span>
+          </button>
+        </div>
+
+        <div class="bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-zinc-50 dark:bg-zinc-900/80 border-b border-zinc-200 dark:border-zinc-800 text-[10px] uppercase text-zinc-500">
+                <tr>
+                  <th class="p-4">Kota / Zone</th>
+                  <th class="p-4 text-right">KOL Aktif</th>
+                  <th class="p-4 text-right">Total Views</th>
+                  <th class="p-4 text-right">Likes</th>
+                  <th class="p-4 text-right">Comment</th>
+                  <th class="p-4 text-right">Save</th>
+                  <th class="p-4 text-right">Share</th>
+                  <th class="p-4 text-right">Avg ER%</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                ${zones.map(z => {
+                  const zRows = state.missionRows.filter(r => r.zone === z);
+                  const v = zRows.reduce((a, b) => a + b.views, 0);
+                  const l = zRows.reduce((a, b) => a + b.likes, 0);
+                  const c = zRows.reduce((a, b) => a + b.comments, 0);
+                  const sv = zRows.reduce((a, b) => a + b.saves, 0);
+                  const sh = zRows.reduce((a, b) => a + b.shares, 0);
+                  const er = v > 0 ? (((l + c + sv + sh) / v) * 100).toFixed(2) : '0.00';
+                  return `
+                    <tr class="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
+                      <td class="p-4 font-bold text-zinc-900 dark:text-white">${z}</td>
+                      <td class="p-4 text-right">${zRows.length}</td>
+                      <td class="p-4 text-right font-bold">${formatNum(v)}</td>
+                      <td class="p-4 text-right">${formatNum(l)}</td>
+                      <td class="p-4 text-right">${formatNum(c)}</td>
+                      <td class="p-4 text-right">${formatNum(sv)}</td>
+                      <td class="p-4 text-right">${formatNum(sh)}</td>
+                      <td class="p-4 text-right font-bold text-[#9A762B] dark:text-[#E0BE70]">${er}%</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function exportMissionCSV() {
+      const headers = ['No', 'Nama KOL', 'Handle', 'Domisili', 'Tier', 'SOW', 'Produk', 'Rate Total (IDR)', 'Status', 'Tanggal Post', 'Storyline', 'Feedback STL', 'Feedback Client', 'Views', 'Likes', 'Comment', 'Save', 'Share', 'ER (%)'];
+      const rows = state.missionRows.map(r => [
+        r.no,
+        `"${r.name}"`,
+        `"${r.handle}"`,
+        r.zone,
+        r.tier,
+        `"${r.sow}"`,
+        r.product,
+        r.totalRate,
+        `"${r.status}"`,
+        `"${r.postDate}"`,
+        `"${r.storyline.replace(/"/g, '""')}"`,
+        `"${r.feedbackSTL.replace(/"/g, '""')}"`,
+        `"${r.feedbackClient.replace(/"/g, '""')}"`,
+        r.views,
+        r.likes,
+        r.comments,
+        r.saves,
+        r.shares,
+        calcER(r).toFixed(2)
+      ]);
+      const csv = [headers.join(','), ...rows.map(x => x.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ARCOVA_Triple_A_Sustenance_GoFood_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File CSV ARCOVA berhasil diunduh!');
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 6: KEUANGAN, TERMIN DP & DEPOSIT BARTER
+    // -------------------------------------------------------------------------
+    function buildFinanceView() {
+      const inflow = state.transactions.filter(t => t.amount > 0).reduce((a, b) => a + b.amount, 0);
+      const outflow = state.transactions.filter(t => t.amount < 0).reduce((a, b) => a + Math.abs(b.amount), 0);
+
+      return `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display text-xl font-extrabold text-zinc-900 dark:text-white">Keuangan, Termin DP & Deposit Barter</h2>
+            <p class="text-xs text-zinc-500">SOP Pembayaran Cineva: DP 30-50% max H-3 produksi, Pelunasan KOL H+3 s/d H+7, & Deposit Barter Pembelian GoFood.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-5">
+            <p class="text-xs text-zinc-500 mb-1">Saldo Operasional Tersedia</p>
+            <p class="font-display text-2xl font-extrabold text-zinc-900 dark:text-white">${formatIDR(inflow - outflow)}</p>
+          </div>
+          <div class="bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-5">
+            <p class="text-xs text-zinc-500 mb-1">Total Client Deposit (DP 30-50%)</p>
+            <p class="font-display text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">${formatIDR(inflow)}</p>
+          </div>
+          <div class="bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-5">
+            <p class="text-xs text-zinc-500 mb-1">Payout KOL (H+3 s/d H+7) & Barter</p>
+            <p class="font-display text-2xl font-extrabold text-[#9A762B] dark:text-[#E0BE70]">${formatIDR(outflow)}</p>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-zinc-50 dark:bg-zinc-900/80 border-b border-zinc-200 dark:border-zinc-800 text-[10px] uppercase text-zinc-500">
+                <tr>
+                  <th class="p-4">Keterangan Transaksi</th>
+                  <th class="p-4">Skema / Termin</th>
+                  <th class="p-4 text-right">Nominal</th>
+                  <th class="p-4 text-right">Tanggal</th>
+                  <th class="p-4 text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                ${state.transactions.map(tx => `
+                  <tr>
+                    <td class="p-4 font-bold text-zinc-900 dark:text-white">${tx.title}</td>
+                    <td class="p-4"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-zinc-100 dark:bg-zinc-800">${tx.category}</span></td>
+                    <td class="p-4 text-right font-bold ${tx.amount>0?'text-emerald-600 dark:text-emerald-400':'text-rose-600 dark:text-rose-400'}">${tx.amount>0?'+':''}${formatIDR(tx.amount)}</td>
+                    <td class="p-4 text-right text-zinc-500">${tx.date}</td>
+                    <td class="p-4 text-right">
+                      <button onclick="toggleTxStatus('${tx.id}')" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold cursor-pointer ${tx.status==='Confirmed'?'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300':'bg-amber-500/15 text-amber-800 dark:text-amber-300'}">${tx.status}</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleTxStatus(id) {
+      const tx = state.transactions.find(x => x.id === id);
+      if (tx) {
+        tx.status = tx.status === 'Confirmed' ? 'Pending' : 'Confirmed';
+        saveState();
+        renderCurrentTab();
+        showToast(`Status transaksi diperbarui ke ${tx.status}`);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 7: SETTINGS & SHEET SOURCE
+    // -------------------------------------------------------------------------
+    function buildSettingsView() {
+      return `
+        <div class="max-w-3xl flex flex-col gap-6">
+          <div>
+            <h2 class="font-display text-xl font-extrabold text-zinc-900 dark:text-white">Settings & Sumber Data Google Spreadsheet</h2>
+            <p class="text-xs text-zinc-500">Kelola sinkronisasi data dari Google Sheets "ACROVA - Mission Sheets KOL Triple A Sustenance".</p>
+          </div>
+
+          <div class="bg-white dark:bg-cineva-charcoal border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-5 space-y-4 text-xs">
+            <div>
+              <p class="font-bold text-zinc-900 dark:text-white mb-1">URL Google Spreadsheet Terhubung</p>
+              <div class="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 font-mono text-[11px] break-all text-zinc-600 dark:text-zinc-300">
+                https://docs.google.com/spreadsheets/d/1J2BAYVe53VrIEe9gviLwrXfsOW6iqEnvfDW0MNyfpg4/edit?gid=466285494
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-800">
+              <button onclick="openSyncSheetModal()" class="btn-cineva px-4 py-2 rounded-xl font-semibold cursor-pointer">
+                <i class="fa-solid fa-file-import mr-1.5"></i>Paste / Import Data Baru dari Sheet
+              </button>
+              <button onclick="resetAllData()" class="px-4 py-2 rounded-xl border border-rose-200 dark:border-rose-900/50 text-rose-600 font-semibold hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer">
+                Reset ke Data Ekstraksi Awal
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function resetAllData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      applyTheme();
+      saveState();
+      renderCurrentTab();
+      showToast('Data dikembalikan ke hasil ekstraksi awal Spreadsheet Triple A Sustenance.');
+    }
+
+    // =========================================================================
+    // 5. MODALS: KOL WORKFLOW DETAIL, ADD KOL, & SYNC / PASTE TSV/CSV SHEET
+    // =========================================================================
+    function openModal(html) {
+      const b = document.getElementById('modal-backdrop');
+      document.getElementById('modal-box').innerHTML = html;
+      b.classList.remove('hidden');
+      b.classList.add('flex');
+    }
+
+    function closeModal() {
+      const b = document.getElementById('modal-backdrop');
+      b.classList.add('hidden');
+      b.classList.remove('flex');
+    }
+
+    function openKolWorkflowModal(id) {
+      const r = state.missionRows.find(x => x.id === id);
+      if (!r) return;
+
+      openModal(`
+        <div class="flex items-start justify-between gap-3 pb-3 mb-4 border-b border-zinc-100 dark:border-zinc-800">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#C59B43]/15 text-[#9A762B] dark:text-[#E0BE70]">${r.zone} • ${r.tier}</span>
+              <span class="text-xs text-zinc-400">${r.sow} • ${r.product}</span>
+            </div>
+            <h3 class="font-display text-lg font-extrabold text-zinc-900 dark:text-white mt-1">${r.name} <span class="text-xs font-normal text-zinc-400">(${r.handle})</span></h3>
+          </div>
+          <button onclick="closeModal()" class="p-1.5 rounded-lg text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <form onsubmit="saveKolWorkflow(event, '${r.id}')" class="space-y-4 text-xs max-h-[75vh] overflow-y-auto pr-1">
+          <!-- Status & Post Date -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold mb-1">Status Mission Sheet</label>
+              <select id="wf-status" class="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 font-semibold">
+                <option value="Locked - Done Lengkap" ${r.status==='Locked - Done Lengkap'?'selected':''}>Locked - Done Lengkap</option>
+                <option value="Draft Review Client" ${r.status==='Draft Review Client'?'selected':''}>Draft Review Client</option>
+                <option value="Waiting Post" ${r.status==='Waiting Post'?'selected':''}>Waiting Post</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Tanggal Post</label>
+              <input type="text" id="wf-date" value="${r.postDate}" class="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700" />
+            </div>
+          </div>
+
+          <!-- Storyline, Feedback STL, Caption, Feedback Client -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold mb-1">Storyline / Konsep</label>
+              <textarea id="wf-storyline" rows="2" class="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700">${r.storyline}</textarea>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Feedback STL</label>
+              <textarea id="wf-stl" rows="2" class="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700">${r.feedbackSTL}</textarea>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Caption</label>
+              <textarea id="wf-caption" rows="2" class="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700">${r.caption}</textarea>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Feedback Draft Content Client</label>
+              <textarea id="wf-client" rows="2" class="w-full px-3 py-2 rounded-xl bg-amber-500/5 border border-amber-500/30">${r.feedbackClient}</textarea>
+            </div>
+          </div>
+
+          <!-- 4 Proof & Deliverable Links from Spreadsheet -->
+          <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800 space-y-2.5">
+            <p class="font-bold text-zinc-800 dark:text-zinc-200">Deliverable & Bukti Link (Mission Sheets Columns)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-semibold text-zinc-500 mb-0.5">Link Screenshot Promo</label>
+                <input type="text" id="wf-link-promo" value="${r.linkScreenshotPromo}" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-[11px]" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-zinc-500 mb-0.5">Link Draft Video</label>
+                <input type="text" id="wf-link-draft" value="${r.linkDraft}" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-[11px]" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-zinc-500 mb-0.5">Link Post (Live IG/TikTok)</label>
+                <input type="text" id="wf-link-post" value="${r.linkPost}" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-[11px]" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-zinc-500 mb-0.5">Link Pembelian Barang (GoFood)</label>
+                <input type="text" id="wf-link-buy" value="${r.linkPembelian}" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-[11px]" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Performance Metrics Editor (Auto-calculates Views & ER%) -->
+          <div class="p-3.5 rounded-xl bg-[#C59B43]/10 border border-[#C59B43]/30">
+            <p class="font-bold text-zinc-900 dark:text-white mb-2">Update Metrik Performa Live (Otomatis Hitung ER% & Grafik Kota)</p>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold mb-0.5">Views</label>
+                <input type="number" id="wf-views" value="${r.views}" min="0" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 font-bold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold mb-0.5">Likes</label>
+                <input type="number" id="wf-likes" value="${r.likes}" min="0" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 font-bold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold mb-0.5">Comment</label>
+                <input type="number" id="wf-comments" value="${r.comments}" min="0" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 font-bold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold mb-0.5">Save</label>
+                <input type="number" id="wf-saves" value="${r.saves}" min="0" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 font-bold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold mb-0.5">Share</label>
+                <input type="number" id="wf-shares" value="${r.shares}" min="0" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 font-bold" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 font-semibold cursor-pointer">Batal</button>
+            <button type="submit" class="btn-cineva px-5 py-2 rounded-xl font-semibold cursor-pointer">Simpan Perubahan</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveKolWorkflow(e, id) {
+      e.preventDefault();
+      const r = state.missionRows.find(x => x.id === id);
+      if (!r) return;
+      r.status = document.getElementById('wf-status').value;
+      r.postDate = document.getElementById('wf-date').value;
+      r.storyline = document.getElementById('wf-storyline').value;
+      r.feedbackSTL = document.getElementById('wf-stl').value;
+      r.caption = document.getElementById('wf-caption').value;
+      r.feedbackClient = document.getElementById('wf-client').value;
+      r.linkScreenshotPromo = document.getElementById('wf-link-promo').value;
+      r.linkDraft = document.getElementById('wf-link-draft').value;
+      r.linkPost = document.getElementById('wf-link-post').value;
+      r.linkPembelian = document.getElementById('wf-link-buy').value;
+      r.views = parseInt(document.getElementById('wf-views').value, 10) || 0;
+      r.likes = parseInt(document.getElementById('wf-likes').value, 10) || 0;
+      r.comments = parseInt(document.getElementById('wf-comments').value, 10) || 0;
+      r.saves = parseInt(document.getElementById('wf-saves').value, 10) || 0;
+      r.shares = parseInt(document.getElementById('wf-shares').value, 10) || 0;
+
+      saveState();
+      closeModal();
+      renderCurrentTab();
+      showToast(`Data & metrik ${r.name} berhasil diperbarui!`);
+    }
+
+    function openAddKolMissionModal() {
+      openModal(`
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-zinc-100 dark:border-zinc-800">
+          <h3 class="font-display text-base font-extrabold text-zinc-900 dark:text-white">Tambah KOL Baru ke Mission Sheets</h3>
+          <button onclick="closeModal()" class="p-1.5 rounded-lg text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form onsubmit="submitNewKolMission(event)" class="space-y-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold mb-1">Nama KOL</label>
+              <input type="text" id="ak-name" required placeholder="Contoh: Rina Jogja" class="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Handle IG / TikTok</label>
+              <input type="text" id="ak-handle" required placeholder="@rinajogja" class="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block font-bold mb-1">Domisili / Zone</label>
+              <select id="ak-zone" class="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700">
+                <option value="Yogya">Yogya</option>
+                <option value="Bandung">Bandung</option>
+                <option value="Surabaya">Surabaya</option>
+                <option value="Malang">Malang</option>
+                <option value="Solo">Solo</option>
+                <option value="Semarang">Semarang</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Tier</label>
+              <select id="ak-tier" class="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700">
+                <option value="Nano">Nano</option>
+                <option value="Lower Micro">Lower Micro</option>
+                <option value="Lower Macro">Lower Macro</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">SOW</label>
+              <select id="ak-sow" class="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700">
+                <option value="1 Reels">1 Reels</option>
+                <option value="1 VT">1 VT</option>
+                <option value="1 Reels & 1 VT">1 Reels & 1 VT</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold mb-1">Total Rate Card (IDR)</label>
+              <input type="number" id="ak-rate" required value="300000" class="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Tanggal Post</label>
+              <input type="text" id="ak-date" required value="28 November 2026" class="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Storyline</label>
+            <input type="text" id="ak-story" required placeholder="Judul konsep konten GoFood..." class="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700" />
+          </div>
+          <div class="flex justify-end gap-2 pt-3">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 font-semibold cursor-pointer">Batal</button>
+            <button type="submit" class="btn-cineva px-5 py-2 rounded-xl font-semibold cursor-pointer">Tambahkan ke Sheet</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitNewKolMission(e) {
+      e.preventDefault();
+      const newRow = {
+        id: 'MS-' + Date.now(),
+        no: state.missionRows.length + 1,
+        name: document.getElementById('ak-name').value.trim(),
+        handle: document.getElementById('ak-handle').value.trim(),
+        zone: document.getElementById('ak-zone').value,
+        tier: document.getElementById('ak-tier').value,
+        sow: document.getElementById('ak-sow').value,
+        product: 'Gofood',
+        rateReels: parseInt(document.getElementById('ak-rate').value, 10) || 300000,
+        rateVT: 0,
+        totalRate: parseInt(document.getElementById('ak-rate').value, 10) || 300000,
+        status: 'Waiting Post',
+        draftStatus: 'Approved Client',
+        postDate: document.getElementById('ak-date').value.trim(),
+        storyline: document.getElementById('ak-story').value.trim(),
+        feedbackSTL: 'OK — Highlight Menu Murah & jangan sebut kata promo.',
+        caption: 'Pesan makan hemat pakai GoFood! #GoFood',
+        feedbackClient: 'OK',
+        linkScreenshotPromo: 'https://drive.google.com/file/d/promo-new',
+        linkDraft: 'https://drive.google.com/file/d/draft-new',
+        linkPost: '-',
+        linkPembelian: 'https://gofood.link/a/order-new',
+        views: 0, likes: 0, comments: 0, saves: 0, shares: 0
+      };
+      state.missionRows.push(newRow);
+      saveState();
+      closeModal();
+      renderCurrentTab();
+      showToast(`KOL ${newRow.name} ditambahkan ke Mission Sheets!`);
+    }
+
+    // SYNC / PASTE TSV / CSV MODAL
+    function openSyncSheetModal() {
+      const sampleTSV = [
+        'Nama\tDomisili\tTier\tSOW\tRate\tTanggal Post\tViews\tLikes\tComment\tSave\tShare\tStoryline',
+        'Aristiono\tYogya\tNano\t1 Reels & 1 VT\t550000\t7 November 2026\t645\t47\t32\t2\t0\tJudul: Pesan makan pakai GoFood',
+        'Aka Kasep\tBandung\tLower Macro\t1 Reels\t1250000\t8 November 2026\t3498\t121\t1\t0\t0\tKONSEP nostalgia sama bocil',
+        'Silvi Agustin\tSurabaya\tLower Micro\t1 Reels\t650000\t9 November 2026\t5204\t310\t12\t5\t131\tAda yang sama ga sih, udah...',
+        'Lina Rahayu\tMalang\tLower Micro\t1 VT\t600000\t8 November 2026\t14600\t330\t9\t20\t6\tKonten lifestyle te...',
+        'Glacellaa\tSolo\tNano\t1 VT\t250000\t8 November 2026\t107\t3\t0\t1\t0\tClose up duduk santai di kursi...',
+        'Sevita Restianida\tSemarang\tLower Micro\t1 Reels\t650000\t8 November 2026\t6074\t91\t10\t1\t0\tORDER Anti Ribet - SCENE 1'
+      ].join('\n');
+
+      openModal(`
+        <div class="flex items-start justify-between gap-3 pb-3 mb-4 border-b border-zinc-100 dark:border-zinc-800">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#9A762B] dark:text-[#E0BE70]">GOOGLE SHEETS / EXCEL DIRECT PARSER</span>
+            <h3 class="font-display text-base font-extrabold text-zinc-900 dark:text-white">Import / Paste TSV / CSV dari Mission Sheets</h3>
+          </div>
+          <button onclick="closeModal()" class="p-1.5 rounded-lg text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <p class="text-zinc-600 dark:text-zinc-300">Copy langsung baris tabel dari <strong>Google Sheets / Excel</strong> (format Tab-Separated atau CSV) lalu tempel di bawah ini untuk memperbarui data kampanye & metrik secara otomatis.</p>
+          <textarea id="sync-tsv-input" rows="8" class="w-full p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 font-mono text-[11px] focus:outline-none focus:border-[#C59B43]">${sampleTSV}</textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <span class="text-[11px] text-zinc-400">Mendukung separator Tab (Copy dari Excel/Sheets) maupun Koma (CSV).</span>
+            <div class="flex gap-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 font-semibold cursor-pointer">Tutup</button>
+              <button type="button" onclick="parseAndSyncSheet()" class="btn-cineva px-5 py-2 rounded-xl font-semibold cursor-pointer">
+                <i class="fa-solid fa-bolt mr-1.5"></i>Sync & Update Dashboard
+              </button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    function parseAndSyncSheet() {
+      const raw = document.getElementById('sync-tsv-input').value.trim();
+      if (!raw) return;
+      const lines = raw.split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) return showToast('Minimal berisi 1 baris header dan 1 baris data.');
+
+      const sep = lines[0].includes('\t') ? '\t' : ',';
+      const parsed = [];
+
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split(sep).map(c => c.trim().replace(/^"|"$/g, ''));
+        if (!cols[0]) continue;
+        const existing = state.missionRows.find(r => r.name.toLowerCase() === cols[0].toLowerCase());
+        parsed.push({
+          id: existing ? existing.id : 'MS-SYNC-' + i,
+          no: i,
+          name: cols[0],
+          handle: existing ? existing.handle : '@' + cols[0].toLowerCase().replace(/\s+/g, ''),
+          zone: cols[1] || 'Yogya',
+          tier: cols[2] || 'Nano',
+          sow: cols[3] || '1 Reels',
+          product: 'Gofood',
+          rateReels: parseInt((cols[4] || '300000').replace(/\D/g, ''), 10) || 300000,
+          rateVT: 0,
+          totalRate: parseInt((cols[4] || '300000').replace(/\D/g, ''), 10) || 300000,
+          status: 'Locked - Done Lengkap',
+          draftStatus: 'Approved Client',
+          postDate: cols[5] || '8 November 2026',
+          storyline: cols[11] || (existing ? existing.storyline : 'Konten GoFood Regional'),
+          feedbackSTL: existing ? existing.feedbackSTL : 'OK — Highlight Menu Murah',
+          caption: existing ? existing.caption : 'Pesan makan hemat pakai GoFood! #GoFood',
+          feedbackClient: existing ? existing.feedbackClient : 'OK',
+          linkScreenshotPromo: existing ? existing.linkScreenshotPromo : 'https://drive.google.com/file/d/promo',
+          linkDraft: existing ? existing.linkDraft : 'https://drive.google.com/file/d/draft',
+          linkPost: existing ? existing.linkPost : 'https://instagram.com/reel/gofood',
+          linkPembelian: existing ? existing.linkPembelian : 'https://gofood.link/a/order',
+          views: parseInt((cols[6] || '0').replace(/\D/g, ''), 10) || 0,
+          likes: parseInt((cols[7] || '0').replace(/\D/g, ''), 10) || 0,
+          comments: parseInt((cols[8] || '0').replace(/\D/g, ''), 10) || 0,
+          saves: parseInt((cols[9] || '0').replace(/\D/g, ''), 10) || 0,
+          shares: parseInt((cols[10] || '0').replace(/\D/g, ''), 10) || 0
+        });
+      }
+
+      if (parsed.length > 0) {
+        state.missionRows = parsed;
+        saveState();
+        closeModal();
+        renderCurrentTab();
+        showToast(`Berhasil sinkronisasi ${parsed.length} baris KOL dari Sheet!`);
+      }
+    }
+
+    // =========================================================================
+    // 6. INITIALIZATION
+    // =========================================================================
+    window.onload = function () {
+      applyTheme();
+      setRoleAccess(state.roleAccess || 'FOUNDER');
+      updateSidebarBadges();
+      renderCurrentTab();
+    };
+  </script>
+</body>
+</html>

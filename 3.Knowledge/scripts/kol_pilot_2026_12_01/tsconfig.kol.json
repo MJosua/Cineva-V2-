@@ -1,0 +1,13 @@
+{
+  "extends": "../../../1.Frontend/HOTS/tsconfig.app.json",
+  "compilerOptions": { "strict": true, "noUnusedLocals": true },
+  "include": [
+    "../../../1.Frontend/HOTS/src/features/cineva-kol",
+    "../../../1.Frontend/HOTS/src/features/cineva-campaigns/assessment.ts",
+    "../../../1.Frontend/HOTS/src/features/cineva-campaigns/assessmentSample.ts",
+    "../../../1.Frontend/HOTS/src/features/cineva-campaigns/AssessmentReport.tsx",
+    "../../../1.Frontend/HOTS/src/features/cineva-campaigns/budgetModel.ts",
+    "../../../1.Frontend/HOTS/src/features/cineva-campaigns/budget.ts",
+    "../../../1.Frontend/HOTS/src/features/cineva-campaigns/BudgetPanel.tsx"
+  ]
+}

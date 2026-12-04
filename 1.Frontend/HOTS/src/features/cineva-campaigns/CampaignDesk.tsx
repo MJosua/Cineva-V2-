@@ -9,6 +9,7 @@ import { CampaignEditor } from './CampaignEditor';
 import { AssignmentEditor } from './AssignmentEditor';
 import { CampaignSetup, DeliverableEditor } from './CampaignSetup';
 import { StagePlanPanel } from './StagePlanPanel';
+import { BudgetPanel } from './BudgetPanel';
 import { RatingCriteriaEditor, RatingPanel } from './RatingPanel';
 import { CreatorWorkflowPanel, WorkflowBoard } from './CreatorWorkflowPanel';
 import { RegistrationDesk } from './RegistrationDesk';
@@ -46,6 +47,7 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
       <dl className="grid gap-3 text-sm sm:grid-cols-3"><div><dt className="font-semibold">Objective</dt><dd>{campaign.objective}</dd></div><div><dt className="font-semibold">Audience</dt><dd>{campaign.audience}</dd></div><div><dt className="font-semibold">Key messaging</dt><dd>{campaign.messaging}</dd></div></dl>
       <section><h3 className="font-semibold">Milestone campaign</h3><ul className="list-inside list-disc text-sm">{campaign.milestones.map(item => <li key={item.id}>{item.title} · {item.deadline}</li>)}</ul></section>
       <StagePlanPanel campaign={campaign} actor={actor} onChange={update => act(() => repository.mutate(actor, campaign.id, update, campaign.revision ?? 0))}/>
+      {actor.product === 'hq' && <BudgetPanel key={campaign.id} campaign={campaign} actor={actor} onChange={update => act(() => repository.mutate(actor, campaign.id, update, campaign.revision ?? 0))}/>}
       <RegistrationDesk campaign={campaign} actor={actor}/>
       {actor.product === 'hq' && <WorkflowBoard campaign={campaign}/>}
       {actor.product === 'hq' && <RatingCriteriaEditor campaign={campaign} onChange={update => act(() => repository.mutate(actor, campaign.id, update, campaign.revision ?? 0))}/>}

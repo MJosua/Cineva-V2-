@@ -41,12 +41,23 @@ export function createApiCampaignRepository({ baseUrl, fetchImpl, headers = tria
     return json.data as any;
   }
 
+  async function readPages(actor: Actor, path: string) {
+    const items = [];
+    let offset = 0;
+    while (true) {
+      const page = await request(actor, 'GET', `${path}?limit=100&offset=${offset}`);
+      items.push(...page.items);
+      offset += page.items.length;
+      if (!page.items.length || !(page.page?.hasMore ?? (offset < page.page?.total))) return items;
+    }
+  }
+
   async function fetchAll(actor: Actor): Promise<Campaign[]> {
-    const list = await request(actor, 'GET', '/campaigns?limit=100');
+    const list = await readPages(actor, '/campaigns');
     const rows: Campaign[] = [];
-    for (const item of list.items) {
-      const [detail, assignments] = await Promise.all([request(actor, 'GET', `/campaigns/${item.id}`), request(actor, 'GET', `/campaigns/${item.id}/assignments`)]);
-      rows.push(toCampaign(detail, assignments.items, identities));
+    for (const item of list) {
+      const [detail, assignments] = await Promise.all([request(actor, 'GET', `/campaigns/${item.id}`), readPages(actor, `/campaigns/${item.id}/assignments`)]);
+      rows.push(toCampaign(detail, assignments, identities));
     }
     return rows;
   }

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-02T15:17:36.994Z",
+  "generatedAt": "2026-12-01T17:21:19.431Z",
   "documents": [
     {
       "path": "1.Frontend/HOTS/docs/CHANGELOG.md",
-      "sha256": "04e4aa80d901a60ac407a8d4ba5b5bfd1da634d0864af4aaeb06f471310304ab",
+      "sha256": "7ff00ca9e51a94b885a307e31c317c06e5ec04ba0f9b733da280ed3db7622c45",
       "title": "Changelog",
       "headings": [
         {
@@ -27,7 +27,7 @@
     },
     {
       "path": "1.Frontend/HOTS/docs/CINEVA_PRODUCTS.md",
-      "sha256": "ada74b0bf6cfe6fb3673fcfa58a0d07cdf803b42f39ceb86859aec31418983f8",
+      "sha256": "9a8484961ccb6299e1eaf754f79ee7bdf2b914f876d90af92adf961484c4c8de",
       "title": "Cineva product compositions",
       "headings": [
         {
@@ -38,7 +38,7 @@
     },
     {
       "path": "1.Frontend/HOTS/docs/README.md",
-      "sha256": "57efea10b62a65451741be5c9185dc34fce2d9d15e6bc2025ce95e5cf98c4be5",
+      "sha256": "2af5811d64da8ecca0db237bb9910b99ed9aa747d4d71c7384b1542147375383",
       "title": "Cineva HOTS app",
       "headings": [
         {
@@ -80,7 +80,7 @@
     },
     {
       "path": "1.Frontend/dynamic-form/docs/README.md",
-      "sha256": "d5867e0c7c8e43a0943529ada69eecf28085b58e285e585ca955cef0e0ad099a",
+      "sha256": "f8800f26b931f7c82ed307e44597e1f0de3d69b363bdd37555408e82022ec22a",
       "title": "@hots/dynamic-form — Cineva snapshot",
       "headings": [
         {
@@ -91,7 +91,7 @@
     },
     {
       "path": "1.Frontend/packages/app-core/docs/API.md",
-      "sha256": "770d05d35d10c515cf3f4fa1d6fe2338b04fd2dbc2bae3f5b663e4c51903a99d",
+      "sha256": "abd08697ba89f752c16cd108f1522aa7c398f4a7de32e3d40ec1eb31a687985c",
       "title": "API — @hots/app-core",
       "headings": [
         {
@@ -102,7 +102,7 @@
     },
     {
       "path": "1.Frontend/packages/app-core/docs/CHANGELOG.md",
-      "sha256": "bb4cc5bf3f9d5467457c24e031cc3060f7152beee33d361b9d37a44110cd475a",
+      "sha256": "ecdeff8363e1f205c03164a8dee4fbc042afefd0f3e2278ff01f63d3622a0543",
       "title": "Changelog — @hots/app-core",
       "headings": [
         {
@@ -169,7 +169,7 @@
     },
     {
       "path": "1.Frontend/packages/app-core/docs/DECISIONS/001-cookie-only-auth.md",
-      "sha256": "b523e2beb1a4d0c7d4cb174684f6724f4bb9930e62a9ab5681a37d0e88f53af7",
+      "sha256": "5286692b21dac350cdfab101b23199a17ba330dd8bf94e4c3104c1688a872625",
       "title": "001 — Auth tokens only in httpOnly cookies",
       "headings": [
         {
@@ -192,7 +192,7 @@
     },
     {
       "path": "1.Frontend/packages/app-core/docs/NOTIFICATIONS.md",
-      "sha256": "dc884d146c468cd1668cbd6f2b3c21ad84cb8a4c52815464db8cbbde784c15d0",
+      "sha256": "c03c1c7a0e124d13bdbdad586cf767512523e63a4c6c9b768791a51987e45d50",
       "title": "Modular notification client and SSE",
       "headings": [
         {
@@ -203,7 +203,7 @@
     },
     {
       "path": "1.Frontend/packages/app-core/docs/README.md",
-      "sha256": "aea6449756d2b6bc2b81979f6b509f65da9292aabb7029ab4eeefb49f537c309",
+      "sha256": "8423b39172433a1d21791d6f8622e184d3609677fb4c4af807254a8db6ff09ee",
       "title": "@hots/app-core",
       "headings": [
         {
@@ -230,7 +230,7 @@
     },
     {
       "path": "1.Frontend/packages/calc-kit/docs/CHANGELOG.md",
-      "sha256": "1162eb54139ab1e98df74c9b5c4101aec1f844fafeac07a37e614c64e91d0e12",
+      "sha256": "a63b479c7b3dee79808a6a750727949b107409c5ae423ea91318418e377c4694",
       "title": "Changelog — @hots/calc-kit",
       "headings": [
         {
@@ -293,7 +293,7 @@
     },
     {
       "path": "1.Frontend/packages/calc-kit/docs/README.md",
-      "sha256": "99015e4a005ae6659687674acd5bd270e6e07fd46051f3fc2a726e7664e10a53",
+      "sha256": "8f29c85bc7b887979448293b0ada26ac48eeb2f75048dd7ffb9a39b2030b8ea9",
       "title": "@hots/calc-kit",
       "headings": [
         {
@@ -316,7 +316,7 @@
     },
     {
       "path": "1.Frontend/packages/domain-kit/docs/CHANGELOG.md",
-      "sha256": "ca5df19b5f3973c21d6ff5cbd701e06fcdb08565357544d58b9282efc8cbcfc9",
+      "sha256": "143c6704e88bf92fecbdf0566c84a5692c986aba3e7cd334fba7fc60b1f2e6a8",
       "title": "0.2.0-cineva.1 — 2026-11-02",
       "headings": [
         {
@@ -339,7 +339,7 @@
     },
     {
       "path": "1.Frontend/packages/domain-kit/docs/README.md",
-      "sha256": "9b3a54e3d9944d52d6370cd5a2aceac962d051a49e2dff2395e572be07f40997",
+      "sha256": "53955ec67a5518d4f78a113324a906f50795d97b9f47ebb3f753069e683850aa",
       "title": "@hots/domain-kit",
       "headings": [
         {
@@ -350,7 +350,7 @@
     },
     {
       "path": "1.Frontend/packages/domain-kit/docs/runtime.md",
-      "sha256": "0651467936d447826c8b03c76d1bf67a8a455157cc1e2b8422ccfcaaefbb76a5",
+      "sha256": "6e4bccd326ddcfd89010d3711660647a663bc5c4b2fcc3dcb109d26f01b13165",
       "title": "Policy-driven runtime contracts",
       "headings": [
         {
@@ -373,7 +373,7 @@
     },
     {
       "path": "1.Frontend/packages/domain-kit/docs/validation.md",
-      "sha256": "e472044ff247fef570b9c3585d30e776be35def2ca8a4b418eb9932109c32686",
+      "sha256": "1753469904c4414335fc08b2a65b94a0a2e2afc4a11df0370938f6807f9a3814",
       "title": "Generic document validation",
       "headings": [
         {
@@ -384,7 +384,7 @@
     },
     {
       "path": "1.Frontend/packages/engine-client/docs/CHANGELOG.md",
-      "sha256": "b59335fbd74f344842f67097101ec015320ea8de3cf6b002cb72f7a3cf7a8031",
+      "sha256": "2e12f3230acb5acadff723dc99a0b23dc3e1e0c435054652d5e80cd0f522cdac",
       "title": "Changelog — @hots/engine-client",
       "headings": [
         {
@@ -427,7 +427,7 @@
     },
     {
       "path": "1.Frontend/packages/engine-client/docs/README.md",
-      "sha256": "b7e196c3b73c7fcfb9955cde1cc113ffdfb104ddbfab9cc11fd96419e59c0e1a",
+      "sha256": "8ee445d35ad886b612e09a1f02f569da39024b9947879932011ae13014ff2cf3",
       "title": "@hots/engine-client",
       "headings": [
         {
@@ -462,7 +462,7 @@
     },
     {
       "path": "1.Frontend/packages/eslint-config/docs/CHANGELOG.md",
-      "sha256": "f53d4c751d944cf6248dbe2994c64133b1e751d6e4e607b21c4761721d25f0bb",
+      "sha256": "b99bc2b5785d716ea25878223e2e14c73c508f854501337efddedff0fd361a71",
       "title": "Changelog — @hots/eslint-config",
       "headings": [
         {
@@ -485,7 +485,7 @@
     },
     {
       "path": "1.Frontend/packages/eslint-config/docs/README.md",
-      "sha256": "dbf7e33db51b04a3b1df50916d24dffac86380f6e4f75df2313b678909aaefb2",
+      "sha256": "1ac612c7f559965a0533a9b1a104d055388b9a0a43bb1adf2b1fac860a236f8a",
       "title": "@hots/eslint-config",
       "headings": [
         {
@@ -508,7 +508,7 @@
     },
     {
       "path": "1.Frontend/packages/geo-kit/docs/CHANGELOG.md",
-      "sha256": "8146331e4f5947a6336f9cef691710a458222968b8786cdc03216a61c5f8d8ba",
+      "sha256": "5a620a1216e09ffaa2e528591f3dcedbd99fff709ab282a17ca79deb1bb5dbf0",
       "title": "Changelog — @hots/geo-kit",
       "headings": [
         {
@@ -531,7 +531,7 @@
     },
     {
       "path": "1.Frontend/packages/geo-kit/docs/README.md",
-      "sha256": "4a6d99b8e7006d55ad90e8901e1303d24df37d14540d7799b3b0aa7570d1cca2",
+      "sha256": "ffac340d74f20a887920db5bfc28d485fed095a7a153aa0e1974282c6dca11ea",
       "title": "@hots/geo-kit",
       "headings": [
         {
@@ -554,7 +554,7 @@
     },
     {
       "path": "1.Frontend/packages/import-kit/docs/CHANGELOG.md",
-      "sha256": "42237c48d6f110b686b4f622926860ea60423b195d8a40d409d7854f446016c1",
+      "sha256": "7749240bf974dab735defb7d1d941b7f6193482a3564d1415ec113aa345f87c6",
       "title": "Changelog — @hots/import-kit",
       "headings": [
         {
@@ -585,7 +585,7 @@
     },
     {
       "path": "1.Frontend/packages/import-kit/docs/README.md",
-      "sha256": "999238bbd2a350a1c83a3255530bcb1166ec6d8693f6de11c6b31bafb04aaa29",
+      "sha256": "e95d185cd1eb85605747ff71c8d4e0e59f9dd1cacdd6e1f42647c8d6f538ca2c",
       "title": "@hots/import-kit",
       "headings": [
         {
@@ -612,7 +612,7 @@
     },
     {
       "path": "1.Frontend/packages/page-engine/docs/CHANGELOG.md",
-      "sha256": "a3c785efdb7ee87d9656fb6f9bec0ed7a29be25cff0c781b3ed993c4de206c18",
+      "sha256": "75bc17d36037fc3a4f2947e763809513e04d86bd86aa118f51a0e4745570cf98",
       "title": "Changelog — @hots/page-engine",
       "headings": [
         {
@@ -635,7 +635,7 @@
     },
     {
       "path": "1.Frontend/packages/page-engine/docs/README.md",
-      "sha256": "899212f18a9c23ef4e7995709c87ff39fd9dd7b8776d3bb11f092a26e2e0d601",
+      "sha256": "b64df70d84b132aefe7944e3a5ca77351c3a1176487c22f26acf760ecd83650c",
       "title": "@hots/page-engine",
       "headings": [
         {
@@ -658,7 +658,7 @@
     },
     {
       "path": "1.Frontend/packages/scheduling-kit/docs/CHANGELOG.md",
-      "sha256": "9f87cd327466465a446d8ef740f1346a31ef66da9135518a1f2f2db085d776e9",
+      "sha256": "21368a991700f56b14df75a2e5c8520644dedf82a8d751a817226be5d7b65e36",
       "title": "0.1.0-cineva.2 — 2026-10-19",
       "headings": [
         {
@@ -677,7 +677,7 @@
     },
     {
       "path": "1.Frontend/packages/scheduling-kit/docs/README.md",
-      "sha256": "2f0dfed4b0b1605b44d9ef47457b27a9582be49eba00705ad4b01f3372dc0f13",
+      "sha256": "7f396b10c9eb246837d1476cc1c9162bb3cc15adc3441611f95c84ee08f064ef",
       "title": "@hots/scheduling-kit",
       "headings": [
         {
@@ -700,7 +700,7 @@
     },
     {
       "path": "1.Frontend/packages/table-engine/docs/CHANGELOG.md",
-      "sha256": "d2e00aa471b2201cf07bacd0f8ba1eae73ce7e268d82d1e85eb689048173c2c3",
+      "sha256": "7f6f86276a0fa95f1c06980f6722252d13ab8577d6dc7305c8c141789e72defd",
       "title": "Changelog — @hots/table-engine",
       "headings": [
         {
@@ -739,7 +739,7 @@
     },
     {
       "path": "1.Frontend/packages/table-engine/docs/CINEVA.md",
-      "sha256": "1ec5efcb4b961544b28df2c8dd1286a3424870423d36ae1632cf9bd5904cb325",
+      "sha256": "01860efee4cda585778998a4103d5cb802c71db7f23d717c0ad083b8cf004a01",
       "title": "Cineva fork 0.2.0-cineva.1",
       "headings": [
         {
@@ -750,7 +750,7 @@
     },
     {
       "path": "1.Frontend/packages/table-engine/docs/README.md",
-      "sha256": "76f1a9fc926ec1d665c4113df0fa6f9a3a0eb66d3e06a0ebbe402775d4749a35",
+      "sha256": "a955e1d8364c5c1bdf8965df1b25f99bd27738c36120ecbaa6a34ba24416ce6b",
       "title": "@hots/table-engine",
       "headings": [
         {
@@ -773,7 +773,7 @@
     },
     {
       "path": "1.Frontend/packages/tenant-client/docs/CHANGELOG.md",
-      "sha256": "6e2242fd5700dd86322d373a1bc3072c7eb913cce581f1cf4ed34ca405379164",
+      "sha256": "8f5453cae9744a24ba2eca3b4ff63678d34a2f667d9691292c607f50a51639fa",
       "title": "Changelog",
       "headings": [
         {
@@ -788,7 +788,7 @@
     },
     {
       "path": "1.Frontend/packages/tenant-client/docs/README.md",
-      "sha256": "6b5193477ef82babc2f288ebb5c1b18b54d3ab6a5789e7acdc83a8130e6b6e18",
+      "sha256": "8fe17c08980db641df10cedb0a5629b78a218fad31d0a1c036622ec70c70a140",
       "title": "@hots/tenant-client 0.1.0-cineva.1",
       "headings": [
         {
@@ -799,7 +799,7 @@
     },
     {
       "path": "1.Frontend/packages/tenant-contracts/docs/CHANGELOG.md",
-      "sha256": "9f68272ca31084fcf7f00e836b1a4c41b60dd840d8201cb13c9e86773b6f4b57",
+      "sha256": "79f0d7b06aa8531e29328ffd8dd840eedee80ee99d47a3dff6c0044b66f4dc6e",
       "title": "Changelog",
       "headings": [
         {
@@ -814,7 +814,7 @@
     },
     {
       "path": "1.Frontend/packages/tenant-contracts/docs/README.md",
-      "sha256": "db3a6f3d3a8639ceab8dddf6dc5de4188574f9903ef8f7c45087d002dd9df790",
+      "sha256": "1dd3912019ed0d197e62f1f598984496bf70a3ca930ebe74c11d519cb7e7f683",
       "title": "@hots/tenant-contracts 0.1.0-cineva.1",
       "headings": [
         {
@@ -825,7 +825,7 @@
     },
     {
       "path": "1.Frontend/packages/tracking-kit/docs/CHANGELOG.md",
-      "sha256": "95100924a3d41eb42a8cd424087253dd1f406a4660a904d92771cbe97d866796",
+      "sha256": "9d500e513ea26f01eb72018a24e7acee9dc7ddd80fe01b14021b84a1375cce7c",
       "title": "Changelog — @hots/tracking-kit",
       "headings": [
         {
@@ -848,7 +848,7 @@
     },
     {
       "path": "1.Frontend/packages/tracking-kit/docs/README.md",
-      "sha256": "5e12233b0dec56ddd42079056f75edc8acde5457f5dcfef46b7a2dfe5437a714",
+      "sha256": "e92ef5e5394d3af83a24be5506085a35f6292d6164b87ba1366f63e016c3947f",
       "title": "@hots/tracking-kit",
       "headings": [
         {
@@ -871,7 +871,7 @@
     },
     {
       "path": "1.Frontend/packages/ui-kit/docs/CHANGELOG.md",
-      "sha256": "ec01f92216b49d5c06ce436c0c9cfa9038116a70e121640e1fdf357d420c068f",
+      "sha256": "d0ad894cc9059601dc5f125994da9ff49a40b331a8d51af45ba9c0ae63e34c30",
       "title": "Changelog — @hots/ui-kit",
       "headings": [
         {
@@ -902,7 +902,7 @@
     },
     {
       "path": "1.Frontend/packages/ui-kit/docs/CINEVA.md",
-      "sha256": "9730ec37e25400630eba26f69cf39688760aeb6589f33bac12dac1c2c800e845",
+      "sha256": "d25e97fc4e3290705d23cbcae1ec65bb7afb8f92e7f562126884e27cdda1fd83",
       "title": "Cineva fork 0.2.0-cineva.1",
       "headings": [
         {
@@ -913,7 +913,7 @@
     },
     {
       "path": "1.Frontend/packages/ui-kit/docs/DECISIONS/001-tailwind-standard.md",
-      "sha256": "abdb3dbd609688d85cc924c7c595760181d90d90338e5e333635c89483f77d2c",
+      "sha256": "a32ab40911c6d9d4216d2c2b4f34acbe4627c752a3316341b64faf27d4a1ec15",
       "title": "001 — Tailwind + shadcn as the standard styling",
       "headings": [
         {
@@ -936,7 +936,7 @@
     },
     {
       "path": "1.Frontend/packages/ui-kit/docs/README.md",
-      "sha256": "a152f143fe7f9c5292842640845d1df7f729365a969d9445ad1dbde406e0fcad",
+      "sha256": "c1a0c4c4709085db99829dd02b478fdd32306a5d5eb59839c2648f1abb6da2fa",
       "title": "@hots/ui-kit",
       "headings": [
         {
@@ -963,7 +963,7 @@
     },
     {
       "path": "1.Frontend/packages/workflow-policy-kit/docs/CHANGELOG.md",
-      "sha256": "85536d5438c8ea36ac6de113b5c8aa96e3647883abf481cc9ae9d59d9d4032a5",
+      "sha256": "e89fe966231e6fef3401e6790fa2117e9d21d9a681b7679bc96fbac9480da2cd",
       "title": "Changelog — @hots/workflow-policy-kit",
       "headings": [
         {
@@ -998,7 +998,7 @@
     },
     {
       "path": "1.Frontend/packages/workflow-policy-kit/docs/README.md",
-      "sha256": "02734163eab6c54bed83c13fb4c6d32fcfa464c3394a2b1ec965810f5becd380",
+      "sha256": "df3b00fd8247c158242e6320a5bf09251433ebde63ea56a3d513fda62e6c605d",
       "title": "@hots/workflow-policy-kit",
       "headings": [
         {
@@ -1025,7 +1025,7 @@
     },
     {
       "path": "1.Frontend/service-form-runtime/docs/CHANGELOG.md",
-      "sha256": "17986ab28c4cca2f7957818fbe1b5a6bd43658c5d94aab097f6e63e801196c28",
+      "sha256": "6528fecee397ed06eef0b1f36a71109683395a0124fa4ee4e5a1f88987b89e2b",
       "title": "Changelog",
       "headings": [
         {
@@ -1040,7 +1040,7 @@
     },
     {
       "path": "1.Frontend/service-form-runtime/docs/README.md",
-      "sha256": "e202c1e0ace4d744824678a6f6371a2cb0be4d0ae6e1a27dc5d76fefbba46994",
+      "sha256": "2b408f5b080bd338aa75cfd3cd1c6767be6bc71e45248257aafcfad667f5ece3",
       "title": "@hots/service-form-runtime — Cineva snapshot",
       "headings": [
         {
@@ -1051,7 +1051,7 @@
     },
     {
       "path": "2.Backend/packages/notification-kit/docs/CHANGELOG.md",
-      "sha256": "850f72f57601bc12a64e9fc6fa8f68ede54a2ad63304694935159f575da0a24f",
+      "sha256": "ac2acc75e62ee110d6ac5fbb11f251bbd10520bd508c09fa5cc540dbb18489f4",
       "title": "Changelog",
       "headings": [
         {
@@ -1066,7 +1066,7 @@
     },
     {
       "path": "2.Backend/packages/notification-kit/docs/README.md",
-      "sha256": "079e22f5cf1fc16ad96c4abfeac0a3acdf19b096035ac392f59c09f8315db396",
+      "sha256": "2988e5cd7f44d9c2a8c5a9f655160b3a80a8ecf56049fdd689b3ab61eaef81ad",
       "title": "@hots/notification-kit 0.1.0-cineva.1",
       "headings": [
         {
@@ -1089,7 +1089,7 @@
     },
     {
       "path": "2.Backend/packages/tenant-server/docs/CHANGELOG.md",
-      "sha256": "bc1453175732ae70fc5aa69da32ed077d4de0689139d1102ac3ceef1ea9dd226",
+      "sha256": "b876e4393076e7709195fe5273a278ed51cecfd688a72717287ff93c91aeb449",
       "title": "Changelog",
       "headings": [
         {
@@ -1104,7 +1104,7 @@
     },
     {
       "path": "2.Backend/packages/tenant-server/docs/README.md",
-      "sha256": "b4cf9334cefa974a67b09194d710e4890cc68aeaa02edc879ffca754cdb79365",
+      "sha256": "ecf6af5655703775ace78f5980282a9009a68a122ec8c49400c9175bd3d6088f",
       "title": "@hots/tenant-server 0.1.0-cineva.1",
       "headings": [
         {
@@ -1123,7 +1123,7 @@
     },
     {
       "path": "2.Backend/packages/transaction-kit/docs/CHANGELOG.md",
-      "sha256": "7cbb37bb9ffe1fa382fb2ec8fde0821f8e804392fce88df3d0d4077c4e9056ae",
+      "sha256": "e24f27c68ce3297d0e71a11cfe55591edb3f6aaf3c5eb5c984996262d27cfbde",
       "title": "Changelog — @hots/transaction-kit",
       "headings": [
         {
@@ -1158,7 +1158,7 @@
     },
     {
       "path": "2.Backend/packages/transaction-kit/docs/README.md",
-      "sha256": "856ce93dd8ecfd57452b90927923f023f3a75d3c736af14f1349ee1aa3f127b3",
+      "sha256": "e9909d4cf2e301be6b79a2f115e32024b2e6170b9b46e2dc5bb87cc7b2e76dfb",
       "title": "@hots/transaction-kit",
       "headings": [
         {
@@ -1201,7 +1201,7 @@
     },
     {
       "path": "3.Knowledge/KNOWLEDGE_INDEX.md",
-      "sha256": "a8936ed284fe1e13c0a205c2de94f725827800d7d68487feefd5c1aa4e751105",
+      "sha256": "c4f658317a52b9bfdc6de06324dad9ae353d4071796e3238244e67ab054b4fcb",
       "title": "Cineva knowledge entry point",
       "headings": [
         {
@@ -1214,21 +1214,21 @@
         },
         {
           "heading": "Upgrade decisions to preserve",
-          "line": 100
+          "line": 104
         },
         {
           "heading": "Verification boundaries",
-          "line": 111
+          "line": 115
         },
         {
           "heading": "Reproduce audit",
-          "line": 115
+          "line": 119
         }
       ]
     },
     {
       "path": "3.Knowledge/architecture/account_reference_2026_10_18.md",
-      "sha256": "92351aa9d5242d4b368bdf66be37295f639911979e6e80934cd4a86810b63f59",
+      "sha256": "f654c3bc30c8ea88a56e50e4b6f4de700df38b963581e6a0bab9e83521649e36",
       "title": "Preview tiga akun referensi Excel",
       "headings": [
         {
@@ -1238,8 +1238,51 @@
       ]
     },
     {
+      "path": "3.Knowledge/architecture/cineva_admin_campaign_flow_2026_12_01.md",
+      "sha256": "6e32b07d837b4210cd629e4e2cdcdf64ea3374cdbd8b1a2c02bc9e0c9007017b",
+      "title": "Flow campaign dari sisi admin, logika budget, dan brief sourcing",
+      "headings": [
+        {
+          "heading": "Flow campaign dari sisi admin, logika budget, dan brief sourcing",
+          "line": 1
+        },
+        {
+          "heading": "1. Flow admin 12 langkah dan cakupan saat ini",
+          "line": 7
+        },
+        {
+          "heading": "2. Logika budget (percakapan 26 November 2026)",
+          "line": 26
+        },
+        {
+          "heading": "2b. Prinsip bisnis dari rangkuman pengguna (1 Desember 2026, malam)",
+          "line": 52
+        },
+        {
+          "heading": "3. Brief sourcing (contoh: Heineken, event 28 Nov, 19 Des, 20 Des 2026)",
+          "line": 61
+        },
+        {
+          "heading": "4. Pemeriksaan workbook Sugoi Ice",
+          "line": 82
+        },
+        {
+          "heading": "5. Usulan urutan kerja",
+          "line": 92
+        },
+        {
+          "heading": "6. Laporan assessment untuk brand (klarifikasi 1 Desember 2026, malam)",
+          "line": 100
+        },
+        {
+          "heading": "7. Jawaban client 1-2 November 2026 (log Faica Tora Bandung)",
+          "line": 129
+        }
+      ]
+    },
+    {
       "path": "3.Knowledge/architecture/cineva_batch_j_rules_2026_11_02.md",
-      "sha256": "8fd3a16ff76ef792a2d8829e962ea3379768422a8014e4f8e5f81c0d5d05e697",
+      "sha256": "bae68035a724c2aaabdae389b0e5f9ce6b18551f644ffd6328f21d227b394c81",
       "title": "Aturan batch J: pembatalan, jendela tahap, pendaftar ganda (2 Nov 2026)",
       "headings": [
         {
@@ -1329,7 +1372,7 @@
     },
     {
       "path": "3.Knowledge/architecture/cineva_code_map_vs_requirements_2026_11_01.md",
-      "sha256": "8f39ba21c6d4d11001ca6e29e6f6245897bd5a57ade0062b2bcef8d4c1b46f0c",
+      "sha256": "56cf8985befc22e4e3152784ecb183a75f18585d7e40c0dbdc632b57ed261386",
       "title": "Peta kode Cineva dan kesenjangan terhadap requirement client (1 Nov 2026)",
       "headings": [
         {
@@ -1368,7 +1411,7 @@
     },
     {
       "path": "3.Knowledge/architecture/cineva_ddl_trial_2026_11_02.md",
-      "sha256": "5dadc767b1cb1c5ffc9bdb17ea45db7b39b9eb43b6557634a6d9e646c0161bbf",
+      "sha256": "78dbeada6ffa629a2d46dd7ffdf554e7ffec0e9b1a2c5ad25cc5e426226de237",
       "title": "Usulan DDL Cineva dan uji coba di database terpisah (2 Nov 2026)",
       "headings": [
         {
@@ -1396,14 +1439,18 @@
           "line": 42
         },
         {
-          "heading": "Batas verifikasi",
+          "heading": "Rekonstruksi file SQL (1 Desember 2026)",
           "line": 50
+        },
+        {
+          "heading": "Batas verifikasi",
+          "line": 60
         }
       ]
     },
     {
       "path": "3.Knowledge/architecture/cineva_dual_product_direction_2026_10_18.md",
-      "sha256": "c85d3bed61cca9d64d01f906ccc5da6f3bc5b2314118e9d2ab709819e0c89811",
+      "sha256": "fce9031776864cf95c4f6a9345ff5ad26831a8660fa7ed7d47e64cbf669d8678",
       "title": "Arah produk Cineva HQ dan Creator Space",
       "headings": [
         {
@@ -1438,7 +1485,7 @@
     },
     {
       "path": "3.Knowledge/architecture/cineva_maturity_2026_10_18.md",
-      "sha256": "b460ff3ff2807b7d20b28a70c8d40eb88ea82b2306d374eac129af3afd45014c",
+      "sha256": "045796822774e26a7fce3f208478eba9ffca349a726a3c3165a0106038bb8c9d",
       "title": "Pemantapan Cineva: workflow, penawaran, CS dan booking",
       "headings": [
         {
@@ -1481,7 +1528,7 @@
     },
     {
       "path": "3.Knowledge/architecture/cineva_service_flow_2026_10_18.md",
-      "sha256": "866fd0fdd5f6391603c29c0fe736a07e67946fe1a0e35e06b0d1fd195c09ec08",
+      "sha256": "114af5162d5af5bf8bab5f89687f93daac9880a0a081fe073b8fd5987bfdf888",
       "title": "Cineva layanan, inquiry dan CS — implementasi frontend dummy",
       "headings": [
         {
@@ -1512,7 +1559,7 @@
     },
     {
       "path": "3.Knowledge/architecture/cineva_vendor_theme_2026_10_18.md",
-      "sha256": "4ed42489975fc87492e543ad2f4622cdb501d2a3089d15e07d5710d526bc6987",
+      "sha256": "7bd58fc3d8c8a8a879210a7b57488e7e4a1f00b8228041a665f4c38f1ed18201",
       "title": "Theme vendor Cineva — coklat, emas dan putih",
       "headings": [
         {
@@ -1539,7 +1586,7 @@
     },
     {
       "path": "3.Knowledge/architecture/client_assessment_dp_review_2026_11_01.md",
-      "sha256": "5c48f4ed080d9a892aff59bd16cdcac308f11c5e1afdc1a319da37d0090788a7",
+      "sha256": "3ac16a85482ce1c6112c4bd9cdb96e96096f183be1a86e47279fff7477d2d390",
       "title": "Review pandangan client: assessment kualitas akun dan DP anti-cancel",
       "headings": [
         {
@@ -1570,7 +1617,7 @@
     },
     {
       "path": "3.Knowledge/architecture/client_demo_melin_2026_10_18.md",
-      "sha256": "6c4abd5f753e37db6333559d54c47c0a59fbf7600cac0da30d31e1a882f014bb",
+      "sha256": "30aba7aa5ee19e9b32cfceff72b6727fdea10bb35e5ff68bf7f8a027fdf03cd0",
       "title": "Paket demo client: dokumen Melin dan HTML mandiri",
       "headings": [
         {
@@ -1597,7 +1644,7 @@
     },
     {
       "path": "3.Knowledge/architecture/client_reference_instadeck_2026_10_22.md",
-      "sha256": "89fb268ff007c4490faf2a87f46be0b7100cfcb0bcfab5ec4fe6ee2e379b0ffc",
+      "sha256": "63ccdda351b1d3dfeccbaf262c8a52f384f8c510b3405e2bc8391580d791a8fb",
       "title": "Audit referensi client InstaDeck — 22 Oktober 2026",
       "headings": [
         {
@@ -1624,7 +1671,7 @@
     },
     {
       "path": "3.Knowledge/architecture/component_compatibility_2026_10_18.md",
-      "sha256": "20ebf1fae69553b5f1a88d59ec8613bd75b4e991f59ee638dcdcb4b8734c7def",
+      "sha256": "3c25d8cbde432955792fb2429ec5cae16013fc82c24d98b711e082c3d3dc766d",
       "title": "Kompatibilitas komponen Cineva — 18 Oktober 2026",
       "headings": [
         {
@@ -1651,7 +1698,7 @@
     },
     {
       "path": "3.Knowledge/architecture/content_studio_implementation_2026_10_22.md",
-      "sha256": "398bc83674667df352e6529957107b87ca59309ba426074111b4ce941821496e",
+      "sha256": "9dfe31dcf58c8fc045e5d81a3886b4837ae8d81a82b5d45ca938e233713009a2",
       "title": "Implementasi Content Studio Cineva — 22 Oktober 2026",
       "headings": [
         {
@@ -1694,7 +1741,7 @@
     },
     {
       "path": "3.Knowledge/architecture/content_studio_implementation_plan_2026_10_22.md",
-      "sha256": "ac9eaec7f7df5c2a2b429d3fceca34cd72272be838c90d8118dd9e920395efd2",
+      "sha256": "635ebd3e322ffab04228b4cc5deb50f0402de6a72fb4e565a6b88dfcabbe262d",
       "title": "Rencana implementasi Cineva Content Studio dan cakupan package HOTS",
       "headings": [
         {
@@ -1765,7 +1812,7 @@
     },
     {
       "path": "3.Knowledge/architecture/content_studio_portable_2026_10_22.md",
-      "sha256": "6163a3fa7fd2021cc2e075b2a9ca500ce54bf6cf6fe9e05dbfba06804a98d01d",
+      "sha256": "fce6a9db7df3f7bc1089eddef55db28a40ab37caf8317558d8463d7eab72233d",
       "title": "Content Studio: HTML mandiri untuk demo kirim dokumen",
       "headings": [
         {
@@ -1792,7 +1839,7 @@
     },
     {
       "path": "3.Knowledge/architecture/database_saas_audit_2026_10_21.md",
-      "sha256": "73c4d6a7aa2b9a2d85faafe252a63842260516f8faa5276c03fa10427734dd2f",
+      "sha256": "4734f5a32a839405b7d1c2499e531024662e4e255d89e7a55cf60ea5aef73d6c",
       "title": "Audit struktur dan semantik database untuk SaaS",
       "headings": [
         {
@@ -1863,7 +1910,7 @@
     },
     {
       "path": "3.Knowledge/architecture/dual_product_preview_2026_10_18.md",
-      "sha256": "568266217d8a24b8fdad64a5929830b3ece23fa5596f86671b32e17734ccf76c",
+      "sha256": "d11c19aca4747f73d5b1e8f3d3487b652af86b82d49365ff097514c274e75505",
       "title": "Cineva A/B interactive preview — 18 Oktober 2026",
       "headings": [
         {
@@ -1910,7 +1957,7 @@
     },
     {
       "path": "3.Knowledge/architecture/folder_restructure_2026_10_14.md",
-      "sha256": "29b4575a5c72cdd6e56be3d93654958faa37c97c889af565b427e61250333247",
+      "sha256": "37fa552c19410d94358b826b93df66b89a1cb4089eda315bc74be2f824f3d68e",
       "title": "Cineva folder separation and retrieval index",
       "headings": [
         {
@@ -1941,7 +1988,7 @@
     },
     {
       "path": "3.Knowledge/architecture/generic_packages_2026_10_19.md",
-      "sha256": "dd1b16c2d765bbf76458f6875a5ae849e109538e51c6fb100b3ffe33392c123b",
+      "sha256": "0543ff0006a7e5e849e08b19699d0000447b881b2d60477fcbca63d0e0a1259c",
       "title": "Generic domain and scheduling packages — 19 October 2026",
       "headings": [
         {
@@ -1967,8 +2014,67 @@
       ]
     },
     {
+      "path": "3.Knowledge/architecture/handover_cineva_kol_2026_12_02.md",
+      "sha256": "e513e9b09750d597ce4de55a106c744fc7421cb92f9ea7db227c6a7a2a6c68a2",
+      "title": "Handover Cineva KOL (HOTS) per 2 Desember 2026",
+      "headings": [
+        {
+          "heading": "Handover Cineva KOL (HOTS) per 2 Desember 2026",
+          "line": 1
+        },
+        {
+          "heading": "1. Status ringkas",
+          "line": 5
+        },
+        {
+          "heading": "2. Peta file",
+          "line": 11
+        },
+        {
+          "heading": "Backend (`2.Backend/Integrated-API`)",
+          "line": 13
+        },
+        {
+          "heading": "Frontend (`1.Frontend/HOTS/src/features`)",
+          "line": 21
+        },
+        {
+          "heading": "Skrip dan tes (`3.Knowledge/scripts`)",
+          "line": 32
+        },
+        {
+          "heading": "Dokumen Knowledge (`3.Knowledge/architecture`)",
+          "line": 46
+        },
+        {
+          "heading": "3. Pekerjaan yang belum selesai (dipetakan)",
+          "line": 49
+        },
+        {
+          "heading": "4. Informasi detail penting",
+          "line": 74
+        },
+        {
+          "heading": "5. Risiko dan prasyarat produksi",
+          "line": 83
+        },
+        {
+          "heading": "6. Rencana yang akan dilakukan (urutan disarankan)",
+          "line": 91
+        },
+        {
+          "heading": "7. Cara memverifikasi cepat (semua harus hijau)",
+          "line": 104
+        },
+        {
+          "heading": "8. Demo untuk client (2 Desember 2026)",
+          "line": 118
+        }
+      ]
+    },
+    {
       "path": "3.Knowledge/architecture/hots_cineva_capability_review_2026_10_19.md",
-      "sha256": "d8a322119a45ea5904328271a6f42a71bd593b0712a59c2b93fb1db5a81db8b3",
+      "sha256": "4d1439d519b641893b919be32bf2dfd5416967887bb58d675a0b5f3f54048611",
       "title": "HOTS dan Cineva: fondasi, kandidat upstream, dan batas kesiapan",
       "headings": [
         {
@@ -1990,8 +2096,71 @@
       ]
     },
     {
+      "path": "3.Knowledge/architecture/hots_cineva_kol_rancangan_pe_2026_12_01.md",
+      "sha256": "d8162405ff735e51d9f2f8647428e2f90df76c010c3b0a76c144194824f7f464",
+      "title": "Rancangan PE — HOTS Cineva KOL Management",
+      "headings": [
+        {
+          "heading": "Rancangan PE — HOTS Cineva KOL Management",
+          "line": 1
+        },
+        {
+          "heading": "Handover setelah sinkronisasi Git",
+          "line": 5
+        },
+        {
+          "heading": "1. Dasar produk dan batas integrasi",
+          "line": 26
+        },
+        {
+          "heading": "Hasil eksekusi awal di workspace",
+          "line": 28
+        },
+        {
+          "heading": "2. UI/UX mobile dan desktop",
+          "line": 41
+        },
+        {
+          "heading": "3. Workflow dan simulasi penerimaan",
+          "line": 63
+        },
+        {
+          "heading": "4. Flow data dan boundary backend",
+          "line": 76
+        },
+        {
+          "heading": "5. Kontrak API usulan",
+          "line": 98
+        },
+        {
+          "heading": "6. Model database, FK, dan indeks",
+          "line": 117
+        },
+        {
+          "heading": "7. Browser, instalasi HP, dan performa",
+          "line": 135
+        },
+        {
+          "heading": "8. Paket eksekusi, pengujian, dan cutover",
+          "line": 145
+        },
+        {
+          "heading": "Register pertanyaan dan keputusan (1 Desember 2026)",
+          "line": 159
+        },
+        {
+          "heading": "Penguncian tahap dan cek ganda (1 Desember 2026)",
+          "line": 163
+        },
+        {
+          "heading": "Handover per 2 Desember 2026",
+          "line": 169
+        }
+      ]
+    },
+    {
       "path": "3.Knowledge/architecture/hots_reference_followups_2026_10_14.md",
-      "sha256": "124cef3e566907917a65905d89166f677ca810f8c8f0160262689678cdcb0851",
+      "sha256": "70ef0ccf01703984873f1d617a4db0122112e3023e787cdf9c811f5d52449f96",
       "title": "HOTS Kantor follow-ups — notes only",
       "headings": [
         {
@@ -2014,7 +2183,7 @@
     },
     {
       "path": "3.Knowledge/architecture/implementation_plan_voice_2026_10_18.md",
-      "sha256": "e2eb84d98990d24e07ba9e26e1c01ab30d09cb9fbb5502e940735bf64ae883e2",
+      "sha256": "bed20dfb292f69b5305a891750ae159211c5573689ee33b199535977e44fa1a7",
       "title": "Rencana pemenuhan requirement Cineva A/B dari voice note",
       "headings": [
         {
@@ -2056,8 +2225,94 @@
       ]
     },
     {
+      "path": "3.Knowledge/architecture/keputusan_dan_pertanyaan_2026_12_01.md",
+      "sha256": "955dbbe520a01ae95c95121f8b36cb603ce955fa5a7f032e00addafbeebbdb46",
+      "title": "Register pertanyaan dan keputusan (1 Desember 2026)",
+      "headings": [
+        {
+          "heading": "Register pertanyaan dan keputusan (1 Desember 2026)",
+          "line": 1
+        },
+        {
+          "heading": "Dasar keputusan",
+          "line": 5
+        },
+        {
+          "heading": "A. Budget dan biaya campaign (blokir model budget)",
+          "line": 13
+        },
+        {
+          "heading": "B. Sourcing dan listing talent (brief seperti Heineken)",
+          "line": 26
+        },
+        {
+          "heading": "C. Laporan assessment untuk brand",
+          "line": 37
+        },
+        {
+          "heading": "D. Operasional campaign (12 langkah)",
+          "line": 49
+        },
+        {
+          "heading": "E. Teknis dan data (pemilik sistem)",
+          "line": 63
+        },
+        {
+          "heading": "F. Pertanyaan lanjutan dari rangkuman (1 Desember 2026, malam)",
+          "line": 75
+        },
+        {
+          "heading": "G. Pertanyaan lanjutan dari log 1 November 2026",
+          "line": 88
+        },
+        {
+          "heading": "H. Pertanyaan baru dari log 1-2 November 2026",
+          "line": 98
+        }
+      ]
+    },
+    {
+      "path": "3.Knowledge/architecture/kol_simulasi_banyak_kol_2026_12_01.md",
+      "sha256": "5e9d4523ac7fbce51ca4e1346c791f065b495b805ba169322f75a7a0e6251e96",
+      "title": "Simulasi banyak KOL mengambil job sampai pencairan (1 Desember 2026)",
+      "headings": [
+        {
+          "heading": "Simulasi banyak KOL mengambil job sampai pencairan (1 Desember 2026)",
+          "line": 1
+        },
+        {
+          "heading": "Dasar data",
+          "line": 7
+        },
+        {
+          "heading": "Skenario",
+          "line": 10
+        },
+        {
+          "heading": "Hasil (seed bawaan)",
+          "line": 18
+        },
+        {
+          "heading": "Temuan: deadlock lamaran paralel (diperbaiki)",
+          "line": 21
+        },
+        {
+          "heading": "E2E UI untuk lapor kerja, review link, dan pencairan (2 Desember 2026)",
+          "line": 24
+        },
+        {
+          "heading": "Cacat yang ditemukan e2e (diperbaiki)",
+          "line": 34
+        },
+        {
+          "heading": "UI KOL dan admin terhubung ke API Campaign Operations (2 Desember 2026)",
+          "line": 37
+        }
+      ]
+    },
+    {
       "path": "3.Knowledge/architecture/live_excel_reference_2026_10_18.md",
-      "sha256": "f53b01d79cef6de8481b5f05db954e1ad413b69402f7ab57bf4552b374794862",
+      "sha256": "ca80ed71f276b5ecd268578c1b8ede9e7514a7be4e5a966dca37fd83bc6e7c8e",
       "title": "Crosscheck Excel live lokal",
       "headings": [
         {
@@ -2084,7 +2339,7 @@
     },
     {
       "path": "3.Knowledge/architecture/local_live_e2e_2026_10_21.md",
-      "sha256": "f9c6f37820b8c4ab8ddd1cd9c5d67b6f5f61f65d91f85a5b7ab4ff7aa777c859",
+      "sha256": "c29b30d8573983ac3a7a33187cc5e3b998d72a736f59554cad03ea683883c606",
       "title": "E2E lokal nyata: HOTS, Overseas, Integrated-API",
       "headings": [
         {
@@ -2111,7 +2366,7 @@
     },
     {
       "path": "3.Knowledge/architecture/notification_package_2026_10_19.md",
-      "sha256": "46d59ae00faa7f1e823aa1ba91445156c9da19b6fcaabf5c96b9fb13be6202bd",
+      "sha256": "fa07444d67a87a0d803861cd12f80b7747a010260bd939704ba7b92cdd641c17",
       "title": "Notification/SSE package extraction and adoption — 19 October 2026",
       "headings": [
         {
@@ -2142,7 +2397,7 @@
     },
     {
       "path": "3.Knowledge/architecture/online_order_flavour_2026_10_22.md",
-      "sha256": "48e32a0150b87269e6b21142480e30df0bef07eaa9412c42f7f9d86bffc421dd",
+      "sha256": "577dfd58a97831269a98a4f601cf841be8b925cd6400788e9b65ed6f3123741b",
       "title": "Online Order Kantor: Flavour 2 tersangkut",
       "headings": [
         {
@@ -2161,7 +2416,7 @@
     },
     {
       "path": "3.Knowledge/architecture/package_promotion_2026_10_19.md",
-      "sha256": "e80fcb4a096410bc6e087293aea42e4fc6bfa231ee87d6809ce7e0d27bf71cdd",
+      "sha256": "3242f3151c82067c8a56b708f241001803f11cce3f1331adc7adc0a7b3a4cfb0",
       "title": "Promote domain and scheduling packages to HOTS — 19 October 2026",
       "headings": [
         {
@@ -2172,7 +2427,7 @@
     },
     {
       "path": "3.Knowledge/architecture/package_promotion_2026_10_29.md",
-      "sha256": "b790e16f9f9ab13399372c2ee38444173e3546d25c7f58da05db57ff845e0cbd",
+      "sha256": "3cbcc53bd8876dc8f3bc4e60d751a9eb7cbab35aa2b4d515aca97e15eb9d63ca",
       "title": "Existing Cineva capabilities promoted to Kantor — 29 October 2026",
       "headings": [
         {
@@ -2195,7 +2450,7 @@
     },
     {
       "path": "3.Knowledge/architecture/par_approval_pic_2026_10_22.md",
-      "sha256": "d8537cd187e8015af34151bcd69cc25f3cb08d82a76ec2de2ea888a4b050c93a",
+      "sha256": "1340510e42a0bba352b67040441f3cb4316854119a74edfefe4b989ea8b6cac2",
       "title": "Upgrade approval remark dan Latest PIC PAR",
       "headings": [
         {
@@ -2229,8 +2484,90 @@
       ]
     },
     {
+      "path": "3.Knowledge/architecture/pertanyaan_terbuka_2026_12_01.md",
+      "sha256": "f851bfe7e879352ed9058a2ac181314e5e67ade2c7ff4ba9274d8eed32145f1f",
+      "title": "Pertanyaan terbuka untuk dijawab (1 Desember 2026)",
+      "headings": [
+        {
+          "heading": "Pertanyaan terbuka untuk dijawab (1 Desember 2026)",
+          "line": 1
+        },
+        {
+          "heading": "A. Budget dan biaya campaign (blokir model budget)",
+          "line": 9
+        },
+        {
+          "heading": "B. Sourcing dan listing talent (brief seperti Heineken)",
+          "line": 22
+        },
+        {
+          "heading": "C. Laporan assessment untuk brand",
+          "line": 33
+        },
+        {
+          "heading": "D. Operasional campaign (12 langkah)",
+          "line": 45
+        },
+        {
+          "heading": "E. Teknis dan data (pemilik sistem)",
+          "line": 59
+        },
+        {
+          "heading": "F. Pertanyaan lanjutan dari rangkuman (1 Desember 2026, malam)",
+          "line": 71
+        },
+        {
+          "heading": "G. Pertanyaan lanjutan dari log 1 November 2026",
+          "line": 86
+        },
+        {
+          "heading": "H. Pertanyaan baru dari log 1-2 November 2026",
+          "line": 98
+        },
+        {
+          "heading": "Urutan yang saya sarankan menjawab",
+          "line": 109
+        }
+      ]
+    },
+    {
+      "path": "3.Knowledge/architecture/rekomendasi_aturan_2026_12_01.md",
+      "sha256": "df306258266ced7dfcb506be4f386f2c56171677217a1066334580e6f6c93d73",
+      "title": "Rekomendasi aturan untuk pertanyaan yang masih terbuka (1 Desember 2026)",
+      "headings": [
+        {
+          "heading": "Rekomendasi aturan untuk pertanyaan yang masih terbuka (1 Desember 2026)",
+          "line": 1
+        },
+        {
+          "heading": "1. Budget dan biaya (A1-A8, F1-F4)",
+          "line": 5
+        },
+        {
+          "heading": "2. Sourcing dan listing (B1-B6)",
+          "line": 16
+        },
+        {
+          "heading": "3. Laporan assessment (C1-C7, G2, G3)",
+          "line": 24
+        },
+        {
+          "heading": "4. Operasional (D1-D9, F5-F8, H2-H4, H6)",
+          "line": 33
+        },
+        {
+          "heading": "5. Teknis (E1-E7) dan produk (H5)",
+          "line": 44
+        },
+        {
+          "heading": "6. Pembaruan dari client (2 Desember 2026)",
+          "line": 49
+        }
+      ]
+    },
+    {
       "path": "3.Knowledge/architecture/reusable_module_backlog_2026_10_19.md",
-      "sha256": "e6eca205968a2f0ba8b2e545ac907c98f0609c4c214319ff3d6bf9b4e1e5bf50",
+      "sha256": "641558034517a924371dfbfd89bc4192678bba6472d2c3526f8dce0b59a233fd",
       "title": "Backlog capability reusable HOTS dari Cineva dan Meetingbook",
       "headings": [
         {
@@ -2257,7 +2594,7 @@
     },
     {
       "path": "3.Knowledge/architecture/reusable_packages_2026_10_14.md",
-      "sha256": "106130ccb518919f16f02723ed9426e24aad4bbe68c142b115d6fd648dd8cb8b",
+      "sha256": "734c35009e903ed779d34bcbf99464b8866667693ed5398096bd4434383ab068",
       "title": "Cineva reusable package integration",
       "headings": [
         {
@@ -2292,7 +2629,7 @@
     },
     {
       "path": "3.Knowledge/architecture/saas_pilot_activation_2026_10_21.md",
-      "sha256": "4b2864402bda03d05bd0307527454d6125571cbe34fec300de7b4536e4651e34",
+      "sha256": "ab7d6a20263f687fcb32057d6a830286c7716be0ab2ee9c14238a80ad29ce56b",
       "title": "SaaS pilot: database additive, hierarchy and HOTS ticket isolation",
       "headings": [
         {
@@ -2323,7 +2660,7 @@
     },
     {
       "path": "3.Knowledge/architecture/saas_readiness_2026_10_21.md",
-      "sha256": "b6e4f049b1f7423b8de1f06517e71188ffe8c5d562fbaeb1caaeb4485ab7818a",
+      "sha256": "ce09df231d6a4915a1f3b23834a97f9212d8e4c698d5b6aa3bd91dd0bc18db95",
       "title": "Audit kesiapan SaaS Cineva dan Overseas",
       "headings": [
         {
@@ -2370,7 +2707,7 @@
     },
     {
       "path": "3.Knowledge/architecture/saas_standards_sso_2026_10_21.md",
-      "sha256": "38f635277683e9b8d6f794d46511511eba6ec3c25924646c3485d7e35513ff9a",
+      "sha256": "c55d77400e94e74da87cb768467bfaa814c1aa2bcd66c42fafed320604b257a7",
       "title": "Standar utama SaaS dan SSO",
       "headings": [
         {
@@ -2405,7 +2742,7 @@
     },
     {
       "path": "3.Knowledge/architecture/table_refactor_2026_10_18.md",
-      "sha256": "36a5cef12dd536f83663f03545c3b2f0ed239c5850ec8d31ef2dbeb9e39d2c6a",
+      "sha256": "254d5b0f846dfee9bc21845c2a06127012656f8a3678203cf29005bffda90a45",
       "title": "Cineva table engine decomposition — 18 October 2026",
       "headings": [
         {
@@ -2424,7 +2761,7 @@
     },
     {
       "path": "3.Knowledge/architecture/tenant_foundation_2026_10_21.md",
-      "sha256": "4a861e4a8f33da3b0f2bef6b81104312e86f4beddeada4a0cda3cfdab47056de",
+      "sha256": "abf419614e54345238189d35323ba574dc12e3c6afd12d0258bb7e079cb43994",
       "title": "Implementasi fondasi tenant/company, SSO dan onboarding",
       "headings": [
         {
@@ -2459,7 +2796,7 @@
     },
     {
       "path": "3.Knowledge/architecture/theme_source_audit_2026_10_18.md",
-      "sha256": "c5cae43308dd20549e9cf0c6c9b206edaa4a51d521aabf9597f1ce34cdb4b4d6",
+      "sha256": "b6123c11e2e5ffc9072d36957fcde65c4a148e872ffe115660d9e028d254e9b5",
       "title": "Audit sumber style Cineva — 18 Oktober 2026",
       "headings": [
         {
@@ -2481,8 +2818,39 @@
       ]
     },
     {
+      "path": "3.Knowledge/architecture/usulan_ddl_budget_sanksi_2026_12_02.md",
+      "sha256": "0cdefce16c0703eadc24b4fc4a35844d9f36faf9d0f6276055bbb5818adf4505",
+      "title": "Usulan Skema Additive: Budget Campaign & Sanksi Telat (E1/E2)",
+      "headings": [
+        {
+          "heading": "Usulan Skema Additive: Budget Campaign & Sanksi Telat (E1/E2)",
+          "line": 1
+        },
+        {
+          "heading": "1. Tujuan",
+          "line": 6
+        },
+        {
+          "heading": "2. Entitas & Kolom Usulan (Additive, Backward-Compatible)",
+          "line": 11
+        },
+        {
+          "heading": "A. Penambahan pada `t_cineva_campaign` (Budget — Item 3)",
+          "line": 15
+        },
+        {
+          "heading": "B. Tabel Additive `t_cineva_late_penalty` (Sanksi Telat — Item 1)",
+          "line": 31
+        },
+        {
+          "heading": "3. Prasyarat Sebelum Eksekusi SQL",
+          "line": 52
+        }
+      ]
+    },
+    {
       "path": "3.Knowledge/architecture/video_audio_requirements_2026_10_18.md",
-      "sha256": "50c47cde1b46b9ae4990b45624740705353038f56a608cc4e06129acc32ea564",
+      "sha256": "690eeeecb9da46dd7e4c6a879e36fa2736cdd3adec3a9a9d52cada5b4a5e7ac2",
       "title": "Pemeriksaan audio video dan sumber requirement A/B",
       "headings": [
         {
@@ -2501,7 +2869,7 @@
     },
     {
       "path": "3.Knowledge/architecture/visual_reference_creator_space_2026_10_18.md",
-      "sha256": "e96f87a2cd83e53ce0851c5b45556a469398a6ca1ae60a726769091eb27c9e88",
+      "sha256": "4e24c9d5145bd95e46d50e13325297c1d9b4f434e91df3b9d261533ab7f43e82",
       "title": "Referensi visual Creator Space — 18 Oktober 2026",
       "headings": [
         {
@@ -2536,7 +2904,7 @@
     },
     {
       "path": "3.Knowledge/architecture/voice_requirements_2026_10_18.md",
-      "sha256": "b937735513ba81e6f3abf4a1b71826acfc1adcc767acbec29ae400f62d36176e",
+      "sha256": "b2e53d4f9225dc31666aad071928be5c98f6ca53734142ccb6239a147cfc7ba9",
       "title": "Requirement Cineva dari voice note pengguna",
       "headings": [
         {
@@ -2571,7 +2939,7 @@
     },
     {
       "path": "3.Knowledge/architecture/voice_requirements_2_2026_11_01.md",
-      "sha256": "63be075b73de8aaa4f550e6c07416c7326d90d9f660c802c7b41f18454d63362",
+      "sha256": "5aa7e13f5b52713dcf97a9b6642346e7238a389c0840c51383a5d6f57b4bd47f",
       "title": "Requirement Cineva dari dua voice note dan satu video (1 November 2026)",
       "headings": [
         {
@@ -2610,7 +2978,7 @@
     },
     {
       "path": "3.Knowledge/architecture/workbook_reference_2026_10_18.md",
-      "sha256": "49a6e71a38740025b56e2d926f378d079c541d7dd0d339098ab41f79e7374f29",
+      "sha256": "d8fd909826f5806cc6413ecf4ac043a29d0d2777af39d3c2f5b3c48e21e02a78",
       "title": "Workbook operasional asli sebagai referensi Cineva",
       "headings": [
         {
@@ -2641,7 +3009,7 @@
     },
     {
       "path": "3.Knowledge/handover/HOTS_ORIGINAL_HANDOVER_2026_10_14.md",
-      "sha256": "373982cdd22dd91bdffc896ab36ad81545058546a313ce66d25b5aa51cae3678",
+      "sha256": "f0d2ef13a830aa7c01ce5be3701de39a63e27a3b91933f2dab52e04bec969812",
       "title": "Handover HOTS original — reusable platform",
       "headings": [
         {
@@ -2724,7 +3092,7 @@
     },
     {
       "path": "3.Knowledge/handover/KANTOR_PAR_ORCHESTRATOR_TEST_2026_10_19.md",
-      "sha256": "bfdf8c726908cd7bfa28e040b1955cf6c852bca64967f1a8037707ed7f69825b",
+      "sha256": "2d57eca012b1a9aff1ba3b27706251701b83e12fe2c3dc5ef365870ea4c9a309",
       "title": "Handover to Kantor: PAR title and Claude/Codex Kanban trial",
       "headings": [
         {
@@ -2759,7 +3127,7 @@
     },
     {
       "path": "3.Knowledge/handover/PANDUAN_CLIENT_ALUR_CAMPAIGN_2026_11_02.md",
-      "sha256": "5692b08f570f5c165775c8f48f3b34f35c7cd6fc40f719c301a331d5d9c0b138",
+      "sha256": "4318547e08cfa07715383dd34dbd78fa14d0f52fdd4d2dc08e4b99a618711133",
       "title": "Panduan Cineva: Alur Campaign dari Awal sampai Dibayar",
       "headings": [
         {
@@ -2874,7 +3242,7 @@
     },
     {
       "path": "3.Knowledge/handover/PENJELASAN_PERTANYAAN_CLIENT_2026_11_02.md",
-      "sha256": "650f642a73b6a3660b51570a262bd1d465ae881bf8d9d4637ae3ae5978250184",
+      "sha256": "4d442148258d2c90e5fced6166858cb164c7dd8cfdc190208482b5b30df4c314",
       "title": "Penjelasan pertanyaan untuk client Cineva",
       "headings": [
         {
@@ -3028,7 +3396,7 @@
     },
     {
       "path": "3.Knowledge/handover/PROMPT_AI_KANTOR.md",
-      "sha256": "0e2812fc4c4acac7d54d1ae2f90691694a382971ab8158b9a1f290c07e3672ce",
+      "sha256": "206732749f12b2d2e116e27091f58284f5ea2282f0e750a5918e7dff54400f73",
       "title": "Prompt untuk chat AI project Kantor",
       "headings": [
         {
@@ -3039,7 +3407,7 @@
     },
     {
       "path": "3.Knowledge/handover/PROMPT_PERBAIKAN_CINEVA.md",
-      "sha256": "5b0d6e85c0efd2871f539c8197ae9e42926f9fcdea306cb270d6c8db4db84648",
+      "sha256": "179ce33909c6c74278ccd61b8f06070567d820652d498794c9c00daa81f33b22",
       "title": "Status dan prompt perbaikan Cineva",
       "headings": [
         {
@@ -4197,7 +4565,7 @@
     },
     {
       "path": "3.Knowledge/packages/COMPATIBILITY.md",
-      "sha256": "512c525a27255520ed5c1ce00d06ab254c2fa4a7ab248386dde39f20d6dd09f1",
+      "sha256": "ef76898dfb4fde26f4d93942fc861a4759c06dc3d7337e0a05c1d549fcfb659b",
       "title": "Cineva compatibility boundary",
       "headings": [
         {
@@ -4227,7 +4595,7 @@
     },
     {
       "path": "3.Knowledge/reference/client_ic100/README.md",
-      "sha256": "9e839fb1dea8cfe508b54d8ba5b40f95e5a1da16c88931bb54d3ee4328d66d0e",
+      "sha256": "1c7c7722b60cf6762307a9b823d36363d0b853c8e25b8bbca88a1ebbbfed2b31",
       "title": "Referensi client: campaign Vape Liquid IC 100 (Okt–Nov 2026)",
       "headings": [
         {
@@ -4254,7 +4622,7 @@
     },
     {
       "path": "3.Knowledge/reports/hots_cineva_2026_10_14/AUDIT_HOTS_CINEVA.md",
-      "sha256": "f44233ee50a2c3e1a3584325f28240941177189e1b83e4a3eeea5704f65ac8ab",
+      "sha256": "4bb21beb5d094e773b4853efea77acfa5d9be77897f0d2960b9e654a7137750d",
       "title": "Audit HOTS Kantor → Cineva",
       "headings": [
         {
@@ -4401,7 +4769,7 @@
     },
     {
       "path": "3.Knowledge/reports/voice_requirements_2026_10_18/TRANSCRIPT.md",
-      "sha256": "7af63148053dbaafb1937b0033feb7d5b642b8a736daee7e15cb5636e20145d1",
+      "sha256": "8c724812c89229603a03cc57b65ee57650914b66a596c62f187b30fa8cc9f3ee",
       "title": "Transkrip otomatis voice note Cineva",
       "headings": [
         {
@@ -4412,7 +4780,7 @@
     },
     {
       "path": "3.Knowledge/scripts/cineva_demo/README.md",
-      "sha256": "3e341f5a1b256c16a1afe41a4a93a1a5941b0e122db39c4d5ff8ea1edd1d654b",
+      "sha256": "58b1b57b974c27321097ccb4e7b299b3588da4c95ab0450955c416856a1c1d32",
       "title": "Build demo Cineva satu file HTML",
       "headings": [
         {

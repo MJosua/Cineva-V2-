@@ -1,4 +1,4 @@
-import { LayoutDashboard, BriefcaseBusiness, Users, Calculator, CalendarDays, Wallet, Archive, Bell, Sparkles, Layers } from 'lucide-react';
+import { LayoutDashboard, BriefcaseBusiness, Users, Calculator, CalendarDays, Wallet, Archive, Bell, Sparkles, Layers, BarChart3 } from 'lucide-react';
 export const productNavigation = {
     hq: [{ key: 'campaigns', label: 'Campaign operations', icon: Layers }, { key: 'services', label: 'Layanan & inquiry', icon: BriefcaseBusiness }, { key: 'support', label: 'Inbox CS', icon: Users }, { key: 'dashboard', label: 'Dashboard HQ', icon: LayoutDashboard }, { key: 'clients', label: 'Brand & clients', icon: Users }, { key: 'projects', label: 'Projects', icon: BriefcaseBusiness }, { key: 'estimator', label: 'Budget estimator', icon: Calculator }, { key: 'calendar', label: 'Crew & schedule', icon: CalendarDays }, { key: 'payments', label: 'Pembayaran', icon: Wallet }, { key: 'archive', label: 'Arsip', icon: Archive }],
     creator: [{ key: 'reference', label: 'Akun referensi Excel', icon: Users }, { key: 'campaigns', label: 'Assignment campaign', icon: Layers }, { key: 'services', label: 'Layanan Cineva', icon: BriefcaseBusiness }, { key: 'support', label: 'Bantuan & CS', icon: Users }, { key: 'dashboard', label: 'Dashboard Creator', icon: LayoutDashboard }, { key: 'jobs', label: 'Kolaborasi', icon: BriefcaseBusiness }, { key: 'calendar', label: 'Kalender visit', icon: CalendarDays }, { key: 'payments', label: 'Pembayaran', icon: Wallet }, { key: 'archive', label: 'Arsip selesai', icon: Archive }, { key: 'reminders', label: 'Pengingat', icon: Bell }, { key: 'assistant', label: 'Cineva Assistant', icon: Sparkles }, { key: 'subscription', label: 'Paket Creator', icon: Layers }],
@@ -7,3 +7,4 @@ export const productNavigation = {
 productNavigation.hq.unshift({key:'studio',label:'Content Studio',icon:Layers});
 productNavigation.creator.unshift({key:'studio',label:'Content Studio',icon:Layers});
 productNavigation.hq.push({key:'plans',label:'Paket Basic & Pro (mock)',icon:Sparkles});
+productNavigation.hq.push({key:'assessment',label:'Laporan brand (pratinjau)',icon:BarChart3});

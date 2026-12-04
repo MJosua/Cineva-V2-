@@ -1,3 +1,9 @@
+import './assessment.test.ts';
+import './budget.test.ts';
+import './creatorGrade.test.ts';
 import './execution.test.ts';
 import './finance.test.ts';
 import './foundation.test.ts';
+import './ics.test.ts';
+import './latePenalty.test.ts';
+import './stageGate.test.ts';

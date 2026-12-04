@@ -74,6 +74,7 @@ export function createRegistrationRepository(storage: StoragePort) {
     },
     decide(actor: Actor, id: string, status: Exclude<RegistrationStatus, 'baru'>, pic: string, note: string, now: string) {
       if (actor.product !== 'hq') throw new Error('Screening pendaftar dilakukan HQ.');
+      if (status === 'ditolak' && !note.trim()) throw new Error('Isi alasan penolakan untuk KOL.');
       if (!pic.trim()) throw new Error('Isi nama PIC screening.');
       const rows = read(); if (!rows.some(item => item.id === id)) throw new Error('Pendaftaran tidak ditemukan.');
       write(rows.map(item => item.id === id ? { ...item, status, pic: pic.trim(), note: note.trim().slice(0, 500), updatedAt: new Date(now).toISOString() } : item));

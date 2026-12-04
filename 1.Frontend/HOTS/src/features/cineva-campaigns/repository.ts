@@ -1,3 +1,4 @@
+import { assertBudgetChange } from './budget.ts';
 import { createAppStorage } from '@hots/app-core';
 import type { Actor } from '../cineva-inquiries/domain';
 import type { StoragePort } from '../cineva-inquiries/repository';
@@ -7,6 +8,7 @@ import { assertExecutionMutation } from './execution';
 import { assertFinanceMutation } from './finance';
 import { assertRatingMutation } from './rating';
 import { assertStorylineGate, assertWorkflowMutation } from './workflow';
+import { assertStageWindowGate } from './stageGate';
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value));
 export function createCampaignRepository(storage: StoragePort) {
   const key = 'campaigns', listeners = new Set<() => void>();
@@ -35,6 +37,7 @@ export function createCampaignRepository(storage: StoragePort) {
         delete item.ratings;
         return item;
       });
+      delete copy.budget; // plafon, tarif client, dan margin adalah data internal HQ
       const ownBatches = new Set(copy.assignments.map(item => item.batchId));
       copy.batches = copy.batches.filter(batch => ownBatches.has(batch.id));
     }
@@ -57,6 +60,7 @@ export function createCampaignRepository(storage: StoragePort) {
       if (row.assignments.some(assignment => JSON.stringify(next.assignments.find(item => item.id === assignment.id)) !== JSON.stringify(assignment)))
         throw new Error('Assignment existing hanya diubah melalui tindakan assignment.');
       assertNewAssignments(next.assignments.filter(item => !row.assignments.some(previous => previous.id === item.id)));
+      assertBudgetChange(row, next);
       write(rows.map(item => item.id === id ? { ...clone(next), revision: (row.revision ?? 0) + 1 } : item));
     },
     updateAssignment(actor: Actor, id: string, assignmentId: string, update: (row: TalentAssignment) => TalentAssignment, expectedRevision?: number) {
@@ -77,7 +81,9 @@ export function createCampaignRepository(storage: StoragePort) {
       assertFinanceMutation(assignment, next, actor);
       assertWorkflowMutation(assignment, next, actor);
       assertStorylineGate(assignment, next, campaign);
+      assertStageWindowGate(assignment, next, campaign, actor);
       assertRatingMutation(assignment, next, actor, campaign.ratingCriteria ?? []);
+      assertBudgetChange(campaign, { ...campaign, assignments: campaign.assignments.map(current => (current.id === assignmentId ? next : current)) });
       write(rows.map(item => item.id === id ? { ...item, revision: (item.revision ?? 0) + 1, assignments: item.assignments.map(current => current.id === assignmentId ? clone(next) : current) } : item));
     },
   };

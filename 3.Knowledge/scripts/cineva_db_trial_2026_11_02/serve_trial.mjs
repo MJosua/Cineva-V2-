@@ -26,9 +26,10 @@ const sql = name => fs.readFileSync(path.join(here, name), 'utf8');
 const admin = await mysql.createConnection({ ...base, multipleStatements: true });
 const [exists] = await admin.query('SELECT 1 FROM information_schema.SCHEMATA WHERE SCHEMA_NAME = ?', [DB]);
 if (args.includes('--reset') || !exists.length) {
+  const parents = sql('01_stub_parents.sql'), tables = sql('02_cineva_tables.sql');
   await admin.query(`DROP DATABASE IF EXISTS \`${DB}\`; CREATE DATABASE \`${DB}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; USE \`${DB}\`;`);
-  await admin.query(sql('01_stub_parents.sql'));
-  await admin.query(sql('02_cineva_tables.sql'));
+  await admin.query(parents);
+  await admin.query(tables);
   await admin.query("INSERT INTO m_company (company_id, company_name) VALUES (1,'Cineva'),(2,'Perusahaan lain'); INSERT INTO m_company_program_list (program_id, system_name) VALUES (1,'Cineva'); INSERT INTO `user` (user_id, firstname) VALUES (10,'hq'),(11,'hq-lain'),(20,'creator'),(21,'creator2')");
   console.log('Database prepared with schema and sample parent rows');
 }
