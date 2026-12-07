@@ -15,7 +15,11 @@ export interface PostMetrics {
   creatorLabel: string;
   live: boolean;
   likes: number | null; comments: number | null; shares: number | null; saves: number | null; reposts: number | null; views: number | null;
+  /** Catatan kualitatif konten per post (opsional, additive Matrix 2026). */
+  contentNote?: string;
 }
+/** Alias additive untuk metrik post assessment. */
+export type AssessmentPost = PostMetrics;
 
 export type GoalMetric = 'posts_live' | 'total_views' | 'total_interactions' | 'avg_er' | 'median_er' | 'creators_completed';
 export const goalMetricLabels: Record<GoalMetric, string> = {
@@ -32,7 +36,7 @@ export interface EngagementBand { label: string; min: number }
 export interface Descriptive { n: number; mean: number; median: number; sd: number | null; min: number; max: number; q1: number; q3: number }
 export type GoalStatus = 'achieved' | 'near' | 'behind' | 'unavailable';
 export interface GoalResult { goal: CampaignGoal; actual: number | null; ratio: number | null; status: GoalStatus }
-export interface PostRow { creatorKey: string; creatorLabel: string; live: boolean; views: number | null; interactions: number | null; er: number | null }
+export interface PostRow { creatorKey: string; creatorLabel: string; live: boolean; views: number | null; interactions: number | null; er: number | null; contentNote?: string }
 
 const METRICS = ['likes', 'comments', 'shares', 'saves', 'reposts'] as const;
 const count = (value: number | null) => value !== null && Number.isFinite(value) && value >= 0;
@@ -103,7 +107,15 @@ export interface Assessment {
 }
 
 export function buildAssessment(posts: PostMetrics[], goals: CampaignGoal[], bands?: EngagementBand[]): Assessment {
-  const rows: PostRow[] = posts.map(post => ({ creatorKey: post.creatorKey, creatorLabel: post.creatorLabel, live: post.live, views: count(post.views) ? post.views : null, interactions: interactions(post), er: postEngagementRate(post) }));
+  const rows: PostRow[] = posts.map(post => ({
+    creatorKey: post.creatorKey,
+    creatorLabel: post.creatorLabel,
+    live: post.live,
+    views: count(post.views) ? post.views : null,
+    interactions: interactions(post),
+    er: postEngagementRate(post),
+    ...(post.contentNote !== undefined ? { contentNote: post.contentNote } : {}),
+  }));
   const sum = (values: Array<number | null>) => { const usable = values.filter((value): value is number => value !== null); return usable.length ? usable.reduce((a, b) => a + b, 0) : null; };
   const live = rows.filter(row => row.live), erValues = rows.map(row => row.er);
   const erStats = describe(erValues);

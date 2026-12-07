@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { ApplyForm } from './ApplyForm';
 import { KolApiError, kolPilotApi } from './kolPilotApi';
-import { applicationStatusLabel, applyBlockText, deadlineLabel, deliverableLine, formatIdr, type AnswerErrors, type AnswerValues, type JobDetail } from './kolPilotModel';
+import { applicationStatusLabel, applyBlockText, deadlineLabel, deliverableLine, formatCount, formatIdr, type AnswerErrors, type AnswerValues, type JobDetail } from './kolPilotModel';
 import { ScreenTitle } from './KolShell';
 
 type Load = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ready'; job: JobDetail };
@@ -55,10 +55,21 @@ export function JobDetailScreen() {
   };
 
   return (
-    <article aria-labelledby="job-title" className="pb-24">
+    <article aria-labelledby="job-title" className="min-w-0 pb-24">
       {back}
       <ScreenTitle title={job.title} hint={[job.platform, deadlineLabel(job.deadline_at), job.quota != null ? `${job.quota} slot` : null].filter(Boolean).join(' · ')} />
-      <p className="mb-4 text-2xl font-semibold text-primary" aria-label={`Fee ${formatIdr(job.brief.fee_idr)}`}>{formatIdr(job.brief.fee_idr)}</p>
+      <p className="mb-3 text-2xl font-semibold text-primary" aria-label={`Fee ${formatIdr(job.brief.fee_idr)}`}>{formatIdr(job.brief.fee_idr)}</p>
+      <div className="mb-4 flex flex-wrap gap-2" aria-label="Ringkasan syarat job">
+        {job.platform && <Badge variant="secondary">{job.platform}</Badge>}
+        <Badge variant="outline">{deadlineLabel(job.deadline_at)} (WIB)</Badge>
+        {job.quota != null && <Badge variant="outline">{job.quota} slot</Badge>}
+        {job.eligibility?.min_followers != null && <Badge variant="outline">Min. {formatCount(job.eligibility.min_followers)} pengikut</Badge>}
+        {job.eligibility?.required && (
+          <Badge variant={job.eligibility.account ? 'default' : 'destructive'}>
+            {job.eligibility.account ? `Akun @${job.eligibility.account.username}` : 'Akun belum terverifikasi'}
+          </Badge>
+        )}
+      </div>
       {job.brief.niches && job.brief.niches.length > 0 && <div className="mb-4 flex flex-wrap gap-1">{job.brief.niches.map(n => <Badge key={n} variant="secondary">{n}</Badge>)}</div>}
       {job.description && <Section title="Deskripsi"><p className="whitespace-pre-line">{job.description}</p></Section>}
       <Section title="Lingkup kerja (SOW)"><p className="whitespace-pre-line">{job.brief.sow ?? '-'}</p></Section>

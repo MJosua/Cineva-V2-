@@ -4,6 +4,8 @@ import * as repo from './repository.mjs';
 import { withConnection, withTransaction } from './db.mjs';
 import { defaultConfig } from './config.mjs';
 import { evaluateCancellation, evaluateExtension, evaluateGate } from './policyPorts.mjs';
+import { buildSheetImportPlan, campaignToContentPlannerRows, MASTER_OPTIONS, SHEET_HEADERS } from './sheetSync.mjs';
+import { buildWorksheetReport, parseMatrixImportPayload, WORKSHEET_REPORT_TYPES } from './matrixSync.mjs';
 
 export class CampaignError extends Error {
   constructor(code, status = 400, message = code, details) { super(message); this.code = code; this.status = status; this.details = details; }
@@ -474,6 +476,251 @@ export function createService({ pool, config = defaultConfig, clock = () => new 
         await repo.decideLateRequest(conn, requestId, input.decision, String(p.userId));
       });
       return { id: requestId, status: input.decision };
+    },
+
+    // ----- content planner sheet sync (additive opt-in) -----
+    async exportContentPlanner(p, campaignId, paging) {
+      const id = text(campaignId, 'Campaign ID', 36);
+      const { limit, offset } = pageOf({ ...paging, limit: paging?.limit ?? config.maxPageSize });
+      return withConnection(pool, async conn => {
+        const campaign = await requireCampaign(conn, p, id);
+        const ids = await repo.listAssignmentIds(conn, scopeOf(p), id, { creatorUserId: p.product === 'creator' ? p.userId : null, limit: limit + 1, offset });
+        const hydrated = [];
+        for (const assignmentId of ids.slice(0, limit)) {
+          const assignment = await repo.findAssignment(conn, scopeOf(p), assignmentId);
+          const deliverables = await repo.assignmentDeliverables(conn, assignmentId);
+          const detailed = [];
+          for (const item of deliverables) {
+            const state = await repo.deliveryState(conn, item.id);
+            detailed.push({ ...item, status: state.status, drafts: state.drafts, reviews: state.reviews, posting: state.posting });
+          }
+          const insights = await repo.assignmentInsights(conn, assignmentId);
+          const socialProfiles = await repo.assignmentProfiles(conn, assignmentId);
+          hydrated.push({ ...assignment, deliverables: detailed, insights, socialProfiles });
+        }
+        const rows = campaignToContentPlannerRows(campaign, hydrated);
+        return {
+          campaignId: id,
+          title: campaign.title,
+          brand: campaign.brand,
+          headers: SHEET_HEADERS,
+          rows,
+          page: { limit, offset, hasMore: ids.length > limit },
+          masterOptions: MASTER_OPTIONS,
+        };
+      });
+    },
+
+    async importContentPlanner(p, campaignId, input) {
+      hq(p);
+      const id = text(campaignId, 'Campaign ID', 36);
+      if (!Array.isArray(input?.rows) || input.rows.length > config.maxPageSize) {
+        fail('VALIDATION', 422, `Baris sheet harus berupa array maksimal ${config.maxPageSize} baris per sinkronisasi.`);
+      }
+      const dryRun = Boolean(input.dryRun);
+      const result = await withTransaction(pool, async conn => {
+        const campaign = await requireCampaign(conn, p, id, { forUpdate: true });
+        requireOwnerHQ(p, campaign);
+        const ids = await repo.listAssignmentIds(conn, scopeOf(p), id, { limit: config.maxPageSize, offset: 0 });
+        const hydrated = [];
+        for (const assignmentId of ids) {
+          const assignment = await repo.findAssignment(conn, scopeOf(p), assignmentId);
+          const deliverables = await repo.assignmentDeliverables(conn, assignmentId);
+          const detailed = [];
+          for (const item of deliverables) {
+            const state = await repo.deliveryState(conn, item.id);
+            detailed.push({ ...item, status: state.status, drafts: state.drafts, reviews: state.reviews, posting: state.posting });
+          }
+          hydrated.push({ ...assignment, deliverables: detailed });
+        }
+        const plan = buildSheetImportPlan(hydrated, input.rows, { defaultCapturedAt: today() });
+        if (!dryRun && plan.errors.length > 0) {
+          fail('VALIDATION', 422, 'Beberapa baris sheet tidak valid.', plan.errors);
+        }
+        let deliverablesCreated = 0;
+        let postingsRecorded = 0;
+        let insightsRecorded = 0;
+        if (!dryRun) {
+          for (const item of plan.deliverablesToCreate) {
+            if ((await repo.assignmentDeliverables(conn, item.assignmentId)).length >= 50) {
+              fail('VALIDATION', 422, 'Maksimal 50 deliverable per assignment.');
+            }
+            await repo.insertDeliverable(conn, item.assignmentId, { id: randomUUID(), ...item });
+            deliverablesCreated += 1;
+          }
+          for (const post of plan.postingsToRecord) {
+            await repo.lockDeliverable(conn, post.deliverableId);
+            const approvedAt = await repo.approvalDate(conn, post.deliverableId);
+            if (!approvedAt || post.postedAt < wibDate(approvedAt)) continue;
+            await repo.insertPosting(conn, post.deliverableId, { url: post.url, postedAt: post.postedAt });
+            postingsRecorded += 1;
+          }
+          for (const ins of plan.insightsToRecord) {
+            await repo.lockDeliverable(conn, ins.deliverableId);
+            await repo.insertInsight(conn, { id: randomUUID(), deliverableId: ins.deliverableId, capturedAt: ins.capturedAt, metrics: ins.metrics });
+            insightsRecorded += 1;
+          }
+        }
+        return {
+          campaignId: id,
+          dryRun,
+          applied: { deliverablesCreated, postingsRecorded, insightsRecorded },
+          plan,
+        };
+      });
+      if (!dryRun && (result.applied.deliverablesCreated || result.applied.postingsRecorded || result.applied.insightsRecorded)) {
+        emit(id, 'sheet_sync');
+      }
+      return result;
+    },
+
+    // ----- matrix 2026 import & worksheet reports (HQ-only, additive opt-in) -----
+    async importMatrix(p, input) {
+      hq(p);
+      const dryRun = input?.dryRun !== false;
+      const plan = parseMatrixImportPayload(input, { includePii: false });
+      if (!plan.ok) {
+        fail('VALIDATION', 422, plan.errors[0]?.message ?? 'Payload matrix tidak valid.', plan.errors);
+      }
+
+      const deferredMatrixFields = [
+        'budget_target_talents',
+        'budget_final_talents',
+        'handle_fee_per_talent_idr',
+        'product_receivable_idr',
+        'cineva_share_percent',
+        'kol_tier',
+        'er_percent',
+      ];
+
+      if (dryRun) {
+        return {
+          dryRun: true,
+          applied: {
+            campaignCreated: false,
+            campaignId: input?.campaignId ?? null,
+            batchesCreated: 0,
+          },
+          deferredMatrixFields,
+          plan,
+        };
+      }
+
+      const applied = await withTransaction(pool, async conn => {
+        if (input?.campaignId) {
+          const existingId = text(input.campaignId, 'Campaign ID', 36);
+          const campaign = await requireCampaign(conn, p, existingId, { forUpdate: true });
+          requireOwnerHQ(p, campaign);
+          return { campaignCreated: false, campaignId: existingId, batchesCreated: 0 };
+        }
+
+        const newCampaignId = randomUUID();
+        await repo.insertCampaign(conn, {
+          id: newCampaignId,
+          programId: p.programId,
+          companyId: p.companyId,
+          ownerUserId: p.userId,
+          title: plan.campaign.title,
+          brand: plan.campaign.brand,
+          brief: plan.campaign.brief,
+          objective: plan.campaign.objective,
+          audience: plan.campaign.audience,
+          messaging: plan.campaign.messaging,
+        });
+
+        const batchNames = [...new Set(plan.kolRows.map(r => r.batch).filter(Boolean))];
+        const batches = (batchNames.length ? batchNames : ['Batch 1']).slice(0, 50);
+        for (const name of batches) {
+          await repo.insertBatch(conn, newCampaignId, { id: randomUUID(), name });
+        }
+
+        return { campaignCreated: true, campaignId: newCampaignId, batchesCreated: batches.length };
+      });
+
+      emit(applied.campaignId, 'matrix_import');
+      return {
+        dryRun: false,
+        applied,
+        deferredMatrixFields,
+        plan,
+      };
+    },
+
+    async exportWorksheetReport(p, type, query = {}) {
+      hq(p);
+      if (!WORKSHEET_REPORT_TYPES.includes(type)) {
+        fail('INVALID_REPORT_TYPE', 400, `Tipe laporan tidak valid. Gunakan: ${WORKSHEET_REPORT_TYPES.join(', ')}.`);
+      }
+      const format = String(query.format ?? 'json').toLowerCase();
+      if (!['json', 'csv', 'tsv'].includes(format)) {
+        fail('INVALID_FORMAT', 400, 'Format laporan harus json, csv, atau tsv.');
+      }
+
+      const includePii = p?.product === 'hq' && (query?.includePii === true || query?.includePii === 'true');
+      const { limit, offset } = pageOf({ limit: query.limit ?? config.maxPageSize, offset: query.offset ?? 0 });
+
+      return withConnection(pool, async conn => {
+        if (type === 'rekap_2026' && !query.campaignId) {
+          const { items, total } = await repo.listCampaigns(conn, scopeOf(p), { limit, offset });
+          const campaigns = [];
+          for (const item of items) {
+            const ids = await repo.listAssignmentIds(conn, scopeOf(p), item.id, { limit: config.maxPageSize, offset: 0 });
+            const assignments = [];
+            for (const assignmentId of ids) {
+              const assignment = await repo.findAssignment(conn, scopeOf(p), assignmentId);
+              if (assignment) assignments.push(assignment);
+            }
+            campaigns.push({ ...item, assignments });
+          }
+          const report = buildWorksheetReport('rekap_2026', { campaigns }, { includePii });
+          return { ...report, format, campaignId: null, page: { limit, offset, total } };
+        }
+
+        const campaignId = text(query.campaignId, 'Campaign ID', 36);
+        const campaign = await requireCampaign(conn, p, campaignId);
+        const children = await repo.campaignChildren(conn, campaignId);
+        const ids = await repo.listAssignmentIds(conn, scopeOf(p), campaignId, { limit: limit + 1, offset });
+        const hydrated = [];
+        for (const assignmentId of ids.slice(0, limit)) {
+          const assignment = await repo.findAssignment(conn, scopeOf(p), assignmentId);
+          if (!assignment) continue;
+          const deliverables = await repo.assignmentDeliverables(conn, assignmentId);
+          const detailed = [];
+          for (const item of deliverables) {
+            const state = await repo.deliveryState(conn, item.id);
+            const lateRequests = await repo.listLateRequests(conn, item.id);
+            detailed.push({ ...item, status: state.status, drafts: state.drafts, reviews: state.reviews, posting: state.posting, lateRequests });
+          }
+          const payouts = await repo.listPayouts(conn, assignmentId);
+          const paid = payouts.reduce((sum, item) => sum + item.amount, 0);
+          const gate = await paymentGate(conn, assignmentId);
+          const insights = await repo.assignmentInsights(conn, assignmentId);
+          const socialProfiles = await repo.assignmentProfiles(conn, assignmentId);
+          const ratings = await repo.listRatings(conn, assignmentId);
+          hydrated.push({
+            ...assignment,
+            deliverables: detailed,
+            payouts,
+            paid,
+            remaining: Math.max(0, assignment.feeAmount - paid),
+            paymentGate: gate,
+            insights,
+            socialProfiles,
+            ratings,
+          });
+        }
+
+        const report = buildWorksheetReport(type, {
+          campaign: { ...campaign, ...children },
+          assignments: hydrated,
+        }, { includePii });
+        return {
+          ...report,
+          format,
+          campaignId,
+          page: { limit, offset, hasMore: ids.length > limit },
+        };
+      });
     },
   };
   return service;

@@ -1,14 +1,14 @@
 # Cineva file map
 
-Generated: 2026-12-01T17:21:19.431Z. Static extraction only; route paths can be relative to mount prefixes.
+Generated: 2026-12-07T10:20:42.103Z. Static extraction only; route paths can be relative to mount prefixes.
 
 | Area | Root | Source files | App map |
 |---|---|---:|---|
 | @hots/tenant-contracts | 1.Frontend/packages/tenant-contracts | 3 | [APP_MAP](../1.Frontend/packages/tenant-contracts/APP_MAP.md) |
 | @hots/tenant-client | 1.Frontend/packages/tenant-client | 3 | [APP_MAP](../1.Frontend/packages/tenant-client/APP_MAP.md) |
 | @hots/tenant-server | 2.Backend/packages/tenant-server | 11 | [APP_MAP](../2.Backend/packages/tenant-server/APP_MAP.md) |
-| cineva-frontend | 1.Frontend/HOTS | 613 | [APP_MAP](../1.Frontend/HOTS/APP_MAP.md) |
-| cineva-backend | 2.Backend/Integrated-API | 240 | [APP_MAP](../2.Backend/Integrated-API/APP_MAP.md) |
+| cineva-frontend | 1.Frontend/HOTS | 631 | [APP_MAP](../1.Frontend/HOTS/APP_MAP.md) |
+| cineva-backend | 2.Backend/Integrated-API | 246 | [APP_MAP](../2.Backend/Integrated-API/APP_MAP.md) |
 | @hots/dynamic-form | 1.Frontend/dynamic-form | 10 | [APP_MAP](../1.Frontend/dynamic-form/APP_MAP.md) |
 | @hots/service-form-runtime | 1.Frontend/service-form-runtime | 5 | [APP_MAP](../1.Frontend/service-form-runtime/APP_MAP.md) |
 | @hots/app-core | 1.Frontend/packages/app-core | 11 | [APP_MAP](../1.Frontend/packages/app-core/APP_MAP.md) |
@@ -85,11 +85,19 @@ Generated: 2026-12-01T17:21:19.431Z. Static extraction only; route paths can be 
 - [Flow campaign dari sisi admin, logika budget, dan brief sourcing](architecture/cineva_admin_campaign_flow_2026_12_01.md)
 - [Aturan batch J: pembatalan, jendela tahap, pendaftar ganda (2 Nov 2026)](architecture/cineva_batch_j_rules_2026_11_02.md)
 - [Cineva Campaign Operations](architecture/cineva_campaign_operations_2026_10_18.md)
+- [Implementasi Feedback Client Cineva — 7 Desember 2026](architecture/cineva_client_feedback_2026_12_07.md)
 - [Peta kode Cineva dan kesenjangan terhadap requirement client (1 Nov 2026)](architecture/cineva_code_map_vs_requirements_2026_11_01.md)
+- [Cineva Content Planner & Google Sheets Sync (Option A + Option B)](architecture/cineva_content_planner_sheet_sync_2026_12_04.md)
 - [Usulan DDL Cineva dan uji coba di database terpisah (2 Nov 2026)](architecture/cineva_ddl_trial_2026_11_02.md)
 - [Arah produk Cineva HQ dan Creator Space](architecture/cineva_dual_product_direction_2026_10_18.md)
+- [Audit & E2E Siklus Penuh Admin ↔ KOL — 7 Desember 2026](architecture/cineva_e2e_audit_2026_12_07.md)
+- [Cineva-Kantor Modernization & Verification Summary (7 Dec 2026)](architecture/cineva_kantor_modernization_2026_12_07.md)
+- [Cineva Matrix 2026 Implementation & Verification Summary (2026-12-07)](architecture/cineva_matrix_2026_implementation_2026_12_07.md)
 - [Pemantapan Cineva: workflow, penawaran, CS dan booking](architecture/cineva_maturity_2026_10_18.md)
 - [Cineva layanan, inquiry dan CS — implementasi frontend dummy](architecture/cineva_service_flow_2026_10_18.md)
+- [USULAN DDL TERKONSOLIDASI untuk Persetujuan Pemilik Skema (BUKAN DDL Otoritatif)](architecture/cineva_target_ddl_consolidated_2026_12_07.md)
+- [Cineva UX Overhaul & Responsive Verification (2026-12-07)](architecture/cineva_ux_overhaul_2026_12_07.md)
+- [Cineva UX/UI Upgrade (P0, P1, P2) — 2026-12-04](architecture/cineva_ux_ui_upgrade_2026_12_04.md)
 - [Theme vendor Cineva — coklat, emas dan putih](architecture/cineva_vendor_theme_2026_10_18.md)
 - [Review pandangan client: assessment kualitas akun dan DP anti-cancel](architecture/client_assessment_dp_review_2026_11_01.md)
 - [Paket demo client: dokumen Melin dan HTML mandiri](architecture/client_demo_melin_2026_10_18.md)
@@ -127,6 +135,7 @@ Generated: 2026-12-01T17:21:19.431Z. Static extraction only; route paths can be 
 - [Implementasi fondasi tenant/company, SSO dan onboarding](architecture/tenant_foundation_2026_10_21.md)
 - [Audit sumber style Cineva — 18 Oktober 2026](architecture/theme_source_audit_2026_10_18.md)
 - [Usulan Skema Additive: Budget Campaign & Sanksi Telat (E1/E2)](architecture/usulan_ddl_budget_sanksi_2026_12_02.md)
+- [Usulan Skema Additive: Matrix Campaign 2026 & Isolasi PII Creator](architecture/usulan_ddl_matrix_2026_12_07.md)
 - [Pemeriksaan audio video dan sumber requirement A/B](architecture/video_audio_requirements_2026_10_18.md)
 - [Referensi visual Creator Space — 18 Oktober 2026](architecture/visual_reference_creator_space_2026_10_18.md)
 - [Requirement Cineva dari voice note pengguna](architecture/voice_requirements_2026_10_18.md)
@@ -139,6 +148,10 @@ Generated: 2026-12-01T17:21:19.431Z. Static extraction only; route paths can be 
 - [Pertanyaan dan jawaban client Cineva](handover/PERTANYAAN_UNTUK_CLIENT_2026_11_01.md)
 - [Prompt untuk chat AI project Kantor](handover/PROMPT_AI_KANTOR.md)
 - [Status dan prompt perbaikan Cineva](handover/PROMPT_PERBAIKAN_CINEVA.md)
+- [Cineva-V2 — Multi-PC Setup & Package Sync Guide](handover/SETUP_NEW_PC.md)
+- [Cineva — Paket Demo untuk Redesign](handover/client_redesign_kit_2026_11_03/1_BACA_DULU.md)
+- [1. Pengantar](handover/client_redesign_kit_2026_11_03/2_PANDUAN_FITUR_DAN_ALUR.md)
+- [Panduan Redesign Cineva dengan Claude](handover/client_redesign_kit_2026_11_03/3_PANDUAN_REDESIGN_DENGAN_CLAUDE.md)
 - [Knowledge Base - Job Marketplace Kanban & Timeline Integration](job_marketplace_kanban_logic.md)
 - [Endpoint Mapping - HOTS to Job Marketplace](jobmarketplace_endpoint_mapping.md)
 - [Job Marketplace Knowledge Base](jobmarketplace_knowledge.md)
@@ -149,6 +162,7 @@ Generated: 2026-12-01T17:21:19.431Z. Static extraction only; route paths can be 
 - [Referensi client: campaign Vape Liquid IC 100 (Okt–Nov 2026)](reference/client_ic100/README.md)
 - [Audit HOTS Kantor → Cineva](reports/hots_cineva_2026_10_14/AUDIT_HOTS_CINEVA.md)
 - [Transkrip otomatis voice note Cineva](reports/voice_requirements_2026_10_18/TRANSCRIPT.md)
+- [Cineva V2 — Standalone New Database DDL (`cineva_v2`)](scripts/cineva_db_new_2026_12_07/README.md)
 - [Build demo Cineva satu file HTML](scripts/cineva_demo/README.md)
 
 ## Retrieval rules

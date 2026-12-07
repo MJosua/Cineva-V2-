@@ -3169,7 +3169,15 @@ function goalProgress(goal, actual, nearRatio = NEAR_RATIO) {
   return { goal, actual, ratio, status: ratio >= 1 ? "achieved" : ratio >= nearRatio ? "near" : "behind" };
 }
 function buildAssessment(posts, goals, bands) {
-  const rows2 = posts.map((post2) => ({ creatorKey: post2.creatorKey, creatorLabel: post2.creatorLabel, live: post2.live, views: count(post2.views) ? post2.views : null, interactions: interactions(post2), er: postEngagementRate(post2) }));
+  const rows2 = posts.map((post2) => ({
+    creatorKey: post2.creatorKey,
+    creatorLabel: post2.creatorLabel,
+    live: post2.live,
+    views: count(post2.views) ? post2.views : null,
+    interactions: interactions(post2),
+    er: postEngagementRate(post2),
+    ...post2.contentNote !== void 0 ? { contentNote: post2.contentNote } : {}
+  }));
   const sum = (values) => {
     const usable = values.filter((value) => value !== null);
     return usable.length ? usable.reduce((a, b) => a + b, 0) : null;
@@ -3376,6 +3384,13 @@ function assertBudget(budget) {
   if (budget.adminFeePerTalent !== void 0 && !money(budget.adminFeePerTalent, 0)) throw new Error("Biaya administrasi per talent harus rupiah bulat non-negatif.");
   if (budget.adminFeePerTalent !== void 0 && budget.handlingPercent !== void 0) throw new Error("Pilih biaya administrasi per talent atau persen penanganan, bukan keduanya.");
   if (budget.adminFeePerTalent !== void 0 && !Number.isSafeInteger(budget.adminFeePerTalent * budget.targetTalents)) throw new Error("Biaya administrasi terlalu besar.");
+  if (budget.finalTalentCount !== void 0 && (!Number.isSafeInteger(budget.finalTalentCount) || budget.finalTalentCount < 0 || budget.finalTalentCount > MAX_TARGET_TALENTS))
+    throw new Error(`Jumlah talent realisasi harus 0 sampai ${MAX_TARGET_TALENTS}.`);
+  if (budget.adminFeePerTalent !== void 0 && budget.finalTalentCount !== void 0 && !Number.isSafeInteger(budget.adminFeePerTalent * budget.finalTalentCount))
+    throw new Error("Biaya administrasi realisasi terlalu besar.");
+  if (budget.productReceivable !== void 0 && !money(budget.productReceivable, 0)) throw new Error("Piutang produk harus rupiah bulat non-negatif.");
+  if (budget.cinevaSharePercent !== void 0 && !(typeof budget.cinevaSharePercent === "number" && Number.isFinite(budget.cinevaSharePercent) && budget.cinevaSharePercent >= 0 && budget.cinevaSharePercent <= 100))
+    throw new Error("Persen bagian Cineva harus 0 sampai 100.");
   for (const key of ["countMarketing", "countProductBenefit"])
     if (budget[key] !== void 0 && typeof budget[key] !== "boolean") throw new Error("Pengaturan budget tidak valid.");
   if (budget.clientRatePerTalent === void 0 && budget.capAmount === void 0) throw new Error("Isi tarif client per talent atau plafon budget.");
@@ -4066,6 +4081,14 @@ function ic100Campaign() {
     products: products2,
     jobRules: { sowFee: 1e5, storylineApprovalRequired: true },
     stagePlan: { templateId: "kol-produk-ic100", startDate: "2026-10-07", holidays: [], extensions: [] },
+    brandInstagram: "https://www.instagram.com/ic100.liquid",
+    keepMonths: 6,
+    budget: { targetTalents: 25, capAmount: 35e5, adminFeePerTalent: 4e4, finalTalentCount: 23, productReceivable: 22e4, cinevaSharePercent: 60 },
+    targetRegions: [
+      { region: "Jabodetabek", province: "DKI & Sekitar", creators: 4, posts: 4, views: 6261, note: "Final Okt\u2013Nov 2026 (selesai)" },
+      { region: "Bandung & Sekitarnya", province: "Jawa Barat", creators: 2, posts: 2, views: 3661, note: "Final Okt\u2013Nov 2026 (selesai)" },
+      { region: "Surabaya & Yogyakarta", province: "Jawa Timur / DIY", creators: 2, posts: 2, views: 3022, note: "Final Okt\u2013Nov 2026 (selesai)" }
+    ],
     assignments: ic100Talent.map(([creatorName, views, niche, product], i) => ({
       id: `ic100-a${i + 1}`,
       batchId: "ic100-b1",
@@ -4076,32 +4099,63 @@ function ic100Campaign() {
         { id: "reels", title: `1x Reels/TikTok owning \xB7 ${product} \xB7 niche ${niche} \xB7 ${views} views (insight)`, platform: "Instagram", postingRequired: true, deadline: "2026-10-22" },
         { id: "checkout", title: "1x checkout produk (dibayar brand)", platform: "Brand asset", postingRequired: false, deadline: "2026-10-10" }
       ],
+      dataStatus: "completed",
       ...i < 3 ? { workflow: ic100Workflow(i) } : {}
     }))
   };
 }
 function campaignSeed() {
-  return [ic100Campaign(), ...["hq-1", "hq-2"].map((ownerId, index) => ({
-    id: `campaign-demo-${index + 1}`,
-    ownerId,
-    title: `Campaign Studio Dummy ${index + 1}`,
-    brand: `Brand Simulasi ${index + 1}`,
-    objective: "Mengenalkan produk simulasi",
-    audience: "Audiens konten kreatif",
-    messaging: "Cerita sederhana dari pengalaman kreator",
-    brief: "Semua nama, akun dan transaksi merupakan fixture sintetis.",
-    milestones: [{ id: "listing", title: "Listing talent", deadline: "2026-10-20" }, { id: "draft", title: "Draft konten", deadline: "2026-10-24" }, { id: "posting", title: "Posting / ACC", deadline: "2026-10-27" }],
-    batches: [{ id: "batch-1", name: "Batch pembuka" }],
-    products: [{ id: "sku-demo", name: "Produk Studio Dummy", variant: "Demo", referenceValue: 125e3 }],
-    assignments: ["creator-1", "creator-2"].map((creatorId, i) => ({
-      id: `assignment-${index + 1}-${i + 1}`,
-      batchId: "batch-1",
-      creatorId,
-      creatorName: `Kreator Dummy ${i + 1}`,
-      socialProfiles: [{ platform: "Instagram", handle: `@creator_dummy_${i + 1}`, followers: i ? null : 1200, capturedAt: "2026-10-18" }],
-      deliverables: [{ id: "output-1", title: "Video ulasan dummy", platform: "Instagram", postingRequired: true, deadline: "2026-10-27" }, { id: "output-2", title: "Konten untuk brand", platform: "Brand asset", postingRequired: false, deadline: "2026-10-27" }]
-    }))
-  }))];
+  return [ic100Campaign(), ...["hq-1", "hq-2"].map((ownerId, index) => {
+    const isDecJan = index === 0;
+    return {
+      id: `campaign-demo-${index + 1}`,
+      ownerId,
+      title: isDecJan ? "Campaign Vape Liquid \u2014 Launch Des 2026\u2013Jan 2027 (Multi-Platform)" : `Campaign Studio Dummy ${index + 1}`,
+      brand: isDecJan ? "Vape Liquid Series (Des\u2013Jan)" : `Brand Simulasi ${index + 1}`,
+      objective: isDecJan ? "Peluncuran varian akhir tahun lintas platform (TikTok + Instagram Reels) dengan jangkauan kota tier-1 & tier-2." : "Mengenalkan produk simulasi",
+      audience: isDecJan ? "Vaper aktif 18+, lifestyle & commuter kota besar" : "Audiens konten kreatif",
+      messaging: isDecJan ? "Rasa segar konsisten, ramah cartridge, tersedia di vapestore terdekat." : "Cerita sederhana dari pengalaman kreator",
+      brief: isDecJan ? "Mekanisme baru SOW multi-postingan & beda platform: setiap kreator wajib 1x TikTok Video (30\u201345s) dan 1x Instagram Reels Asset (multi-platform). Benefit: 1 pcs liquid (nilai Rp115.000) + fee Rp175.000 per SOW. Khusus vaper aktif usia 18+." : "Campaign contoh untuk simulasi alur kerja, penjadwalan, dan QC konten.",
+      milestones: isDecJan ? [
+        { id: "listing", title: "ACC Storyline", deadline: "2026-12-12" },
+        { id: "draft", title: "Draft Multi-Platform", deadline: "2026-12-19" },
+        { id: "posting", title: "Posting / ACC", deadline: "2026-12-26" }
+      ] : [
+        { id: "listing", title: "Listing talent", deadline: "2026-10-20" },
+        { id: "draft", title: "Draft konten", deadline: "2026-10-24" },
+        { id: "posting", title: "Posting / ACC", deadline: "2026-10-27" }
+      ],
+      batches: [{ id: "batch-1", name: isDecJan ? "Batch 1 \u2014 Des 2026\u2013Jan 2027" : "Batch pembuka" }],
+      products: [
+        isDecJan ? { id: "sku-demo", name: "Ice Mint Boost", variant: "Saltnic 30mg 30ml", referenceValue: 115e3 } : { id: "sku-demo", name: "Produk Studio Dummy", variant: "Demo", referenceValue: 125e3 }
+      ],
+      ...isDecJan ? {
+        jobRules: { sowFee: 175e3, minAge: 18 },
+        targetRegions: [
+          { region: "Bandung & Sekitarnya", province: "Jawa Barat", creators: 4, posts: 8, note: "Target peluncuran Desember" },
+          { region: "Jabodetabek", province: "DKI & Sekitar", creators: 6, posts: 12, note: "Target peluncuran Desember\u2013Januari" },
+          { region: "Surabaya & Bali", province: "Jawa Timur & Bali", creators: 4, posts: 8, note: "Ekspansi Januari 2027" }
+        ]
+      } : {},
+      assignments: ["creator-1", "creator-2"].map((creatorId, i) => ({
+        id: `assignment-${index + 1}-${i + 1}`,
+        batchId: "batch-1",
+        creatorId,
+        creatorName: isDecJan ? `Kreator Multi-0${i + 1}` : `Kreator Dummy ${i + 1}`,
+        socialProfiles: isDecJan ? [
+          { platform: "TikTok", handle: `@kreator_multi_0${i + 1}`, followers: i ? null : 18400, capturedAt: "2026-12-06" },
+          { platform: "Instagram", handle: `@kreator.multi.0${i + 1}`, followers: i ? null : 12100, capturedAt: "2026-12-06" }
+        ] : [{ platform: "Instagram", handle: `@creator_dummy_${i + 1}`, followers: i ? null : 1200, capturedAt: "2026-10-18" }],
+        deliverables: isDecJan ? [
+          { id: "output-1", title: "1x TikTok Video (30\u201345s) \u2014 Review Rasa", platform: "TikTok", postingRequired: true, deadline: "2026-12-26" },
+          { id: "output-2", title: "1x Instagram Reels Asset (Multi-Platform)", platform: "Instagram", postingRequired: false, deadline: "2026-12-27" }
+        ] : [
+          { id: "output-1", title: "Video ulasan dummy", platform: "Instagram", postingRequired: true, deadline: "2026-10-27" },
+          { id: "output-2", title: "Konten untuk brand", platform: "Brand asset", postingRequired: false, deadline: "2026-10-27" }
+        ]
+      }))
+    };
+  })];
 }
 
 // 1.Frontend/HOTS/src/features/cineva-campaigns/rating.ts

@@ -1,6 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { ReusableTableEngine, type ReusableColumn } from '@hots/table-engine';
 import { jobMarketplaceService, JobItem, Batch, Location, Applicant, Assignment } from '@/services/jobMarketplaceService';
+import { CinevaOpsPageShell, type CinevaOpsKpi } from '@/features/cineva-shared/CinevaOpsPageShell';
+import { createLocalSavedViewsAdapter, exportAdminTableToXlsx } from '@/features/cineva-shared/kolTableAdapter';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -34,6 +37,19 @@ export default function JobMarketplaceDetail() {
   const [draftLink, setDraftLink] = useState('');
   const [draftNotes, setDraftNotes] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [assignmentColsVisible, setAssignmentColsVisible] = useState<Record<string, boolean>>({
+    assignment_id: true,
+    firstname: true,
+    status_visit: true,
+  });
+
+  const savedViewsAdapter = useMemo(() => createLocalSavedViewsAdapter(), []);
+  type DetailAssignmentRow = Assignment & Record<string, unknown>;
+  const assignmentColumns: ReusableColumn<DetailAssignmentRow>[] = useMemo(() => [
+    { key: 'assignment_id', label: 'ID', sortable: true, filterable: false, hideable: true, formatter: (r) => <span className="font-mono text-xs text-muted-foreground">#{r.assignment_id}</span> },
+    { key: 'firstname', label: 'Talent', sortable: true, filterable: true, hideable: false, formatter: (r) => <span className="font-semibold text-foreground">{r.firstname} {r.lastname}</span> },
+    { key: 'status_visit', label: 'Status', sortable: true, filterable: true, hideable: false, formatter: (r) => <Badge variant="secondary">{r.status_visit || 'ACTIVE'}</Badge> },
+  ], []);
 
   const isPIC = user?.role_id?.toString() === '4' || user?.role_id?.toString() === '1';
 
@@ -140,44 +156,37 @@ export default function JobMarketplaceDetail() {
     );
   }
 
-  return (
-    <div className="space-y-6 max-w-7xl mx-auto">
-      <div className="flex items-center justify-between">
-        <Button variant="ghost" onClick={() => navigate('/job-marketplace')} className="gap-2">
-          <ChevronLeft className="h-4 w-4" /> Back
-        </Button>
-        <div className="flex gap-2">
-           <Badge className="bg-emerald-500 text-white border-0">{job.job_status.toUpperCase()}</Badge>
-           <Badge variant="outline">{job.visibility.toUpperCase()}</Badge>
-        </div>
-      </div>
+  const kpis: CinevaOpsKpi[] = [
+    { key: 'quota', label: 'Quota', value: job.quota ?? 0 },
+    { key: 'applicants', label: 'Applicants', value: applicants.length, tone: 'warning' },
+    { key: 'assigned', label: 'Assigned Talents', value: assignments.length, tone: 'accent' },
+    { key: 'logs', label: 'Content Logs', value: contentLogs.length },
+  ];
 
+  return (
+    <CinevaOpsPageShell
+      title={job.title}
+      hint={[job.brand_name || 'Brand Confidential', `Posted ${new Date(job.created_at).toLocaleDateString()}`, job.platform_name || 'All Platforms'].join(' · ')}
+      kpis={kpis}
+      actions={(
+        <div className="flex flex-wrap items-center gap-2">
+          <Button variant="outline" onClick={() => navigate('/job-marketplace')} className="gap-2 min-h-[44px]">
+            <ChevronLeft className="h-4 w-4" /> Back
+          </Button>
+          <Badge variant={job.job_status === 'open' ? 'default' : 'secondary'}>{job.job_status.toUpperCase()}</Badge>
+          <Badge variant="outline">{job.visibility.toUpperCase()}</Badge>
+        </div>
+      )}
+    >
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Left Column: Summary */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="space-y-2">
-            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 lg:text-4xl">
-              {job.title}
-            </h1>
-            <div className="flex flex-wrap items-center gap-4 text-sm text-slate-500">
-               <span className="flex items-center gap-1.5 font-bold text-slate-900 border-r pr-4">
-                 <Building2 className="h-4 w-4 text-sky-600" /> {job.brand_name || 'Brand Confidential'}
-               </span>
-               <span className="flex items-center gap-1.5 border-r pr-4">
-                 <CalendarDays className="h-4 w-4" /> Posted {new Date(job.created_at).toLocaleDateString()}
-               </span>
-               <span className="flex items-center gap-1.5 text-emerald-600 font-bold">
-                 <Zap className="h-4 w-4" /> {job.platform_name || 'All Platforms'}
-               </span>
-            </div>
-          </div>
-
           <Tabs defaultValue="overview" className="w-full">
             <TabsList className="w-full justify-start bg-transparent border-b rounded-none h-12 p-0 gap-8">
-              <TabsTrigger value="overview" className="border-b-2 border-transparent data-[state=active]:border-emerald-600 data-[state=active]:bg-transparent rounded-none px-2 font-bold">Overview</TabsTrigger>
-              <TabsTrigger value="execution" className="border-b-2 border-transparent data-[state=active]:border-emerald-600 data-[state=active]:bg-transparent rounded-none px-2 font-bold">Batches & Locations</TabsTrigger>
-              <TabsTrigger value="talent" className="border-b-2 border-transparent data-[state=active]:border-emerald-600 data-[state=active]:bg-transparent rounded-none px-2 font-bold">Talent Flow</TabsTrigger>
-              <TabsTrigger value="workflow" className="border-b-2 border-transparent data-[state=active]:border-emerald-600 data-[state=active]:bg-transparent rounded-none px-2 font-bold">Workflow Logs</TabsTrigger>
+              <TabsTrigger value="overview" className="border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent rounded-none px-2 font-bold">Overview</TabsTrigger>
+              <TabsTrigger value="execution" className="border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent rounded-none px-2 font-bold">Batches &amp; Locations</TabsTrigger>
+              <TabsTrigger value="talent" className="border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent rounded-none px-2 font-bold">Talent Flow</TabsTrigger>
+              <TabsTrigger value="workflow" className="border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent rounded-none px-2 font-bold">Workflow Logs</TabsTrigger>
             </TabsList>
 
             <TabsContent value="overview" className="pt-6 space-y-6">
@@ -348,30 +357,18 @@ export default function JobMarketplaceDetail() {
                   </Card>
                 )}
 
-                <Card className="border-slate-200 shadow-md">
-                  <CardHeader className="border-b bg-sky-50/30">
-                    <CardTitle className="text-lg flex items-center gap-2">
-                      <CheckCircle2 className="h-5 w-5 text-sky-600" /> All Assigned Talents ({assignments.length})
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="p-0">
-                    <div className="divide-y">
-                      {assignments.length > 0 ? assignments.map(asn => (
-                        <div key={asn.assignment_id} className="p-4 flex items-center justify-between">
-                           <div className="flex items-center gap-3">
-                              <Badge className="bg-sky-100 text-sky-700 border-sky-200 h-6">Active</Badge>
-                              <span className="font-medium">{asn.firstname} {asn.lastname}</span>
-                           </div>
-                           <Button variant="ghost" size="sm" className="text-slate-400">
-                             <ExternalLink className="h-4 w-4" />
-                           </Button>
-                        </div>
-                      )) : (
-                        <div className="p-8 text-center text-slate-400">No assignments confirmed yet.</div>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
+                <ReusableTableEngine<DetailAssignmentRow>
+                  title={`All Assigned Talents (${assignments.length})`}
+                  reportKey={`cineva_jm_detail_assignments_${job.job_id}`}
+                  savedViewsAdapter={savedViewsAdapter}
+                  rows={assignments as DetailAssignmentRow[]}
+                  columns={assignmentColumns}
+                  visibleColumns={assignmentColsVisible}
+                  onVisibleColumnsChange={setAssignmentColsVisible}
+                  getRowKey={(row) => row.assignment_id}
+                  enableExport
+                  onExportExcel={(data, cols) => exportAdminTableToXlsx(data, cols, `assignments-job-${job.job_id}.xlsx`)}
+                />
             </TabsContent>
 
             <TabsContent value="workflow" className="pt-6">
@@ -509,6 +506,6 @@ export default function JobMarketplaceDetail() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </CinevaOpsPageShell>
   );
 }

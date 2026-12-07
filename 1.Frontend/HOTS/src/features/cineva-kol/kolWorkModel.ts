@@ -39,7 +39,7 @@ export const lateStatusLabel: Record<LateRequestStatus, string> = { pending: 'Me
 export const gateLabel: Record<string, string> = {
   post_live: 'Semua posting wajib sudah tayang', insight_submitted: 'Insight sudah dicatat untuk setiap posting', obligations_complete: 'Semua deliverable Creator sudah disetujui QC',
 };
-export const METRICS = [['likes', 'Likes'], ['comments', 'Comments'], ['shares', 'Shares'], ['saves', 'Saves'], ['reposts', 'Reposts'], ['views', 'Views']] as const;
+export const METRICS = [['likes', 'Likes'], ['comments', 'Comments'], ['shares', 'Shares'], ['saves', 'Saves'], ['reposts', 'Reposts'], ['views', 'Views'], ['reach', 'Reach']] as const;
 export const APPROVALS = [['client', 'Persetujuan client'], ['owner', 'Kesepakatan owner Cineva']] as const;
 
 /** The marketplace application id is the pickup id; the bridge names the Campaign Operations assignment after it. */

@@ -1,11 +1,11 @@
 # @hots/table-engine source map
 
-Generated: 2026-12-01T17:21:19.431Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
+Generated: 2026-12-07T10:20:42.103Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
 
 | File | Lines | Imports | Route definitions |
 |---|---:|---:|---|
 | [src/ReusableTableEngine.tsx](src/ReusableTableEngine.tsx) | 54 | 10 |  |
-| [src/cells/EditableCell.tsx](src/cells/EditableCell.tsx) | 72 | 4 |  |
+| [src/cells/EditableCell.tsx](src/cells/EditableCell.tsx) | 127 | 4 |  |
 | [src/controls/ColumnFilterInput.tsx](src/controls/ColumnFilterInput.tsx) | 114 | 3 |  |
 | [src/controls/ColumnSelectFilterInput.tsx](src/controls/ColumnSelectFilterInput.tsx) | 78 | 3 |  |
 | [src/controls/HexRoundColorPicker.tsx](src/controls/HexRoundColorPicker.tsx) | 126 | 3 |  |
@@ -22,4 +22,4 @@ Generated: 2026-12-01T17:21:19.431Z. Regex-based inventory; imports/route string
 | [src/state/useTableEngine.ts](src/state/useTableEngine.ts) | 675 | 7 |  |
 | [src/state/useTableGrouping.ts](src/state/useTableGrouping.ts) | 59 | 2 |  |
 | [src/state/useTableSelection.ts](src/state/useTableSelection.ts) | 72 | 2 |  |
-| [src/types.ts](src/types.ts) | 117 | 1 |  |
+| [src/types.ts](src/types.ts) | 120 | 1 |  |

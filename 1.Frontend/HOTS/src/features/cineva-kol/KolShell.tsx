@@ -1,12 +1,16 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { NavLink } from 'react-router-dom';
-import { BriefcaseBusiness, ClipboardCheck, ClipboardList, Search } from 'lucide-react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { BriefcaseBusiness, ClipboardCheck, ClipboardList, Layers, LogOut, Search, User } from 'lucide-react';
+import { useAppDispatch } from '@/hooks/useAppDispatch';
+import { useAppSelector } from '@/hooks/useAppSelector';
+import { logoutUser } from '@/store/slices/authSlice';
 import { CinevaVendorTheme } from '../cineva-shared/CinevaVendorTheme';
 import { kolPilotApi } from './kolPilotApi';
 
 const tabs = [
   { to: '/kol/jobs', label: 'Cari Job', icon: Search },
   { to: '/kol/mine', label: 'Job Saya', icon: ClipboardList },
+  { to: '/kol/studio', label: 'Studio', icon: Layers },
   { to: '/kol/admin', label: 'Admin', icon: BriefcaseBusiness },
   { to: '/kol/admin/review', label: 'Review', icon: ClipboardCheck },
 ];
@@ -17,21 +21,48 @@ const tabs = [
  */
 export function KolShell({ children }: { children: ReactNode }) {
   const [canAdmin, setCanAdmin] = useState(false);
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const user = useAppSelector(state => state.auth.user);
   useEffect(() => {
     const controller = new AbortController();
     void kolPilotApi.canUseAdminDesk(controller.signal).then(allowed => { if (!controller.signal.aborted) setCanAdmin(allowed); });
     return () => controller.abort();
   }, []);
+  const handleLogout = () => {
+    void dispatch(logoutUser()).then(() => {
+      navigate('/login', { replace: true });
+    });
+  };
+  const displayName = [user?.firstname, user?.lastname].filter(Boolean).join(' ') || user?.username || '';
   const visible = tabs.filter(tab => canAdmin || !tab.to.startsWith('/kol/admin'));
   return (
     <CinevaVendorTheme>
       <div className="min-h-dvh bg-background text-foreground">
         <header className="sticky top-0 z-20 border-b border-border bg-background/95 backdrop-blur">
-          <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
-            <p className="text-base font-semibold tracking-tight">Cineva Creator Space</p>
-            <nav aria-label="Menu utama" className="hidden gap-1 md:flex">
-              {visible.map(tab => <TabLink key={tab.to} {...tab} />)}
-            </nav>
+          <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
+            <p className="min-w-0 truncate text-base font-semibold tracking-tight">Cineva Creator Space</p>
+            <div className="flex items-center gap-2">
+              <nav aria-label="Menu utama" className="hidden gap-1 md:flex">
+                {visible.map(tab => <TabLink key={tab.to} {...tab} />)}
+              </nav>
+              {displayName && (
+                <span className="hidden items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-muted-foreground sm:inline-flex">
+                  <User aria-hidden className="h-3.5 w-3.5" />
+                  <span className="max-w-[120px] truncate">{displayName}</span>
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={handleLogout}
+                aria-label="Keluar"
+                title="Keluar"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-md border border-border px-3 text-sm font-medium text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <LogOut aria-hidden className="h-4 w-4" />
+                <span className="hidden sm:inline">Keluar</span>
+              </button>
+            </div>
           </div>
         </header>
         <main className="mx-auto max-w-5xl px-4 pb-28 pt-5 md:pb-10">{children}</main>

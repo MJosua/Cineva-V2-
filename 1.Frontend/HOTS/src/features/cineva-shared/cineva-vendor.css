@@ -1,71 +1,202 @@
 /* Cineva vendor adapter: additive semantic tokens; do not copy into HOTS core. */
+/* Incorporates Founder/Production-House redesign (warm espresso, antique gold, paper, monitor-first grid). */
 html[data-hots-vendor="cineva"] {
-  --background: 40 38% 98%;
-  --foreground: 27 30% 20%;
+  --background: 40 9% 95%;
+  --foreground: 25 28% 13%;
   --card: 0 0% 100%;
-  --card-foreground: 27 30% 20%;
-  --popover: 40 38% 99%;
-  --popover-foreground: 27 30% 20%;
-  /* Deeper antique gold for readable text/white CTA labels. */
-  --primary: 37 62% 31%;
+  --card-foreground: 25 28% 13%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 25 28% 13%;
+  --primary: 28 46% 22%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 38 35% 93%;
-  --secondary-foreground: 27 30% 24%;
-  --muted: 38 28% 94%;
-  --muted-foreground: 28 19% 38%;
-  --accent: 39 53% 90%;
-  --accent-foreground: 28 39% 25%;
-  --border: 35 29% 82%;
-  --input: 35 20% 50%;
-  --ring: 37 62% 31%;
-  --sidebar-background: 26 29% 18%;
-  --sidebar-foreground: 40 43% 94%;
-  --sidebar-primary: 42 69% 72%;
-  --sidebar-primary-foreground: 27 30% 18%;
-  --sidebar-accent: 30 35% 26%;
-  --sidebar-accent-foreground: 42 69% 83%;
-  --sidebar-border: 28 23% 35%;
-  --sidebar-ring: 42 69% 72%;
-  --button-primary: 37 62% 31%;
-  --hover-gray: 38 28% 90%;
-  --text-link: 37 62% 31%;
+  --secondary: 38 12% 92%;
+  --secondary-foreground: 25 28% 13%;
+  --muted: 38 12% 92%;
+  --muted-foreground: 27 14% 33%;
+  --accent: 40 52% 89%;
+  --accent-foreground: 28 40% 20%;
+  --border: 36 12% 84%;
+  --input: 30 10% 58%;
+  --ring: 38 72% 44%;
+  --sidebar-background: 25 28% 11%;
+  --sidebar-foreground: 40 30% 92%;
+  --sidebar-primary: 41 72% 62%;
+  --sidebar-primary-foreground: 25 28% 11%;
+  --sidebar-accent: 28 26% 19%;
+  --sidebar-accent-foreground: 41 72% 72%;
+  --sidebar-border: 26 18% 20%;
+  --sidebar-ring: 41 72% 62%;
+  --button-primary: 28 46% 22%;
+  --hover-gray: 38 12% 89%;
+  --text-link: 28 46% 22%;
   --destructive: 0 65% 40%;
   --destructive-foreground: 0 0% 100%;
-  --cineva-gold: #cd9a36;
-  --cineva-gold-hover: #b0842e;
+  --radius: 0.375rem;
+  --cineva-gold: #c8922a;
+  --cineva-gold-hover: #a87a20;
 }
 
 html.dark[data-hots-vendor="cineva"] {
-  --background: 26 20% 10%;
+  --background: 25 16% 8%;
   --foreground: 40 35% 93%;
-  --card: 26 20% 14%;
+  --card: 25 16% 12%;
   --card-foreground: 40 35% 93%;
-  --popover: 26 20% 14%;
+  --popover: 25 16% 12%;
   --popover-foreground: 40 35% 93%;
-  --primary: 42 69% 72%;
-  --primary-foreground: 27 30% 18%;
-  --secondary: 27 22% 21%;
+  --primary: 41 72% 62%;
+  --primary-foreground: 25 28% 11%;
+  --secondary: 26 14% 17%;
   --secondary-foreground: 40 35% 93%;
-  --muted: 27 19% 20%;
+  --muted: 26 14% 17%;
   --muted-foreground: 37 24% 71%;
-  --accent: 30 30% 25%;
-  --accent-foreground: 42 69% 83%;
-  --border: 29 20% 34%;
-  --input: 29 20% 40%;
-  --ring: 42 69% 72%;
-  --sidebar-background: 26 23% 12%;
+  --accent: 28 26% 22%;
+  --accent-foreground: 41 72% 78%;
+  --border: 27 14% 24%;
+  --input: 27 14% 35%;
+  --ring: 41 72% 62%;
+  --sidebar-background: 25 20% 6%;
   --sidebar-foreground: 40 35% 93%;
-  --sidebar-primary: 42 69% 72%;
-  --sidebar-primary-foreground: 27 30% 18%;
-  --sidebar-accent: 30 30% 25%;
-  --sidebar-accent-foreground: 42 69% 83%;
-  --sidebar-border: 29 20% 34%;
-  --sidebar-ring: 42 69% 72%;
-  --button-primary: 42 69% 72%;
-  --hover-gray: 27 19% 25%;
-  --text-link: 42 69% 72%;
+  --sidebar-primary: 41 72% 62%;
+  --sidebar-primary-foreground: 25 28% 11%;
+  --sidebar-accent: 28 26% 19%;
+  --sidebar-accent-foreground: 41 72% 72%;
+  --sidebar-border: 26 18% 20%;
+  --sidebar-ring: 41 72% 62%;
+  --button-primary: 41 72% 62%;
+  --hover-gray: 26 14% 22%;
+  --text-link: 41 72% 62%;
   --destructive: 0 75% 73%;
-  --destructive-foreground: 26 20% 10%;
+  --destructive-foreground: 25 16% 8%;
+  --radius: 0.375rem;
+}
+
+/* Founder / Production-House layout & typography (scoped to cineva vendor) */
+html[data-hots-vendor="cineva"],
+html[data-hots-vendor="cineva"] body,
+html[data-hots-vendor="cineva"] #root {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+html[data-hots-vendor="cineva"] body {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+html[data-hots-vendor="cineva"] .group\/sidebar-wrapper {
+  --sidebar-width: 14.5rem !important;
+}
+html[data-hots-vendor="cineva"] main {
+  min-width: 0;
+  width: 100%;
+  overflow-x: clip;
+}
+html[data-hots-vendor="cineva"] main > div {
+  width: 100%;
+  max-width: 100%;
+}
+html[data-hots-vendor="cineva"] main .max-w-7xl,
+html[data-hots-vendor="cineva"] main .max-w-6xl,
+html[data-hots-vendor="cineva"] main .max-w-5xl {
+  max-width: 100%;
+  width: 100%;
+}
+@media (min-width: 1024px) {
+  html[data-hots-vendor="cineva"] main > div.lg\:px-16 {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
+}
+
+/* Crisp primary button contrast (white text on espresso brown in light mode) */
+html[data-hots-vendor="cineva"] .bg-primary,
+html[data-hots-vendor="cineva"] button.bg-primary,
+html[data-hots-vendor="cineva"] a.bg-primary {
+  background-color: hsl(var(--primary));
+  color: #ffffff;
+}
+html[data-hots-vendor="cineva"] .text-primary-foreground {
+  color: #ffffff;
+}
+html.dark[data-hots-vendor="cineva"] .bg-primary,
+html.dark[data-hots-vendor="cineva"] button.bg-primary,
+html.dark[data-hots-vendor="cineva"] a.bg-primary,
+html.dark[data-hots-vendor="cineva"] .text-primary-foreground {
+  color: hsl(var(--primary-foreground));
+}
+
+/* Flat crisp cards, clean select controls & accessible gold focus */
+html[data-hots-vendor="cineva"] main :is(article, section, details, form).border {
+  border-radius: 6px;
+  box-shadow: none;
+}
+html[data-hots-vendor="cineva"] main article.rounded-lg {
+  background: hsl(var(--card));
+  padding: 1.25rem 1.5rem;
+}
+html[data-hots-vendor="cineva"] :is(button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--cineva-gold);
+  outline-offset: 2px;
+}
+html[data-hots-vendor="cineva"] main :is(input, select, textarea) {
+  border-color: hsl(var(--input));
+  max-width: 100%;
+  min-width: 0;
+}
+html[data-hots-vendor="cineva"] main select {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-right: 2rem;
+  line-height: 1.25;
+}
+html[data-hots-vendor="cineva"] main label:has(> select) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Login page vendor presentation (scoped under Cineva login surface) */
+html[data-hots-vendor="cineva"] [data-cineva-login="card"] input#password {
+  padding-right: 2.75rem;
+}
+html[data-hots-vendor="cineva"] [data-cineva-login="card"] button[type="submit"] {
+  background-color: hsl(var(--primary));
+  color: #ffffff;
+}
+html[data-hots-vendor="cineva"] [data-cineva-login="card"] button[type="submit"]:hover {
+  background-color: var(--cineva-gold-hover);
+  color: #ffffff;
+}
+html[data-hots-vendor="cineva"] [data-cineva-login="card"] .text-blue-600 {
+  color: hsl(var(--primary));
+}
+html[data-hots-vendor="cineva"] [data-cineva-login="card"] .text-blue-600:hover {
+  color: var(--cineva-gold-hover);
+}
+html[data-hots-vendor="cineva"] [data-cineva-login="card"] form > div.mt-6.text-center.text-sm.text-gray-500 {
+  display: none;
+}
+
+/* Tablet & touch ergonomics + mobile 390px overflow prevention */
+@media (pointer: coarse) {
+  html[data-hots-vendor="cineva"] main :is(button, select, input:not([type="checkbox"]):not([type="radio"])) {
+    min-height: 44px;
+  }
+}
+@media (max-width: 768px) {
+  html[data-hots-vendor="cineva"] main > div.px-4 {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  html[data-hots-vendor="cineva"] main article.rounded-lg {
+    padding: 1rem;
+  }
+  html[data-hots-vendor="cineva"] main button {
+    white-space: normal;
+    height: auto;
+    min-height: 2.5rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
 }
 
 /* Decorative brand accents only: no font/spacing/radius or engine behavior overrides. */

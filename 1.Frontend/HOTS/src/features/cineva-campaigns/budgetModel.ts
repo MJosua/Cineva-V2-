@@ -22,6 +22,26 @@ export interface CampaignBudget {
   countMarketing?: boolean;
   /** Nilai produk non-tunai dihitung sebagai biaya Cineva. Bawaan: tidak (belum dikonfirmasi pengguna). */
   countProductBenefit?: boolean;
+  /** Realisasi jumlah talent selesai (0..MAX_TARGET_TALENTS), opsional untuk perbandingan Deal Awal vs Realisasi Final. */
+  finalTalentCount?: number;
+  /** PIUTANG (PRODUCT) dalam rupiah bulat non-negatif, opsional. */
+  productReceivable?: number;
+  /** Persentase bagian Cineva dari handle fee (0..100, bawaan 60 saat menghitung split). */
+  cinevaSharePercent?: number;
+}
+
+export interface BudgetMatrixSummary {
+  initialBudgetAll: number;
+  initialHandleFee: number;
+  initialTotal: number;
+  finalTalents: number;
+  finalBudgetAll: number;
+  finalHandleFee: number;
+  productReceivable: number;
+  finalTotal: number;
+  cinevaSharePercent: number;
+  cinevaShareAmount: number;
+  partnerShareAmount: number;
 }
 
 export const MAX_TARGET_TALENTS = 1000;
@@ -48,6 +68,40 @@ export function creatorPool(budget: CampaignBudget): number | null {
   return cap === null ? null : cap - handlingFee(budget);
 }
 
+/** Ringkasan Matrix 2026: perbandingan Deal Awal vs Realisasi Final, piutang produk, serta split Cineva vs Tim/Partner. */
+export function budgetMatrixSummary(budget: CampaignBudget): BudgetMatrixSummary {
+  const initialTotal = budgetCap(budget) ?? 0;
+  const initialHandleFee = handlingFee(budget);
+  const initialBudgetAll = Math.max(0, initialTotal - initialHandleFee);
+  const finalTalents = budget.finalTalentCount ?? budget.targetTalents;
+  const ratio = budget.targetTalents > 0 ? finalTalents / budget.targetTalents : 0;
+  const finalBudgetAll = finalTalents === budget.targetTalents ? initialBudgetAll : Math.round(initialBudgetAll * ratio);
+  const finalHandleFee =
+    budget.adminFeePerTalent !== undefined
+      ? budget.adminFeePerTalent * finalTalents
+      : finalTalents === budget.targetTalents
+        ? initialHandleFee
+        : Math.round(initialHandleFee * ratio);
+  const productReceivable = budget.productReceivable ?? 0;
+  const finalTotal = finalBudgetAll + finalHandleFee + productReceivable;
+  const cinevaSharePercent = budget.cinevaSharePercent ?? 60;
+  const cinevaShareAmount = Math.round((finalHandleFee * cinevaSharePercent) / 100);
+  const partnerShareAmount = finalHandleFee - cinevaShareAmount;
+  return {
+    initialBudgetAll,
+    initialHandleFee,
+    initialTotal,
+    finalTalents,
+    finalBudgetAll,
+    finalHandleFee,
+    productReceivable,
+    finalTotal,
+    cinevaSharePercent,
+    cinevaShareAmount,
+    partnerShareAmount,
+  };
+}
+
 export function assertBudget(budget: CampaignBudget): CampaignBudget {
   if (!budget || typeof budget !== 'object' || Array.isArray(budget)) throw new Error('Budget campaign tidak valid.');
   if (!Number.isSafeInteger(budget.targetTalents) || budget.targetTalents < 1 || budget.targetTalents > MAX_TARGET_TALENTS)
@@ -60,6 +114,13 @@ export function assertBudget(budget: CampaignBudget): CampaignBudget {
   if (budget.adminFeePerTalent !== undefined && !money(budget.adminFeePerTalent, 0)) throw new Error('Biaya administrasi per talent harus rupiah bulat non-negatif.');
   if (budget.adminFeePerTalent !== undefined && budget.handlingPercent !== undefined) throw new Error('Pilih biaya administrasi per talent atau persen penanganan, bukan keduanya.');
   if (budget.adminFeePerTalent !== undefined && !Number.isSafeInteger(budget.adminFeePerTalent * budget.targetTalents)) throw new Error('Biaya administrasi terlalu besar.');
+  if (budget.finalTalentCount !== undefined && (!Number.isSafeInteger(budget.finalTalentCount) || budget.finalTalentCount < 0 || budget.finalTalentCount > MAX_TARGET_TALENTS))
+    throw new Error(`Jumlah talent realisasi harus 0 sampai ${MAX_TARGET_TALENTS}.`);
+  if (budget.adminFeePerTalent !== undefined && budget.finalTalentCount !== undefined && !Number.isSafeInteger(budget.adminFeePerTalent * budget.finalTalentCount))
+    throw new Error('Biaya administrasi realisasi terlalu besar.');
+  if (budget.productReceivable !== undefined && !money(budget.productReceivable, 0)) throw new Error('Piutang produk harus rupiah bulat non-negatif.');
+  if (budget.cinevaSharePercent !== undefined && !(typeof budget.cinevaSharePercent === 'number' && Number.isFinite(budget.cinevaSharePercent) && budget.cinevaSharePercent >= 0 && budget.cinevaSharePercent <= 100))
+    throw new Error('Persen bagian Cineva harus 0 sampai 100.');
   for (const key of ['countMarketing', 'countProductBenefit'] as const)
     if (budget[key] !== undefined && typeof budget[key] !== 'boolean') throw new Error('Pengaturan budget tidak valid.');
   if (budget.clientRatePerTalent === undefined && budget.capAmount === undefined) throw new Error('Isi tarif client per talent atau plafon budget.');

@@ -14,11 +14,13 @@ Source: HOTS Kantor snapshots captured 2026-10-14; source reference is read-only
 | @hots/service-form-runtime | 0.1.0 | 0.1.0 | 1.Frontend/service-form-runtime | Preview normalization; full submit runtime pending |
 | @hots/app-core | 0.6.0 | 0.6.0-cineva.1 | 1.Frontend/packages/app-core | Notification client/subscriptions consumed; explicit user-authorized upstream frontend package upgrade, exact-origin HTTP fix retained |
 | @hots/calc-kit | 0.5.1 | 0.5.1 | 1.Frontend/packages/calc-kit | Available, not consumed |
+| @hots/data-security | 0.1.0 (Kantor `2.Backend/packages/data-security`) | Not yet vendored locally | Pending (`2.Backend/packages/data-security` planned) | Kantor AES-256-GCM / PII encryption & redaction package referenced for `t_cineva_creator_pii` (UU PDP); not yet copied into Cineva |
 | @hots/engine-client | 0.2.1 reference metadata checked 2026-10-22 | 0.2.0-cineva.2 | 1.Frontend/packages/engine-client | Existing trigger contracts retained; additive content client with scoped transport and stale-context rejection |
-| @hots/eslint-config | 0.1.0 | 0.1.0 | 1.Frontend/packages/eslint-config | Scoped tooling rules |
+| @hots/eslint-config | 0.5.0 (Kantor `1.Frontend/packages/eslint-config`) | 0.1.0 | 1.Frontend/packages/eslint-config | Scoped tooling rules (local snapshot at 0.1.0; Kantor upstream at 0.5.0) |
 | @hots/geo-kit | 0.1.0 | 0.1.0 | 1.Frontend/packages/geo-kit | Available, not consumed |
 | @hots/import-kit | 0.1.0 | 0.1.0 | 1.Frontend/packages/import-kit | Available, not consumed |
 | @hots/page-engine | 0.1.0 | 0.1.0 | 1.Frontend/packages/page-engine | Available, not consumed |
+| @hots/sheet-grid | 0.4.0 (Kantor `1.Frontend/packages/sheet-grid`) | 0.4.0-cineva.1 (planned) | Pending (`1.Frontend/packages/sheet-grid` planned) | Kantor typed input grid (`number`, `text`, `select`, `date`; `null` is never `0`); queued for Matrix/worksheet grid adoption |
 | @hots/table-engine | 0.2.0 | 0.2.0-cineva.2 | 1.Frontend/packages/table-engine | Consumed through host/adapters |
 | @hots/tracking-kit | 0.1.0 | 0.1.0 | 1.Frontend/packages/tracking-kit | Available, not consumed |
 | @hots/ui-kit | 0.2.0 | 0.2.0-cineva.1 | 1.Frontend/packages/ui-kit | Consumed through host/adapters |

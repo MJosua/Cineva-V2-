@@ -232,13 +232,15 @@ export function AppSidebar() {
       </SidebarHeader>
 
       <SidebarContent className="p-0 shadow-sm">
-        <SidebarGroup>
-          <SidebarGroupLabel>Cineva preview</SidebarGroupLabel>
-          <SidebarMenu>
-            <SidebarMenuItem><SidebarMenuButton asChild><Link to="/cineva/hq/dashboard"><Home className="h-4 w-4"/><span>Cineva HQ</span></Link></SidebarMenuButton></SidebarMenuItem>
-            <SidebarMenuItem><SidebarMenuButton asChild><Link to="/cineva/creator/dashboard"><Users className="h-4 w-4"/><span>Creator Space</span></Link></SidebarMenuButton></SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarGroup>
+        {import.meta.env.VITE_CINEVA_PREVIEW === 'true' && (
+          <SidebarGroup>
+            <SidebarGroupLabel>Cineva preview</SidebarGroupLabel>
+            <SidebarMenu>
+              <SidebarMenuItem><SidebarMenuButton asChild><Link to="/cineva/hq/dashboard"><Home className="h-4 w-4"/><span>Cineva HQ</span></Link></SidebarMenuButton></SidebarMenuItem>
+              <SidebarMenuItem><SidebarMenuButton asChild><Link to="/cineva/creator/dashboard"><Users className="h-4 w-4"/><span>Creator Space</span></Link></SidebarMenuButton></SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
+        )}
         {shouldShowFallbackMenu && (
           <SidebarGroup>
             <SidebarGroupLabel className="text-xs font-medium text-sidebar-foreground/70 uppercase tracking-wider px-3 py-2">

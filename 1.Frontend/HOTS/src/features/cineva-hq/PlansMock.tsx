@@ -1,48 +1,182 @@
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 
-/**
- * Mock visual pembagian Basic dan Pro untuk CAPEXA dan CIN-PACT, agar client dapat berkomentar (jawaban N12: "divisualisasikan dulu").
- * Harga dari client (E2). Pembagian fitur adalah USULAN tim dan belum disetujui. Tanpa penagihan, trial, referral atau akses nyata;
- * penagihan dilakukan tim Cineva di luar aplikasi (E4). Memakai gaya Cineva yang berjalan; tidak mengubah tema.
- */
-type Tier = 'basic' | 'pro';
-interface Plan { name: string; tagline: string; price: Record<Tier, number>; features: { label: string; tier: Tier }[] }
-export const plans: Plan[] = [
-  { name: 'CAPEXA', tagline: 'Alat hitung estimasi production dan budget', price: { basic: 50000, pro: 150000 }, features: [
-    { label: 'Perhitungan budget dasar', tier: 'basic' }, { label: 'Template estimasi', tier: 'basic' },
-    { label: 'Banyak format estimasi', tier: 'pro' }, { label: 'Versi revisi', tier: 'pro' }, { label: 'Lampiran RAB (tampil saja, tanpa unduh)', tier: 'pro' }, { label: 'Perbandingan antar versi', tier: 'pro' }] },
-  { name: 'CIN-PACT', tagline: 'Alat pengerjaan dari estimasi budget yang disepakati', price: { basic: 20000, pro: 50000 }, features: [
-    { label: 'Cari dan filter Creator', tier: 'basic' }, { label: 'Tier dan grade Creator', tier: 'basic' }, { label: 'Profil ringkas', tier: 'basic' },
-    { label: 'Assessment 10 post (mean, median, kewajaran angka)', tier: 'pro' }, { label: 'Sinkron akun otomatis', tier: 'pro' }, { label: 'Riwayat performa', tier: 'pro' }, { label: 'Unduh berwatermark dengan approval Tim', tier: 'pro' }] },
+type Tier = 'basic' | 'pro' | 'ultra';
+type ProductKey = 'capexa' | 'cinpact';
+
+interface PlanTier {
+  tier: Tier;
+  label: string;
+  subtitle: string;
+  price: number;
+  highlight?: string;
+  features: string[];
+}
+
+interface ProductPlan {
+  id: ProductKey;
+  name: string;
+  tagline: string;
+  tiers: PlanTier[];
+}
+
+export const plans: ProductPlan[] = [
+  {
+    id: 'capexa',
+    name: 'CAPEXA',
+    tagline: 'Alat hitung estimasi produksi dan manajemen budget',
+    tiers: [
+      {
+        tier: 'basic',
+        label: 'Basic',
+        subtitle: 'Pengalaman awal untuk kebutuhan estimasi harian',
+        price: 50000,
+        features: [
+          'Perhitungan budget dasar',
+          'Template estimasi standar',
+          'Ringkasan biaya crew & gear',
+        ],
+      },
+      {
+        tier: 'pro',
+        label: 'Pro',
+        subtitle: 'Untuk tim produksi dengan revisi & perbandingan RAB',
+        price: 150000,
+        highlight: 'Populer',
+        features: [
+          'Semua fitur Basic',
+          'Banyak format estimasi',
+          'Versi revisi & perbandingan antar versi',
+          'Lampiran RAB (pratinjau dalam aplikasi)',
+        ],
+      },
+      {
+        tier: 'ultra',
+        label: 'Ultra',
+        subtitle: 'Skala agensi dengan multi-workspace & approval prioritas',
+        price: 300000,
+        features: [
+          'Semua fitur Pro',
+          'Multi-brand & multi-project tanpa batas',
+          'Template RAB kustom per klien',
+          'Dukungan onboarding tim oleh Cineva',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'cinpact',
+    name: 'CIN-PACT',
+    tagline: 'Alat eksekusi campaign KOL dan penilaian performa',
+    tiers: [
+      {
+        tier: 'basic',
+        label: 'Basic',
+        subtitle: 'Pencarian kreator & kurasi profil ringkas',
+        price: 20000,
+        features: [
+          'Cari dan filter Creator',
+          'Tier dan grade Creator',
+          'Profil ringkas kreator',
+        ],
+      },
+      {
+        tier: 'pro',
+        label: 'Pro',
+        subtitle: 'Assessment performa & sinkronisasi akun otomatis',
+        price: 50000,
+        highlight: 'Populer',
+        features: [
+          'Semua fitur Basic',
+          'Assessment 10 post (mean, median, kewajaran angka)',
+          'Sinkron akun otomatis & riwayat performa',
+          'Unduh laporan berwatermark dengan approval Tim',
+        ],
+      },
+      {
+        tier: 'ultra',
+        label: 'Ultra',
+        subtitle: 'Pelaporan brand & analitik campaign lintas periode',
+        price: 125000,
+        features: [
+          'Semua fitur Pro',
+          'Laporan assessment eksekutif untuk brand',
+          'Pemantauan multi-batch & multi-platform',
+          'Dukungan operasional campaign prioritas',
+        ],
+      },
+    ],
+  },
 ];
+
 const rupiah = (value: number) => `Rp${value.toLocaleString('id-ID')}`;
 
 export function PlansMock() {
-  const [view, setView] = useState<Tier>('basic');
-  return <section className="space-y-4" data-testid="plans-mock" aria-label="Paket Basic dan Pro">
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <div><h2 className="text-xl font-semibold">Paket Basic dan Pro</h2>
-        <p className="text-sm text-muted-foreground">Mock untuk dikomentari client. Pembagian fitur adalah usulan tim dan belum disetujui; harga per bulan dari client.</p></div>
-      <div className="flex gap-2" role="group" aria-label="Lihat sebagai">
-        {(['basic', 'pro'] as const).map(tier => <Button key={tier} variant={view === tier ? 'default' : 'outline'} aria-pressed={view === tier} onClick={() => setView(tier)}>Lihat sebagai {tier === 'basic' ? 'Basic' : 'Pro'}</Button>)}
-      </div>
-    </div>
-    <div className="grid gap-4 lg:grid-cols-2">{plans.map(plan => <Card key={plan.name} data-testid={`plan-${plan.name.toLowerCase()}`}>
-      <CardHeader><CardTitle>{plan.name}</CardTitle><p className="text-sm text-muted-foreground">{plan.tagline}</p></CardHeader>
-      <CardContent className="space-y-3">
-        <div className="grid grid-cols-2 gap-3 text-sm">
-          {(['basic', 'pro'] as const).map(tier => <div key={tier} className={`rounded-md border p-3 ${view === tier ? 'border-primary' : 'border-border'}`}>
-            <p className="font-semibold">{tier === 'basic' ? 'Basic' : 'Profesional'}</p><p className="text-lg">{rupiah(plan.price[tier])}<span className="text-xs text-muted-foreground"> / bulan</span></p></div>)}
+  const [product, setProduct] = useState<ProductKey>('capexa');
+  const activePlan = plans.find(p => p.id === product) ?? plans[0];
+
+  return (
+    <section className="space-y-5 min-w-0" data-testid="plans-mock" aria-label="Paket Basic, Pro, dan Ultra">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-semibold">Paket layanan Cineva</h2>
+          <p className="text-sm text-muted-foreground">
+            Perbandingan tier Basic, Pro, dan Ultra untuk {activePlan.name} — {activePlan.tagline.toLowerCase()}.
+          </p>
         </div>
-        <ul className="space-y-1 text-sm">{plan.features.map(feature => {
-          const locked = view === 'basic' && feature.tier === 'pro';
-          return <li key={feature.label} className={locked ? 'text-muted-foreground' : ''} data-locked={locked}>{locked ? '🔒' : '✓'} {feature.label}{feature.tier === 'pro' ? ' · Pro' : ''}</li>;
-        })}</ul>
-      </CardContent></Card>)}</div>
-    <div className="rounded-md border border-border p-3 text-sm text-muted-foreground">
-      <p>Basic untuk pengalaman awal sebagai daya tarik kerja sama; fitur Pro aktif selama project berlangsung lalu kembali ke tier normal; trial 1 minggu memakai fitur Pro. Kode referral memberi gratis 1 bulan. Penagihan oleh tim Cineva lewat Lark atau WhatsApp, bukan di aplikasi.</p>
-      <p className="mt-2">Belum ditentukan client: harga dan diskon paket 1, 3 dan 12 bulan, besar promo referral, dan syarat penagihan setelah meeting ke-4.</p></div>
-  </section>;
+        <div className="flex gap-2" role="group" aria-label="Pilih produk">
+          {plans.map(item => (
+            <Button
+              key={item.id}
+              variant={product === item.id ? 'default' : 'outline'}
+              aria-pressed={product === item.id}
+              onClick={() => setProduct(item.id)}
+            >
+              {item.name}
+            </Button>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid gap-4 grid-cols-1 md:grid-cols-3">
+        {activePlan.tiers.map(tierItem => (
+          <Card
+            key={tierItem.tier}
+            data-testid={`plan-${activePlan.id}-${tierItem.tier}`}
+            className={`flex flex-col justify-between min-w-0 ${tierItem.highlight ? 'border-primary' : ''}`}
+          >
+            <CardHeader className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <CardTitle>{tierItem.label}</CardTitle>
+                {tierItem.highlight && <Badge variant="secondary">{tierItem.highlight}</Badge>}
+              </div>
+              <p className="text-sm text-muted-foreground">{tierItem.subtitle}</p>
+              <p className="pt-1 text-2xl font-semibold tabular-nums">
+                {rupiah(tierItem.price)}
+                <span className="text-xs font-normal text-muted-foreground"> / bulan</span>
+              </p>
+            </CardHeader>
+            <CardContent className="flex-1">
+              <ul className="space-y-2 text-sm">
+                {tierItem.features.map(feature => (
+                  <li key={feature} className="flex items-start gap-2">
+                    <span aria-hidden className="text-primary">✓</span>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      <div className="rounded-md border border-border bg-muted/30 p-4 text-sm text-muted-foreground">
+        <p>
+          Paket Basic dirancang untuk pengalaman awal; fitur Pro aktif selama project berlangsung dengan masa coba 1 minggu. Kode referral memberikan tambahan gratis 1 bulan. Aktivasi dan penagihan dilayani oleh tim Cineva melalui Lark atau WhatsApp.
+        </p>
+      </div>
+    </section>
+  );
 }

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "mask": "***",
+  "authentication_secret_pattern": "(^|_)(pass|passwd|password|pswd|pwd|asin|token|secret|api_?key|private_?key|salt|hash_pass|credential|otp|pin|session_?token|session_?secret|auth_?key|key_sha256|key_hash|authentication_string)($|_)",
+  "personal_data_pattern": "(^|_)(email|phone|mobile|address|birth|dob|nik|passport|npwp|bank_account|salary)($|_)",
+  "personal_data_default": "preserve_business_access_requires_resource_policy",
+  "limitations": "Field masking is secondary. Aliased or encoded expressions require database column grants or curated safe views. Free-text and EAV payloads require separately approved resource policy."
+}

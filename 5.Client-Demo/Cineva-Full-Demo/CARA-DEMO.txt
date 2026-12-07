@@ -1,0 +1,11 @@
+CINEVA FULL DEMO — OFFLINE (SINGLE HTML)
+
+1. Buka file Cineva-Full-Demo.html langsung di browser modern (Chrome, Edge, Safari, Firefox) via file://. Tidak perlu login, server, atau internet.
+2. Gunakan bar navigasi di bagian atas untuk berpindah antar tampilan:
+   - Ops Today (/ops/today): Ringkasan tugas harian (pelamar, review draft, izin terlambat, deadline WIB) beserta CinevaOpsSidebar.
+   - Campaign & Content Planner (/campaigns): CampaignDesk lengkap (Stage Plan, RAB/Budget, Workflow Board, Content Planner Sheet dengan Copy TSV / Download CSV / Import CSV/TSV, Execution & Finance) + Mode HQ / Mode Creator.
+   - Brand Portal (/brand): Portal klien hanya-baca (Overview, Approval Draft, Laporan Campaign).
+   - Creator Space (/kol/mine): Tampilan kreator (Job Saya, Cari Job, Admin, Review).
+3. Tombol Terang / Gelap di kanan atas mengubah tema Cineva (emas, putih, gelap).
+
+Catatan: Seluruh data adalah data contoh sintetis di memori browser / localStorage. Tidak ada koneksi ke database atau internet.

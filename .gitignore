@@ -8,6 +8,7 @@ build/
 # environment
 .env
 .env*
+!.env.example
 
 # vscode
 .vscode/
@@ -26,8 +27,9 @@ Thumbs.db
 # archives
 *.zip
 
-# database dumps
+# database dumps (keep curated DDL scripts in 3.Knowledge/scripts)
 *.sql
+!3.Knowledge/scripts/**/*.sql
 
 # debug files
 debug_*.js

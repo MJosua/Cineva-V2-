@@ -7,11 +7,14 @@
 import React from 'react';
 
 export type ReusableFieldMode = 'readonly' | 'editable';
+export type ReusableEditType = 'text' | 'select' | 'url' | 'date';
 
 export interface ReusableColumn<T> {
   key: keyof T | string;
   label: string;
   mode?: ReusableFieldMode;
+  editType?: ReusableEditType;
+  editOptions?: Array<{ label: string; value: string }>;
   widthClass?: string;
   color?: string;
   formatter?: (row: T) => React.ReactNode;

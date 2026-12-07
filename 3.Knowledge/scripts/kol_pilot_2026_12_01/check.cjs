@@ -442,3 +442,19 @@ test('apply keeps the agreed fee and plan in the application snapshot', async ()
   const insert = f.calls.map((sql, index) => [sql, index]).find(([sql]) => sql.startsWith('INSERT INTO t_ticket ('));
   assert.ok(insert, 'the application ticket is written');
 });
+test('multi-post cross-platform SOW preserves per-deliverable platform in publish and bridge', () => bridgeOn(async () => {
+  const MULTI_PLAN = [
+    { title: '1x TikTok Video', platform: 'TikTok', deadline: '2026-12-20', output_owner: 'creator', posting_required: true },
+    { title: '1x IG Reels', platform: 'Instagram', deadline: '2026-12-21', output_owner: 'creator', posting_required: true },
+    { title: '1x Raw Asset', deadline: '2026-12-22', output_owner: 'brand', posting_required: false },
+  ];
+  const pub = fixture({ ticket: null, jobStatus: 'draft' });
+  pub.req.body.brief = { sow: '2 post lintas platform + 1 asset', fee_idr: 500000, deliverable_plan: MULTI_PLAN };
+  await pub.run('publishJob');
+  assert.equal(pub.res.code, 201);
+  const snapshot = { brief_revision: 1, agreed: { fee_idr: 500000, deliverable_plan: MULTI_PLAN }, account: { platform: 'TikTok', username: '@kol', followers: 12000 } };
+  const app = fixture({ cinevaCampaign: true, applicationSnapshot: snapshot });
+  await app.run('approveApplicant');
+  assert.equal(app.res.code, 201);
+  assert.equal(cineva(app).filter(sql => sql.startsWith('INSERT INTO t_cineva_deliverable')).length, 3);
+}));

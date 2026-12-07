@@ -75,7 +75,6 @@
     "react": "^18.3.1",
     "react-day-picker": "^8.10.1",
     "react-dom": "^18.3.1",
-    "react-excel-renderer": "^1.1.0",
     "react-hook-form": "^7.53.0",
     "react-mentions": "^4.4.10",
     "react-redux": "^9.2.0",
@@ -106,7 +105,8 @@
     "@hots/workflow-policy-kit": "file:../packages/workflow-policy-kit",
     "react-pdf": "^7.6.0",
     "@hots/domain-kit": "file:../packages/domain-kit",
-    "@hots/scheduling-kit": "file:../packages/scheduling-kit"
+    "@hots/scheduling-kit": "file:../packages/scheduling-kit",
+    "@hots/sheet-grid": "file:../packages/sheet-grid"
   },
   "devDependencies": {
     "@eslint/js": "^9.9.0",

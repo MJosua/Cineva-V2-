@@ -128,7 +128,8 @@ function validatePlan(plan) {
     if (!title || title.length > 200) reject(422, `${at}: judul wajib diisi (maksimal 200 karakter).`);
     if (!isIsoDate(item.deadline)) reject(422, `${at}: tenggat wajib tanggal valid (YYYY-MM-DD).`);
     const owner = item.output_owner === 'brand' ? 'brand' : 'creator';
-    return { title, deadline: item.deadline, output_owner: owner, posting_required: owner === 'creator' && item.posting_required !== false };
+    const platform = typeof item?.platform === 'string' && item.platform.trim() ? item.platform.trim().slice(0, 60) : undefined;
+    return { title, ...(platform ? { platform } : {}), deadline: item.deadline, output_owner: owner, posting_required: owner === 'creator' && item.posting_required !== false };
   });
 }
 function validateBrief(brief) {
@@ -224,7 +225,7 @@ async function createCampaignAssignment(conn, job, pickup, pickupId) {
     [assignmentId, snapshot.account.platform, snapshot.account.username, snapshot.account.followers ?? null]);
   for (const [index, item] of agreed.deliverable_plan.entries()) {
     await conn.execute('INSERT INTO t_cineva_deliverable (deliverable_id, assignment_id, title, platform, posting_required, deadline, output_owner) VALUES (?,?,?,?,?,?,?)',
-      [`${assignmentId}-d${index + 1}`, assignmentId, item.title, job.platform_name, item.posting_required ? 1 : 0, item.deadline, item.output_owner]);
+      [`${assignmentId}-d${index + 1}`, assignmentId, item.title, item.platform || job.platform_name, item.posting_required ? 1 : 0, item.deadline, item.output_owner]);
   }
   return assignmentId;
 }

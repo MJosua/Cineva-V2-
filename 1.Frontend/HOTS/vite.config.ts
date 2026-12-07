@@ -29,6 +29,9 @@ export default defineConfig(({ mode }) => ({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      "@hots/sheet-grid/sheet-grid.css": path.resolve(__dirname, "../packages/sheet-grid/src/sheet-grid.css"),
+      "@hots/sheet-grid/model": path.resolve(__dirname, "../packages/sheet-grid/src/model.ts"),
+      "@hots/sheet-grid": path.resolve(__dirname, "../packages/sheet-grid/src/index.ts"),
     },
     // Optional package peers resolve from this host, even when npm keeps them under HOTS/node_modules.
     dedupe: ["react", "react-dom", "react-router-dom", "axios", "framer-motion", "next-themes", "react-hook-form", "recharts", "react-pdf", "xlsx", "@tiptap/react", "@tiptap/starter-kit", "@tiptap/extension-image", "@tiptap/extension-link"],

@@ -42,6 +42,52 @@ function createCampaignRouter({ Router, runtime = null, logger }) {
   router.post('/deliverables/:id/insights', handle((s, p, req) => s.recordInsight(p, req.params.id, req.body ?? {})));
   router.post('/deliverables/:id/late-requests', handle((s, p, req) => s.requestLateSubmission(p, req.params.id, req.body ?? {})));
   router.post('/late-requests/:id/decision', handle((s, p, req) => s.decideLateSubmission(p, int(req.params.id), req.body ?? {})));
+  router.get('/campaigns/:id/content-planner/export', handle((s, p, req) => s.exportContentPlanner(p, req.params.id, { limit: int(req.query.limit), offset: int(req.query.offset) })));
+  router.post('/campaigns/:id/content-planner/import', handle((s, p, req) => s.importContentPlanner(p, req.params.id, req.body ?? {})));
+  router.get('/content-planner/export', handle((s, p, req) => s.exportContentPlanner(p, req.query.campaignId, { limit: int(req.query.limit), offset: int(req.query.offset) })));
+  router.post('/content-planner/import', handle((s, p, req) => s.importContentPlanner(p, req.body?.campaignId, req.body ?? {})));
+  router.post('/campaigns/import-matrix', handle((s, p, req) => {
+    if (p.product !== 'hq') throw Object.assign(new Error('Hanya HQ yang dapat melakukan tindakan ini.'), { code: 'FORBIDDEN', status: 403 });
+    return s.importMatrix(p, req.body ?? {});
+  }));
+  router.get('/reports/worksheet/:type', async (req, res) => {
+    try {
+      if (!runtime?.service || typeof runtime.authorize !== 'function') {
+        throw Object.assign(new Error('not configured'), { code: 'CINEVA_CAMPAIGNS_NOT_CONFIGURED', status: 503 });
+      }
+      const principal = await runtime.authorize(req);
+      if (principal.product !== 'hq') {
+        throw Object.assign(new Error('Hanya HQ yang dapat mengakses laporan worksheet.'), { code: 'FORBIDDEN', status: 403 });
+      }
+      const data = await runtime.service.exportWorksheetReport(principal, req.params.type, {
+        campaignId: req.query.campaignId,
+        format: req.query.format,
+        includePii: req.query.includePii,
+        limit: int(req.query.limit),
+        offset: int(req.query.offset),
+      });
+      if (data.format === 'csv') {
+        res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+        res.setHeader('Content-Disposition', `attachment; filename="cineva-${data.type}.csv"`);
+        return res.status(200).send(data.csv);
+      }
+      if (data.format === 'tsv') {
+        res.setHeader('Content-Type', 'text/tab-separated-values; charset=utf-8');
+        res.setHeader('Content-Disposition', `attachment; filename="cineva-${data.type}.tsv"`);
+        return res.status(200).send(data.tsv);
+      }
+      return res.json({ success: true, data });
+    } catch (error) {
+      const status = Number.isInteger(error.status) && error.status >= 400 && error.status < 600 ? error.status : 500;
+      if (status >= 500) logger?.error?.('[CINEVA_CAMPAIGNS][ERROR] : request_failed');
+      return res.status(status).json({
+        success: false,
+        error: status === 500
+          ? { code: 'CINEVA_CAMPAIGNS_ERROR' }
+          : { code: error.code ?? 'REQUEST_FAILED', message: error.message, ...(error.details ? { details: error.details } : {}) },
+      });
+    }
+  });
   return router;
 }
 module.exports = { createCampaignRouter };

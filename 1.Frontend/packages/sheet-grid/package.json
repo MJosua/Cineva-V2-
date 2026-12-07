@@ -1,0 +1,29 @@
+{
+  "name": "@hots/sheet-grid",
+  "version": "0.4.0",
+  "private": true,
+  "description": "SheetGrid: typed input grid (number, text, select, date; null is never 0). Local package; no app consumes it yet.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./model": "./src/model.ts",
+    "./sheet-grid.css": "./src/sheet-grid.css"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.5.3"
+  },
+  "scripts": {
+    "test": "node --test test/model.test.ts"
+  }
+}

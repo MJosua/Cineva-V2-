@@ -22,6 +22,7 @@
     "build:frontend:dev": "npm --prefix 1.Frontend run build:dev",
     "knowledge:index": "node 3.Knowledge/tools/index-workspace.mjs",
     "knowledge:search": "node 3.Knowledge/tools/search-index.mjs",
+    "packages:sync": "node 3.Knowledge/scripts/sync_kantor_packages.mjs",
     "test:packages": "npm run check:table-size && node 3.Knowledge/scripts/package_upgrade_2026_10_14/run-contracts.mjs",
     "check:table-size": "node 3.Knowledge/scripts/table_refactor_2026_10_18/check-size.mjs",
     "test:components": "node 3.Knowledge/scripts/component_compatibility_2026_10_18/e2e.mjs",

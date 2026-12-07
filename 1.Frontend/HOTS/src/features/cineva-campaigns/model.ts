@@ -5,13 +5,14 @@ import type { AssignmentExecution } from './execution';
 import type { AssignmentFinance } from './finance';
 import { assertStagePlan, type StagePlan } from './stages';
 import type { AssignmentRating, RatingCriterion } from './rating';
+import type { EditorialMeta } from './contentPlannerSheet';
 
 /** Synthetic operational view models, not physical tables or new ticket engines. */
 export interface CampaignMilestone { id: string; title: string; deadline: string }
 export interface CampaignBatch { id: string; name: string }
 export interface CampaignProduct { id: string; name: string; variant: string; referenceValue: number }
 export interface SocialProfileSnapshot { platform: string; handle: string; followers: number | null; capturedAt: string }
-export interface CampaignDeliverable { id: string; title: string; platform: string; postingRequired: boolean; deadline: string; outputOwner?: 'creator' | 'brand' }
+export interface CampaignDeliverable { id: string; title: string; platform: string; postingRequired: boolean; deadline: string; outputOwner?: 'creator' | 'brand'; editorialMeta?: EditorialMeta }
 export interface TalentAssignment {
   id: string; batchId: string; creatorId: string; creatorName: string;
   socialProfiles: SocialProfileSnapshot[]; deliverables: CampaignDeliverable[];
@@ -20,6 +21,18 @@ export interface TalentAssignment {
   ratings?: AssignmentRating[];
   /** Alur kerja per creator (alamat, terima produk, storyline); lihat workflow.ts. Opsional dan additive. */
   workflow?: CreatorWorkflow;
+  /** Tautan folder Drive semua data/aset talent (opsional, additive Matrix 2026). */
+  allDataDriveUrl?: string;
+  /** Status kelengkapan data talent (opsional, additive Matrix 2026). */
+  dataStatus?: 'incomplete' | 'in_progress' | 'completed';
+}
+export interface CampaignRegionReach {
+  region: string;
+  province?: string;
+  creators: number;
+  posts: number;
+  views?: number;
+  note?: string;
 }
 export interface Campaign {
   revision?: number;
@@ -27,6 +40,8 @@ export interface Campaign {
   objective: string; audience: string; messaging: string;
   milestones: CampaignMilestone[]; batches: CampaignBatch[];
   assignments: TalentAssignment[]; products: CampaignProduct[];
+  /** Opsional dan additive: jangkauan wilayah konten (mis. sebaran kota konten vape 18+). */
+  targetRegions?: CampaignRegionReach[];
   /** Opsional dan additive: kalender tahap dari template client (B2). Campaign lama tanpa field ini tetap valid. */
   stagePlan?: StagePlan;
   /** Butir penilaian yang disusun HQ per campaign (jawaban N4). */
@@ -35,6 +50,12 @@ export interface Campaign {
   jobRules?: CampaignJobRules;
   /** Plafon dan target talent (budget.ts). Opsional dan additive; hanya HQ pemilik yang melihatnya. */
   budget?: CampaignBudget;
+  /** Tautan referensi & durasi simpan konten (opsional, additive Matrix 2026). */
+  brandInstagram?: string;
+  briefUrl?: string;
+  driveFolderUrl?: string;
+  assessmentUrl?: string;
+  keepMonths?: number;
 }
 /**
  * Client: biaya per SOW (satu kali suruhan pengerjaan) besarannya fleksibel per job; syarat usia fleksibel per job (legal/KTP bila brand meminta);

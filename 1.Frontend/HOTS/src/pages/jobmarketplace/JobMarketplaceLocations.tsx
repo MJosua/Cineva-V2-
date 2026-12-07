@@ -1,91 +1,82 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ReusableTableEngine, type ReusableColumn } from '@hots/table-engine';
 import { jobMarketplaceService, Location } from '@/services/jobMarketplaceService';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { MapPin, Globe, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { CinevaOpsPageShell, type CinevaOpsKpi } from '@/features/cineva-shared/CinevaOpsPageShell';
+import { createLocalSavedViewsAdapter, exportAdminTableToXlsx } from '@/features/cineva-shared/kolTableAdapter';
+
+type LocationRow = Location & Record<string, unknown>;
+const savedViewsAdapter = createLocalSavedViewsAdapter();
 
 export default function JobMarketplaceLocations() {
   const [locations, setLocations] = useState<Location[]>([]);
   const [loading, setLoading] = useState(true);
+  const [visibleCols, setVisibleCols] = useState<Record<string, boolean>>({
+    outlet_name: true,
+    address: true,
+    batch_name: true,
+    gmaps_url: true,
+  });
 
-  useEffect(() => {
-    const load = async () => {
-      try {
-        setLoading(true);
-        const res = await jobMarketplaceService.getLocations();
-        setLocations(res.data || []);
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
-  }, []);
+  const load = async () => {
+    try {
+      setLoading(true);
+      const res = await jobMarketplaceService.getLocations();
+      setLocations(res.data || []);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => { void load(); }, []);
+
+  const columns: ReusableColumn<LocationRow>[] = useMemo(() => [
+    { key: 'outlet_name', label: 'Outlet Name', sortable: true, filterable: true, hideable: false, formatter: (row) => <span className="font-semibold text-foreground">{row.outlet_name}</span> },
+    { key: 'address', label: 'Address', sortable: false, filterable: true, hideable: true, formatter: (row) => <span className="text-xs text-muted-foreground">{row.address}</span> },
+    { key: 'batch_name', label: 'Batch Context', sortable: true, filterable: true, hideable: true, formatter: (row) => <span className="font-mono text-xs">{row.batch_name || '-'}</span> },
+    {
+      key: 'gmaps_url',
+      label: 'Maps',
+      sortable: false,
+      filterable: false,
+      hideable: false,
+      formatter: (row) => row.gmaps_url ? (
+        <Button variant="ghost" size="sm" asChild>
+          <a href={row.gmaps_url} target="_blank" rel="noreferrer">
+            <ExternalLink className="h-4 w-4 text-primary" />
+          </a>
+        </Button>
+      ) : '-',
+    },
+  ], []);
+
+  const kpis: CinevaOpsKpi[] = [
+    { key: 'total', label: 'Total Outlets', value: locations.length },
+    { key: 'mapped', label: 'With Maps URL', value: locations.filter(l => Boolean(l.gmaps_url)).length, tone: 'accent' },
+  ];
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 lg:text-4xl">Outlet Locations</h1>
-        <p className="text-slate-500 mt-1">Target outlets and campaign visit locations.</p>
-      </div>
-
-      <Card className="border-slate-200 shadow-xl overflow-hidden">
-        <CardHeader className="bg-slate-50/50 border-b">
-          <div className="flex items-center gap-2">
-            <div className="p-2 bg-rose-100 rounded-lg">
-              <MapPin className="h-5 w-5 text-rose-600" />
-            </div>
-            <div>
-              <CardTitle className="text-lg">Location Directory</CardTitle>
-              <CardDescription>Master list of visitable outlets.</CardDescription>
-            </div>
-          </div>
-        </CardHeader>
-        <CardContent className="p-0">
-          <Table>
-            <TableHeader className="bg-slate-50">
-              <TableRow>
-                <TableHead>Outlet Name</TableHead>
-                <TableHead>Address</TableHead>
-                <TableHead>Batch Context</TableHead>
-                <TableHead className="text-right">Maps</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {loading ? (
-                [1,2,3].map(i => (
-                  <TableRow key={i}>
-                    <TableCell colSpan={4} className="h-12 bg-slate-50/50 animate-pulse"></TableCell>
-                  </TableRow>
-                ))
-              ) : locations.length > 0 ? (
-                locations.map((loc) => (
-                  <TableRow key={loc.location_id} className="hover:bg-slate-50 transition-colors">
-                    <TableCell className="font-bold text-slate-900">{loc.outlet_name}</TableCell>
-                    <TableCell className="max-w-md truncate text-slate-500 text-xs">{loc.address}</TableCell>
-                    <TableCell className="text-xs font-mono">{loc.batch_name || '-'}</TableCell>
-                    <TableCell className="text-right">
-                      {loc.gmaps_url ? (
-                        <Button variant="ghost" size="sm" asChild>
-                          <a href={loc.gmaps_url} target="_blank" rel="noreferrer">
-                            <ExternalLink className="h-4 w-4 text-rose-500" />
-                          </a>
-                        </Button>
-                      ) : '-'}
-                    </TableCell>
-                  </TableRow>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell colSpan={4} className="h-32 text-center text-slate-400 font-medium italic">
-                    No location data found.
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
-    </div>
+    <CinevaOpsPageShell
+      title="Outlet Locations"
+      hint="Target outlets and campaign visit locations."
+      kpis={kpis}
+    >
+      <ReusableTableEngine<LocationRow>
+        title="Location Directory"
+        description="Master list of visitable outlets."
+        reportKey="cineva_jm_locations"
+        savedViewsAdapter={savedViewsAdapter}
+        rows={locations as LocationRow[]}
+        loading={loading}
+        columns={columns}
+        visibleColumns={visibleCols}
+        onVisibleColumnsChange={setVisibleCols}
+        getRowKey={(row) => row.location_id}
+        onRefresh={() => void load()}
+        enableExport
+        onExportExcel={(data, cols) => exportAdminTableToXlsx(data, cols, 'cineva-locations.xlsx')}
+      />
+    </CinevaOpsPageShell>
   );
 }

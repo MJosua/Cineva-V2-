@@ -1,6 +1,8 @@
 import type { Campaign } from './model';
 import { readFinance, totalPaid } from './finance.ts';
-import { budgetCap, handlingFee } from './budgetModel.ts';
+import { budgetCap, budgetMatrixSummary, handlingFee, type BudgetMatrixSummary } from './budgetModel.ts';
+
+export { budgetMatrixSummary, type BudgetMatrixSummary };
 
 /** Status terhadap plafon: `within` di bawah, `at_cap` tepat sama, `over` melebihi. */
 export type CapStatus = 'within' | 'at_cap' | 'over';

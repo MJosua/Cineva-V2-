@@ -1,18 +1,23 @@
 # cineva-backend source map
 
-Generated: 2026-12-01T17:21:19.431Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
+Generated: 2026-12-07T10:20:42.103Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
 
 | File | Lines | Imports | Route definitions |
 |---|---:|---:|---|
 | [app/createApp.js](app/createApp.js) | 124 | 11 | GET /api/health-check (L62); USE /api/rooms (L68); USE /api/bookings (L69); GET /auth/ping (L71) |
 | [app/modules/cineva-campaigns/bootstrap.js](app/modules/cineva-campaigns/bootstrap.js) | 23 | 3 |  |
+| [app/modules/cineva-campaigns/budgetCalculator.mjs](app/modules/cineva-campaigns/budgetCalculator.mjs) | 120 | 0 |  |
 | [app/modules/cineva-campaigns/config.mjs](app/modules/cineva-campaigns/config.mjs) | 25 | 0 |  |
 | [app/modules/cineva-campaigns/db.mjs](app/modules/cineva-campaigns/db.mjs) | 29 | 0 |  |
+| [app/modules/cineva-campaigns/matrixSync.mjs](app/modules/cineva-campaigns/matrixSync.mjs) | 636 | 3 |  |
 | [app/modules/cineva-campaigns/policyPorts.mjs](app/modules/cineva-campaigns/policyPorts.mjs) | 6 | 2 |  |
 | [app/modules/cineva-campaigns/repository.mjs](app/modules/cineva-campaigns/repository.mjs) | 237 | 0 |  |
-| [app/modules/cineva-campaigns/routes.js](app/modules/cineva-campaigns/routes.js) | 48 | 0 | GET /campaigns (L19); POST /campaigns (L20); GET /campaigns/:id (L21); PUT /campaigns/:id/stage-plan (L22); POST /campaigns/:id/extensions (L23); POST /campaigns/:id/assignments (L24); POST /campaigns/:id/cancellations (L25); GET /campaigns/:id/assignments (L26); POST /campaigns/:id/batches (L27); POST /campaigns/:id/milestones (L28); POST /campaigns/:id/products (L29); POST /assignments/:id/deliverables (L30); PUT /assignments/:id/product (L31); POST /assignments/:id/fulfillment (L32); POST /campaigns/:id/rating-criteria (L33); POST /assignments/:id/ratings (L34); GET /assignments/:id (L35); PUT /assignments/:id/finance (L36); POST /assignments/:id/payout-requests (L37); POST /assignments/:id/payouts (L38); POST /deliverables/:id/drafts (L39); POST /deliverables/:id/reviews (L40); POST /deliverables/:id/posting (L41); POST /deliverables/:id/insights (L42); POST /deliverables/:id/late-requests (L43); POST /late-requests/:id/decision (L44) |
-| [app/modules/cineva-campaigns/service.mjs](app/modules/cineva-campaigns/service.mjs) | 481 | 5 |  |
+| [app/modules/cineva-campaigns/routes.js](app/modules/cineva-campaigns/routes.js) | 94 | 0 | GET /campaigns (L19); POST /campaigns (L20); GET /campaigns/:id (L21); PUT /campaigns/:id/stage-plan (L22); POST /campaigns/:id/extensions (L23); POST /campaigns/:id/assignments (L24); POST /campaigns/:id/cancellations (L25); GET /campaigns/:id/assignments (L26); POST /campaigns/:id/batches (L27); POST /campaigns/:id/milestones (L28); POST /campaigns/:id/products (L29); POST /assignments/:id/deliverables (L30); PUT /assignments/:id/product (L31); POST /assignments/:id/fulfillment (L32); POST /campaigns/:id/rating-criteria (L33); POST /assignments/:id/ratings (L34); GET /assignments/:id (L35); PUT /assignments/:id/finance (L36); POST /assignments/:id/payout-requests (L37); POST /assignments/:id/payouts (L38); POST /deliverables/:id/drafts (L39); POST /deliverables/:id/reviews (L40); POST /deliverables/:id/posting (L41); POST /deliverables/:id/insights (L42); POST /deliverables/:id/late-requests (L43); POST /late-requests/:id/decision (L44); GET /campaigns/:id/content-planner/export (L45); POST /campaigns/:id/content-planner/import (L46); GET /content-planner/export (L47); POST /content-planner/import (L48); POST /campaigns/import-matrix (L49); GET /reports/worksheet/:type (L53) |
+| [app/modules/cineva-campaigns/service.mjs](app/modules/cineva-campaigns/service.mjs) | 728 | 7 |  |
+| [app/modules/cineva-campaigns/sheetSync.mjs](app/modules/cineva-campaigns/sheetSync.mjs) | 389 | 0 |  |
+| [app/modules/cineva-campaigns/test/matrixSync.test.mjs](app/modules/cineva-campaigns/test/matrixSync.test.mjs) | 556 | 8 | USE /api/cineva/v1 (L362) |
 | [app/modules/cineva-campaigns/test/service.test.mjs](app/modules/cineva-campaigns/test/service.test.mjs) | 281 | 7 | USE /api/cineva/v1 (L202) |
+| [app/modules/cineva-campaigns/test/sheetSync.test.mjs](app/modules/cineva-campaigns/test/sheetSync.test.mjs) | 326 | 7 | USE /api/cineva/v1 (L261) |
 | [app/modules/content-studio/bootstrap.js](app/modules/content-studio/bootstrap.js) | 19 | 3 |  |
 | [app/modules/content-studio/extractor.mjs](app/modules/content-studio/extractor.mjs) | 15 | 3 |  |
 | [app/modules/content-studio/integrations.mjs](app/modules/content-studio/integrations.mjs) | 39 | 3 |  |
@@ -51,6 +56,7 @@ Generated: 2026-12-01T17:21:19.431Z. Regex-based inventory; imports/route string
 | [controller/OnlineOrder/serverOrder.js](controller/OnlineOrder/serverOrder.js) | 3955 | 9 |  |
 | [controller/OnlineOrder/spectator.js](controller/OnlineOrder/spectator.js) | 1195 | 2 |  |
 | [controller/cms/cmsController.js](controller/cms/cmsController.js) | 176 | 1 |  |
+| [controller/debug_controller.js](controller/debug_controller.js) | 384 | 1 |  |
 | [controller/event/couponController.js](controller/event/couponController.js) | 327 | 1 |  |
 | [controller/event/eventEngineController.js](controller/event/eventEngineController.js) | 773 | 4 |  |
 | [controller/hots_controller/ShipmentAnalyticsController.js](controller/hots_controller/ShipmentAnalyticsController.js) | 159 | 2 |  |
@@ -78,7 +84,7 @@ Generated: 2026-12-01T17:21:19.431Z. Regex-based inventory; imports/route string
 | [controller/hots_controller/hotsPreferencesController.js](controller/hots_controller/hotsPreferencesController.js) | 365 | 1 |  |
 | [controller/hots_controller/hotsPublicController.js](controller/hots_controller/hotsPublicController.js) | 38 | 1 |  |
 | [controller/hots_controller/hotsReportingController.js](controller/hots_controller/hotsReportingController.js) | 276 | 1 |  |
-| [controller/hots_controller/jobmarketplace/CinevaApplications.js](controller/hots_controller/jobmarketplace/CinevaApplications.js) | 472 | 1 |  |
+| [controller/hots_controller/jobmarketplace/CinevaApplications.js](controller/hots_controller/jobmarketplace/CinevaApplications.js) | 473 | 1 |  |
 | [controller/hots_controller/jobmarketplace/CinevaBillingController.js](controller/hots_controller/jobmarketplace/CinevaBillingController.js) | 170 | 1 |  |
 | [controller/hots_controller/jobmarketplace/CinevaSubscriptionController.js](controller/hots_controller/jobmarketplace/CinevaSubscriptionController.js) | 171 | 1 |  |
 | [controller/hots_controller/jobmarketplace/JobClaimController.js](controller/hots_controller/jobmarketplace/JobClaimController.js) | 167 | 1 |  |

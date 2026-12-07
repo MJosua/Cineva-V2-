@@ -44,6 +44,15 @@ import { AppLayout } from "@/components/layout/AppLayout";
 import { CinevaProgram } from '@/features/cineva-shared/CinevaProgram';
 import KolPilotApp from '@/features/cineva-kol/KolPilotApp';
 import { CinevaVendorTheme } from '@/features/cineva-shared/CinevaVendorTheme';
+import { RoleRoute } from '@/features/cineva-shared/RoleRoute';
+import {
+  CinevaOpsSidebar,
+  CINEVA_OPS_HEADER_SUBTITLE,
+  CINEVA_OPS_HEADER_TITLE,
+} from '@/features/cineva-shared/CinevaOpsSidebar';
+import { OpsTodayPage } from '@/features/cineva-shared/OpsTodayPage';
+import { KolStudioScreen } from '@/features/cineva-kol/KolStudioScreen';
+import BrandPortalApp from '@/features/cineva-brand/BrandPortalApp';
 import WorkspacePage from '@/features/tenant-platform/WorkspacePage';
 import { HeaderProvider } from "@/contexts/HeaderContext";
 
@@ -161,44 +170,75 @@ const AppContentInner = () => {
 
 
         {/* Protected Routes */}
-        <Route path="/cineva/*" element={<ProtectedRoute><CinevaProgram /></ProtectedRoute>} />
+        <Route path="/cineva/*" element={<ProtectedRoute><RoleRoute><CinevaProgram /></RoleRoute></ProtectedRoute>} />
         <Route path="/kol/*" element={<ProtectedRoute><KolPilotApp /></ProtectedRoute>} />
+        <Route path="/brand/*" element={<ProtectedRoute><BrandPortalApp /></ProtectedRoute>} />
+        <Route
+          path="/ops/today"
+          element={
+            <ProtectedRoute>
+              <AppLayout
+                sidebar={<CinevaOpsSidebar />}
+                headerTitle={CINEVA_OPS_HEADER_TITLE}
+                headerSubtitle={CINEVA_OPS_HEADER_SUBTITLE}
+              >
+                <OpsTodayPage />
+              </AppLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/ops/studio"
+          element={
+            <ProtectedRoute>
+              <AppLayout
+                sidebar={<CinevaOpsSidebar />}
+                headerTitle={CINEVA_OPS_HEADER_TITLE}
+                headerSubtitle={CINEVA_OPS_HEADER_SUBTITLE}
+              >
+                <CinevaVendorTheme>
+                  <KolStudioScreen mode="hq" />
+                </CinevaVendorTheme>
+              </AppLayout>
+            </ProtectedRoute>
+          }
+        />
         {/* ✅ Optimized Layout Routes (Persistent Search & Sidebar) */}
         <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
           <Route path="/" element={<DashboardPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/my-tickets" element={<MyTickets />} />
-          <Route path="/admin/users" element={<UserManagement />} />
-          <Route path="/admin/teams" element={<TeamManagement />} />
+          <Route path="/my-tickets" element={<RoleRoute><MyTickets /></RoleRoute>} />
+          <Route path="/admin/users" element={<RoleRoute><UserManagement /></RoleRoute>} />
+          <Route path="/admin/teams" element={<RoleRoute><TeamManagement /></RoleRoute>} />
 
           {/* Admin Routes */}
-          <Route path="/admin/service-catalog" element={<ServiceCatalogAdmin />} />
-          <Route path="/admin/service-catalog/new" element={<ServiceFormEditor />} />
-          <Route path="/admin/service-catalog/create" element={<ServiceFormEditor />} />
-          <Route path="/admin/service-catalog/edit/:id" element={<ServiceFormEditor />} />
-          <Route path="/admin/studio" element={<StudioLanding />} />
-          <Route path="/admin/studio/:id" element={<StudioPage />} />
-          <Route path="/admin/departments" element={<DepartmentManagement />} />
-          <Route path="/admin/divisions" element={<DepartmentManagement />} />
-          <Route path="/admin/job-titles" element={<JobTitleManagement />} />
-          <Route path="/admin/settings" element={<SystemSettings />} />
-          <Route path="/admin/custom-functions" element={<CustomFunctionManagement />} />
-          <Route path="/admin/function-logs" element={<FunctionLogsManagement />} />
-          <Route path="/admin/api-builder" element={<TriggerFunctionManager />} />
-          <Route path="/admin/guide" element={<AdminGuide />} />
+          <Route path="/admin/service-catalog" element={<RoleRoute><ServiceCatalogAdmin /></RoleRoute>} />
+          <Route path="/admin/service-catalog/new" element={<RoleRoute><ServiceFormEditor /></RoleRoute>} />
+          <Route path="/admin/service-catalog/create" element={<RoleRoute><ServiceFormEditor /></RoleRoute>} />
+          <Route path="/admin/service-catalog/edit/:id" element={<RoleRoute><ServiceFormEditor /></RoleRoute>} />
+          <Route path="/admin/studio" element={<RoleRoute><StudioLanding /></RoleRoute>} />
+          <Route path="/admin/studio/:id" element={<RoleRoute><StudioPage /></RoleRoute>} />
+          <Route path="/admin/departments" element={<RoleRoute><DepartmentManagement /></RoleRoute>} />
+          <Route path="/admin/divisions" element={<RoleRoute><DepartmentManagement /></RoleRoute>} />
+          <Route path="/admin/job-titles" element={<RoleRoute><JobTitleManagement /></RoleRoute>} />
+          <Route path="/admin/settings" element={<RoleRoute><SystemSettings /></RoleRoute>} />
+          <Route path="/admin/custom-functions" element={<RoleRoute><CustomFunctionManagement /></RoleRoute>} />
+          <Route path="/admin/function-logs" element={<RoleRoute><FunctionLogsManagement /></RoleRoute>} />
+          <Route path="/admin/api-builder" element={<RoleRoute><TriggerFunctionManager /></RoleRoute>} />
+          <Route path="/admin/guide" element={<RoleRoute><AdminGuide /></RoleRoute>} />
 
           {/* Engine & Module Admin */}
-          <Route path="/admin/cms" element={<CmsAdminList />} />
-          <Route path="/admin/cms/new" element={<CmsAdminEditor />} />
-          <Route path="/admin/cms/edit/:id" element={<CmsAdminEditor />} />
+          <Route path="/admin/cms" element={<RoleRoute><CmsAdminList /></RoleRoute>} />
+          <Route path="/admin/cms/new" element={<RoleRoute><CmsAdminEditor /></RoleRoute>} />
+          <Route path="/admin/cms/edit/:id" element={<RoleRoute><CmsAdminEditor /></RoleRoute>} />
 
           <Route path="/engine-module/:moduleKey" element={<EngineModulePage />} />
           <Route path="/engine-modules-admin" element={<EngineModuleAdminPage />} />
-          <Route path="/admin/workflow" element={<WorkflowAdminPage />} />
-          <Route path="/admin/workflow/params/:workflow_id" element={<WorkflowParamEditorPage />} />
+          <Route path="/admin/workflow" element={<RoleRoute><WorkflowAdminPage /></RoleRoute>} />
+          <Route path="/admin/workflow/params/:workflow_id" element={<RoleRoute><WorkflowParamEditorPage /></RoleRoute>} />
 
-          <Route path="/admin/tickets" element={<TicketListPage />} />
-          <Route path="/admin/tickets/:ticket_id" element={<TicketDetailPage />} />
+          <Route path="/admin/tickets" element={<RoleRoute><TicketListPage /></RoleRoute>} />
+          <Route path="/admin/tickets/:ticket_id" element={<RoleRoute><TicketDetailPage /></RoleRoute>} />
 
           <Route path="/tickets" element={<TicketListViewPage />} />
           <Route path="/tickets/:ticket_id" element={<TicketViewPage />} />
@@ -217,7 +257,7 @@ const AppContentInner = () => {
 
           {/* User & Help Routes */}
           <Route path="/task-list" element={<TaskList />} />
-          <Route path="/service-catalog" element={<ServiceCatalog />} />
+          <Route path="/service-catalog" element={<RoleRoute><ServiceCatalog /></RoleRoute>} />
           <Route path="/help-center" element={<HelpCenter />} />
           <Route path="/help/user-guide" element={<HelpCenter />} />
           <Route path="/help/faq" element={<UserGuide />} />

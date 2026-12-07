@@ -16,7 +16,8 @@ export interface CatalogCard {
 export interface CatalogPage { items: CatalogCard[]; nextCursor: string | null }
 export type FormFieldType = 'text' | 'textarea' | 'select' | 'number';
 export interface FormField { key: string; label: string; type: FormFieldType; required: boolean; options?: string[] }
-export interface DeliverablePlanItem { title: string; deadline: string; output_owner: 'creator' | 'brand'; posting_required: boolean }
+export const DELIVERABLE_PLATFORMS = ['Instagram', 'TikTok', 'YouTube', 'Threads', 'Facebook', 'Shopee', 'Brand asset'] as const;
+export interface DeliverablePlanItem { title: string; platform?: string; deadline: string; output_owner: 'creator' | 'brand'; posting_required: boolean }
 export interface JobBrief { sow: string; deliverables: string[]; deliverable_plan?: DeliverablePlanItem[]; fee_idr: number; terms?: string; niches?: string[]; form?: FormField[]; requirements?: { min_followers?: number } }
 export interface AccountSnapshot { platform: string; username: string; followers: number | null }
 export interface Eligibility { required: boolean; account: AccountSnapshot | null; min_followers: number | null }
@@ -145,7 +146,7 @@ export interface AppliedAnswer { key: string; label: string; value: string }
 export interface AdminApplicant { application_id: number; user_id: number; name: string; status: string; applied_at: string; account?: AccountSnapshot | null; answers?: AppliedAnswer[] }
 
 export interface QuestionDraft { label: string; type: FormFieldType; required: boolean; options: string }
-export interface DeliverableDraft { title: string; deadline: string; brandOwned: boolean }
+export interface DeliverableDraft { title: string; platform?: string; deadline: string; brandOwned: boolean }
 export const MAX_DELIVERABLES = 20;
 export interface BriefForm { sow: string; deliverables: string; fee: string; terms: string; niches: string; questions?: QuestionDraft[]; minFollowers?: string; deliverableRows?: DeliverableDraft[] }
 export type BriefErrors = Partial<Record<keyof BriefForm, string>>;
@@ -174,7 +175,10 @@ export function briefFromForm(form: BriefForm): { brief: JobBrief | null; errors
     else if (rows.length > MAX_DELIVERABLES) errors.deliverables = `Maksimal ${MAX_DELIVERABLES} deliverable.`;
     else if (withDeadline > 0 && withDeadline < rows.length) errors.deliverables = 'Isi tenggat untuk semua deliverable atau kosongkan semuanya.';
     else if (withDeadline === rows.length && rows.some(row => !/^\d{4}-\d{2}-\d{2}$/.test(row.deadline.trim()) || Number.isNaN(new Date(`${row.deadline.trim()}T00:00:00Z`).getTime()))) errors.deliverables = 'Tenggat harus tanggal yang valid.';
-    else if (withDeadline === rows.length) plan = rows.map(row => ({ title: row.title.trim(), deadline: row.deadline.trim(), output_owner: row.brandOwned ? 'brand' : 'creator', posting_required: !row.brandOwned }));
+    else if (withDeadline === rows.length) plan = rows.map(row => {
+      const platform = row.platform?.trim();
+      return { title: row.title.trim(), ...(platform ? { platform } : {}), deadline: row.deadline.trim(), output_owner: row.brandOwned ? 'brand' : 'creator', posting_required: !row.brandOwned };
+    });
   }
   const deliverables = rows.length ? rows.map(row => row.title.trim()) : form.deliverables.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
   const digits = form.fee.replace(/[.\s]/g, '');
@@ -222,7 +226,7 @@ export function formatDateId(iso: string): string {
   const month = Number(match[2]);
   return month >= 1 && month <= 12 ? `${Number(match[3])} ${MONTHS[month - 1]} ${match[1]}` : iso;
 }
-/** One deliverable line for the KOL: title, deadline, and a plain-words note when the brand owns the output. */
+/** One deliverable line for the KOL: title, optional platform, deadline, and a plain-words note when the brand owns the output. */
 export function deliverableLine(item: DeliverablePlanItem): string {
-  return `${item.title} · tenggat ${formatDateId(item.deadline)}${item.output_owner === 'brand' ? ' · output brand, tanpa posting' : ''}`;
+  return `${item.title}${item.platform ? ` · ${item.platform}` : ''} · tenggat ${formatDateId(item.deadline)}${item.output_owner === 'brand' ? ' · output brand, tanpa posting' : ''}`;
 }
