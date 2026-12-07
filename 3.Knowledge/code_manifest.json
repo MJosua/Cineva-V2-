@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T10:20:42.103Z",
+  "generatedAt": "2026-12-07T13:54:27.501Z",
   "files": [
     {
       "app": "@hots/tenant-contracts",
@@ -50,12 +50,27 @@
     {
       "app": "@hots/tenant-contracts",
       "path": "1.Frontend/packages/tenant-contracts/src/index.mjs",
-      "sha256": "300a7ce0deb65fd47bf8688021310a8102c07e3086cab2d837a3404107dec8ec",
-      "lines": 3,
-      "imports": [
-        "./index.cjs"
+      "sha256": "8c553cba89ae39958a16f9ae63b0bef5d9228a11db52e9cb85049a693046a34d",
+      "lines": 64,
+      "imports": [],
+      "symbols": [
+        "CONTRACT_VERSION",
+        "TenantError",
+        "requiredString",
+        "tenantKey",
+        "companyId",
+        "normalizeContext",
+        "contextKey",
+        "c",
+        "TOKENS",
+        "validateBrand",
+        "brand",
+        "tokens",
+        "asset",
+        "a",
+        "url",
+        "assertOwner"
       ],
-      "symbols": [],
       "endpoints": []
     },
     {
@@ -6457,8 +6472,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/BudgetPanel.tsx",
-      "sha256": "5d2bcb4d62edfc162778de60fe8f5e56403c71af7f276cddbcabe9cc195c8343",
-      "lines": 180,
+      "sha256": "e5d2862e8e2f3057f50782114489f068ba4649dadf541aae3372cc09372d4072",
+      "lines": 181,
       "imports": [
         "react",
         "@/components/ui/button",
@@ -6654,7 +6669,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/ContentPlannerSheetPanel.tsx",
-      "sha256": "260ffc7de3dbcdf321b2e2bf468eeaf0122687da2a27d69f93410175ef0bd7f9",
+      "sha256": "67f08986dd0142a68a42e35716eb825ea9df4877fd37311cb327b2bb53887b1b",
       "lines": 974,
       "imports": [
         "react",
@@ -6894,8 +6909,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/StageGantt.tsx",
-      "sha256": "39b3d66c111570acd6b0134998311e6bb64f0a565defee7e337e8a2e5b55a934",
-      "lines": 53,
+      "sha256": "44d83781ca67c4beab140a2dc6b009981347caaa0c3934e819d49dac3e3038cf",
+      "lines": 60,
       "imports": [
         "./stages"
       ],
@@ -8576,8 +8591,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-kol/JobDetailScreen.tsx",
-      "sha256": "f295f4394ebaf26052b86af23e8a7374afe97991469a9cddbe0a1dea434f3944",
-      "lines": 107,
+      "sha256": "d4a165a60c8d5ecb69285431b40a3942791dd592de62d28ae9e235c5e22bcd51",
+      "lines": 120,
       "imports": [
         "react",
         "react-router-dom",
@@ -8594,6 +8609,7 @@
         "controller",
         "back",
         "job",
+        "isConfirmed",
         "fields",
         "apply",
         "error",
@@ -8625,8 +8641,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-kol/KolShell.tsx",
-      "sha256": "9db7a925062d76114a2bcca52188bf78d0c692e7cce84f2d3b1dc0a2aff5462c",
-      "lines": 107,
+      "sha256": "6e19f74ef875397aa6d6b6a6386b579eaefbe7785ad431c452ff36f58aef4ef5",
+      "lines": 112,
       "imports": [
         "react",
         "react-router-dom",
@@ -8635,6 +8651,7 @@
         "@/hooks/useAppSelector",
         "@/store/slices/authSlice",
         "../cineva-shared/CinevaVendorTheme",
+        "../cineva-shared/roleLanding",
         "./kolPilotApi"
       ],
       "symbols": [
@@ -8643,6 +8660,7 @@
         "dispatch",
         "navigate",
         "user",
+        "isHq",
         "controller",
         "handleLogout",
         "displayName",
@@ -8674,8 +8692,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-kol/MyJobsScreen.tsx",
-      "sha256": "c46a40ca9b657eb86186580f106289fe108dacd730420c3ee3e5a4f6473780e3",
-      "lines": 98,
+      "sha256": "3091aee0238da76aa75314c526e2553a516d536e0c55fb7f5ec84934561b2bf0",
+      "lines": 105,
       "imports": [
         "react",
         "react-router-dom",
@@ -8693,6 +8711,7 @@
         "fetchPage",
         "list",
         "current",
+        "explicitGroup",
         "controller",
         "others",
         "page",
@@ -8704,8 +8723,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-kol/ReviewDesk.tsx",
-      "sha256": "6f83d7386d7445efc836d57ec5b5b394235c87b348b8531335d3a8421a7a7886",
-      "lines": 599,
+      "sha256": "30854239cae798199681fdd40fb5b97b68d9fd487989df65f66a7632bd2c30d1",
+      "lines": 603,
       "imports": [
         "react",
         "@hots/table-engine",
@@ -8727,6 +8746,7 @@
         "ReviewDesk",
         "pendingRef",
         "controller",
+        "preferred",
         "load",
         "act",
         "exportCalendar",
@@ -9684,8 +9704,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/CinevaOpsSidebar.tsx",
-      "sha256": "49b2a60fbc5dd766544ee3a929b8d92d6f1a4af884ad9209bad905cf98c67c80",
-      "lines": 170,
+      "sha256": "9de697a221b5784f6128fb023835036289f8f3f0b7b2c55ffb88c2dcb66b2d78",
+      "lines": 171,
       "imports": [
         "react-router-dom",
         "lucide-react",
@@ -9694,7 +9714,8 @@
         "@/lib/utils",
         "@/hooks/useAppDispatch",
         "@/hooks/useAppSelector",
-        "@/store/slices/authSlice"
+        "@/store/slices/authSlice",
+        "./roleLanding"
       ],
       "symbols": [
         "CINEVA_OPS_HEADER_TITLE",
@@ -9957,8 +9978,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/RoleRoute.tsx",
-      "sha256": "4ce8716ce643d1decad99d36434bff22291379c68c3438a975d5a56037d6f30c",
-      "lines": 34,
+      "sha256": "3258ed24f263819f41be364801be51efae13677fcf590569da5a014a4b2f43f9",
+      "lines": 38,
       "imports": [
         "react",
         "react-router-dom",
@@ -10187,10 +10208,14 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/roleLanding.ts",
-      "sha256": "89654e815cff86c1791e1301e6213a380619345a3bb8b185832b3a6ba9555090",
-      "lines": 35,
+      "sha256": "0247dbbed08a752ba994a5dcd0fefa0619cbb260a87228442bd312a651ee0746",
+      "lines": 47,
       "imports": [],
       "symbols": [
+        "hasHqAccess",
+        "u",
+        "raw",
+        "perms",
         "isKolUser",
         "isBrandUser",
         "roleName",
@@ -19060,8 +19085,8 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/config/cinevaKolPrincipal.mjs",
-      "sha256": "ecfba2d4c0c3c9af0d3e63f08ef87bc40c5a94ab4ab189c4ec9532e015086539",
-      "lines": 37,
+      "sha256": "68c0b95383df693539e4881a76c9024ef23eefdc442bdd58335f77d44ec966f6",
+      "lines": 74,
       "imports": [
         "node:module",
         "./encrypts"
@@ -19069,9 +19094,17 @@
       "symbols": [
         "require",
         "refuse",
+        "parsePositiveInt",
+        "num",
         "createPrincipalResolver",
         "programId",
+        "defaultTenantNum",
         "claims",
+        "userId",
+        "headerTenant",
+        "companyId",
+        "tenantMatch",
+        "userMatch",
         "permissions",
         "product"
       ],
@@ -21183,8 +21216,8 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/controller/hots_controller/jobmarketplace/CinevaApplications.js",
-      "sha256": "cd30e5ca29c38abc6d3d383ee2e0751e9e63604306ad101aa3881a5d7e26ac33",
-      "lines": 473,
+      "sha256": "110d4001354908ff0a7f704c5f6cd8987ecfa85ee8721567e2a61ccdbf1acadb",
+      "lines": 515,
       "imports": [
         "../../../config/db"
       ],
@@ -21197,8 +21230,19 @@
         "ACTION_PERMISSION",
         "permitsAction",
         "key",
+        "parsePositiveInt",
+        "num",
+        "resolveActorContext",
+        "tenantId",
+        "userId",
+        "headerTenant",
+        "companyId",
+        "defaultTenantNum",
+        "tenantMatch",
+        "userMatch",
         "command",
         "conn",
+        "rawActor",
         "actor",
         "member",
         "result",
@@ -25831,8 +25875,8 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/routers/hots/hotsJobMarketplace.js",
-      "sha256": "98416eb738ec050f66e46bda40e74953df899563198b5d46f4091671a4d7f69c",
-      "lines": 75,
+      "sha256": "598c678419b9014683ae71f93e9a18fc45613bfe1d53f2d7e992b048c35d2a67",
+      "lines": 76,
       "imports": [
         "express",
         "../../config/encrypts",
@@ -25848,6 +25892,7 @@
         "JobMgmt",
         "JobClaim",
         "JobPIC",
+        "cinevaDbName",
         "cinevaPilot",
         "applications",
         "TalentProfile",
@@ -25857,182 +25902,182 @@
         {
           "method": "GET",
           "path": "/jobs",
-          "line": 21
-        },
-        {
-          "method": "GET",
-          "path": "/detail/:job_id",
           "line": 22
         },
         {
           "method": "GET",
-          "path": "/campaigns",
+          "path": "/detail/:job_id",
           "line": 23
         },
         {
-          "method": "POST",
+          "method": "GET",
           "path": "/campaigns",
           "line": 24
         },
         {
-          "method": "PUT",
-          "path": "/campaigns/:id",
+          "method": "POST",
+          "path": "/campaigns",
           "line": 25
         },
         {
-          "method": "DELETE",
+          "method": "PUT",
           "path": "/campaigns/:id",
           "line": 26
         },
         {
-          "method": "GET",
-          "path": "/batches",
-          "line": 29
+          "method": "DELETE",
+          "path": "/campaigns/:id",
+          "line": 27
         },
         {
-          "method": "POST",
+          "method": "GET",
           "path": "/batches",
           "line": 30
         },
         {
-          "method": "GET",
-          "path": "/locations",
+          "method": "POST",
+          "path": "/batches",
           "line": 31
         },
         {
-          "method": "POST",
+          "method": "GET",
           "path": "/locations",
           "line": 32
         },
         {
-          "method": "GET",
-          "path": "/brands",
-          "line": 35
+          "method": "POST",
+          "path": "/locations",
+          "line": 33
         },
         {
-          "method": "POST",
+          "method": "GET",
           "path": "/brands",
           "line": 36
         },
         {
-          "method": "GET",
-          "path": "/categories",
-          "line": 39
+          "method": "POST",
+          "path": "/brands",
+          "line": 37
         },
         {
-          "method": "POST",
+          "method": "GET",
           "path": "/categories",
           "line": 40
         },
         {
-          "method": "GET",
-          "path": "/platforms",
-          "line": 43
+          "method": "POST",
+          "path": "/categories",
+          "line": 41
         },
         {
-          "method": "POST",
+          "method": "GET",
           "path": "/platforms",
           "line": 44
         },
         {
-          "method": "GET",
-          "path": "/content-types",
-          "line": 47
+          "method": "POST",
+          "path": "/platforms",
+          "line": 45
         },
         {
-          "method": "POST",
+          "method": "GET",
           "path": "/content-types",
           "line": 48
         },
         {
           "method": "POST",
-          "path": "/publish-job",
-          "line": 51
+          "path": "/content-types",
+          "line": 49
         },
         {
-          "method": "GET",
-          "path": "/open-jobs",
+          "method": "POST",
+          "path": "/publish-job",
           "line": 52
         },
         {
           "method": "GET",
-          "path": "/open-jobs/:job_id",
+          "path": "/open-jobs",
           "line": 53
         },
         {
           "method": "GET",
-          "path": "/my-applications",
+          "path": "/open-jobs/:job_id",
           "line": 54
         },
         {
           "method": "GET",
-          "path": "/admin-jobs",
+          "path": "/my-applications",
           "line": 55
         },
         {
           "method": "GET",
-          "path": "/admin-applicants/:job_id",
+          "path": "/admin-jobs",
           "line": 56
+        },
+        {
+          "method": "GET",
+          "path": "/admin-applicants/:job_id",
+          "line": 57
         },
         {
           "method": "POST",
           "path": "/take-job",
-          "line": 57
-        },
-        {
-          "method": "GET",
-          "path": "/my-requests",
           "line": 58
         },
         {
           "method": "GET",
-          "path": "/applicants/:job_id?",
-          "line": 61
+          "path": "/my-requests",
+          "line": 59
         },
         {
-          "method": "POST",
-          "path": "/approve-applicant",
+          "method": "GET",
+          "path": "/applicants/:job_id?",
           "line": 62
         },
         {
           "method": "POST",
-          "path": "/reject-applicant",
+          "path": "/approve-applicant",
           "line": 63
         },
         {
-          "method": "GET",
-          "path": "/assignments",
+          "method": "POST",
+          "path": "/reject-applicant",
           "line": 64
         },
         {
           "method": "GET",
-          "path": "/content-logs",
+          "path": "/assignments",
           "line": 65
         },
         {
-          "method": "POST",
+          "method": "GET",
           "path": "/content-logs",
           "line": 66
         },
         {
-          "method": "GET",
-          "path": "/profile-summary",
-          "line": 69
+          "method": "POST",
+          "path": "/content-logs",
+          "line": 67
         },
         {
-          "method": "POST",
-          "path": "/form-response",
+          "method": "GET",
+          "path": "/profile-summary",
           "line": 70
         },
         {
-          "method": "GET",
+          "method": "POST",
           "path": "/form-response",
           "line": 71
         },
         {
+          "method": "GET",
+          "path": "/form-response",
+          "line": 72
+        },
+        {
           "method": "POST",
           "path": "/form-response/:id/map-to-profile",
-          "line": 72
+          "line": 73
         }
       ]
     },

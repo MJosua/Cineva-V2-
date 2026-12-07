@@ -588,7 +588,7 @@ export function ContentPlannerSheetPanel({
                   <thead>
                     <tr className="border-b border-border bg-muted/50">
                       <th className="p-1.5 text-left">Kecocokan</th>
-                      <th className="p-1.5 text-left">Judul Konten</th>
+                      <th className="min-w-[220px] p-1.5 text-left">Judul Konten</th>
                       <th className="p-1.5 text-left">Sosial Media</th>
                       <th className="p-1.5 text-left">PIC</th>
                       <th className="p-1.5 text-left">Tipe</th>
@@ -609,7 +609,7 @@ export function ContentPlannerSheetPanel({
                             {matched ? 'Cocok' : 'Tidak cocok'}
                           </span>
                         </td>
-                        <td className="p-1.5 font-medium">{item.title || '—'}</td>
+                        <td className="min-w-[220px] p-1.5 font-medium">{item.title || '—'}</td>
                         <td className="p-1.5">{item.platform || '—'}</td>
                         <td className="p-1.5">{item.pic || '—'}</td>
                         <td className="p-1.5">{item.editorialMeta.contentType || '—'}</td>
@@ -876,7 +876,7 @@ export function ContentPlannerSheetPanel({
                 <th className="p-1.5 text-left">Sosial Media</th>
                 <th className="p-1.5 text-left">Tipe Konten</th>
                 <th className="p-1.5 text-left">Format Konten</th>
-                <th className="p-1.5 text-left">Judul Konten</th>
+                <th className="min-w-[220px] p-1.5 text-left">Judul Konten</th>
                 <th className="p-1.5 text-left">PIC</th>
                 <th className="p-1.5 text-left">Referensi</th>
                 <th className="p-1.5 text-left">Content Pillar</th>

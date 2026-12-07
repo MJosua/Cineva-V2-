@@ -55,7 +55,11 @@ export function ReviewDesk() {
   useEffect(() => {
     const controller = new AbortController();
     kolWorkApi.listCampaigns(controller.signal)
-      .then(page => { setCampaigns(page.items); setCampaignId(current => current || page.items[0]?.id || ''); })
+      .then(page => {
+        setCampaigns(page.items);
+        const preferred = page.items.find(item => !/^campaign-demo/i.test(item.id)) ?? page.items[0];
+        setCampaignId(current => (current && page.items.some(item => item.id === current) ? current : preferred?.id || ''));
+      })
       .catch(cause => { if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : 'Gagal memuat campaign.'); });
     return () => controller.abort();
   }, []);

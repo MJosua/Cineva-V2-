@@ -6,7 +6,8 @@ const { decodeTokenHT } = require('../../config/encrypts');
 const JobMgmt = require('../../controller/hots_controller/jobmarketplace/JobManagementController');
 const JobClaim = require('../../controller/hots_controller/jobmarketplace/JobClaimController');
 const JobPIC = require('../../controller/hots_controller/jobmarketplace/JobPICController');
-const cinevaPilot = process.env.LOCAL_DB_NAME === 'job_marketplace_hots' && process.env.CINEVA_KOL_PILOT === '1';
+const cinevaDbName = String(process.env.LOCAL_DB_NAME || '');
+const cinevaPilot = (cinevaDbName === 'job_marketplace_hots' || /^cineva_/i.test(cinevaDbName)) && process.env.CINEVA_KOL_PILOT === '1';
 const applications = cinevaPilot ? require('../../controller/hots_controller/jobmarketplace/CinevaApplications') : null;
 const TalentProfile = require('../../controller/hots_controller/jobmarketplace/TalentProfileController');
 

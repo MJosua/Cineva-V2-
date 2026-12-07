@@ -5,6 +5,7 @@ import { useAppDispatch } from '@/hooks/useAppDispatch';
 import { useAppSelector } from '@/hooks/useAppSelector';
 import { logoutUser } from '@/store/slices/authSlice';
 import { CinevaVendorTheme } from '../cineva-shared/CinevaVendorTheme';
+import { hasHqAccess, isKolUser } from '../cineva-shared/roleLanding';
 import { kolPilotApi } from './kolPilotApi';
 
 const tabs = [
@@ -24,24 +25,27 @@ export function KolShell({ children }: { children: ReactNode }) {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const user = useAppSelector(state => state.auth.user);
+  const isHq = hasHqAccess(user);
   useEffect(() => {
+    if (!user || isKolUser(user)) { setCanAdmin(false); return undefined; } // creators and unhydrated sessions never probe admin-jobs (avoids 403 noise)
+    if (isHq) { setCanAdmin(true); return undefined; }
     const controller = new AbortController();
     void kolPilotApi.canUseAdminDesk(controller.signal).then(allowed => { if (!controller.signal.aborted) setCanAdmin(allowed); });
     return () => controller.abort();
-  }, []);
+  }, [user, isHq]);
   const handleLogout = () => {
     void dispatch(logoutUser()).then(() => {
       navigate('/login', { replace: true });
     });
   };
   const displayName = [user?.firstname, user?.lastname].filter(Boolean).join(' ') || user?.username || '';
-  const visible = tabs.filter(tab => canAdmin || !tab.to.startsWith('/kol/admin'));
+  const visible = tabs.filter(tab => (canAdmin || !tab.to.startsWith('/kol/admin')) && !(isHq && ['/kol/jobs', '/kol/mine'].includes(tab.to)));
   return (
     <CinevaVendorTheme>
       <div className="min-h-dvh bg-background text-foreground">
         <header className="sticky top-0 z-20 border-b border-border bg-background/95 backdrop-blur">
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
-            <p className="min-w-0 truncate text-base font-semibold tracking-tight">Cineva Creator Space</p>
+            <p className="min-w-0 truncate text-base font-semibold tracking-tight">{isHq ? 'Cineva Admin / HQ Ops' : 'Cineva Creator Space'}</p>
             <div className="flex items-center gap-2">
               <nav aria-label="Menu utama" className="hidden gap-1 md:flex">
                 {visible.map(tab => <TabLink key={tab.to} {...tab} />)}
@@ -50,6 +54,7 @@ export function KolShell({ children }: { children: ReactNode }) {
                 <span className="hidden items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-muted-foreground sm:inline-flex">
                   <User aria-hidden className="h-3.5 w-3.5" />
                   <span className="max-w-[120px] truncate">{displayName}</span>
+                  <span className="rounded bg-accent px-1.5 text-[10px] uppercase text-accent-foreground">{isHq ? 'Admin / HQ Ops' : 'KOL / Creator'}</span>
                 </span>
               )}
               <button

@@ -23,7 +23,8 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
-    mode === 'development' &&
+    // lovable-tagger breaks on generic JSX (<Comp<T> ...>); opt-in only via ENABLE_COMPONENT_TAGGER=1.
+    mode === 'development' && process.env.ENABLE_COMPONENT_TAGGER === '1' &&
     componentTagger(),
   ].filter(Boolean),
   resolve: {

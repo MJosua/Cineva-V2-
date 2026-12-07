@@ -23,12 +23,19 @@ export function MyJobsScreen() {
   const list = useCursorList<MyApplication>(fetchPage);
   const current = GROUPS.find(item => item.key === group)!;
   const [counts, setCounts] = useState<GroupCounts>({});
+  const explicitGroup = params.get('group');
 
   useEffect(() => {
     if (list.state === 'ready') {
       setCounts(prev => ({ ...prev, [group]: { count: list.items.length, hasMore: list.hasMore } }));
     }
   }, [group, list.hasMore, list.items.length, list.state]);
+
+  useEffect(() => {
+    if (!explicitGroup && counts.lamaran?.count === 0 && (counts.aktif?.count ?? 0) > 0) {
+      setParams({ group: 'aktif' }, { replace: true });
+    }
+  }, [counts.aktif?.count, counts.lamaran?.count, explicitGroup, setParams]);
 
   useEffect(() => {
     const controller = new AbortController();

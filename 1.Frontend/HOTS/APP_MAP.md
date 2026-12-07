@@ -1,6 +1,6 @@
 # cineva-frontend source map
 
-Generated: 2026-12-07T10:20:42.103Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
+Generated: 2026-12-07T13:54:27.501Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
 
 | File | Lines | Imports | Route definitions |
 |---|---:|---:|---|
@@ -258,7 +258,7 @@ Generated: 2026-12-07T10:20:42.103Z. Regex-based inventory; imports/route string
 | [src/features/cineva-brand/BrandShell.tsx](src/features/cineva-brand/BrandShell.tsx) | 118 | 7 |  |
 | [src/features/cineva-campaigns/AssessmentReport.tsx](src/features/cineva-campaigns/AssessmentReport.tsx) | 318 | 4 |  |
 | [src/features/cineva-campaigns/AssignmentEditor.tsx](src/features/cineva-campaigns/AssignmentEditor.tsx) | 56 | 3 |  |
-| [src/features/cineva-campaigns/BudgetPanel.tsx](src/features/cineva-campaigns/BudgetPanel.tsx) | 180 | 7 |  |
+| [src/features/cineva-campaigns/BudgetPanel.tsx](src/features/cineva-campaigns/BudgetPanel.tsx) | 181 | 7 |  |
 | [src/features/cineva-campaigns/CampaignDesk.tsx](src/features/cineva-campaigns/CampaignDesk.tsx) | 688 | 18 |  |
 | [src/features/cineva-campaigns/CampaignEditor.tsx](src/features/cineva-campaigns/CampaignEditor.tsx) | 28 | 3 |  |
 | [src/features/cineva-campaigns/CampaignSetup.tsx](src/features/cineva-campaigns/CampaignSetup.tsx) | 34 | 3 |  |
@@ -270,7 +270,7 @@ Generated: 2026-12-07T10:20:42.103Z. Regex-based inventory; imports/route string
 | [src/features/cineva-campaigns/FinancePanel.tsx](src/features/cineva-campaigns/FinancePanel.tsx) | 115 | 10 |  |
 | [src/features/cineva-campaigns/RatingPanel.tsx](src/features/cineva-campaigns/RatingPanel.tsx) | 59 | 7 |  |
 | [src/features/cineva-campaigns/RegistrationDesk.tsx](src/features/cineva-campaigns/RegistrationDesk.tsx) | 80 | 7 |  |
-| [src/features/cineva-campaigns/StageGantt.tsx](src/features/cineva-campaigns/StageGantt.tsx) | 53 | 1 |  |
+| [src/features/cineva-campaigns/StageGantt.tsx](src/features/cineva-campaigns/StageGantt.tsx) | 60 | 1 |  |
 | [src/features/cineva-campaigns/StagePlanPanel.tsx](src/features/cineva-campaigns/StagePlanPanel.tsx) | 119 | 9 |  |
 | [src/features/cineva-campaigns/WorksheetExportMenu.tsx](src/features/cineva-campaigns/WorksheetExportMenu.tsx) | 169 | 4 |  |
 | [src/features/cineva-campaigns/apiMapping.ts](src/features/cineva-campaigns/apiMapping.ts) | 165 | 3 |  |
@@ -319,12 +319,12 @@ Generated: 2026-12-07T10:20:42.103Z. Regex-based inventory; imports/route string
 | [src/features/cineva-kol/AdminDesk.tsx](src/features/cineva-kol/AdminDesk.tsx) | 368 | 10 |  |
 | [src/features/cineva-kol/ApplyForm.tsx](src/features/cineva-kol/ApplyForm.tsx) | 57 | 2 |  |
 | [src/features/cineva-kol/CatalogScreen.tsx](src/features/cineva-kol/CatalogScreen.tsx) | 87 | 8 |  |
-| [src/features/cineva-kol/JobDetailScreen.tsx](src/features/cineva-kol/JobDetailScreen.tsx) | 107 | 7 |  |
+| [src/features/cineva-kol/JobDetailScreen.tsx](src/features/cineva-kol/JobDetailScreen.tsx) | 120 | 7 |  |
 | [src/features/cineva-kol/KolPilotApp.tsx](src/features/cineva-kol/KolPilotApp.tsx) | 29 | 9 |  |
-| [src/features/cineva-kol/KolShell.tsx](src/features/cineva-kol/KolShell.tsx) | 107 | 8 |  |
+| [src/features/cineva-kol/KolShell.tsx](src/features/cineva-kol/KolShell.tsx) | 112 | 9 |  |
 | [src/features/cineva-kol/KolStudioScreen.tsx](src/features/cineva-kol/KolStudioScreen.tsx) | 31 | 3 |  |
-| [src/features/cineva-kol/MyJobsScreen.tsx](src/features/cineva-kol/MyJobsScreen.tsx) | 98 | 8 |  |
-| [src/features/cineva-kol/ReviewDesk.tsx](src/features/cineva-kol/ReviewDesk.tsx) | 599 | 10 |  |
+| [src/features/cineva-kol/MyJobsScreen.tsx](src/features/cineva-kol/MyJobsScreen.tsx) | 105 | 8 |  |
+| [src/features/cineva-kol/ReviewDesk.tsx](src/features/cineva-kol/ReviewDesk.tsx) | 603 | 10 |  |
 | [src/features/cineva-kol/WorkScreen.tsx](src/features/cineva-kol/WorkScreen.tsx) | 445 | 10 |  |
 | [src/features/cineva-kol/kolPilotApi.ts](src/features/cineva-kol/kolPilotApi.ts) | 51 | 3 |  |
 | [src/features/cineva-kol/kolPilotModel.ts](src/features/cineva-kol/kolPilotModel.ts) | 233 | 0 |  |
@@ -360,7 +360,7 @@ Generated: 2026-12-07T10:20:42.103Z. Regex-based inventory; imports/route string
 | [src/features/cineva-services/workflow.ts](src/features/cineva-services/workflow.ts) | 72 | 2 |  |
 | [src/features/cineva-shared/CalendarView.tsx](src/features/cineva-shared/CalendarView.tsx) | 20 | 8 |  |
 | [src/features/cineva-shared/CinevaOpsPageShell.tsx](src/features/cineva-shared/CinevaOpsPageShell.tsx) | 150 | 4 |  |
-| [src/features/cineva-shared/CinevaOpsSidebar.tsx](src/features/cineva-shared/CinevaOpsSidebar.tsx) | 170 | 8 |  |
+| [src/features/cineva-shared/CinevaOpsSidebar.tsx](src/features/cineva-shared/CinevaOpsSidebar.tsx) | 171 | 9 |  |
 | [src/features/cineva-shared/CinevaProgram.tsx](src/features/cineva-shared/CinevaProgram.tsx) | 346 | 32 |  |
 | [src/features/cineva-shared/CinevaVendorTheme.tsx](src/features/cineva-shared/CinevaVendorTheme.tsx) | 18 | 1 |  |
 | [src/features/cineva-shared/HotsForm.tsx](src/features/cineva-shared/HotsForm.tsx) | 28 | 4 |  |
@@ -369,7 +369,7 @@ Generated: 2026-12-07T10:20:42.103Z. Regex-based inventory; imports/route string
 | [src/features/cineva-shared/JobEditor.tsx](src/features/cineva-shared/JobEditor.tsx) | 47 | 6 |  |
 | [src/features/cineva-shared/OpsTodayPage.tsx](src/features/cineva-shared/OpsTodayPage.tsx) | 286 | 11 |  |
 | [src/features/cineva-shared/ProductSidebar.tsx](src/features/cineva-shared/ProductSidebar.tsx) | 144 | 7 |  |
-| [src/features/cineva-shared/RoleRoute.tsx](src/features/cineva-shared/RoleRoute.tsx) | 34 | 4 |  |
+| [src/features/cineva-shared/RoleRoute.tsx](src/features/cineva-shared/RoleRoute.tsx) | 38 | 4 |  |
 | [src/features/cineva-shared/SummaryCards.tsx](src/features/cineva-shared/SummaryCards.tsx) | 60 | 3 |  |
 | [src/features/cineva-shared/WorkspaceContext.tsx](src/features/cineva-shared/WorkspaceContext.tsx) | 70 | 2 |  |
 | [src/features/cineva-shared/assistant.ts](src/features/cineva-shared/assistant.ts) | 25 | 1 |  |
@@ -379,7 +379,7 @@ Generated: 2026-12-07T10:20:42.103Z. Regex-based inventory; imports/route string
 | [src/features/cineva-shared/kolTableAdapter.ts](src/features/cineva-shared/kolTableAdapter.ts) | 185 | 5 |  |
 | [src/features/cineva-shared/model.ts](src/features/cineva-shared/model.ts) | 106 | 1 |  |
 | [src/features/cineva-shared/navigation.ts](src/features/cineva-shared/navigation.ts) | 113 | 2 |  |
-| [src/features/cineva-shared/roleLanding.ts](src/features/cineva-shared/roleLanding.ts) | 35 | 0 |  |
+| [src/features/cineva-shared/roleLanding.ts](src/features/cineva-shared/roleLanding.ts) | 47 | 0 |  |
 | [src/features/cineva-shared/scheduling.ts](src/features/cineva-shared/scheduling.ts) | 31 | 2 |  |
 | [src/features/cineva-support/ConversationPanel.tsx](src/features/cineva-support/ConversationPanel.tsx) | 31 | 7 |  |
 | [src/features/cineva-support/SupportQueue.tsx](src/features/cineva-support/SupportQueue.tsx) | 26 | 5 |  |

@@ -1,6 +1,6 @@
 # cineva-backend source map
 
-Generated: 2026-12-07T10:20:42.103Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
+Generated: 2026-12-07T13:54:27.501Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
 
 | File | Lines | Imports | Route definitions |
 |---|---:|---:|---|
@@ -40,7 +40,7 @@ Generated: 2026-12-07T10:20:42.103Z. Regex-based inventory; imports/route string
 | [app/security.js](app/security.js) | 50 | 2 |  |
 | [bootstrap/production.js](bootstrap/production.js) | 27 | 1 |  |
 | [bootstrap/ssl.js](bootstrap/ssl.js) | 40 | 4 |  |
-| [config/cinevaKolPrincipal.mjs](config/cinevaKolPrincipal.mjs) | 37 | 2 |  |
+| [config/cinevaKolPrincipal.mjs](config/cinevaKolPrincipal.mjs) | 74 | 2 |  |
 | [config/db.js](config/db.js) | 224 | 2 |  |
 | [config/encrypts.js](config/encrypts.js) | 200 | 2 |  |
 | [config/env.js](config/env.js) | 7 | 0 |  |
@@ -84,7 +84,7 @@ Generated: 2026-12-07T10:20:42.103Z. Regex-based inventory; imports/route string
 | [controller/hots_controller/hotsPreferencesController.js](controller/hots_controller/hotsPreferencesController.js) | 365 | 1 |  |
 | [controller/hots_controller/hotsPublicController.js](controller/hots_controller/hotsPublicController.js) | 38 | 1 |  |
 | [controller/hots_controller/hotsReportingController.js](controller/hots_controller/hotsReportingController.js) | 276 | 1 |  |
-| [controller/hots_controller/jobmarketplace/CinevaApplications.js](controller/hots_controller/jobmarketplace/CinevaApplications.js) | 473 | 1 |  |
+| [controller/hots_controller/jobmarketplace/CinevaApplications.js](controller/hots_controller/jobmarketplace/CinevaApplications.js) | 515 | 1 |  |
 | [controller/hots_controller/jobmarketplace/CinevaBillingController.js](controller/hots_controller/jobmarketplace/CinevaBillingController.js) | 170 | 1 |  |
 | [controller/hots_controller/jobmarketplace/CinevaSubscriptionController.js](controller/hots_controller/jobmarketplace/CinevaSubscriptionController.js) | 171 | 1 |  |
 | [controller/hots_controller/jobmarketplace/JobClaimController.js](controller/hots_controller/jobmarketplace/JobClaimController.js) | 167 | 1 |  |
@@ -187,7 +187,7 @@ Generated: 2026-12-07T10:20:42.103Z. Regex-based inventory; imports/route string
 | [routers/hots/hotsAdmin.js](routers/hots/hotsAdmin.js) | 39 | 4 | GET /account (L8); GET /account/:department_id (L9); GET /role (L10); GET /department (L11); GET /team (L12); GET /team/:department_id (L13); GET /tickets (L14); GET /allworkflow (L16); POST /account (L19); PATCH /account/:user_id (L22); PUT /active/:user_id (L25); DELETE /account/:user_id (L28); GET /system/repair-db (L37) |
 | [routers/hots/hotsAuth.js](routers/hots/hotsAuth.js) | 36 | 3 | POST /login (L8); GET /keeplogin (L9); GET /profile/ (L10); POST /change_pass (L11); POST /forgot (L14); GET /verify-token (L15); POST /change-forgot-password (L16); POST /change_pass_forgot (L17); POST /register (L20); POST /approve-draft/:draft_id (L21); GET /verify/:token (L22); POST /pm/login (L24); POST /pm/logout (L25); POST /pm/register (L26); GET /pm/profile (L27); PUT /pm/profile (L28); POST /pm/forgot-password (L29); POST /pm/reset-password (L30) |
 | [routers/hots/hotsContent.js](routers/hots/hotsContent.js) | 35 | 3 | GET / (L19); GET /:job_id (L27) |
-| [routers/hots/hotsJobMarketplace.js](routers/hots/hotsJobMarketplace.js) | 75 | 7 | GET /jobs (L21); GET /detail/:job_id (L22); GET /campaigns (L23); POST /campaigns (L24); PUT /campaigns/:id (L25); DELETE /campaigns/:id (L26); GET /batches (L29); POST /batches (L30); GET /locations (L31); POST /locations (L32); GET /brands (L35); POST /brands (L36); GET /categories (L39); POST /categories (L40); GET /platforms (L43); POST /platforms (L44); GET /content-types (L47); POST /content-types (L48); POST /publish-job (L51); GET /open-jobs (L52); GET /open-jobs/:job_id (L53); GET /my-applications (L54); GET /admin-jobs (L55); GET /admin-applicants/:job_id (L56); POST /take-job (L57); GET /my-requests (L58); GET /applicants/:job_id? (L61); POST /approve-applicant (L62); POST /reject-applicant (L63); GET /assignments (L64); GET /content-logs (L65); POST /content-logs (L66); GET /profile-summary (L69); POST /form-response (L70); GET /form-response (L71); POST /form-response/:id/map-to-profile (L72) |
+| [routers/hots/hotsJobMarketplace.js](routers/hots/hotsJobMarketplace.js) | 76 | 7 | GET /jobs (L22); GET /detail/:job_id (L23); GET /campaigns (L24); POST /campaigns (L25); PUT /campaigns/:id (L26); DELETE /campaigns/:id (L27); GET /batches (L30); POST /batches (L31); GET /locations (L32); POST /locations (L33); GET /brands (L36); POST /brands (L37); GET /categories (L40); POST /categories (L41); GET /platforms (L44); POST /platforms (L45); GET /content-types (L48); POST /content-types (L49); POST /publish-job (L52); GET /open-jobs (L53); GET /open-jobs/:job_id (L54); GET /my-applications (L55); GET /admin-jobs (L56); GET /admin-applicants/:job_id (L57); POST /take-job (L58); GET /my-requests (L59); GET /applicants/:job_id? (L62); POST /approve-applicant (L63); POST /reject-applicant (L64); GET /assignments (L65); GET /content-logs (L66); POST /content-logs (L67); GET /profile-summary (L70); POST /form-response (L71); GET /form-response (L72); POST /form-response/:id/map-to-profile (L73) |
 | [routers/hots/hotsNotification.js](routers/hots/hotsNotification.js) | 39 | 3 | GET / (L18); GET /unread_count (L24); POST /read/:id (L30); POST /read_all (L36) |
 | [routers/hots/hotsPreferences.js](routers/hots/hotsPreferences.js) | 35 | 3 | POST /bulk (L13); GET /all (L16); GET /dashboard/pinned (L19); POST /dashboard/pin/:id (L20); GET /dashboard/preview/:id (L21); POST /dashboard/preview/:id (L22); GET /:category (L27); GET /:category/:key (L30); POST /:category/:key (L31); DELETE /:category/:key (L32) |
 | [routers/hots/hotsProfile.js](routers/hots/hotsProfile.js) | 56 | 6 | GET /me (L47); POST /update (L50); POST /upload_signature (L53) |

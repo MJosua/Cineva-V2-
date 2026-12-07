@@ -40,20 +40,62 @@ function permitsAction(action, member) {
   return Boolean(key) && member.permissions.has(key);
 }
 
+function parsePositiveInt(value) {
+  const num = Number(value);
+  return Number.isSafeInteger(num) && num > 0 ? num : null;
+}
+
+async function resolveActorContext(conn, req, rawActor) {
+  const tenantId = process.env.CINEVA_KOL_TENANT_ID;
+  const programId = Number(process.env.CINEVA_KOL_PROGRAM_ID);
+  const userId = parsePositiveInt(rawActor?.user_id);
+  if (!userId || !tenantId || !Number.isSafeInteger(programId) || programId <= 0) {
+    reject(403, 'Konteks tenant dan company diperlukan.');
+  }
+  const headerTenant = req.headers?.['x-tenant-id'];
+  if (rawActor.tenant_id != null && String(rawActor.tenant_id) !== String(tenantId)) {
+    reject(403, 'Konteks tenant dan company diperlukan.');
+  }
+  if (headerTenant != null && String(headerTenant).trim() !== '' && String(headerTenant).trim() !== String(tenantId)) {
+    reject(403, 'Konteks tenant dan company diperlukan.');
+  }
+  let companyId = parsePositiveInt(rawActor.company_id) ?? parsePositiveInt(req.headers?.['x-company-id']);
+  if (!companyId) {
+    const [candidates] = await conn.execute(
+      `SELECT DISTINCT a.company_id, u.company_id AS user_company_id
+         FROM user_t_program_access a
+         JOIN user u ON u.user_id = a.user_id AND u.active = 1
+         JOIN m_company c ON c.company_id = a.company_id AND c.is_active = 1
+        WHERE a.user_id = ? AND a.program_id = ? AND a.is_active = 1 AND a.revoked_at IS NULL`,
+      [userId, programId]);
+    if (!candidates.length) reject(403, 'Akses program untuk company ini tidak ditemukan.');
+    const defaultTenantNum = parsePositiveInt(tenantId);
+    const tenantMatch = defaultTenantNum ? candidates.find(r => Number(r.company_id) === defaultTenantNum) : null;
+    if (tenantMatch) {
+      companyId = Number(tenantMatch.company_id);
+    } else if (candidates.length === 1) {
+      companyId = Number(candidates[0].company_id);
+    } else {
+      const userMatch = candidates.find(r => Number(r.company_id) === Number(r.user_company_id));
+      if (!userMatch) reject(403, 'Konteks tenant dan company diperlukan.');
+      companyId = Number(userMatch.company_id);
+    }
+  }
+  return { ...rawActor, user_id: userId, tenant_id: parsePositiveInt(tenantId) ?? tenantId, company_id: companyId };
+}
+
 // readOnly commands take their input from the query string and never create a resource.
 // `isolation` applies to this command's transaction only (SET TRANSACTION affects the next transaction, then resets).
 function command(action, run, { readOnly = false, isolation = null } = {}) {
   return async (req, res, next) => {
     let conn;
     try {
-      const actor = req.dataToken;
-      if (!actor?.user_id || !actor?.tenant_id || !actor?.company_id ||
-          String(actor.tenant_id) !== process.env.CINEVA_KOL_TENANT_ID) {
-        reject(403, 'Konteks tenant dan company diperlukan.');
-      }
+      const rawActor = req.dataToken;
+      if (!rawActor?.user_id) reject(403, 'Konteks tenant dan company diperlukan.');
       conn = await dbHots.promise().getConnection();
       if (isolation) await conn.query(`SET TRANSACTION ISOLATION LEVEL ${isolation}`);
       await conn.beginTransaction();
+      const actor = await resolveActorContext(conn, req, rawActor);
       const member = await loadMembership(conn, actor);
       if (!permitsAction(action, member)) reject(403, 'Izin untuk aksi ini tidak dimiliki.');
       const result = await run(conn, readOnly ? { ...req.query, ...req.params } : req.body, actor);

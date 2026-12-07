@@ -34,6 +34,7 @@ export function JobDetailScreen() {
   }
 
   const job = load.job, blocked = applyBlockText(job);
+  const isConfirmed = job.application?.status === 'picked' || job.application?.status === 'confirmed';
   const fields = job.brief.form ?? [];
   const apply = async (answers: AnswerValues) => {
     setSending(true); setFailure(''); setServerErrors({});
@@ -69,6 +70,14 @@ export function JobDetailScreen() {
             {job.eligibility.account ? `Akun @${job.eligibility.account.username}` : 'Akun belum terverifikasi'}
           </Badge>
         )}
+        {job.eligibility?.required && !job.eligibility.account && (
+          <span
+            className="text-xs text-muted-foreground"
+            title="Akun media sosial Anda perlu diverifikasi oleh tim Cineva sebelum dapat melamar job ini."
+          >
+            Hubungkan &amp; verifikasi akun media sosial Anda di menu Job Saya atau hubungi PIC Cineva untuk verifikasi.
+          </span>
+        )}
       </div>
       {job.brief.niches && job.brief.niches.length > 0 && <div className="mb-4 flex flex-wrap gap-1">{job.brief.niches.map(n => <Badge key={n} variant="secondary">{n}</Badge>)}</div>}
       {job.description && <Section title="Deskripsi"><p className="whitespace-pre-line">{job.description}</p></Section>}
@@ -76,7 +85,7 @@ export function JobDetailScreen() {
       <Section title="Deliverable"><ul className="list-disc space-y-1 pl-5">{job.brief.deliverable_plan?.length ? job.brief.deliverable_plan.map(item => <li key={item.title}>{deliverableLine(item)}</li>) : (job.brief.deliverables ?? []).map(item => <li key={item}>{item}</li>)}</ul></Section>
       {job.brief.terms && <Section title="Syarat"><p className="whitespace-pre-line">{job.brief.terms}</p></Section>}
       {job.application && <div role="status" className="mb-3 rounded-md border border-border bg-muted p-3 text-sm">
-        <p>Status lamaran Anda: <strong>{applicationStatusLabel(job.application.status)}</strong>. <Link to="/kol/mine" className="text-primary underline">Lihat di Job Saya</Link></p>
+        <p>Status lamaran Anda: <strong>{applicationStatusLabel(job.application.status)}</strong>.{!isConfirmed && <> <Link to="/kol/mine" className="text-primary underline">Lihat di Job Saya</Link></>}</p>
         {job.application.reason && <p className="mt-2">Alasan dari PIC: {job.application.reason}</p>}
       </div>}
       {notice && <p role="status" className="mb-3 rounded-md border border-primary p-3 text-sm">{notice}</p>}
@@ -92,7 +101,11 @@ export function JobDetailScreen() {
       {!confirming && (
         <div className="fixed inset-x-0 bottom-[calc(56px+env(safe-area-inset-bottom))] z-10 border-t border-border bg-background p-3 md:static md:border-0 md:p-0">
           <div className="mx-auto max-w-5xl">
-            {blocked ? <p className="text-sm text-muted-foreground">{blocked}</p>
+            {isConfirmed ? (
+              <Link to="/kol/mine" className="inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-primary px-4 font-semibold text-primary-foreground md:w-auto">
+                Mulai Kerja / Upload Konten
+              </Link>
+            ) : blocked ? <p className="text-sm text-muted-foreground">{blocked}</p>
               : <button type="button" onClick={() => { setConfirming(true); setFailure(''); setNotice(''); }} className="min-h-[44px] w-full rounded-md bg-primary px-4 font-semibold text-primary-foreground md:w-auto">Ajukan lamaran</button>}
           </div>
         </div>

@@ -33,6 +33,7 @@ import { cn } from '@/lib/utils';
 import { useAppDispatch } from '@/hooks/useAppDispatch';
 import { useAppSelector } from '@/hooks/useAppSelector';
 import { logoutUser } from '@/store/slices/authSlice';
+import { hasHqAccess } from './roleLanding';
 
 export const CINEVA_OPS_HEADER_TITLE = 'Cineva Operations';
 export const CINEVA_OPS_HEADER_SUBTITLE = 'KOL & Campaign Workspace';
@@ -150,14 +151,14 @@ export function CinevaOpsSidebar() {
           <div className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
             <p className="truncate text-sm font-medium text-sidebar-foreground">{displayName}</p>
             <p className="truncate text-xs text-sidebar-foreground/70">
-              {String(user?.role_name || 'Operations')}
+              {hasHqAccess(user) ? 'Admin / HQ Ops' : String(user?.role_name || 'Admin / HQ Ops')}
             </p>
           </div>
         </div>
         <Button
           variant="outline"
           size="sm"
-          className="w-full justify-start group-data-[collapsible=icon]:w-auto group-data-[collapsible=icon]:px-2"
+          className="w-full justify-start border-stone-300 bg-white text-stone-800 hover:bg-stone-100 hover:text-stone-900 group-data-[collapsible=icon]:w-auto group-data-[collapsible=icon]:px-2"
           onClick={handleLogout}
         >
           <LogOut className="mr-2 h-4 w-4 group-data-[collapsible=icon]:mr-0" />

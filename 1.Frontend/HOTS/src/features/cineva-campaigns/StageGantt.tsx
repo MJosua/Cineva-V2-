@@ -17,7 +17,8 @@ export function StageGantt({ calendar, today, reopens }: { calendar: StageDate[]
   const pct = (day: number) => `${pctNum(day)}%`;
   const ticks = Array.from({ length: span }, (_, i) => i).filter(i => i % 7 === 0);
   const now = toDay(today);
-  return <div className="w-full max-w-full overflow-x-auto pb-1" data-testid="stage-gantt">
+  return <div className="w-full min-w-0 max-w-full" data-testid="stage-gantt">
+    <div className="w-full max-w-full overflow-x-auto pb-1">
     <div className="min-w-[660px] space-y-1.5 pr-4 text-xs">
       <div className="relative ml-48 h-6 border-b border-border text-muted-foreground">
         {ticks.map((i, idx) => {
@@ -39,14 +40,20 @@ export function StageGantt({ calendar, today, reopens }: { calendar: StageDate[]
             <p className="whitespace-nowrap text-[11px] text-muted-foreground leading-tight">{rangeText}</p>
           </div>
           <div className="relative h-7 flex-1 rounded bg-muted/40">
-            <div className={`absolute top-1 flex h-5 items-center overflow-hidden rounded px-1.5 whitespace-nowrap ${tone}`} style={{ left: pct(start), width: `${Math.max(widthRatio, 2)}%` }} title={`${stage.label}: ${stage.start} s/d ${stage.end}`}>
+            <div className={`absolute top-1 flex h-5 items-center min-w-0 max-w-full overflow-hidden rounded px-1 sm:px-1.5 whitespace-nowrap ${tone}`} style={{ left: pct(start), width: `${Math.max(widthRatio, 2)}%` }} title={`${stage.label}: ${stage.start} s/d ${stage.end}`}>
               {showInsideLabel ? <span className="truncate text-[11px] font-medium">{rangeText}</span> : null}
             </div>
             {now >= first && now <= last && <div className="absolute inset-y-0 w-px bg-destructive" style={{ left: pct(now + 0.5) }} aria-hidden/>}
           </div>
         </div>;
       })}
-      <p className="ml-48 text-muted-foreground">Batang terang: terbuka · pudar: belum dibuka · abu-abu: tertutup · garis merah: hari ini.</p>
     </div>
+    </div>
+    <ul className="mt-1.5 flex max-w-full flex-wrap gap-x-3 gap-y-1 px-1 text-xs text-muted-foreground sm:ml-48 sm:px-0" aria-label="Legenda Gantt" data-testid="gantt-legend">
+      <li className="flex items-center gap-1.5"><span className="inline-block h-2.5 w-4 shrink-0 rounded-sm bg-primary" aria-hidden/>terbuka</li>
+      <li className="flex items-center gap-1.5"><span className="inline-block h-2.5 w-4 shrink-0 rounded-sm bg-primary/25" aria-hidden/>belum dibuka</li>
+      <li className="flex items-center gap-1.5"><span className="inline-block h-2.5 w-4 shrink-0 rounded-sm bg-muted-foreground/35" aria-hidden/>tertutup</li>
+      <li className="flex items-center gap-1.5"><span className="inline-block h-3 w-px shrink-0 bg-destructive" aria-hidden/>hari ini</li>
+    </ul>
   </div>;
 }

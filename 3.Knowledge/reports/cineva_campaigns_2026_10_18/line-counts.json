@@ -9,7 +9,7 @@
   },
   {
     "file": "cineva-kol/ReviewDesk.tsx",
-    "lines": 598
+    "lines": 602
   },
   {
     "file": "content-studio/Studio.tsx",
@@ -93,11 +93,11 @@
   },
   {
     "file": "cineva-campaigns/BudgetPanel.tsx",
-    "lines": 179
+    "lines": 180
   },
   {
     "file": "cineva-shared/CinevaOpsSidebar.tsx",
-    "lines": 169
+    "lines": 170
   },
   {
     "file": "cineva-campaigns/CreatorWorkflowPanel.tsx",
@@ -172,6 +172,10 @@
     "lines": 120
   },
   {
+    "file": "cineva-kol/JobDetailScreen.tsx",
+    "lines": 119
+  },
+  {
     "file": "cineva-shared/dummyRepository.ts",
     "lines": 118
   },
@@ -192,6 +196,10 @@
     "lines": 112
   },
   {
+    "file": "cineva-kol/KolShell.tsx",
+    "lines": 111
+  },
+  {
     "file": "cineva-campaigns/stages.test.ts",
     "lines": 110
   },
@@ -208,20 +216,12 @@
     "lines": 108
   },
   {
-    "file": "cineva-kol/JobDetailScreen.tsx",
-    "lines": 106
-  },
-  {
-    "file": "cineva-kol/KolShell.tsx",
-    "lines": 106
-  },
-  {
     "file": "cineva-shared/model.ts",
     "lines": 105
   },
   {
     "file": "cineva-kol/MyJobsScreen.tsx",
-    "lines": 97
+    "lines": 104
   },
   {
     "file": "cineva-campaigns/budget.ts",
@@ -296,6 +296,10 @@
     "lines": 59
   },
   {
+    "file": "cineva-campaigns/StageGantt.tsx",
+    "lines": 59
+  },
+  {
     "file": "cineva-campaigns/RatingPanel.tsx",
     "lines": 58
   },
@@ -324,10 +328,6 @@
     "lines": 52
   },
   {
-    "file": "cineva-campaigns/StageGantt.tsx",
-    "lines": 52
-  },
-  {
     "file": "cineva-kol/kolPilotApi.ts",
     "lines": 50
   },
@@ -345,6 +345,10 @@
   },
   {
     "file": "cineva-shared/JobEditor.tsx",
+    "lines": 46
+  },
+  {
+    "file": "cineva-shared/roleLanding.ts",
     "lines": 46
   },
   {
@@ -400,20 +404,16 @@
     "lines": 38
   },
   {
+    "file": "cineva-shared/RoleRoute.tsx",
+    "lines": 37
+  },
+  {
     "file": "cineva-campaigns/paymentGate.test.ts",
     "lines": 37
   },
   {
     "file": "cineva-support/support.ts",
     "lines": 34
-  },
-  {
-    "file": "cineva-shared/roleLanding.ts",
-    "lines": 34
-  },
-  {
-    "file": "cineva-shared/RoleRoute.tsx",
-    "lines": 33
   },
   {
     "file": "cineva-campaigns/CampaignSetup.tsx",

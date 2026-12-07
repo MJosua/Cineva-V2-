@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAppSelector } from '@/hooks/useAppSelector';
-import { isBrandUser, isKolUser } from './roleLanding';
+import { hasHqAccess, isBrandUser, isKolUser } from './roleLanding';
 
 interface RoleRouteProps {
   children: ReactNode;
@@ -14,6 +14,10 @@ interface RoleRouteProps {
 export function RoleRoute({ children }: RoleRouteProps) {
   const user = useAppSelector((state) => state.auth.user);
   const location = useLocation();
+
+  if (hasHqAccess(user)) {
+    return <>{children}</>;
+  }
 
   if (isKolUser(user)) {
     if (!location.pathname.startsWith('/kol')) {

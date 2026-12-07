@@ -122,7 +122,7 @@ export function BudgetPanel({ campaign, actor, onChange }: { campaign: Campaign;
               </div>
               <div className="rounded-md border border-border bg-background p-3 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="font-semibold">Realisasi Final</p>
+                  <p className="font-semibold">Realisasi Final Matrix</p>
                   <span className="text-xs text-muted-foreground tabular-nums">{matrix.finalTalents} talent</span>
                 </div>
                 <dl className="space-y-1 text-xs">
@@ -133,6 +133,7 @@ export function BudgetPanel({ campaign, actor, onChange }: { campaign: Campaign;
                 </dl>
               </div>
             </div>
+            <p className="text-xs text-muted-foreground">Pembagian {matrix.cinevaSharePercent}% Cineva / {100 - matrix.cinevaSharePercent}% Tim dihitung dari Handle Fee Final ({rupiah(matrix.finalHandleFee)}) pada Realisasi Final Matrix.</p>
             <div className="grid gap-2 sm:grid-cols-2 text-xs">
               <div className="flex items-center justify-between rounded-md border border-border bg-background px-3 py-2">
                 <span className="font-semibold">Untuk Cineva ({matrix.cinevaSharePercent}%)</span>
@@ -145,11 +146,11 @@ export function BudgetPanel({ campaign, actor, onChange }: { campaign: Campaign;
             </div>
           </div>
 
-          <p className="text-sm"><span aria-hidden>{statusMark[summary.status]} </span><strong>{statusText[summary.status]}</strong>: realisasi {rupiah(summary.committed)} dari plafon {rupiah(summary.cap)} ({percent(summary.utilization)}).</p>
+          <p className="text-sm"><span aria-hidden>{statusMark[summary.status]} </span><strong>{statusText[summary.status]}</strong>: realisasi {rupiah(summary.committed)} dari plafon {rupiah(summary.cap)} ({percent(summary.utilization)}). Ini fee creator yang disepakati, berbeda dari Realisasi Final Matrix di atas.</p>
           <div role="progressbar" aria-label="Pemakaian plafon budget" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, Math.round(summary.utilization))} className="h-2 overflow-hidden rounded-full bg-muted"><div className="h-full bg-primary" style={{ width: `${Math.min(100, summary.utilization)}%` }} /></div>
           <dl className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
             <Item label="Plafon (batas keras)" value={rupiah(summary.cap)} />
-            <Item label="Realisasi (fee disepakati)" value={rupiah(summary.committed)} />
+            <Item label="Realisasi Fee Creator (disepakati)" value={rupiah(summary.committed)} />
             <Item label={summary.remaining < 0 ? 'Melebihi plafon' : 'Sisa plafon'} value={rupiah(Math.abs(summary.remaining))} />
             <Item label="Sudah dibayar" value={rupiah(summary.paid)} />
             <Item label="Talent" value={`${summary.confirmed} dari ${summary.targetTalents} (${summary.openSlots} slot terbuka)`} />
