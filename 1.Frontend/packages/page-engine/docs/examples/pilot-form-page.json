@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "type": "page",
+  "id": "pilot-registration",
+  "children": [
+    { "id": "b_head", "type": "heading", "props": { "text": "Pendaftaran pilot", "level": 1 } },
+    { "id": "b_intro", "type": "text", "props": { "text": "Isi data berikut. Jawaban disimpan per id blok." } },
+    {
+      "id": "b_group", "type": "section", "kind": "container",
+      "children": [
+        { "id": "b_nama", "kind": "input", "type": "text-input", "name": "nama",
+          "props": { "label": "Nama lengkap", "required": true } },
+        { "id": "b_email", "kind": "input", "type": "text-input", "name": "email",
+          "props": { "label": "Email", "placeholder": "nama@perusahaan.co.id" } },
+        { "id": "b_catatan", "kind": "input", "type": "textarea", "name": "catatan",
+          "props": { "label": "Catatan" } }
+      ]
+    }
+  ]
+}

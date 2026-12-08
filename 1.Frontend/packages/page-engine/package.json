@@ -1,15 +1,33 @@
 {
   "name": "@hots/page-engine",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
-  "main": "./src/index.ts",
-  "module": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./react": { "types": "./dist/react/index.d.ts", "import": "./dist/react/index.js" },
+    "./adapters/dynamic-form": { "types": "./dist/adapters/dynamicForm.d.ts", "import": "./dist/adapters/dynamicForm.js" }
   },
+  "files": ["dist", "docs"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test ../../../3.Knowledge/scripts/page_engine/renderer.test.mjs",
+    "demo": "npm run build && vite demo --host 127.0.0.1 --port 5186 --strictPort",
+    "build:demo": "npm run build && vite build demo --outDir ../demo-dist"
+  },
+  "peerDependencies": { "react": ">=18.0.0", "react-dom": ">=18.0.0", "@hots/dynamic-form": ">=0.1.1 <1" },
+  "peerDependenciesMeta": { "react": { "optional": true }, "react-dom": { "optional": true }, "@hots/dynamic-form": { "optional": true } },
   "devDependencies": {
-    "typescript": "^5.5.3"
+    "@hots/dynamic-form": "file:../../dynamic-form",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "~5.5.3",
+    "vite": "^6.4.5"
   }
 }

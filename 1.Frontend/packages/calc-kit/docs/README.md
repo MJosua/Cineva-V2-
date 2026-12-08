@@ -39,4 +39,4 @@ Pure calculation utils (ESM, no React, no DB) — the same code runs in the brow
 - `@hots/transaction-kit` E-Order type: `validateLoad` re-checks CBM on the server (test: `2.Backend/packages/transaction-kit/test/programs.test.js`).
 
 ## Tests
-`npm test` → 10/10 (5 CBM + 5 threshold) (includes the original `3.Knowledge/test_eorder_same_load_cbm_rule.mjs` cases; that old file points to a stale path `../1, fontend/…`).
+`npm test` → 10/10 (5 CBM + 5 threshold) (includes the original `3.Knowledge/scripts/2026_08/tests/test_eorder_same_load_cbm_rule.mjs` cases; that old file points to a stale path `../1, fontend/…`).

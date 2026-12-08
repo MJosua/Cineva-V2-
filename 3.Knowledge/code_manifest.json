@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T01:19:00.803Z",
+  "generatedAt": "2026-12-08T01:22:20.402Z",
   "files": [
     {
       "app": "@hots/tenant-contracts",
@@ -31150,8 +31150,8 @@
     {
       "app": "@hots/calc-kit",
       "path": "1.Frontend/packages/calc-kit/src/cbm/containerRuleEngine.js",
-      "sha256": "050bf3b5fcb241816ff332c875f9d2b55819ae94b0338ec096be34e244a76623",
-      "lines": 147,
+      "sha256": "7fdc21b6ff109aff4b751b7ea2010a7c2dc4a10f545105d6fe1976198ffca2eb",
+      "lines": 148,
       "imports": [],
       "symbols": [
         "resolveSkuType",
@@ -31198,7 +31198,7 @@
     {
       "app": "@hots/calc-kit",
       "path": "1.Frontend/packages/calc-kit/src/cbm/evaluateContainerLoad.js",
-      "sha256": "ace97e729e54d7a1b9ef113d3a5cb711179f57f63f7bb9a5a97661716370cc91",
+      "sha256": "212a7ef4c73bc6a689082f1e29c8d5a2c308625353bea1f734984c5588166c9b",
       "lines": 97,
       "imports": [
         "./cbmCalculator.js",
@@ -31278,8 +31278,8 @@
     {
       "app": "@hots/calc-kit",
       "path": "1.Frontend/packages/calc-kit/src/index.js",
-      "sha256": "9710fe5454346e0acd70e6e420691a31b6085a294773ae1c1e3057f445412a45",
-      "lines": 17,
+      "sha256": "7e45e683120974e558c00ad32d7be1c52f13d73a5f60218c45e83e7e4b02e941",
+      "lines": 19,
       "imports": [
         "./cbm/cbmCalculator.js",
         "./cbm/containerRuleEngine.js",
@@ -31288,7 +31288,8 @@
         "./cbm/autoBalance.js",
         "./cbm/validateOrderLoad.js",
         "./cbm/defaultContainerRules.js",
-        "./rules/approvalThreshold.js"
+        "./rules/approvalThreshold.js",
+        "./rules/maxFlavour.js"
       ],
       "symbols": [],
       "endpoints": []
@@ -31313,6 +31314,55 @@
         "threshold",
         "required",
         "shown"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "@hots/calc-kit",
+      "path": "1.Frontend/packages/calc-kit/src/rules/maxFlavour.js",
+      "sha256": "590bf429593d44e4f349864608db3dd0b4b78d4238ec046c236b9e5279a352c0",
+      "lines": 149,
+      "imports": [
+        "../cbm/evaluateContainerLoad.js",
+        "../cbm/defaultContainerRules.js"
+      ],
+      "symbols": [
+        "MAX_FLAVOUR_CONDITION",
+        "maxFlavourValue",
+        "n",
+        "resolveMaxFlavour",
+        "rule",
+        "filledFlavour",
+        "yes",
+        "readFlavours",
+        "saved",
+        "flavourRuleConflict",
+        "active",
+        "loads",
+        "ratioMix",
+        "matchingPair",
+        "config",
+        "validateFlavourCheckout",
+        "errors",
+        "sku",
+        "lines",
+        "add",
+        "conflict",
+        "seen",
+        "f",
+        "pair",
+        "moq",
+        "unit",
+        "total",
+        "required",
+        "capKey",
+        "caps",
+        "sameLoad",
+        "pair23",
+        "usedRatio",
+        "load",
+        "m",
+        "at"
       ],
       "endpoints": []
     },
@@ -31937,14 +31987,96 @@
     },
     {
       "app": "@hots/page-engine",
-      "path": "1.Frontend/packages/page-engine/src/index.ts",
-      "sha256": "befc417f4d76598420abb36655b0774f82dfa0bec5a270a87caa6b06c8006d08",
-      "lines": 5,
+      "path": "1.Frontend/packages/page-engine/src/adapters/dynamicForm.tsx",
+      "sha256": "0e2d239cdebac35923090c00f92d55619502236f846dac10801cb039cfcdac6f",
+      "lines": 16,
       "imports": [
-        "./layout/responsiveLayout",
-        "./style/parseCustomCss"
+        "@hots/dynamic-form",
+        "../react/types.js"
+      ],
+      "symbols": [
+        "createDynamicFormBlock",
+        "FormBlock",
+        "ref",
+        "definition"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "@hots/page-engine",
+      "path": "1.Frontend/packages/page-engine/src/document.ts",
+      "sha256": "caf24ad512c6abf82846ed4b1b125256aaab37c3fc8598825f73e67e93e78b48",
+      "lines": 164,
+      "imports": [
+        "./layout/responsiveLayout.js"
+      ],
+      "symbols": [
+        "PAGE_NODE_KINDS",
+        "PAGE_LIMITS",
+        "isRecord",
+        "forbidden",
+        "readDataPath",
+        "current",
+        "part",
+        "resolveNodeProps",
+        "result",
+        "listInputNodes",
+        "out",
+        "seen",
+        "walk",
+        "here",
+        "validatePageDocument",
+        "issues",
+        "ids",
+        "count",
+        "node",
+        "definition",
+        "problem",
+        "key",
+        "v"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "@hots/page-engine",
+      "path": "1.Frontend/packages/page-engine/src/index.ts",
+      "sha256": "fe6ad49332191035a7fd0539afdfb4b7c42bb34ab995773dc5dedd9741daa4fc",
+      "lines": 7,
+      "imports": [
+        "./layout/responsiveLayout.js",
+        "./layout/pageLayout.js",
+        "./style/parseCustomCss.js",
+        "./document.js",
+        "./submission.js"
       ],
       "symbols": [],
+      "endpoints": []
+    },
+    {
+      "app": "@hots/page-engine",
+      "path": "1.Frontend/packages/page-engine/src/layout/pageLayout.ts",
+      "sha256": "bb790c7fa04db8ebbf65edd78f5511a2fe570f774d8a3b1ece2f97ae4b71d615",
+      "lines": 62,
+      "imports": [
+        "../style/parseCustomCss.js",
+        "../document.js",
+        "./responsiveLayout.js"
+      ],
+      "symbols": [
+        "keys",
+        "pageLayoutStyle",
+        "result",
+        "safe",
+        "key",
+        "value",
+        "columns",
+        "resolvePageLayout",
+        "overrides",
+        "isPageNodeVisible",
+        "v",
+        "safePageUrl",
+        "url"
+      ],
       "endpoints": []
     },
     {
@@ -31975,6 +32107,134 @@
     },
     {
       "app": "@hots/page-engine",
+      "path": "1.Frontend/packages/page-engine/src/react/PageRenderer.tsx",
+      "sha256": "11e0c3e0a2274ae5f2af5a2d71f1ad6181dcd61b5f4ce887299bd43c7f9f5398",
+      "lines": 82,
+      "imports": [
+        "react",
+        "../document.js",
+        "../layout/pageLayout.js",
+        "../layout/responsiveLayout.js",
+        "./registry.js",
+        "./types.js"
+      ],
+      "symbols": [
+        "defaultRegistry",
+        "emptyRuntime",
+        "BlockBoundary",
+        "PageRenderer",
+        "update",
+        "viewport",
+        "validation",
+        "renderNode",
+        "id",
+        "visible",
+        "definition",
+        "Component",
+        "defaults",
+        "style"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "@hots/page-engine",
+      "path": "1.Frontend/packages/page-engine/src/react/blocks.tsx",
+      "sha256": "40272cb03e5674dd50a93625b0213eeeeda0f6bbd002d6f8686dcbd4e8b1239e",
+      "lines": 42,
+      "imports": [
+        "../layout/pageLayout.js",
+        "./types.js"
+      ],
+      "symbols": [
+        "text",
+        "Container",
+        "Text",
+        "Heading",
+        "level",
+        "Tag",
+        "Image",
+        "src",
+        "Button",
+        "href",
+        "label",
+        "key",
+        "Widget",
+        "widgets",
+        "Component",
+        "FormSlot",
+        "builtinPageBlocks"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "@hots/page-engine",
+      "path": "1.Frontend/packages/page-engine/src/react/index.ts",
+      "sha256": "68d29e2355d25d7266cfec8c596089b73113f093905c4b55f415930c75d2c305",
+      "lines": 7,
+      "imports": [
+        "./PageRenderer.js",
+        "./registry.js",
+        "./blocks.js",
+        "./inputBlocks.js",
+        "./types.js"
+      ],
+      "symbols": [],
+      "endpoints": []
+    },
+    {
+      "app": "@hots/page-engine",
+      "path": "1.Frontend/packages/page-engine/src/react/inputBlocks.tsx",
+      "sha256": "3cd768b08eafdb3aed536f66d3ec7541d3e6309d1eaa0e3d9edb283634c4783f",
+      "lines": 46,
+      "imports": [
+        "./types.js"
+      ],
+      "symbols": [
+        "label",
+        "placeholder",
+        "valueOf",
+        "raw",
+        "InputControl",
+        "id",
+        "disabled",
+        "common",
+        "validateInputProps",
+        "issues",
+        "inputPageBlocks"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "@hots/page-engine",
+      "path": "1.Frontend/packages/page-engine/src/react/registry.ts",
+      "sha256": "d4121d4a0edc5e0783af7f6eea77294d0c8369621a16cc96e56cfe4f558e5a3a",
+      "lines": 20,
+      "imports": [
+        "./blocks.js",
+        "./types.js"
+      ],
+      "symbols": [
+        "createPageRegistry",
+        "blocks",
+        "registry"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "@hots/page-engine",
+      "path": "1.Frontend/packages/page-engine/src/react/types.ts",
+      "sha256": "a0af083a98f950326b58ceeb642dbe3f2d82bcf40fc9757482d4ac6123d9d6f6",
+      "lines": 46,
+      "imports": [
+        "react",
+        "../document.js",
+        "../layout/responsiveLayout.js"
+      ],
+      "symbols": [],
+      "endpoints": []
+    },
+    {
+      "app": "@hots/page-engine",
       "path": "1.Frontend/packages/page-engine/src/style/parseCustomCss.ts",
       "sha256": "47b2f73d32a685e882a04d55a5780b789ede09b25202a2af5eb866376f7eea26",
       "lines": 62,
@@ -31994,6 +32254,30 @@
         "parseCustomCss",
         "trimmed",
         "parsed"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "@hots/page-engine",
+      "path": "1.Frontend/packages/page-engine/src/submission.ts",
+      "sha256": "16b997d1e0505abdc33fac7f1cff388a0b35e60a2c71f9dffe18cab1929a16f6",
+      "lines": 31,
+      "imports": [
+        "./document.js"
+      ],
+      "symbols": [
+        "buildSubmission",
+        "answers",
+        "issues",
+        "doc",
+        "nodes",
+        "requiredById",
+        "walk",
+        "node",
+        "n",
+        "input",
+        "raw",
+        "empty"
       ],
       "endpoints": []
     },

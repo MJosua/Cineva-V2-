@@ -1,6 +1,6 @@
 # Cineva file map
 
-Generated: 2026-12-08T01:19:00.803Z. Static extraction only; route paths can be relative to mount prefixes.
+Generated: 2026-12-08T01:22:20.402Z. Static extraction only; route paths can be relative to mount prefixes.
 
 | Area | Root | Source files | App map |
 |---|---|---:|---|
@@ -12,12 +12,12 @@ Generated: 2026-12-08T01:19:00.803Z. Static extraction only; route paths can be 
 | @hots/dynamic-form | 1.Frontend/dynamic-form | 10 | [APP_MAP](../1.Frontend/dynamic-form/APP_MAP.md) |
 | @hots/service-form-runtime | 1.Frontend/service-form-runtime | 5 | [APP_MAP](../1.Frontend/service-form-runtime/APP_MAP.md) |
 | @hots/app-core | 1.Frontend/packages/app-core | 11 | [APP_MAP](../1.Frontend/packages/app-core/APP_MAP.md) |
-| @hots/calc-kit | 1.Frontend/packages/calc-kit | 9 | [APP_MAP](../1.Frontend/packages/calc-kit/APP_MAP.md) |
+| @hots/calc-kit | 1.Frontend/packages/calc-kit | 10 | [APP_MAP](../1.Frontend/packages/calc-kit/APP_MAP.md) |
 | @hots/engine-client | 1.Frontend/packages/engine-client | 14 | [APP_MAP](../1.Frontend/packages/engine-client/APP_MAP.md) |
 | @hots/eslint-config | 1.Frontend/packages/eslint-config | 1 | [APP_MAP](../1.Frontend/packages/eslint-config/APP_MAP.md) |
 | @hots/geo-kit | 1.Frontend/packages/geo-kit | 1 | [APP_MAP](../1.Frontend/packages/geo-kit/APP_MAP.md) |
 | @hots/import-kit | 1.Frontend/packages/import-kit | 9 | [APP_MAP](../1.Frontend/packages/import-kit/APP_MAP.md) |
-| @hots/page-engine | 1.Frontend/packages/page-engine | 3 | [APP_MAP](../1.Frontend/packages/page-engine/APP_MAP.md) |
+| @hots/page-engine | 1.Frontend/packages/page-engine | 13 | [APP_MAP](../1.Frontend/packages/page-engine/APP_MAP.md) |
 | @hots/table-engine | 1.Frontend/packages/table-engine | 19 | [APP_MAP](../1.Frontend/packages/table-engine/APP_MAP.md) |
 | @hots/tracking-kit | 1.Frontend/packages/tracking-kit | 3 | [APP_MAP](../1.Frontend/packages/tracking-kit/APP_MAP.md) |
 | @hots/ui-kit | 1.Frontend/packages/ui-kit | 63 | [APP_MAP](../1.Frontend/packages/ui-kit/APP_MAP.md) |
@@ -53,6 +53,7 @@ Generated: 2026-12-08T01:19:00.803Z. Static extraction only; route paths can be 
 - [@hots/geo-kit](../1.Frontend/packages/geo-kit/docs/README.md)
 - [Changelog — @hots/import-kit](../1.Frontend/packages/import-kit/docs/CHANGELOG.md)
 - [@hots/import-kit](../1.Frontend/packages/import-kit/docs/README.md)
+- [Page engine API](../1.Frontend/packages/page-engine/docs/API.md)
 - [Changelog — @hots/page-engine](../1.Frontend/packages/page-engine/docs/CHANGELOG.md)
 - [@hots/page-engine](../1.Frontend/packages/page-engine/docs/README.md)
 - [0.1.0-cineva.2 — 2026-10-19](../1.Frontend/packages/scheduling-kit/docs/CHANGELOG.md)

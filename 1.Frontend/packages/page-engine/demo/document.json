@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "type": "page",
+  "id": "registration-demo",
+  "layout": { "padding": "clamp(16px, 3cqi, 32px)", "backgroundColor": "#ffffff", "color": "#17283f" },
+  "children": [
+    { "id": "eyebrow", "type": "text", "props": { "text": "BUILT WITH HOTS / ONE SHARED RENDERER" }, "layout": { "color": "#516fe8", "padding": "0 0 16px" } },
+    { "id": "title", "type": "heading", "props": { "text": "Your next idea starts here.", "level": 1 }, "layout": { "maxWidth": 600 } },
+    { "id": "intro", "type": "text", "props": { "text": "A page, a real form, and a live widget — composed from one JSON tree." }, "layout": { "color": "#64748b", "padding": "18px 0 30px" } },
+    { "id": "content", "type": "section", "layout": { "columns": 2, "gap": 28, "alignItems": "start" }, "layoutByBreakpoint": { "mobile": { "columns": 1, "gap": 18 } }, "children": [
+      { "id": "form-card", "type": "column", "layout": { "display": "grid", "gap": 24, "padding": 24, "borderRadius": 16, "backgroundColor": "#f5f7fc" }, "layoutByBreakpoint": { "mobile": { "padding": 16 } }, "children": [
+        { "id": "form-title", "type": "heading", "props": { "text": "Reserve your place", "level": 2 } },
+        { "id": "registration", "type": "form", "props": { "form_ref": "registration" } }
+      ] },
+      { "id": "sidebar", "type": "column", "layout": { "display": "grid", "gap": 20 }, "children": [
+        { "id": "summary", "type": "widget", "props": { "widget_key": "summary" } },
+        { "id": "bound-text", "type": "text", "bindings": { "text": "campaign.message" }, "layout": { "color": "#64748b" } },
+        { "id": "help", "type": "button", "props": { "label": "How this page works ↗", "action_key": "show-help" } },
+        { "id": "desktop-note", "type": "text", "props": { "text": "This note is hidden on mobile. Select it in the editor to change its visibility." }, "hiddenByBreakpoint": { "mobile": true }, "layout": { "padding": 16, "backgroundColor": "#eff3ff", "borderRadius": 12 } }
+      ] }
+    ] }
+  ]
+}

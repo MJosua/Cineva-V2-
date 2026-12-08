@@ -7,7 +7,7 @@ import { resolveCBM, resolveMaxQty, resolveMixedContainerLimit } from './contain
 
 // mst_container ids as used by E-Order cont_size: "1" = 20 FT, "2" = 40 FT, "4" = 40 HC
 const CAPACITY_KEY = { '1': 'cont20', '2': 'cont40', '4': 'cont40hc' };
-const EPSILON = 1e-9;
+const EPSILON = 1e-4;
 
 const isFilled = (f) => f && f.sku !== undefined && f.sku !== null && String(f.sku) !== '' && String(f.sku) !== '-1' && String(f.sku) !== '0';
 const hasDims = (d) => d && [d.ctn_height, d.ctn_length, d.ctn_width].every((v) => Number(v) > 0);
@@ -59,7 +59,7 @@ export function evaluateContainerLoad({ flavours, containerSize, custom = false,
   }
 
   const details = known.map((l) => l.detail);
-  const limit = resolveCBM({ flavours: details, companyId, rules, specialConditions });
+  const limit = resolveCBM({ flavours: details, companyId, rules, specialConditions, capacityKey: capKey });
   const sumQty = known.reduce((a, l) => a + l.qty, 0);
 
   // One flavour, or flavours with the same container load: the load itself is the limit (A + B = container load), CBM is not the check.

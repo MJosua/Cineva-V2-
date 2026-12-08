@@ -1,4 +1,4 @@
-// Ported from 3.Knowledge/test_eorder_same_load_cbm_rule.mjs (+ extra cases), run: node --test test/
+// Ported from 3.Knowledge/scripts/2026_08/tests/test_eorder_same_load_cbm_rule.mjs (+ extra cases), run: node --test test/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {

@@ -20,12 +20,16 @@
     "lines": 190
   },
   {
+    "file": "cells/EditableCell.tsx",
+    "lines": 126
+  },
+  {
     "file": "controls/HexRoundColorPicker.tsx",
     "lines": 125
   },
   {
     "file": "types.ts",
-    "lines": 116
+    "lines": 119
   },
   {
     "file": "parts/menus/ViewContextMenu.tsx",
@@ -49,10 +53,6 @@
   },
   {
     "file": "state/useTableSelection.ts",
-    "lines": 71
-  },
-  {
-    "file": "cells/EditableCell.tsx",
     "lines": 71
   },
   {

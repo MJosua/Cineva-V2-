@@ -3,6 +3,15 @@
 Format: Keep a Changelog · Versioning: SemVer (pre-1.0: minor may break).
 
 ## [Unreleased]
+### Changed (additive)
+- `validateFlavourCheckout`: `BELOW_MOQ` errors now carry `short`, `order`, `container` and `lines[{order,container,flavour,bulk}]`, and the message names the order/container. Bulk containers (`bulk: true`, flavours in `Flavour`) now join the checkout-wide MOQ (moq20 for 20 FT, else moq); other bulk rules stay skipped.
+
+## [0.6.0] - 2026-11-05
+### Added
+- Condition-1 Max Flavour resolver (1-4, default 2), full-flavour snapshot reader and whole-checkout MOQ validation. Existing APIs and defaults remain unchanged.
+- Multi-flavour validation checks all selected SKUs, per-size MOQ, duplicate/factory/quantity/load/pallet rules. Pair-only mixing conditions reject unsupported 3/4-flavour combinations explicitly.
+- `resolveCBM` accepts optional `capacityKey` (default `cont40hc` retained). `evaluateContainerLoad` uses the actual container-size key so an equal 40HC load cannot incorrectly exempt differing 20/40FT loads.
+
 
 ## [0.5.1] - 2026-10-13
 ### Changed

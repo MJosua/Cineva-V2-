@@ -1,4 +1,6 @@
-// @hots/page-engine — pure building blocks of the JSON page engine harvested from Event.
-// The renderer/registry (Event/src/components/Engine) is not extracted yet: it depends on Chakra.
-export * from './layout/responsiveLayout';
-export * from './style/parseCustomCss';
+/** @purpose Exposes framework-independent page contracts, validation, layout and legacy Event utilities. */
+export * from './layout/responsiveLayout.js';
+export * from './layout/pageLayout.js';
+export * from './style/parseCustomCss.js';
+export * from './document.js';
+export * from './submission.js';

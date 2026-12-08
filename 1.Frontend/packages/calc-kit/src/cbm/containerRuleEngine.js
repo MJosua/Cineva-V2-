@@ -1,3 +1,4 @@
+/** @purpose Resolve configurable container load limits and mixing exceptions for all supplied flavours. */
 /**
  * @hots/calc-kit — CBM / qty / mixed-load rule resolvers (rules passed in as a parameter)
  * Head: src/index.js
@@ -14,7 +15,7 @@ export function resolveSkuType(flavour) {
 }
 
 // CBM resolver
-export function resolveCBM({ flavours, companyId, rules, specialConditions = [] }) {
+export function resolveCBM({ flavours, companyId, rules, specialConditions = [], capacityKey = 'cont40hc' }) {
     // 1. Dynamic Mixing Load Rule (Special Condition ID 23)
     // Rule format: { "loadA": 4545, "loadB": 4708, "limit": 63.31461 }
     const mixingRules = (specialConditions || []).filter(c => String(c.id) === "23");
@@ -43,10 +44,10 @@ export function resolveCBM({ flavours, companyId, rules, specialConditions = [] 
     }
 
     // 2. Same Load Exception: If all active flavours have identical 40HC capacity, trust the Quantity Limit, not CBM.
-    const activeFlavours = flavours.filter(f => f && Number(f.cont40hc) > 0);
+    const activeFlavours = flavours.filter(f => f && Number(f[capacityKey]) > 0);
     if (activeFlavours.length >= 2) {
-        const firstLoad = Number(activeFlavours[0].cont40hc);
-        const isAllSameLoad = activeFlavours.every(f => Number(f.cont40hc) === firstLoad);
+        const firstLoad = Number(activeFlavours[0][capacityKey]);
+        const isAllSameLoad = activeFlavours.length === flavours.length && activeFlavours.every(f => Number(f[capacityKey]) === firstLoad);
         if (isAllSameLoad) {
             return 100; // Return high CBM to effectively disable the CBM check
         }

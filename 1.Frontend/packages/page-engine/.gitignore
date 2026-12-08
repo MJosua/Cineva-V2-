@@ -1,0 +1,6 @@
+node_modules/
+dist/
+demo-dist/
+
+# per-app code index cache (3.Knowledge/index_app_map.js)
+.app_index.json

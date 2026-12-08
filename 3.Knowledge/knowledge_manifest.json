@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T01:19:00.803Z",
+  "generatedAt": "2026-12-08T01:22:20.402Z",
   "documents": [
     {
       "path": "1.Frontend/HOTS/docs/CHANGELOG.md",
@@ -230,7 +230,7 @@
     },
     {
       "path": "1.Frontend/packages/calc-kit/docs/CHANGELOG.md",
-      "sha256": "1162eb54139ab1e98df74c9b5c4101aec1f844fafeac07a37e614c64e91d0e12",
+      "sha256": "ef73ddc7b3bbfae1bc0d1e81b1562035b67fa0b75d3efcd1afba2be8cea8bb78",
       "title": "Changelog — @hots/calc-kit",
       "headings": [
         {
@@ -242,58 +242,70 @@
           "line": 5
         },
         {
+          "heading": "Changed (additive)",
+          "line": 6
+        },
+        {
+          "heading": "[0.6.0] - 2026-11-05",
+          "line": 9
+        },
+        {
+          "heading": "Added",
+          "line": 10
+        },
+        {
           "heading": "[0.5.1] - 2026-10-13",
-          "line": 7
-        },
-        {
-          "heading": "Changed",
-          "line": 8
-        },
-        {
-          "heading": "[0.5.0] - 2026-10-13",
-          "line": 11
-        },
-        {
-          "heading": "Added (additive)",
-          "line": 12
-        },
-        {
-          "heading": "[0.4.0] - 2026-10-13",
           "line": 16
         },
         {
-          "heading": "Added (additive)",
+          "heading": "Changed",
           "line": 17
         },
         {
+          "heading": "[0.5.0] - 2026-10-13",
+          "line": 20
+        },
+        {
+          "heading": "Added (additive)",
+          "line": 21
+        },
+        {
+          "heading": "[0.4.0] - 2026-10-13",
+          "line": 25
+        },
+        {
+          "heading": "Added (additive)",
+          "line": 26
+        },
+        {
           "heading": "[0.3.0] - 2026-10-13",
-          "line": 22
+          "line": 31
         },
         {
           "heading": "Added (additive, no existing export changed)",
-          "line": 23
-        },
-        {
-          "heading": "[0.2.0] - 2026-10-06",
-          "line": 28
-        },
-        {
-          "heading": "Added",
-          "line": 29
-        },
-        {
-          "heading": "[0.1.0] - 2026-10-06",
           "line": 32
         },
         {
+          "heading": "[0.2.0] - 2026-10-06",
+          "line": 37
+        },
+        {
           "heading": "Added",
-          "line": 33
+          "line": 38
+        },
+        {
+          "heading": "[0.1.0] - 2026-10-06",
+          "line": 41
+        },
+        {
+          "heading": "Added",
+          "line": 42
         }
       ]
     },
     {
       "path": "1.Frontend/packages/calc-kit/docs/README.md",
-      "sha256": "99015e4a005ae6659687674acd5bd270e6e07fd46051f3fc2a726e7664e10a53",
+      "sha256": "0eb9c209a6bf6d46952e9d64cf8310e25a57cb9084072b36fc0c64927df5f145",
       "title": "@hots/calc-kit",
       "headings": [
         {
@@ -655,8 +667,19 @@
       ]
     },
     {
+      "path": "1.Frontend/packages/page-engine/docs/API.md",
+      "sha256": "530609d3cc163e9a69d44cf53838df18f6fccfea9a5c28f01b1a19d2f615acd6",
+      "title": "Page engine API",
+      "headings": [
+        {
+          "heading": "Page engine API",
+          "line": 1
+        }
+      ]
+    },
+    {
       "path": "1.Frontend/packages/page-engine/docs/CHANGELOG.md",
-      "sha256": "a3c785efdb7ee87d9656fb6f9bec0ed7a29be25cff0c781b3ed993c4de206c18",
+      "sha256": "ca09e00a29aa3b80ecf682dfa011a60d595196935dc11236497570d5afc00344",
       "title": "Changelog — @hots/page-engine",
       "headings": [
         {
@@ -668,18 +691,46 @@
           "line": 5
         },
         {
-          "heading": "[0.1.0] - 2026-10-06",
+          "heading": "[0.4.0] - 2026-12-07",
           "line": 7
         },
         {
-          "heading": "Added",
+          "heading": "Added (additive, default behaviour unchanged)",
           "line": 8
+        },
+        {
+          "heading": "[0.3.0] - 2026-12-07",
+          "line": 15
+        },
+        {
+          "heading": "Added (additive, default behaviour unchanged)",
+          "line": 16
+        },
+        {
+          "heading": "Fixed",
+          "line": 24
+        },
+        {
+          "heading": "[0.2.0] - 2026-10-28",
+          "line": 28
+        },
+        {
+          "heading": "Added",
+          "line": 29
+        },
+        {
+          "heading": "[0.1.0] - 2026-10-06",
+          "line": 37
+        },
+        {
+          "heading": "Added",
+          "line": 38
         }
       ]
     },
     {
       "path": "1.Frontend/packages/page-engine/docs/README.md",
-      "sha256": "899212f18a9c23ef4e7995709c87ff39fd9dd7b8776d3bb11f092a26e2e0d601",
+      "sha256": "953027233ea9c91e27ec8b2fbb6ed2a5004c82fcbfa06504e83a03ce8755f04e",
       "title": "@hots/page-engine",
       "headings": [
         {
@@ -687,16 +738,32 @@
           "line": 19
         },
         {
-          "heading": "Exports",
-          "line": 25
+          "heading": "Build and try",
+          "line": 23
         },
         {
-          "heading": "Security difference from Event",
-          "line": 33
-        },
-        {
-          "heading": "Not extracted yet",
+          "heading": "Host integration",
           "line": 36
+        },
+        {
+          "heading": "JSON contract",
+          "line": 56
+        },
+        {
+          "heading": "Components and extension",
+          "line": 79
+        },
+        {
+          "heading": "Validation and failure behavior",
+          "line": 92
+        },
+        {
+          "heading": "Compatibility",
+          "line": 98
+        },
+        {
+          "heading": "Exports",
+          "line": 102
         }
       ]
     },
