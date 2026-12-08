@@ -5,11 +5,11 @@
   },
   {
     "file": "cineva-campaigns/CampaignDesk.tsx",
-    "lines": 687
+    "lines": 727
   },
   {
     "file": "cineva-kol/ReviewDesk.tsx",
-    "lines": 602
+    "lines": 603
   },
   {
     "file": "content-studio/Studio.tsx",
@@ -41,7 +41,7 @@
   },
   {
     "file": "cineva-kol/AdminDesk.tsx",
-    "lines": 367
+    "lines": 368
   },
   {
     "file": "cineva-shared/CinevaProgram.tsx",
@@ -96,8 +96,8 @@
     "lines": 180
   },
   {
-    "file": "cineva-shared/CinevaOpsSidebar.tsx",
-    "lines": 170
+    "file": "cineva-shared/CinevaOpsPageShell.tsx",
+    "lines": 173
   },
   {
     "file": "cineva-campaigns/CreatorWorkflowPanel.tsx",
@@ -116,12 +116,12 @@
     "lines": 164
   },
   {
-    "file": "cineva-campaigns/execution.ts",
-    "lines": 152
+    "file": "cineva-shared/CinevaOpsSidebar.tsx",
+    "lines": 160
   },
   {
-    "file": "cineva-shared/CinevaOpsPageShell.tsx",
-    "lines": 149
+    "file": "cineva-campaigns/execution.ts",
+    "lines": 152
   },
   {
     "file": "cineva-shared/JobCards.tsx",

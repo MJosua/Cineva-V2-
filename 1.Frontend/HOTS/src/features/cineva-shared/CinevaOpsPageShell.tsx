@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { CinevaVendorTheme } from './CinevaVendorTheme';
@@ -19,9 +20,15 @@ export interface CinevaOpsFilterPill {
   count?: number;
 }
 
+export interface CinevaOpsBreadcrumb {
+  label: string;
+  to?: string;
+}
+
 export interface CinevaOpsPageShellProps {
   title: string;
   hint?: string;
+  breadcrumbs?: CinevaOpsBreadcrumb[];
   actions?: ReactNode;
   kpis?: CinevaOpsKpi[];
   filters?: CinevaOpsFilterPill[];
@@ -50,6 +57,7 @@ const TONE_CLASSES: Record<NonNullable<CinevaOpsKpi['tone']>, string> = {
 export function CinevaOpsPageShell({
   title,
   hint,
+  breadcrumbs,
   actions,
   kpis,
   filters,
@@ -65,6 +73,22 @@ export function CinevaOpsPageShell({
       {/* Band 1: Header + Primary CTA */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
+          {breadcrumbs && breadcrumbs.length > 0 && (
+            <nav aria-label="Breadcrumb" className="mb-1 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+              {breadcrumbs.map((crumb, index) => (
+                <span key={`${crumb.label}-${index}`} className="inline-flex items-center gap-1.5">
+                  {index > 0 && <span aria-hidden="true">/</span>}
+                  {crumb.to ? (
+                    <Link to={crumb.to} className="hover:text-foreground hover:underline">
+                      {crumb.label}
+                    </Link>
+                  ) : (
+                    <span className="font-medium text-foreground">{crumb.label}</span>
+                  )}
+                </span>
+              ))}
+            </nav>
+          )}
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">{title}</h1>
           {hint && <p className="mt-1 text-sm text-muted-foreground">{hint}</p>}
         </div>

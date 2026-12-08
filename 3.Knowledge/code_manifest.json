@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T13:54:27.501Z",
+  "generatedAt": "2026-12-08T01:19:00.803Z",
   "files": [
     {
       "app": "@hots/tenant-contracts",
@@ -6509,8 +6509,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/CampaignDesk.tsx",
-      "sha256": "9eba02b48c60bfc73330b01048a3709389c8b8dbb3ae2d1d756afc134bd98dd5",
-      "lines": 688,
+      "sha256": "3a784540ebc559f6843657134674ee630fe180bd844c2686d99bf25931f5593d",
+      "lines": 728,
       "imports": [
         "react",
         "@/components/ui/button",
@@ -6556,6 +6556,7 @@
         "hasRefs",
         "selectedTab",
         "result",
+        "defaultExpanded",
         "props",
         "batchLabel",
         "assignmentExt",
@@ -8475,8 +8476,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-kol/AdminDesk.tsx",
-      "sha256": "a1b97c8c868b07fc8a89cab489aad4d57d297d4081fb504a523da8964b392d96",
-      "lines": 368,
+      "sha256": "3a283c02e31ecfc454d6c485930d02c66af5e510d7229643dc48b23e8f418be3",
+      "lines": 369,
       "imports": [
         "react",
         "@hots/table-engine",
@@ -8723,8 +8724,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-kol/ReviewDesk.tsx",
-      "sha256": "30854239cae798199681fdd40fb5b97b68d9fd487989df65f66a7632bd2c30d1",
-      "lines": 603,
+      "sha256": "d59724925cc725d588cf7f4a644afda9f199f4c50e3b820e3c6436586449aaf6",
+      "lines": 604,
       "imports": [
         "react",
         "@hots/table-engine",
@@ -9682,10 +9683,11 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/CinevaOpsPageShell.tsx",
-      "sha256": "d2178b14797d13d6512b4555bfbd1a91dcc8e572d4abb24091ce1e7fe3ce520c",
-      "lines": 150,
+      "sha256": "6bc64de2c292d43a0be21204220ef7c718ed83efe99dab66cb6c88fa2fc6c4f5",
+      "lines": 174,
       "imports": [
         "react",
+        "react-router-dom",
         "@/components/ui/badge",
         "@/components/ui/card",
         "./CinevaVendorTheme"
@@ -9704,8 +9706,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/CinevaOpsSidebar.tsx",
-      "sha256": "9de697a221b5784f6128fb023835036289f8f3f0b7b2c55ffb88c2dcb66b2d78",
-      "lines": 171,
+      "sha256": "e2617e290aa0dd657ab691e534a615fc32707aa7d666c3736872ed068ad7014d",
+      "lines": 161,
       "imports": [
         "react-router-dom",
         "lucide-react",
@@ -20373,8 +20375,8 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/controller/hots_controller/dashboard/controllers/dashboardController.js",
-      "sha256": "0527dfa375919d1b37f43ef854813213f18fdbd0755cbacf19eb8ca852ff398b",
-      "lines": 779,
+      "sha256": "fd7e976287c234b2dca6215c646bc807466bbe3270e94ad88b4a30a5329635c5",
+      "lines": 782,
       "imports": [
         "../../../../config/db",
         "../../config/db"
@@ -21150,8 +21152,8 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/controller/hots_controller/hotsPreferencesController.js",
-      "sha256": "80444c6acc74ea579d6675246548eb72306d48cd14b4d46efa51c2e9c3360339",
-      "lines": 365,
+      "sha256": "a2ca74c7d730447d219665105ada677b01dfd050dc5868b0e6df4fc12ff3bf09",
+      "lines": 368,
       "imports": [
         "../../config/db"
       ],
@@ -21625,8 +21627,8 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/controller/hots_controller/notification/notificationController.js",
-      "sha256": "eb32ea97bba94bf8adb1b1e9d070b75a05627388c2b4d29c701db921cdbe716b",
-      "lines": 256,
+      "sha256": "7af2f00785b98a9890487a812bbca37ce6f6b926c8d55861615ff10ecb677c3c",
+      "lines": 259,
       "imports": [
         "../../../config/db"
       ],
@@ -21797,8 +21799,8 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/controller/hots_controller/settings/controllers/ServiceCatalogController.js",
-      "sha256": "18daee810e415a5e5ce9ea75960e71cb6bd9f0d2e8fa880faee6a79a86e3c572",
-      "lines": 184,
+      "sha256": "8a86187a7eb819246f8f21a9f3c4c80c1757ce0e1735ad4972f24ebc8d3314d7",
+      "lines": 194,
       "imports": [
         "../../../../config/db"
       ],

@@ -36,6 +36,9 @@ const hotsPreferencesController = {
 
             res.json({ success: true, preferences });
         } catch (err) {
+            if (process.env.CINEVA_KOL_PILOT === '1' && err?.code === 'ER_NO_SUCH_TABLE') {
+                return res.json({ success: true, preferences: {} });
+            }
             console.error("Error fetching preferences:", err);
             res.status(500).json({ success: false, error: err.message });
         }

@@ -255,6 +255,9 @@ module.exports = {
 
             res.json(filtered);
         } catch (err) {
+            if (process.env.CINEVA_KOL_PILOT === '1' && (err?.code === 'ER_NO_SUCH_TABLE' || err?.code === 'ER_BAD_FIELD_ERROR')) {
+                return res.json([]);
+            }
             console.error("Error fetching dashboard functions:", err);
             res.status(500).json({
                 message: "Error loading dashboard functions",

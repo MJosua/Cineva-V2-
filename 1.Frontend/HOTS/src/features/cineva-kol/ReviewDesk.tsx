@@ -315,6 +315,7 @@ export function ReviewDesk() {
   return (
     <CinevaOpsPageShell
       wrapTheme={false}
+      breadcrumbs={[{ label: 'Operations Desk', to: '/ops/today' }, { label: 'Review & QC' }]}
       title="Review kerja KOL"
       hint="Periksa link draft, izin terlambat, kalender tahap, lalu catat pencairan."
       actions={campaigns && campaigns.length > 0 ? (

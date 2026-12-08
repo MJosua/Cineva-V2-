@@ -7,13 +7,8 @@ import {
   FolderKanban,
   Home,
   Layers,
-  Layers3,
   LogOut,
-  MapPin,
-  Megaphone,
   User,
-  Users,
-  Workflow,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -49,10 +44,7 @@ const OPS_NAV_GROUPS = [
     label: 'Campaigns & Sourcing',
     items: [
       { title: 'Job & Pelamar', url: '/kol/admin', icon: Briefcase },
-      { title: 'Simulasi & Planner', url: '/cineva/hq/campaigns', icon: FolderKanban },
-      { title: 'Campaigns', url: '/job-marketplace/campaigns', icon: Megaphone },
-      { title: 'Batches', url: '/job-marketplace/batches', icon: Layers3 },
-      { title: 'Locations', url: '/job-marketplace/locations', icon: MapPin },
+      { title: 'Campaign & Matrix', url: '/cineva/hq/campaigns', icon: FolderKanban },
     ],
   },
   {
@@ -60,8 +52,6 @@ const OPS_NAV_GROUPS = [
     items: [
       { title: 'Review & QC', url: '/kol/admin/review', icon: ClipboardCheck },
       { title: 'Content Studio', url: '/ops/studio', icon: Layers },
-      { title: 'Talent Flow', url: '/job-marketplace/talent-assignments', icon: Users },
-      { title: 'Content Flow', url: '/job-marketplace/content-workflow', icon: Workflow },
     ],
   },
   {

@@ -65,6 +65,7 @@ export function AdminDesk() {
   return (
     <CinevaOpsPageShell
       wrapTheme={false}
+      breadcrumbs={[{ label: 'Operations Desk', to: '/ops/today' }, { label: 'Job & Pelamar' }]}
       title="Job & Pelamar"
       hint="Terbitkan job, periksa pelamar, dan konfirmasi slot."
       kpis={kpis}

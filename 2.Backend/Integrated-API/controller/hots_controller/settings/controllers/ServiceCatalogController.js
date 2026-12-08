@@ -28,7 +28,12 @@ module.exports = {
             if (role_id !== 4) queryGetMenu += ` WHERE active = 1`;
 
             dbHots.execute(queryGetMenu, [role_id], (err2, results2) => {
-                if (err2) return res.status(502).send({ success: false, message: err2 });
+                if (err2) {
+                    if (process.env.CINEVA_KOL_PILOT === '1' && (err2.code === 'ER_NO_SUCH_TABLE' || err2.code === 'ER_TABLEACCESS_DENIED_ERROR')) {
+                        return res.status(200).send({ success: true, message: "GET MENU SUCCESS", data: [] });
+                    }
+                    return res.status(502).send({ success: false, message: err2 });
+                }
                 if (!results2.length) return res.status(404).send({ success: false, message: 'Menu not found!' });
                 res.status(200).send({ success: true, message: "GET MENU SUCCESS", data: results2 });
             });
@@ -81,7 +86,12 @@ module.exports = {
         let date = new Date();
         let timestamp = yellowTerminal + date.toLocaleDateString('id') + ' ' + date.toLocaleTimeString('id') + ' : ';
         dbHots.execute(`SELECT * FROM m_service_category`, (err2, results2) => {
-            if (err2) return res.status(502).send({ success: false, message: err2 });
+            if (err2) {
+                if (process.env.CINEVA_KOL_PILOT === '1' && err2.code === 'ER_NO_SUCH_TABLE') {
+                    return res.status(200).send({ success: true, message: "GET SERVICE CATEGORY SUCCESS", data: [] });
+                }
+                return res.status(502).send({ success: false, message: err2 });
+            }
             if (!results2.length) return res.status(404).send({ success: false, message: 'Service category not found!' });
             res.status(200).send({ success: true, message: "GET SERVICE CATEGORY SUCCESS", data: results2 });
         });

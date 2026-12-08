@@ -31,9 +31,13 @@ npm.cmd --prefix 2.Backend/Integrated-API ci
 File DDL lengkap (54 tabel, termasuk tabel Matrix Campaign 2026 & Dual-Mode Content Planner) tersedia di:
 - [00_cineva_new_database_ddl.sql](file:///d:/Project/Cineva-V2-/3.Knowledge/scripts/cineva_db_new_2026_12_07/00_cineva_new_database_ddl.sql)
 
-Import ke MySQL 8 lokal:
+Import ke MySQL 8 lokal (atau cukup jalankan 1 perintah `npm.cmd run db:seed:local -- --init` untuk membuat DB, import DDL, dan mengisi data sampel Matrix 2026 sekaligus):
 
 ```powershell
+# Opsi 1 (1 perintah otomatis: buat DB + import DDL + seed Matrix 2026)
+npm.cmd run db:seed:local -- --init
+
+# Opsi 2 (manual via mysql CLI, jika hanya ingin schema kosong)
 mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS cineva_v2 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 Get-Content "3.Knowledge/scripts/cineva_db_new_2026_12_07/00_cineva_new_database_ddl.sql" -Raw | mysql -u root -p cineva_v2
 ```

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T13:54:27.501Z",
+  "generatedAt": "2026-12-08T01:19:00.803Z",
   "documents": [
     {
       "path": "1.Frontend/HOTS/docs/CHANGELOG.md",
@@ -3785,7 +3785,7 @@
     },
     {
       "path": "3.Knowledge/handover/SETUP_NEW_PC.md",
-      "sha256": "35cd8dd758ad7ff4e8093633e952a70c2780e46d3b96ff411ccd0f53ccd87792",
+      "sha256": "0a69b1df8d23adb4ea72b94df036be9034a0a88671b2ab2bed43b98f5f37190e",
       "title": "Cineva-V2 — Multi-PC Setup & Package Sync Guide",
       "headings": [
         {
@@ -3813,40 +3813,48 @@
           "line": 29
         },
         {
+          "heading": "Opsi 1 (1 perintah otomatis: buat DB + import DDL + seed Matrix 2026)",
+          "line": 37
+        },
+        {
+          "heading": "Opsi 2 (manual via mysql CLI, jika hanya ingin schema kosong)",
+          "line": 40
+        },
+        {
           "heading": "3. Konfigurasi `.env`",
-          "line": 49
+          "line": 53
         },
         {
           "heading": "4. Menjalankan Aplikasi (Development)",
-          "line": 65
+          "line": 69
         },
         {
           "heading": "Terminal 1 — Backend (port 3470)",
-          "line": 68
+          "line": 72
         },
         {
           "heading": "Terminal 2 — Frontend (Vite)",
-          "line": 71
+          "line": 75
         },
         {
           "heading": "5. Sinkronisasi Update Paket `@hots/*` dari `D:/Kantor` (Di Komputer Utama)",
-          "line": 77
+          "line": 81
         },
         {
           "heading": "1. Cek perbandingan versi paket Cineva vs D:/Kantor (dry-run, aman)",
-          "line": 82
+          "line": 86
         },
         {
           "heading": "2. Terapkan update paket tertentu (contoh: sheet-grid, data-security)",
-          "line": 85
+          "line": 89
         },
         {
           "heading": "3. Sinkronkan lockfile, re-index knowledge, dan verifikasi build/test",
-          "line": 88
+          "line": 92
         },
         {
           "heading": "4. Commit & push agar komputer lain tinggal git pull",
-          "line": 95
+          "line": 99
         }
       ]
     },

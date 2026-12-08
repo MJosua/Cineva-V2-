@@ -82,6 +82,9 @@ const getUnreadCount = async (req, res) => {
             unread_count: count
         });
     } catch (err) {
+        if (process.env.CINEVA_KOL_PILOT === '1' && err?.code === 'ER_NO_SUCH_TABLE') {
+            return res.status(200).json({ success: true, unread_count: 0 });
+        }
         console.error(timestamp, "Get Unread Count Error:", err);
         res.status(500).json({
             success: false,

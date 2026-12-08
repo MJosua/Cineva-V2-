@@ -1,6 +1,6 @@
 # cineva-backend source map
 
-Generated: 2026-12-07T13:54:27.501Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
+Generated: 2026-12-08T01:19:00.803Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
 
 | File | Lines | Imports | Route definitions |
 |---|---:|---:|---|
@@ -67,7 +67,7 @@ Generated: 2026-12-07T13:54:27.501Z. Regex-based inventory; imports/route string
 | [controller/hots_controller/cms/CMSController.js](controller/hots_controller/cms/CMSController.js) | 275 | 1 |  |
 | [controller/hots_controller/cms/MediaLibraryController.js](controller/hots_controller/cms/MediaLibraryController.js) | 165 | 2 |  |
 | [controller/hots_controller/customfunction/controllers/customfunctionController.js](controller/hots_controller/customfunction/controllers/customfunctionController.js) | 2976 | 19 |  |
-| [controller/hots_controller/dashboard/controllers/dashboardController.js](controller/hots_controller/dashboard/controllers/dashboardController.js) | 779 | 2 |  |
+| [controller/hots_controller/dashboard/controllers/dashboardController.js](controller/hots_controller/dashboard/controllers/dashboardController.js) | 782 | 2 |  |
 | [controller/hots_controller/engine/engineAssignment.js](controller/hots_controller/engine/engineAssignment.js) | 2630 | 4 |  |
 | [controller/hots_controller/engine/engineProjectDashboard.js](controller/hots_controller/engine/engineProjectDashboard.js) | 311 | 2 |  |
 | [controller/hots_controller/engine/engineReport.js](controller/hots_controller/engine/engineReport.js) | 222 | 2 |  |
@@ -81,7 +81,7 @@ Generated: 2026-12-07T13:54:27.501Z. Regex-based inventory; imports/route string
 | [controller/hots_controller/engine/workflowAdminController.js](controller/hots_controller/engine/workflowAdminController.js) | 316 | 1 |  |
 | [controller/hots_controller/hotsDashboardController.js](controller/hots_controller/hotsDashboardController.js) | 1049 | 2 |  |
 | [controller/hots_controller/hotsDataChangeController.js](controller/hots_controller/hotsDataChangeController.js) | 503 | 2 |  |
-| [controller/hots_controller/hotsPreferencesController.js](controller/hots_controller/hotsPreferencesController.js) | 365 | 1 |  |
+| [controller/hots_controller/hotsPreferencesController.js](controller/hots_controller/hotsPreferencesController.js) | 368 | 1 |  |
 | [controller/hots_controller/hotsPublicController.js](controller/hots_controller/hotsPublicController.js) | 38 | 1 |  |
 | [controller/hots_controller/hotsReportingController.js](controller/hots_controller/hotsReportingController.js) | 276 | 1 |  |
 | [controller/hots_controller/jobmarketplace/CinevaApplications.js](controller/hots_controller/jobmarketplace/CinevaApplications.js) | 515 | 1 |  |
@@ -92,12 +92,12 @@ Generated: 2026-12-07T13:54:27.501Z. Regex-based inventory; imports/route string
 | [controller/hots_controller/jobmarketplace/JobPICController.js](controller/hots_controller/jobmarketplace/JobPICController.js) | 369 | 1 |  |
 | [controller/hots_controller/jobmarketplace/TalentProfileController.js](controller/hots_controller/jobmarketplace/TalentProfileController.js) | 147 | 1 |  |
 | [controller/hots_controller/jobmarketplace/jobMarketplaceController.js](controller/hots_controller/jobmarketplace/jobMarketplaceController.js) | 53 | 4 |  |
-| [controller/hots_controller/notification/notificationController.js](controller/hots_controller/notification/notificationController.js) | 256 | 1 |  |
+| [controller/hots_controller/notification/notificationController.js](controller/hots_controller/notification/notificationController.js) | 259 | 1 |  |
 | [controller/hots_controller/profile/controllers/profileController.js](controller/hots_controller/profile/controllers/profileController.js) | 220 | 3 |  |
 | [controller/hots_controller/settings/controllers/AssetInstanceController.js](controller/hots_controller/settings/controllers/AssetInstanceController.js) | 513 | 4 |  |
 | [controller/hots_controller/settings/controllers/InventoryController.js](controller/hots_controller/settings/controllers/InventoryController.js) | 315 | 3 |  |
 | [controller/hots_controller/settings/controllers/MetadataController.js](controller/hots_controller/settings/controllers/MetadataController.js) | 86 | 3 |  |
-| [controller/hots_controller/settings/controllers/ServiceCatalogController.js](controller/hots_controller/settings/controllers/ServiceCatalogController.js) | 184 | 1 |  |
+| [controller/hots_controller/settings/controllers/ServiceCatalogController.js](controller/hots_controller/settings/controllers/ServiceCatalogController.js) | 194 | 1 |  |
 | [controller/hots_controller/settings/controllers/SystemMetaController.js](controller/hots_controller/settings/controllers/SystemMetaController.js) | 89 | 1 |  |
 | [controller/hots_controller/settings/controllers/SystemUtilityController.js](controller/hots_controller/settings/controllers/SystemUtilityController.js) | 281 | 1 |  |
 | [controller/hots_controller/settings/controllers/UserManagementController.js](controller/hots_controller/settings/controllers/UserManagementController.js) | 595 | 1 |  |

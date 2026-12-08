@@ -320,6 +320,24 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
                   ) : null}
                 </div>
                 <p className="text-sm text-muted-foreground break-words">{campaign.brief}</p>
+                <div className="flex flex-wrap items-center gap-1.5 pt-1 text-xs" aria-label="Ringkasan singkat campaign">
+                  {campaign.jobRules?.sowFee ? (
+                    <span className="rounded-md border border-primary/30 bg-primary/5 px-2.5 py-0.5 font-medium text-primary">
+                      Fee/Slot: Rp{campaign.jobRules.sowFee.toLocaleString('id-ID')}
+                    </span>
+                  ) : null}
+                  <span className="rounded-md border border-border bg-background px-2.5 py-0.5 text-muted-foreground">
+                    Talent: <strong className="text-foreground">{campaign.assignments.length}</strong>
+                  </span>
+                  <span className="rounded-md border border-border bg-background px-2.5 py-0.5 text-muted-foreground">
+                    Produk: <strong className="text-foreground">{campaign.products.length}</strong>
+                  </span>
+                  {campaign.milestones[0]?.deadline && (
+                    <span className="rounded-md border border-border bg-background px-2.5 py-0.5 text-muted-foreground">
+                      Mulai: <strong className="text-foreground">{campaign.milestones[0].deadline}</strong>
+                    </span>
+                  )}
+                </div>
                 {hasRefs && (
                   <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
                     {campaignExt.brandInstagram && (
@@ -590,7 +608,8 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
                   Belum ada talent assignment pada campaign ini.
                 </p>
               ) : (
-                visibleAssignments.map(assignment => {
+                visibleAssignments.map((assignment, assignmentIndex) => {
+                  const defaultExpanded = visibleAssignments.length === 1 || assignmentIndex === 0;
                   const props: AssignmentPanelProps = {
                     assignment,
                     products: campaign.products,
@@ -664,15 +683,36 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
                         stagePlan={campaign.stagePlan}
                       />
 
-                      {renderExecution?.(props)}
-                      {renderFinance?.(props)}
+                      {renderExecution && (
+                        <details className="rounded-md border border-border/70 bg-card/60 p-3" open={defaultExpanded}>
+                          <summary className="cursor-pointer text-sm font-semibold">
+                            Eksekusi, Draft &amp; QC
+                          </summary>
+                          <div className="mt-3">{renderExecution(props)}</div>
+                        </details>
+                      )}
+                      {renderFinance && (
+                        <details className="rounded-md border border-border/70 bg-card/60 p-3" open={defaultExpanded}>
+                          <summary className="cursor-pointer text-sm font-semibold">
+                            Keuangan, Insight &amp; Penalti
+                          </summary>
+                          <div className="mt-3">{renderFinance(props)}</div>
+                        </details>
+                      )}
 
-                      <RatingPanel
-                        assignment={assignment}
-                        criteria={campaign.ratingCriteria ?? []}
-                        actor={actor}
-                        onChange={props.onChange}
-                      />
+                      <details className="rounded-md border border-border/70 bg-card/60 p-3" open={defaultExpanded}>
+                        <summary className="cursor-pointer text-sm font-semibold">
+                          Penilaian &amp; Grade Performa
+                        </summary>
+                        <div className="mt-3">
+                          <RatingPanel
+                            assignment={assignment}
+                            criteria={campaign.ratingCriteria ?? []}
+                            actor={actor}
+                            onChange={props.onChange}
+                          />
+                        </div>
+                      </details>
                     </section>
                   );
                 })

@@ -1,6 +1,6 @@
 # cineva-frontend source map
 
-Generated: 2026-12-07T13:54:27.501Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
+Generated: 2026-12-08T01:19:00.803Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
 
 | File | Lines | Imports | Route definitions |
 |---|---:|---:|---|
@@ -259,7 +259,7 @@ Generated: 2026-12-07T13:54:27.501Z. Regex-based inventory; imports/route string
 | [src/features/cineva-campaigns/AssessmentReport.tsx](src/features/cineva-campaigns/AssessmentReport.tsx) | 318 | 4 |  |
 | [src/features/cineva-campaigns/AssignmentEditor.tsx](src/features/cineva-campaigns/AssignmentEditor.tsx) | 56 | 3 |  |
 | [src/features/cineva-campaigns/BudgetPanel.tsx](src/features/cineva-campaigns/BudgetPanel.tsx) | 181 | 7 |  |
-| [src/features/cineva-campaigns/CampaignDesk.tsx](src/features/cineva-campaigns/CampaignDesk.tsx) | 688 | 18 |  |
+| [src/features/cineva-campaigns/CampaignDesk.tsx](src/features/cineva-campaigns/CampaignDesk.tsx) | 728 | 18 |  |
 | [src/features/cineva-campaigns/CampaignEditor.tsx](src/features/cineva-campaigns/CampaignEditor.tsx) | 28 | 3 |  |
 | [src/features/cineva-campaigns/CampaignSetup.tsx](src/features/cineva-campaigns/CampaignSetup.tsx) | 34 | 3 |  |
 | [src/features/cineva-campaigns/CampaignSourceDesk.tsx](src/features/cineva-campaigns/CampaignSourceDesk.tsx) | 34 | 7 |  |
@@ -316,7 +316,7 @@ Generated: 2026-12-07T13:54:27.501Z. Regex-based inventory; imports/route string
 | [src/features/cineva-inquiries/domain.ts](src/features/cineva-inquiries/domain.ts) | 66 | 6 |  |
 | [src/features/cineva-inquiries/quotes.ts](src/features/cineva-inquiries/quotes.ts) | 51 | 2 |  |
 | [src/features/cineva-inquiries/repository.ts](src/features/cineva-inquiries/repository.ts) | 80 | 7 |  |
-| [src/features/cineva-kol/AdminDesk.tsx](src/features/cineva-kol/AdminDesk.tsx) | 368 | 10 |  |
+| [src/features/cineva-kol/AdminDesk.tsx](src/features/cineva-kol/AdminDesk.tsx) | 369 | 10 |  |
 | [src/features/cineva-kol/ApplyForm.tsx](src/features/cineva-kol/ApplyForm.tsx) | 57 | 2 |  |
 | [src/features/cineva-kol/CatalogScreen.tsx](src/features/cineva-kol/CatalogScreen.tsx) | 87 | 8 |  |
 | [src/features/cineva-kol/JobDetailScreen.tsx](src/features/cineva-kol/JobDetailScreen.tsx) | 120 | 7 |  |
@@ -324,7 +324,7 @@ Generated: 2026-12-07T13:54:27.501Z. Regex-based inventory; imports/route string
 | [src/features/cineva-kol/KolShell.tsx](src/features/cineva-kol/KolShell.tsx) | 112 | 9 |  |
 | [src/features/cineva-kol/KolStudioScreen.tsx](src/features/cineva-kol/KolStudioScreen.tsx) | 31 | 3 |  |
 | [src/features/cineva-kol/MyJobsScreen.tsx](src/features/cineva-kol/MyJobsScreen.tsx) | 105 | 8 |  |
-| [src/features/cineva-kol/ReviewDesk.tsx](src/features/cineva-kol/ReviewDesk.tsx) | 603 | 10 |  |
+| [src/features/cineva-kol/ReviewDesk.tsx](src/features/cineva-kol/ReviewDesk.tsx) | 604 | 10 |  |
 | [src/features/cineva-kol/WorkScreen.tsx](src/features/cineva-kol/WorkScreen.tsx) | 445 | 10 |  |
 | [src/features/cineva-kol/kolPilotApi.ts](src/features/cineva-kol/kolPilotApi.ts) | 51 | 3 |  |
 | [src/features/cineva-kol/kolPilotModel.ts](src/features/cineva-kol/kolPilotModel.ts) | 233 | 0 |  |
@@ -359,8 +359,8 @@ Generated: 2026-12-07T13:54:27.501Z. Regex-based inventory; imports/route string
 | [src/features/cineva-services/rules.ts](src/features/cineva-services/rules.ts) | 134 | 1 |  |
 | [src/features/cineva-services/workflow.ts](src/features/cineva-services/workflow.ts) | 72 | 2 |  |
 | [src/features/cineva-shared/CalendarView.tsx](src/features/cineva-shared/CalendarView.tsx) | 20 | 8 |  |
-| [src/features/cineva-shared/CinevaOpsPageShell.tsx](src/features/cineva-shared/CinevaOpsPageShell.tsx) | 150 | 4 |  |
-| [src/features/cineva-shared/CinevaOpsSidebar.tsx](src/features/cineva-shared/CinevaOpsSidebar.tsx) | 171 | 9 |  |
+| [src/features/cineva-shared/CinevaOpsPageShell.tsx](src/features/cineva-shared/CinevaOpsPageShell.tsx) | 174 | 5 |  |
+| [src/features/cineva-shared/CinevaOpsSidebar.tsx](src/features/cineva-shared/CinevaOpsSidebar.tsx) | 161 | 9 |  |
 | [src/features/cineva-shared/CinevaProgram.tsx](src/features/cineva-shared/CinevaProgram.tsx) | 346 | 32 |  |
 | [src/features/cineva-shared/CinevaVendorTheme.tsx](src/features/cineva-shared/CinevaVendorTheme.tsx) | 18 | 1 |  |
 | [src/features/cineva-shared/HotsForm.tsx](src/features/cineva-shared/HotsForm.tsx) | 28 | 4 |  |
