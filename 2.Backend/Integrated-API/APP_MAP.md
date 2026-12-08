@@ -1,6 +1,6 @@
 # cineva-backend source map
 
-Generated: 2026-12-08T01:22:20.402Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
+Generated: 2026-12-08T01:27:23.700Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
 
 | File | Lines | Imports | Route definitions |
 |---|---:|---:|---|
@@ -11,7 +11,7 @@ Generated: 2026-12-08T01:22:20.402Z. Regex-based inventory; imports/route string
 | [app/modules/cineva-campaigns/db.mjs](app/modules/cineva-campaigns/db.mjs) | 29 | 0 |  |
 | [app/modules/cineva-campaigns/matrixSync.mjs](app/modules/cineva-campaigns/matrixSync.mjs) | 636 | 3 |  |
 | [app/modules/cineva-campaigns/policyPorts.mjs](app/modules/cineva-campaigns/policyPorts.mjs) | 6 | 2 |  |
-| [app/modules/cineva-campaigns/repository.mjs](app/modules/cineva-campaigns/repository.mjs) | 237 | 0 |  |
+| [app/modules/cineva-campaigns/repository.mjs](app/modules/cineva-campaigns/repository.mjs) | 283 | 0 |  |
 | [app/modules/cineva-campaigns/routes.js](app/modules/cineva-campaigns/routes.js) | 94 | 0 | GET /campaigns (L19); POST /campaigns (L20); GET /campaigns/:id (L21); PUT /campaigns/:id/stage-plan (L22); POST /campaigns/:id/extensions (L23); POST /campaigns/:id/assignments (L24); POST /campaigns/:id/cancellations (L25); GET /campaigns/:id/assignments (L26); POST /campaigns/:id/batches (L27); POST /campaigns/:id/milestones (L28); POST /campaigns/:id/products (L29); POST /assignments/:id/deliverables (L30); PUT /assignments/:id/product (L31); POST /assignments/:id/fulfillment (L32); POST /campaigns/:id/rating-criteria (L33); POST /assignments/:id/ratings (L34); GET /assignments/:id (L35); PUT /assignments/:id/finance (L36); POST /assignments/:id/payout-requests (L37); POST /assignments/:id/payouts (L38); POST /deliverables/:id/drafts (L39); POST /deliverables/:id/reviews (L40); POST /deliverables/:id/posting (L41); POST /deliverables/:id/insights (L42); POST /deliverables/:id/late-requests (L43); POST /late-requests/:id/decision (L44); GET /campaigns/:id/content-planner/export (L45); POST /campaigns/:id/content-planner/import (L46); GET /content-planner/export (L47); POST /content-planner/import (L48); POST /campaigns/import-matrix (L49); GET /reports/worksheet/:type (L53) |
 | [app/modules/cineva-campaigns/service.mjs](app/modules/cineva-campaigns/service.mjs) | 728 | 7 |  |
 | [app/modules/cineva-campaigns/sheetSync.mjs](app/modules/cineva-campaigns/sheetSync.mjs) | 389 | 0 |  |

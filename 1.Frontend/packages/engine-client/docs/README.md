@@ -18,11 +18,9 @@ must_not: ["write:*"]
 
 # @hots/engine-client
 
-One typed client per Integrated-API engine, collected from the apps that already had them. Clients accept an injected Axios instance. The standard app-core factory is cookie-only; Cineva injects its existing app-owned compatibility transport. This package does not read tokens or storage.
+One typed client per Integrated-API engine, collected from the apps that already had them. All clients run on the shared cookie-auth http client from `@hots/app-core` (no Bearer token, no localStorage).
 
-- **Version:** 0.2.0-cineva.1 · **Upstream:** 0.2.0 · **Local contract fixes:** 2026-10-18
-
-Trigger list accepts `TriggerFunctionFilter`: category, function_type, search, is_active (boolean or 'true'/'false'). Deprecated `type` maps to function_type; explicit function_type wins. Active values serialize to the controller's literal true/false strings. `categories()` returns `TriggerFunctionCategory[]` containing category/count objects. Consumers use the canonical types without double casts.
+- **Version:** 0.2.1 · **Collected:** 2026-10-06 · Trigger client contract corrected 2026-10-14; original HOTS hook unchanged.
 
 ## Usage
 ```ts
@@ -48,10 +46,17 @@ Each client can also be created alone: `createEventClient(http)`, `createFormCli
 | `prefs` | `/hotsprefs` | `HOTS/src/hooks/usePreferences.ts` | Same store as table-engine saved views. |
 
 ## Errors
+
+### Trigger filters and categories (0.2.1)
+
+`trigger.list({ function_type: 'sql', category: 'general', search: 'ticket', is_active: false })` sends canonical backend query names. Deprecated `type` remains accepted; an explicitly supplied `function_type` wins (including an empty string to clear that filter). Boolean `is_active` serializes as `true`/`false`; numeric 1/0 are not supported by the backend query contract.
+
+`trigger.categories()` returns `TriggerCategory[]` (`{ category: string | null, count: number }[]`). Replace any annotations that assumed strings; the runtime payload and execute/error behavior are unchanged. The factory still accepts an injected Axios instance/base path and does not select a transport/auth provider itself.
+
 Every client throws `EngineApiError { status, code, message, details }`. `401` → `code: 'SESSION_EXPIRED'` (the app shows its session UI via `app-core` `onUnauthorized`).
 
 ## Behavior differences to know
-- **Auth:** determined by the injected transport. The standard cookie factory and Cineva's compatibility adapter have different backend prerequisites; changing this client does not migrate sessions.
+- **Auth:** cookie-only. The form app's `anonymous-first` retry is not needed because the session cookie is always sent; a public form simply works without a session.
 - **Envelope:** `{ success, data }` is unwrapped; `success:false` becomes an error. `workflow`, `trigger.execute` and `prefs` return the raw body (as their originals did).
 
 ## Not collected yet (no clean client exists in any app)
@@ -66,3 +71,7 @@ src/
   event/               index.ts (head), campaigns.ts, submissions.ts, pools.ts, winnersAndTeam.ts, types.ts
   hots/                workflow.ts, trigger.ts, prefs.ts
 ```
+
+## Content Studio client (0.3.0)
+
+`createContentClient(http, {context, basePath?})` is an opt-in named export. Use the existing trusted app-core cookie/CSRF transport; context returns the current workspace context ID. Default base path is `/api/content/v1`. Methods cover workspace read, commands, generate, render, insight/sync, reconcile and account begin/finish/creatorInfo. No backend route or provider is enabled by this package. Source provenance: Cineva engine-client 0.2.0-cineva.2, src/content.ts.

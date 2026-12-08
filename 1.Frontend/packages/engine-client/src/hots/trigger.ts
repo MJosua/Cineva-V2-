@@ -1,4 +1,5 @@
 /**
+ * @purpose Calls trigger function endpoints with canonical query parameters and backend DTOs.
  * @hots/engine-client — Trigger Function client
  * Head: src/index.ts
  * Source: HOTS/src/hooks/useTriggerFunction.ts (2026-10-06) — the fetch calls pulled out of the
@@ -26,35 +27,32 @@ export interface ExecuteResult<T = any> {
   error?: string;
 }
 
-export interface TriggerFunctionFilter {
+export interface TriggerListFilter {
   category?: string;
-  function_type?: TriggerFunction['function_type'];
-  /** @deprecated Use function_type. The canonical key takes precedence. */
-  type?: string;
+  function_type?: string;
   search?: string;
   is_active?: boolean | 'true' | 'false';
+  /** @deprecated Use function_type. An explicitly supplied function_type takes precedence. */
+  type?: string;
 }
 
-export interface TriggerFunctionCategory {
-  category: string;
+export interface TriggerCategory {
+  category: string | null;
   count: number;
-}
-
-/** The legacy controller recognizes only the literal query string 'true' as active. */
-export function normalizeTriggerFilter(filter: TriggerFunctionFilter = {}) {
-  const { type, function_type, is_active, ...rest } = filter;
-  return {
-    ...rest,
-    ...(function_type !== undefined || type !== undefined ? { function_type: function_type ?? type } : {}),
-    ...(is_active !== undefined ? { is_active: String(is_active) } : {}),
-  };
 }
 
 export function createTriggerClient(http: AxiosInstance, basePath = '/hots_settings/trigger-functions') {
   const call = createEngineCall(http, basePath, 'TRIGGER_API_ERROR');
   return {
-    list: (filter: TriggerFunctionFilter = {}) => call<TriggerFunction[]>('get', '', { params: normalizeTriggerFilter(filter) }),
-    categories: () => call<TriggerFunctionCategory[]>('get', '/categories'),
+    list: (filter: TriggerListFilter = {}) => {
+      const { type, function_type, is_active, ...rest } = filter;
+      return call<TriggerFunction[]>('get', '', { params: {
+        ...rest,
+        function_type: function_type !== undefined ? function_type : type,
+        is_active: typeof is_active === 'boolean' ? String(is_active) : is_active,
+      } });
+    },
+    categories: () => call<TriggerCategory[]>('get', '/categories'),
     details: (functionKey: string) => call<TriggerFunction>('get', `/${functionKey}`),
     /** Resolves with the full `{ success, data, rowCount }` body, like the original hook. */
     execute: <T = any>(functionKey: string, params: Record<string, any> = {}) =>

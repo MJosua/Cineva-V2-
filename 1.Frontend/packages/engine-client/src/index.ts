@@ -1,6 +1,6 @@
 /**
  * @hots/engine-client — HEAD: one typed client per Integrated-API engine, all on the shared
- * injected Axios client (standard app-core cookie factory or an app-owned compatible transport).
+ * cookie-auth http client from @hots/app-core.
  *
  *   core/request.ts   createEngineCall + EngineApiError (envelope unwrap, error normalisation)
  *   form/             Form Engine (public, admin, CMS media)          ← form/src/formApi.ts
@@ -27,7 +27,6 @@ export * from './event';
 export * from './hots/workflow';
 export * from './hots/trigger';
 export * from './hots/prefs';
-export * from './content';
 
 export interface EngineClientOptions {
   form?: FormClientOptions;
@@ -48,3 +47,5 @@ export function createEngineClient(http: AxiosInstance, options: EngineClientOpt
 }
 
 export type EngineClient = ReturnType<typeof createEngineClient>;
+
+export * from './content';

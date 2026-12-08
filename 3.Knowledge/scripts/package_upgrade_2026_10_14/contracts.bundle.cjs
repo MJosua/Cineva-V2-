@@ -20997,18 +20997,17 @@ function createWorkflowClient(http, basePath = "/workflow-engine") {
 }
 
 // 1.Frontend/packages/engine-client/src/hots/trigger.ts
-function normalizeTriggerFilter(filter = {}) {
-  const { type, function_type, is_active, ...rest } = filter;
-  return {
-    ...rest,
-    ...function_type !== void 0 || type !== void 0 ? { function_type: function_type ?? type } : {},
-    ...is_active !== void 0 ? { is_active: String(is_active) } : {}
-  };
-}
 function createTriggerClient(http, basePath = "/hots_settings/trigger-functions") {
   const call = createEngineCall(http, basePath, "TRIGGER_API_ERROR");
   return {
-    list: (filter = {}) => call("get", "", { params: normalizeTriggerFilter(filter) }),
+    list: (filter = {}) => {
+      const { type, function_type, is_active, ...rest } = filter;
+      return call("get", "", { params: {
+        ...rest,
+        function_type: function_type !== void 0 ? function_type : type,
+        is_active: typeof is_active === "boolean" ? String(is_active) : is_active
+      } });
+    },
     categories: () => call("get", "/categories"),
     details: (functionKey) => call("get", `/${functionKey}`),
     /** Resolves with the full `{ success, data, rowCount }` body, like the original hook. */

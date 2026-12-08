@@ -1,20 +1,20 @@
-✔ Builder roundtrip retains item identity and unknown EAV/domain settings (6.2638ms)
-✔ Section field edit changes only the selected field and retains siblings/metadata (0.5369ms)
-✔ Preview normalization cannot mutate persisted form items (2.5489ms)
-✔ Legacy exact filters do not match substrings and preserve multi-select OR (1.1487ms)
-✔ Search/sort runs across all rows before a page is sliced (24.0231ms)
-✔ Shared include/exclude tags combine OR per field and AND across fields (1.9225ms)
-✔ Report save keeps legacy and custom endpoint payload contracts (1.0041ms)
-✔ Report updates isolate detail rows that share a ticket ID (0.6666ms)
-✔ Report business rejection on HTTP 200 cannot become a successful cell save (9.8861ms)
-✔ Injected transport resolves new URL/token on each request and never sends a null Bearer (3.5097ms)
-✔ App transport rejects third-party credential destinations before the adapter executes (1.679ms)
-✔ Workflow adapter preserves response.data and cleans optional service_id (5.0343ms)
-✔ Engine client errors keep status/message and do not return false success (1.2942ms)
-✔ Trigger list/execution preserve Cineva query and payload contracts (3.0317ms)
-✔ Trigger deprecated alias normalizes once; canonical key wins without mutating caller (1.6873ms)
-✔ Trigger categories unwrap structured category counts and business failures reject (1.1102ms)
-✔ Preference client preserves category/value and card settings payloads (1.4089ms)
+✔ Builder roundtrip retains item identity and unknown EAV/domain settings (6.6002ms)
+✔ Section field edit changes only the selected field and retains siblings/metadata (0.7333ms)
+✔ Preview normalization cannot mutate persisted form items (1.1878ms)
+✔ Legacy exact filters do not match substrings and preserve multi-select OR (0.7893ms)
+✔ Search/sort runs across all rows before a page is sliced (25.0595ms)
+✔ Shared include/exclude tags combine OR per field and AND across fields (0.7886ms)
+✔ Report save keeps legacy and custom endpoint payload contracts (0.4635ms)
+✔ Report updates isolate detail rows that share a ticket ID (0.3943ms)
+✔ Report business rejection on HTTP 200 cannot become a successful cell save (6.7928ms)
+✔ Injected transport resolves new URL/token on each request and never sends a null Bearer (2.6256ms)
+✔ App transport rejects third-party credential destinations before the adapter executes (1.5024ms)
+✔ Workflow adapter preserves response.data and cleans optional service_id (2.9891ms)
+✔ Engine client errors keep status/message and do not return false success (1.3569ms)
+✔ Trigger list/execution preserve Cineva query and payload contracts (2.1129ms)
+✔ Trigger deprecated alias normalizes once; canonical key wins without mutating caller (1.7372ms)
+✔ Trigger categories unwrap structured category counts and business failures reject (1.1721ms)
+✔ Preference client preserves category/value and card settings payloads (1.665ms)
 ℹ tests 17
 ℹ suites 0
 ℹ pass 17
@@ -22,4 +22,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 478.0124
+ℹ duration_ms 392.0662

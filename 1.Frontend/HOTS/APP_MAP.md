@@ -1,6 +1,6 @@
 # cineva-frontend source map
 
-Generated: 2026-12-08T01:22:20.402Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
+Generated: 2026-12-08T01:27:23.700Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
 
 | File | Lines | Imports | Route definitions |
 |---|---:|---:|---|
@@ -262,7 +262,7 @@ Generated: 2026-12-08T01:22:20.402Z. Regex-based inventory; imports/route string
 | [src/features/cineva-campaigns/CampaignDesk.tsx](src/features/cineva-campaigns/CampaignDesk.tsx) | 728 | 18 |  |
 | [src/features/cineva-campaigns/CampaignEditor.tsx](src/features/cineva-campaigns/CampaignEditor.tsx) | 28 | 3 |  |
 | [src/features/cineva-campaigns/CampaignSetup.tsx](src/features/cineva-campaigns/CampaignSetup.tsx) | 34 | 3 |  |
-| [src/features/cineva-campaigns/CampaignSourceDesk.tsx](src/features/cineva-campaigns/CampaignSourceDesk.tsx) | 34 | 7 |  |
+| [src/features/cineva-campaigns/CampaignSourceDesk.tsx](src/features/cineva-campaigns/CampaignSourceDesk.tsx) | 78 | 8 |  |
 | [src/features/cineva-campaigns/ContentPlannerGridView.tsx](src/features/cineva-campaigns/ContentPlannerGridView.tsx) | 261 | 5 |  |
 | [src/features/cineva-campaigns/ContentPlannerSheetPanel.tsx](src/features/cineva-campaigns/ContentPlannerSheetPanel.tsx) | 974 | 9 |  |
 | [src/features/cineva-campaigns/CreatorWorkflowPanel.tsx](src/features/cineva-campaigns/CreatorWorkflowPanel.tsx) | 170 | 10 |  |
@@ -273,7 +273,7 @@ Generated: 2026-12-08T01:22:20.402Z. Regex-based inventory; imports/route string
 | [src/features/cineva-campaigns/StageGantt.tsx](src/features/cineva-campaigns/StageGantt.tsx) | 60 | 1 |  |
 | [src/features/cineva-campaigns/StagePlanPanel.tsx](src/features/cineva-campaigns/StagePlanPanel.tsx) | 119 | 9 |  |
 | [src/features/cineva-campaigns/WorksheetExportMenu.tsx](src/features/cineva-campaigns/WorksheetExportMenu.tsx) | 169 | 4 |  |
-| [src/features/cineva-campaigns/apiMapping.ts](src/features/cineva-campaigns/apiMapping.ts) | 165 | 3 |  |
+| [src/features/cineva-campaigns/apiMapping.ts](src/features/cineva-campaigns/apiMapping.ts) | 175 | 3 |  |
 | [src/features/cineva-campaigns/apiRepository.test.ts](src/features/cineva-campaigns/apiRepository.test.ts) | 130 | 8 |  |
 | [src/features/cineva-campaigns/apiRepository.ts](src/features/cineva-campaigns/apiRepository.ts) | 121 | 3 |  |
 | [src/features/cineva-campaigns/assessment.ts](src/features/cineva-campaigns/assessment.ts) | 144 | 0 |  |

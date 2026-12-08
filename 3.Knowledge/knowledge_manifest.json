@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T01:22:20.402Z",
+  "generatedAt": "2026-12-08T01:27:23.700Z",
   "documents": [
     {
       "path": "1.Frontend/HOTS/docs/CHANGELOG.md",
@@ -396,7 +396,7 @@
     },
     {
       "path": "1.Frontend/packages/engine-client/docs/CHANGELOG.md",
-      "sha256": "b59335fbd74f344842f67097101ec015320ea8de3cf6b002cb72f7a3cf7a8031",
+      "sha256": "70ecbd1507d5cb3e372592164d9ff2a63d757f0feb61a6c2acf485b0842e5330",
       "title": "Changelog — @hots/engine-client",
       "headings": [
         {
@@ -408,38 +408,54 @@
           "line": 5
         },
         {
-          "heading": "[0.2.0-cineva.2] - 2026-10-22",
+          "heading": "[0.4.0] - 2026-12-02",
           "line": 7
         },
         {
-          "heading": "[0.2.0-cineva.1] - 2026-10-18",
+          "heading": "Added",
+          "line": 8
+        },
+        {
+          "heading": "[0.3.0] - 2026-10-29",
           "line": 11
         },
         {
-          "heading": "[0.2.0] - 2026-10-06",
+          "heading": "Added",
+          "line": 12
+        },
+        {
+          "heading": "[0.2.1] - 2026-10-14",
           "line": 17
         },
         {
-          "heading": "Added",
+          "heading": "Fixed",
           "line": 18
         },
         {
-          "heading": "Changed",
-          "line": 20
-        },
-        {
-          "heading": "[0.1.0] - 2026-10-06",
-          "line": 23
+          "heading": "[0.2.0] - 2026-10-06",
+          "line": 22
         },
         {
           "heading": "Added",
-          "line": 24
+          "line": 23
+        },
+        {
+          "heading": "Changed",
+          "line": 25
+        },
+        {
+          "heading": "[0.1.0] - 2026-10-06",
+          "line": 28
+        },
+        {
+          "heading": "Added",
+          "line": 29
         }
       ]
     },
     {
       "path": "1.Frontend/packages/engine-client/docs/README.md",
-      "sha256": "b7e196c3b73c7fcfb9955cde1cc113ffdfb104ddbfab9cc11fd96419e59c0e1a",
+      "sha256": "511236146c72e978b1f007e5c799d800e486d44c00cb3fc5df3f21792775aa2a",
       "title": "@hots/engine-client",
       "headings": [
         {
@@ -448,27 +464,35 @@
         },
         {
           "heading": "Usage",
-          "line": 27
+          "line": 25
         },
         {
           "heading": "Where each client came from",
-          "line": 41
+          "line": 39
         },
         {
           "heading": "Errors",
+          "line": 48
+        },
+        {
+          "heading": "Trigger filters and categories (0.2.1)",
           "line": 50
         },
         {
           "heading": "Behavior differences to know",
-          "line": 53
+          "line": 58
         },
         {
           "heading": "Not collected yet (no clean client exists in any app)",
-          "line": 57
+          "line": 62
         },
         {
           "heading": "Structure",
-          "line": 60
+          "line": 65
+        },
+        {
+          "heading": "Content Studio client (0.3.0)",
+          "line": 75
         }
       ]
     },

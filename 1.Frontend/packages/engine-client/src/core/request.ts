@@ -2,7 +2,7 @@
  * @hots/engine-client — shared request core for every engine client.
  * Head: src/index.ts (createEngineClient)
  * Based on: form/src/formApi.ts `request` + FormApiError, Event/src/services/eventEngineApi.js `apiFetch`
- * (2026-10-06). Auth belongs to the injected Axios transport; this core never reads token storage.
+ * (2026-10-06). Auth = httpOnly cookie via @hots/app-core http (no Bearer, no localStorage).
  */
 import type { AxiosInstance, AxiosRequestConfig } from 'axios';
 

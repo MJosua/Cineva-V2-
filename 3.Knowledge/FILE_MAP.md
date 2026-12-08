@@ -1,6 +1,6 @@
 # Cineva file map
 
-Generated: 2026-12-08T01:22:20.402Z. Static extraction only; route paths can be relative to mount prefixes.
+Generated: 2026-12-08T01:27:23.700Z. Static extraction only; route paths can be relative to mount prefixes.
 
 | Area | Root | Source files | App map |
 |---|---|---:|---|

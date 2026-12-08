@@ -96,6 +96,10 @@
     "lines": 180
   },
   {
+    "file": "cineva-campaigns/apiMapping.ts",
+    "lines": 174
+  },
+  {
     "file": "cineva-shared/CinevaOpsPageShell.tsx",
     "lines": 173
   },
@@ -109,10 +113,6 @@
   },
   {
     "file": "cineva-services/policies.ts",
-    "lines": 164
-  },
-  {
-    "file": "cineva-campaigns/apiMapping.ts",
     "lines": 164
   },
   {
@@ -254,6 +254,10 @@
   {
     "file": "cineva-campaigns/RegistrationDesk.tsx",
     "lines": 79
+  },
+  {
+    "file": "cineva-campaigns/CampaignSourceDesk.tsx",
+    "lines": 77
   },
   {
     "file": "cineva-services/rules.test.ts",
@@ -417,10 +421,6 @@
   },
   {
     "file": "cineva-campaigns/CampaignSetup.tsx",
-    "lines": 33
-  },
-  {
-    "file": "cineva-campaigns/CampaignSourceDesk.tsx",
     "lines": 33
   },
   {

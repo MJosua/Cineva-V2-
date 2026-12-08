@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T01:22:20.402Z",
+  "generatedAt": "2026-12-08T01:27:23.700Z",
   "files": [
     {
       "app": "@hots/tenant-contracts",
@@ -6600,8 +6600,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/CampaignSourceDesk.tsx",
-      "sha256": "df807f8e1e06202e5fb5c1e44479b7f54e4ce5842d3991ec471d90c71ef3235e",
-      "lines": 34,
+      "sha256": "3c34395781c8781fe6c0563eb00fc886633fc1fc0120c4cfc62aa71c14f72c5f",
+      "lines": 78,
       "imports": [
         "react",
         "@/components/ui/button",
@@ -6609,13 +6609,22 @@
         "../cineva-inquiries/domain",
         "./CampaignDesk",
         "./apiRepository",
+        "./apiMapping",
         "./repository"
       ],
       "symbols": [
+        "apiRoot",
         "defaultUrl",
         "read",
         "write",
+        "liveIdentities",
+        "users",
+        "reverse",
+        "liveOrTrialHeaders",
+        "token",
         "CampaignSourceDesk",
+        "hasLiveToken",
+        "saved",
         "api",
         "choose"
       ],
@@ -7002,8 +7011,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/apiMapping.ts",
-      "sha256": "1687e17091f2121004ef4258810fc21142fecfa2d51023ba43c3078809d1150d",
-      "lines": 165,
+      "sha256": "1274a30f566d8c0da040fb4ad18439a94541f51a45dcecbe9172b344f91a90d8",
+      "lines": 175,
       "imports": [
         "./model",
         "./execution",
@@ -17592,8 +17601,8 @@
     {
       "app": "cineva-backend",
       "path": "2.Backend/Integrated-API/app/modules/cineva-campaigns/repository.mjs",
-      "sha256": "cc078ecd4911a8de1df4a69946ca433bbb4fafe4a6ede6d0c79547981fb7f1b0",
-      "lines": 237,
+      "sha256": "b2ed17f015429df4550919986702922961fb4c467a93f71b4eeb15b9d58ae079",
+      "lines": 283,
       "imports": [],
       "symbols": [
         "D",
@@ -17604,6 +17613,10 @@
         "insertMilestone",
         "insertProduct",
         "findCampaign",
+        "row",
+        "targetRegions",
+        "hasBudget",
+        "budget",
         "campaignChildren",
         "extensions",
         "listCampaigns",
@@ -31387,7 +31400,7 @@
     {
       "app": "@hots/engine-client",
       "path": "1.Frontend/packages/engine-client/src/core/request.ts",
-      "sha256": "8eb8a0bd4a68f547e445d762f4289b7b23e4b4dd4df0bc47e69168c50d6217e0",
+      "sha256": "7338f6feba49751c9b2c6e2323f18b751aeae348f16525697bd80c5478aed221",
       "lines": 92,
       "imports": [
         "axios"
@@ -31540,8 +31553,8 @@
     {
       "app": "@hots/engine-client",
       "path": "1.Frontend/packages/engine-client/src/form/index.ts",
-      "sha256": "8c5b8c19b1c7ad08253ea6f2c1ab1c40261c567c31fd4973991ad6ad3a01da6d",
-      "lines": 109,
+      "sha256": "3950ede233d3f9423e36a240c4be5e129fbfa5038eba19154c6ec365c69a813e",
+      "lines": 112,
       "imports": [
         "axios",
         "@hots/dynamic-form",
@@ -31597,14 +31610,14 @@
     {
       "app": "@hots/engine-client",
       "path": "1.Frontend/packages/engine-client/src/hots/trigger.ts",
-      "sha256": "aba10bd0b4f52939658dcdbfb074331fe40f47acf0bc354b98d5e901e7a4726d",
-      "lines": 66,
+      "sha256": "f53d582b9d5ae87193bf7d7031f68adee1833e66571eacfd6e912b0bb61ee265",
+      "lines": 64,
       "imports": [
         "axios",
         "../core/request"
       ],
       "symbols": [
-        "normalizeTriggerFilter",
+        "endpoints",
         "createTriggerClient",
         "call"
       ],
@@ -31629,8 +31642,8 @@
     {
       "app": "@hots/engine-client",
       "path": "1.Frontend/packages/engine-client/src/index.ts",
-      "sha256": "c87efa18f9197b917285dd896be4d32d6a19e49fd711b8855223fe9f33afabc6",
-      "lines": 51,
+      "sha256": "c97f8318073b28693a4267c831af17dac50686971d0c2fd9c034eb494f88246c",
+      "lines": 52,
       "imports": [
         "axios",
         "./form",

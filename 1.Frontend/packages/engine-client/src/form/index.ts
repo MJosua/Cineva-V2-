@@ -51,8 +51,11 @@ export function createFormClient(http: AxiosInstance, options: FormClientOptions
       const key = variable.match(/^\$\{([^}]+)\}$/)?.[1] ?? variable;
       return call<{ key: string; options: FormOption[] }>('get', `/public/variables/${enc(key)}`).then((r) => r.options);
     },
-    submit: (slug: string, values: FormValues) =>
-      call<{ response_uuid: string; submitted_at: string }>('post', `/public/forms/${enc(slug)}/responses`, { data: { values } }),
+    /** `opts.submissionKey` (optional, must be a UUID) makes a retry of the same submission idempotent on the server (release B2); omitted = old behaviour. */
+    submit: (slug: string, values: FormValues, opts: { submissionKey?: string } = {}) =>
+      call<{ response_uuid: string; submitted_at: string; replay?: boolean }>('post', `/public/forms/${enc(slug)}/responses`, {
+        data: opts.submissionKey ? { values, submission_key: opts.submissionKey } : { values },
+      }),
     upload: (slug: string, file: File) => call<FormUploadValue>('post', `/public/forms/${enc(slug)}/uploads`, { data: fileForm(file) }),
   };
 

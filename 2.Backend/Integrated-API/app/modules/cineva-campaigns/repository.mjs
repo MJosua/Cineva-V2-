@@ -16,12 +16,57 @@ export const insertMilestone = (conn, campaignId, m) => conn.query('INSERT INTO 
 export const insertProduct = (conn, campaignId, p) => conn.query('INSERT INTO t_cineva_campaign_product (product_id, campaign_id, name, variant, reference_value) VALUES (?,?,?,?,?)', [p.id, campaignId, p.name, p.variant, p.referenceValue]);
 
 export async function findCampaign(conn, scope, id, { forUpdate = false } = {}) {
-  const [rows] = await conn.query(
-    `SELECT campaign_id AS id, owner_user_id AS ownerUserId, title, brand, brief, objective, audience, messaging, revision,
-            stage_template_id AS stageTemplateId, ${D('stage_start_date')} AS stageStartDate
-       FROM t_cineva_campaign WHERE campaign_id = ? AND program_id = ? AND company_id = ?${lock(forUpdate)}`,
-    [id, scope.programId, scope.companyId]);
-  return rows[0] ?? null;
+  try {
+    const [rows] = await conn.query(
+      `SELECT campaign_id AS id, owner_user_id AS ownerUserId, title, brand, brief, objective, audience, messaging, revision,
+              stage_template_id AS stageTemplateId, ${D('stage_start_date')} AS stageStartDate,
+              brand_instagram AS brandInstagram, brief_url AS briefUrl, drive_folder_url AS driveFolderUrl,
+              assessment_url AS assessmentUrl, keep_months AS keepMonths, target_regions_json AS targetRegionsJson,
+              budget_cap_idr AS budgetCapIdr, budget_target_talents AS budgetTargetTalents,
+              budget_final_talent_count AS budgetFinalTalentCount, budget_planned_per_talent_idr AS budgetPlannedPerTalentIdr,
+              budget_handling_mode AS budgetHandlingMode, budget_handling_percent AS budgetHandlingPercent,
+              budget_admin_fee_per_talent_idr AS budgetAdminFeePerTalentIdr,
+              budget_product_receivable_idr AS budgetProductReceivableIdr, budget_cineva_share_percent AS budgetCinevaSharePercent
+         FROM t_cineva_campaign WHERE campaign_id = ? AND program_id = ? AND company_id = ?${lock(forUpdate)}`,
+      [id, scope.programId, scope.companyId]);
+    const row = rows[0];
+    if (!row) return null;
+    const {
+      targetRegionsJson, budgetCapIdr, budgetTargetTalents, budgetFinalTalentCount, budgetPlannedPerTalentIdr,
+      budgetHandlingMode, budgetHandlingPercent, budgetAdminFeePerTalentIdr, budgetProductReceivableIdr, budgetCinevaSharePercent,
+      ...rest
+    } = row;
+    let targetRegions;
+    if (targetRegionsJson) {
+      try { targetRegions = typeof targetRegionsJson === 'string' ? JSON.parse(targetRegionsJson) : targetRegionsJson; } catch { /* ignore invalid json */ }
+    }
+    const hasBudget = budgetCapIdr !== null && budgetTargetTalents !== null;
+    const budget = hasBudget ? {
+      capAmount: Number(budgetCapIdr),
+      targetTalents: Number(budgetTargetTalents),
+      ...(budgetFinalTalentCount !== null ? { finalTalentCount: Number(budgetFinalTalentCount) } : {}),
+      ...(budgetPlannedPerTalentIdr !== null ? { plannedPerTalent: Number(budgetPlannedPerTalentIdr) } : {}),
+      ...(budgetHandlingMode ? { handlingMode: budgetHandlingMode } : {}),
+      ...(budgetHandlingPercent !== null ? { handlingPercent: Number(budgetHandlingPercent) } : {}),
+      ...(budgetAdminFeePerTalentIdr !== null ? { adminFeePerTalent: Number(budgetAdminFeePerTalentIdr) } : {}),
+      ...(budgetProductReceivableIdr !== null ? { productReceivable: Number(budgetProductReceivableIdr) } : {}),
+      ...(budgetCinevaSharePercent !== null ? { cinevaSharePercent: Number(budgetCinevaSharePercent) } : {}),
+    } : null;
+    return {
+      ...rest,
+      ...(rest.keepMonths !== null && rest.keepMonths !== undefined ? { keepMonths: Number(rest.keepMonths) } : {}),
+      ...(Array.isArray(targetRegions) ? { targetRegions } : {}),
+      ...(budget ? { budget } : {}),
+    };
+  } catch (err) {
+    if (err?.code !== 'ER_BAD_FIELD_ERROR') throw err;
+    const [rows] = await conn.query(
+      `SELECT campaign_id AS id, owner_user_id AS ownerUserId, title, brand, brief, objective, audience, messaging, revision,
+              stage_template_id AS stageTemplateId, ${D('stage_start_date')} AS stageStartDate
+         FROM t_cineva_campaign WHERE campaign_id = ? AND program_id = ? AND company_id = ?${lock(forUpdate)}`,
+      [id, scope.programId, scope.companyId]);
+    return rows[0] ?? null;
+  }
 }
 export async function campaignChildren(conn, campaignId) {
   const [milestones] = await conn.query(`SELECT milestone_id AS id, title, ${D('deadline')} AS deadline FROM t_cineva_campaign_milestone WHERE campaign_id = ? ORDER BY deadline, milestone_id LIMIT 100`, [campaignId]);
@@ -75,7 +120,8 @@ export async function insertAssignment(conn, campaignId, a) {
 }
 const ASSIGNMENT_COLUMNS = `a.assignment_id AS id, a.campaign_id AS campaignId, a.batch_id AS batchId, a.creator_user_id AS creatorUserId, a.creator_name AS creatorName,
   a.product_id AS productId, a.fulfillment, a.fee_amount AS feeAmount, a.marketing_amount AS marketingAmount, a.product_benefit_amount AS productBenefitAmount,
-  a.payout_request_id AS payoutRequestId, a.payout_requested_by AS payoutRequestedBy, a.payout_processing AS payoutProcessing`;
+  a.payout_request_id AS payoutRequestId, a.payout_requested_by AS payoutRequestedBy, a.payout_processing AS payoutProcessing,
+  a.all_data_drive_url AS allDataDriveUrl, a.data_status AS dataStatus`;
 export async function findAssignment(conn, scope, id, { forUpdate = false } = {}) {
   const [rows] = await conn.query(
     `SELECT ${ASSIGNMENT_COLUMNS} FROM t_cineva_assignment a JOIN t_cineva_campaign c ON c.campaign_id = a.campaign_id

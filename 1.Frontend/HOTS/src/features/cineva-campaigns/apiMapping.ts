@@ -58,6 +58,9 @@ export function toAssignment(a: Json, products: Campaign['products'], identities
     id: a.id, batchId: a.batchId, creatorId: identities.toFrontend(a.creatorUserId), creatorName: a.creatorName, deliverables,
     socialProfiles: (a.socialProfiles ?? []).map((x: Json) => ({ platform: x.platform, handle: x.handle, followers: x.followers, capturedAt: x.capturedAt })),
     ...(a.ratings ? { ratings: [...a.ratings].reverse().map((r: Json) => ({ id: String(r.id), ratedBy: r.ratedBy, ratedAt: isoMillis(r.ratedAt), scores: r.scores, comment: r.comment, ...(r.continueCooperation ? { continueCooperation: r.continueCooperation } : {}) })) } : {}),
+    deliveries,
+    ...(a.allDataDriveUrl ? { allDataDriveUrl: a.allDataDriveUrl } : {}),
+    ...(a.dataStatus ? { dataStatus: a.dataStatus } : {}),
     execution: {
       revision: events + (a.productId ? 1 : 0) + fulfilled,
       product: a.productId
@@ -85,6 +88,13 @@ export function toCampaign(detail: Json, assignments: Json[], identities: Identi
     batches: detail.batches.map((item: Json) => ({ id: item.id, name: item.name })), products,
     assignments: assignments.map(a => toAssignment(a, products, identities)),
     ...(stagePlan ? { stagePlan } : {}),
+    ...(detail.brandInstagram ? { brandInstagram: detail.brandInstagram } : {}),
+    ...(detail.briefUrl ? { briefUrl: detail.briefUrl } : {}),
+    ...(detail.driveFolderUrl ? { driveFolderUrl: detail.driveFolderUrl } : {}),
+    ...(detail.assessmentUrl ? { assessmentUrl: detail.assessmentUrl } : {}),
+    ...(detail.keepMonths ? { keepMonths: detail.keepMonths } : {}),
+    ...(Array.isArray(detail.targetRegions) ? { targetRegions: detail.targetRegions } : {}),
+    ...(detail.budget ? { budget: detail.budget } : {}),
     ratingCriteria: (detail.ratingCriteria ?? []).map((item: Json) => ({ id: item.id, label: item.label })),
   };
 }

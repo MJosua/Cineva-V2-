@@ -1,6 +1,6 @@
 # @hots/engine-client source map
 
-Generated: 2026-12-08T01:22:20.402Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
+Generated: 2026-12-08T01:27:23.700Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
 
 | File | Lines | Imports | Route definitions |
 |---|---:|---:|---|
@@ -12,9 +12,9 @@ Generated: 2026-12-08T01:22:20.402Z. Regex-based inventory; imports/route string
 | [src/event/submissions.ts](src/event/submissions.ts) | 36 | 4 |  |
 | [src/event/types.ts](src/event/types.ts) | 32 | 0 |  |
 | [src/event/winnersAndTeam.ts](src/event/winnersAndTeam.ts) | 31 | 3 |  |
-| [src/form/index.ts](src/form/index.ts) | 109 | 4 |  |
+| [src/form/index.ts](src/form/index.ts) | 112 | 4 |  |
 | [src/form/types.ts](src/form/types.ts) | 87 | 1 |  |
 | [src/hots/prefs.ts](src/hots/prefs.ts) | 23 | 2 |  |
-| [src/hots/trigger.ts](src/hots/trigger.ts) | 66 | 2 |  |
+| [src/hots/trigger.ts](src/hots/trigger.ts) | 64 | 2 |  |
 | [src/hots/workflow.ts](src/hots/workflow.ts) | 26 | 2 |  |
-| [src/index.ts](src/index.ts) | 51 | 8 |  |
+| [src/index.ts](src/index.ts) | 52 | 8 |  |
