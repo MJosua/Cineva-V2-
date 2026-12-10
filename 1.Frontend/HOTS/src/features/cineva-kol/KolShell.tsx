@@ -1,6 +1,14 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { BriefcaseBusiness, ClipboardCheck, ClipboardList, Layers, LogOut, Search, User } from 'lucide-react';
+import { BriefcaseBusiness, ClipboardCheck, ClipboardList, Layers, LogOut, MoreVertical, Search, User } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { useAppDispatch } from '@/hooks/useAppDispatch';
 import { useAppSelector } from '@/hooks/useAppSelector';
 import { logoutUser } from '@/store/slices/authSlice';
@@ -62,11 +70,39 @@ export function KolShell({ children }: { children: ReactNode }) {
                 onClick={handleLogout}
                 aria-label="Keluar"
                 title="Keluar"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-md border border-border px-3 text-sm font-medium text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="hidden min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-md border border-border px-3 text-sm font-medium text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
               >
                 <LogOut aria-hidden className="h-4 w-4" />
-                <span className="hidden sm:inline">Keluar</span>
+                <span>Keluar</span>
               </button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    type="button"
+                    aria-label="Menu akun"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-border text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:hidden"
+                  >
+                    <MoreVertical aria-hidden className="h-5 w-5" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  {displayName && (
+                    <>
+                      <DropdownMenuLabel className="font-normal">
+                        <div className="flex flex-col space-y-1">
+                          <p className="truncate text-sm font-medium leading-none">{displayName}</p>
+                          <p className="text-xs leading-none text-muted-foreground">{isHq ? 'Admin / HQ Ops' : 'KOL / Creator'}</p>
+                        </div>
+                      </DropdownMenuLabel>
+                      <DropdownMenuSeparator />
+                    </>
+                  )}
+                  <DropdownMenuItem onClick={handleLogout} className="min-h-[44px] text-destructive focus:text-destructive">
+                    <LogOut aria-hidden className="mr-2 h-4 w-4" />
+                    Keluar
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </div>
         </header>

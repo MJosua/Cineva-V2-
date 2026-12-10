@@ -5,11 +5,15 @@
   },
   {
     "file": "cineva-campaigns/CampaignDesk.tsx",
-    "lines": 727
+    "lines": 772
   },
   {
     "file": "cineva-kol/ReviewDesk.tsx",
     "lines": 603
+  },
+  {
+    "file": "cineva-kol/AdminDesk.tsx",
+    "lines": 558
   },
   {
     "file": "content-studio/Studio.tsx",
@@ -28,20 +32,16 @@
     "lines": 522
   },
   {
+    "file": "cineva-kol/WorkScreen.tsx",
+    "lines": 484
+  },
+  {
     "file": "cineva-brand/BrandPortalApp.tsx",
     "lines": 467
   },
   {
-    "file": "cineva-kol/WorkScreen.tsx",
-    "lines": 444
-  },
-  {
     "file": "cineva-hq/EstimatorView.tsx",
     "lines": 388
-  },
-  {
-    "file": "cineva-kol/AdminDesk.tsx",
-    "lines": 368
   },
   {
     "file": "cineva-shared/CinevaProgram.tsx",
@@ -52,12 +52,12 @@
     "lines": 328
   },
   {
-    "file": "cineva-campaigns/AssessmentReport.tsx",
-    "lines": 317
+    "file": "cineva-shared/OpsTodayPage.tsx",
+    "lines": 325
   },
   {
-    "file": "cineva-shared/OpsTodayPage.tsx",
-    "lines": 285
+    "file": "cineva-campaigns/AssessmentReport.tsx",
+    "lines": 317
   },
   {
     "file": "creator-space/CreatorViews.tsx",
@@ -66,6 +66,10 @@
   {
     "file": "cineva-campaigns/ContentPlannerGridView.tsx",
     "lines": 260
+  },
+  {
+    "file": "cineva-shared/CinevaOpsSidebar.tsx",
+    "lines": 245
   },
   {
     "file": "cineva-campaigns/contentPlannerSheet.test.ts",
@@ -104,6 +108,10 @@
     "lines": 173
   },
   {
+    "file": "cineva-kol/JobDetailScreen.tsx",
+    "lines": 171
+  },
+  {
     "file": "cineva-campaigns/CreatorWorkflowPanel.tsx",
     "lines": 169
   },
@@ -116,8 +124,8 @@
     "lines": 164
   },
   {
-    "file": "cineva-shared/CinevaOpsSidebar.tsx",
-    "lines": 160
+    "file": "cineva-kol/CatalogScreen.tsx",
+    "lines": 158
   },
   {
     "file": "cineva-campaigns/execution.ts",
@@ -126,6 +134,10 @@
   {
     "file": "cineva-shared/JobCards.tsx",
     "lines": 148
+  },
+  {
+    "file": "cineva-kol/KolShell.tsx",
+    "lines": 147
   },
   {
     "file": "cineva-shared/ProductSidebar.tsx",
@@ -152,6 +164,10 @@
     "lines": 130
   },
   {
+    "file": "cineva-kol/MyJobsScreen.tsx",
+    "lines": 129
+  },
+  {
     "file": "cineva-campaigns/apiRepository.test.ts",
     "lines": 129
   },
@@ -170,10 +186,6 @@
   {
     "file": "cineva-campaigns/workflow.ts",
     "lines": 120
-  },
-  {
-    "file": "cineva-kol/JobDetailScreen.tsx",
-    "lines": 119
   },
   {
     "file": "cineva-shared/dummyRepository.ts",
@@ -196,10 +208,6 @@
     "lines": 112
   },
   {
-    "file": "cineva-kol/KolShell.tsx",
-    "lines": 111
-  },
-  {
     "file": "cineva-campaigns/stages.test.ts",
     "lines": 110
   },
@@ -220,10 +228,6 @@
     "lines": 105
   },
   {
-    "file": "cineva-kol/MyJobsScreen.tsx",
-    "lines": 104
-  },
-  {
     "file": "cineva-campaigns/budget.ts",
     "lines": 93
   },
@@ -234,10 +238,6 @@
   {
     "file": "cineva-kol/kolWorkModel.ts",
     "lines": 87
-  },
-  {
-    "file": "cineva-kol/CatalogScreen.tsx",
-    "lines": 86
   },
   {
     "file": "cineva-campaigns/registration.ts",

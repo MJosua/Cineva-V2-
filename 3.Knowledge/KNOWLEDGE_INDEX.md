@@ -6,6 +6,13 @@ Status update 2026-10-18: local trigger/builder fixes verified; HQ/Creator Space
 
 ## Read first
 
+- [Catatan UX Audit & Redesign Akses Cepat (11 Desember 2026, WIP)](architecture/ux_audit_fast_access_redesign_2026_12_11.md): temuan audit kritis Admin/KOL, rencana P0–P2, status checkpoint gelombang 2 dan langkah lanjut (verifikasi belum selesai).
+
+- [Standar Simplifikasi UI/UX & Fundamental Mobile Web (10 Desember 2026)](architecture/ui_ux_simplification_mobile_standard_2026_12_10.md): standar simplifikasi desktop/SaaS (Cognitive Load, Progressive Disclosure, Hick's/Miller's Law, 60-30-10) dan fundamental mobile UX (Thumb Zone, touch target `44×44px`/`48dp`, single-column form, stacked card table, checklist audit).
+- [Cineva Matrix 2026 Implementation & Verification (7 Desember 2026)](architecture/cineva_matrix_2026_implementation_2026_12_07.md): kalkulator budget 60/40 & piutang produk, export/import worksheet multi-format (`.xlsx`, TSV, HTML, Print), mode produksi editor, endpoint Matrix backend, dan proposal DDL [usulan_ddl_matrix_2026_12_07.md](architecture/usulan_ddl_matrix_2026_12_07.md).
+- [Cineva-Kantor Modernization & Package Sync (7 Desember 2026)](architecture/cineva_kantor_modernization_2026_12_07.md): sinkronisasi `@hots/data-security` `0.1.0`, `@hots/sheet-grid` `0.4.0`, `@hots/eslint-config` `0.5.0`, serta proposal DDL terkonsolidasi [cineva_target_ddl_consolidated_2026_12_07.md](architecture/cineva_target_ddl_consolidated_2026_12_07.md).
+- [Cineva UX Overhaul & Responsive Verification (7 Desember 2026)](architecture/cineva_ux_overhaul_2026_12_07.md): login Cineva baru, layout full-width, `CampaignDesk` 4 sub-tab, Content Studio side-by-side, dan verifikasi headless Edge.
+- [Multi-PC Setup & Package Sync Guide](handover/SETUP_NEW_PC.md): panduan setup `cineva_v2` (54 tabel DDL, `npm.cmd run db:seed:local -- --init`), `.env`, dan sinkronisasi paket `@hots/*`.
 - [Handover Cineva KOL (2 Desember 2026)](architecture/handover_cineva_kol_2026_12_02.md): status ujung ke ujung terbaru (38/38 E2E, `.ics` kalender KOL/Admin, izin submit terlambat live, kalender tahap & perpanjangan live, model `latePenalty.ts`) dan sisa pekerjaan berprioritas.
 - [Usulan DDL additive budget & sanksi telat (2 Desember 2026)](architecture/usulan_ddl_budget_sanksi_2026_12_02.md): usulan skema additive E1/E2 untuk persetujuan pemilik skema (bukan DDL otoritatif).
 - [Rancangan PE KOL dan pilot lokal](architecture/hots_cineva_kol_rancangan_pe_2026_12_01.md)

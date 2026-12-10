@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { MoreVertical } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { ApplyForm } from './ApplyForm';
 import { KolApiError, kolPilotApi } from './kolPilotApi';
 import { applicationStatusLabel, applyBlockText, deadlineLabel, deliverableLine, formatCount, formatIdr, type AnswerErrors, type AnswerValues, type JobDetail } from './kolPilotModel';
@@ -36,6 +43,17 @@ export function JobDetailScreen() {
   const job = load.job, blocked = applyBlockText(job);
   const isConfirmed = job.application?.status === 'picked' || job.application?.status === 'confirmed';
   const fields = job.brief.form ?? [];
+  const jobUrl = typeof window !== 'undefined' ? window.location.href : `/kol/jobs/${job.job_id}`;
+  const copyLink = () => {
+    void navigator.clipboard?.writeText(jobUrl).then(() => setNotice('Link job disalin.'));
+  };
+  const shareJob = () => {
+    if (navigator.share) {
+      void navigator.share({ title: job.title, url: jobUrl }).catch(() => {});
+    } else {
+      copyLink();
+    }
+  };
   const apply = async (answers: AnswerValues) => {
     setSending(true); setFailure(''); setServerErrors({});
     try {
@@ -58,7 +76,24 @@ export function JobDetailScreen() {
   return (
     <article aria-labelledby="job-title" className="min-w-0 pb-24">
       {back}
-      <ScreenTitle title={job.title} hint={[job.platform, deadlineLabel(job.deadline_at), job.quota != null ? `${job.quota} slot` : null].filter(Boolean).join(' · ')} />
+      <div className="flex items-start justify-between gap-2">
+        <ScreenTitle title={job.title} hint={[job.platform, deadlineLabel(job.deadline_at), job.quota != null ? `${job.quota} slot` : null].filter(Boolean).join(' · ')} />
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button
+              type="button"
+              aria-label="Menu aksi job"
+              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <MoreVertical aria-hidden className="h-4 w-4" />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem className="min-h-[44px]" onClick={copyLink}>Salin link</DropdownMenuItem>
+            <DropdownMenuItem className="min-h-[44px]" onClick={shareJob}>Bagikan</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
       <p className="mb-3 text-2xl font-semibold text-primary" aria-label={`Fee ${formatIdr(job.brief.fee_idr)}`}>{formatIdr(job.brief.fee_idr)}</p>
       <div className="mb-4 flex flex-wrap gap-2" aria-label="Ringkasan syarat job">
         {job.platform && <Badge variant="secondary">{job.platform}</Badge>}
@@ -106,7 +141,24 @@ export function JobDetailScreen() {
                 Mulai Kerja / Upload Konten
               </Link>
             ) : blocked ? <p className="text-sm text-muted-foreground">{blocked}</p>
-              : <button type="button" onClick={() => { setConfirming(true); setFailure(''); setNotice(''); }} className="min-h-[44px] w-full rounded-md bg-primary px-4 font-semibold text-primary-foreground md:w-auto">Ajukan lamaran</button>}
+              : (
+                <button
+                  type="button"
+                  disabled={sending}
+                  onClick={() => {
+                    setFailure('');
+                    setNotice('');
+                    if (fields.length === 0) {
+                      void apply({});
+                    } else {
+                      setConfirming(true);
+                    }
+                  }}
+                  className="min-h-[44px] w-full rounded-md bg-primary px-4 font-semibold text-primary-foreground disabled:opacity-50 md:w-auto"
+                >
+                  {sending ? 'Mengirim lamaran…' : 'Ajukan lamaran'}
+                </button>
+              )}
           </div>
         </div>
       )}

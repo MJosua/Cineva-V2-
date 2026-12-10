@@ -1,6 +1,6 @@
 # cineva-backend source map
 
-Generated: 2026-12-08T01:27:23.700Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
+Generated: 2026-12-10T17:35:42.292Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
 
 | File | Lines | Imports | Route definitions |
 |---|---:|---:|---|
@@ -56,7 +56,6 @@ Generated: 2026-12-08T01:27:23.700Z. Regex-based inventory; imports/route string
 | [controller/OnlineOrder/serverOrder.js](controller/OnlineOrder/serverOrder.js) | 3955 | 9 |  |
 | [controller/OnlineOrder/spectator.js](controller/OnlineOrder/spectator.js) | 1195 | 2 |  |
 | [controller/cms/cmsController.js](controller/cms/cmsController.js) | 176 | 1 |  |
-| [controller/debug_controller.js](controller/debug_controller.js) | 384 | 1 |  |
 | [controller/event/couponController.js](controller/event/couponController.js) | 327 | 1 |  |
 | [controller/event/eventEngineController.js](controller/event/eventEngineController.js) | 773 | 4 |  |
 | [controller/hots_controller/ShipmentAnalyticsController.js](controller/hots_controller/ShipmentAnalyticsController.js) | 159 | 2 |  |

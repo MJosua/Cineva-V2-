@@ -1,6 +1,6 @@
 # Cineva file map
 
-Generated: 2026-12-08T01:27:23.700Z. Static extraction only; route paths can be relative to mount prefixes.
+Generated: 2026-12-10T17:35:42.292Z. Static extraction only; route paths can be relative to mount prefixes.
 
 | Area | Root | Source files | App map |
 |---|---|---:|---|
@@ -8,7 +8,7 @@ Generated: 2026-12-08T01:27:23.700Z. Static extraction only; route paths can be 
 | @hots/tenant-client | 1.Frontend/packages/tenant-client | 3 | [APP_MAP](../1.Frontend/packages/tenant-client/APP_MAP.md) |
 | @hots/tenant-server | 2.Backend/packages/tenant-server | 11 | [APP_MAP](../2.Backend/packages/tenant-server/APP_MAP.md) |
 | cineva-frontend | 1.Frontend/HOTS | 631 | [APP_MAP](../1.Frontend/HOTS/APP_MAP.md) |
-| cineva-backend | 2.Backend/Integrated-API | 246 | [APP_MAP](../2.Backend/Integrated-API/APP_MAP.md) |
+| cineva-backend | 2.Backend/Integrated-API | 245 | [APP_MAP](../2.Backend/Integrated-API/APP_MAP.md) |
 | @hots/dynamic-form | 1.Frontend/dynamic-form | 10 | [APP_MAP](../1.Frontend/dynamic-form/APP_MAP.md) |
 | @hots/service-form-runtime | 1.Frontend/service-form-runtime | 5 | [APP_MAP](../1.Frontend/service-form-runtime/APP_MAP.md) |
 | @hots/app-core | 1.Frontend/packages/app-core | 11 | [APP_MAP](../1.Frontend/packages/app-core/APP_MAP.md) |
@@ -135,8 +135,10 @@ Generated: 2026-12-08T01:27:23.700Z. Static extraction only; route paths can be 
 - [Cineva table engine decomposition — 18 October 2026](architecture/table_refactor_2026_10_18.md)
 - [Implementasi fondasi tenant/company, SSO dan onboarding](architecture/tenant_foundation_2026_10_21.md)
 - [Audit sumber style Cineva — 18 Oktober 2026](architecture/theme_source_audit_2026_10_18.md)
+- [Standar Simplifikasi UI/UX & Fundamental Mobile Web (Cineva)](architecture/ui_ux_simplification_mobile_standard_2026_12_10.md)
 - [Usulan Skema Additive: Budget Campaign & Sanksi Telat (E1/E2)](architecture/usulan_ddl_budget_sanksi_2026_12_02.md)
 - [Usulan Skema Additive: Matrix Campaign 2026 & Isolasi PII Creator](architecture/usulan_ddl_matrix_2026_12_07.md)
+- [Catatan UX Audit & Redesign Akses Cepat Cineva (10–11 Desember 2026)](architecture/ux_audit_fast_access_redesign_2026_12_11.md)
 - [Pemeriksaan audio video dan sumber requirement A/B](architecture/video_audio_requirements_2026_10_18.md)
 - [Referensi visual Creator Space — 18 Oktober 2026](architecture/visual_reference_creator_space_2026_10_18.md)
 - [Requirement Cineva dari voice note pengguna](architecture/voice_requirements_2026_10_18.md)

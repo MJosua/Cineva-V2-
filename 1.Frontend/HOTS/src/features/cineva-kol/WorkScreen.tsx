@@ -1,7 +1,14 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { MoreVertical } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { buildIcsCalendar, buildKolCalendarEvents, downloadIcsFile } from '../cineva-campaigns/ics';
 import {
   calculateLatePenalty, MAX_LATE_PENALTY_PERCENT, MIN_LATE_PENALTY_PERCENT,
@@ -36,6 +43,7 @@ export function WorkScreen() {
   const [error, setError] = useState('');
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [briefOpen, setBriefOpen] = useState(false);
 
   const load = useCallback(async (signal?: AbortSignal) => {
     try {
@@ -82,9 +90,29 @@ export function WorkScreen() {
   return (
     <section className="min-w-0">
       <Link to="/kol/mine?group=aktif" className="mb-2 inline-flex min-h-[44px] items-center text-sm text-muted-foreground underline">← Job Saya</Link>
-      <div className="flex flex-wrap items-start justify-between gap-2">
+      <div className="flex items-start justify-between gap-2">
         <ScreenTitle title="Pekerjaan saya" hint="Kirim link draft, tunggu review admin, lalu posting dan ajukan pencairan." />
-        {data && <button type="button" onClick={exportCalendar} className={outline}>Simpan ke Kalender (.ics)</button>}
+        {data && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                aria-label="Menu aksi pekerjaan"
+                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <MoreVertical aria-hidden className="h-4 w-4" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem className="min-h-[44px]" onClick={() => setBriefOpen(v => !v)}>
+                {briefOpen ? 'Tutup Brief Lengkap' : 'Lihat Brief Lengkap'}
+              </DropdownMenuItem>
+              <DropdownMenuItem className="min-h-[44px]" onClick={exportCalendar}>
+                Simpan ke Kalender (.ics)
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
       </div>
       {error && <p role="alert" className="mb-3 text-sm text-destructive">{error} <button type="button" className="underline" onClick={() => void load()}>Coba lagi</button></p>}
       {!data && !error && <p role="status" className="text-sm text-muted-foreground">Memuat pekerjaan…</p>}
@@ -92,7 +120,7 @@ export function WorkScreen() {
       {data && (
         <div className="space-y-4">
           <GateSummaryStrip data={data} stagePlan={stagePlan} />
-          <BriefSummaryAccordion data={data} campaign={campaign} />
+          <BriefSummaryAccordion data={data} campaign={campaign} open={briefOpen} onToggle={() => setBriefOpen(v => !v)} />
           {stagePlan && <LiveStageCard stagePlan={stagePlan} deliverables={data.deliverables} />}
           {data.deliverables.map(item => <DeliverableCard key={item.id} item={item} assignment={data} busy={busy} act={act} />)}
           <PayoutCard data={data} busy={busy} act={act} />
@@ -155,8 +183,7 @@ function GateSummaryStrip({ data, stagePlan }: { data: WorkAssignment; stagePlan
   );
 }
 
-function BriefSummaryAccordion({ data, campaign }: { data: WorkAssignment; campaign: CampaignBriefExtras | null }) {
-  const [open, setOpen] = useState(false);
+function BriefSummaryAccordion({ data, campaign, open, onToggle }: { data: WorkAssignment; campaign: CampaignBriefExtras | null; open: boolean; onToggle: () => void }) {
   const platforms = [...new Set(data.deliverables.map(item => item.platform).filter(Boolean))];
   return (
     <Card aria-label="Ringkasan Brief dan SOW">
@@ -164,7 +191,7 @@ function BriefSummaryAccordion({ data, campaign }: { data: WorkAssignment; campa
         <button
           type="button"
           aria-expanded={open}
-          onClick={() => setOpen(v => !v)}
+          onClick={onToggle}
           className="flex min-h-[44px] w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm font-semibold"
         >
           <span className="min-w-0 truncate">
@@ -213,6 +240,7 @@ function BriefSummaryAccordion({ data, campaign }: { data: WorkAssignment; campa
 }
 
 function LiveStageCard({ stagePlan, deliverables }: { stagePlan: NonNullable<ReturnType<typeof toStagePlan>>; deliverables: WorkDeliverable[] }) {
+  const [showAll, setShowAll] = useState(false);
   let calendar: ReturnType<typeof stagePlanCalendar> = [];
   try { calendar = stagePlanCalendar(stagePlan); } catch { return null; }
   const today = todayWIB();
@@ -246,17 +274,29 @@ function LiveStageCard({ stagePlan, deliverables }: { stagePlan: NonNullable<Ret
           </p>
         </div>
       )}
-      <ol className="space-y-1 text-sm">
-        {states.map(({ item, state }) => {
-          const extra = stagePlan.extensions.filter(ext => ext.stageKey === item.key).reduce((sum, ext) => sum + ext.days, 0);
-          return (
-            <li key={item.key} className="flex flex-wrap items-center justify-between gap-2">
-              <span><span className="font-medium">{item.label}</span> · {item.start} s/d {item.end}{extra > 0 ? ` (+${extra} hari)` : ''}</span>
-              <Badge variant={state.open ? 'default' : 'secondary'}>{windowLabel[state.open ? state.via : state.why]}</Badge>
-            </li>
-          );
-        })}
-      </ol>
+      {states.length > 1 && (
+        <button
+          type="button"
+          aria-expanded={showAll}
+          onClick={() => setShowAll(v => !v)}
+          className="min-h-[44px] text-xs font-medium text-primary underline"
+        >
+          {showAll ? 'Sembunyikan jadwal lengkap' : `Lihat semua ${states.length} tahap`}
+        </button>
+      )}
+      {showAll && (
+        <ol className="space-y-1 border-t border-border pt-2 text-sm">
+          {states.map(({ item, state }) => {
+            const extra = stagePlan.extensions.filter(ext => ext.stageKey === item.key).reduce((sum, ext) => sum + ext.days, 0);
+            return (
+              <li key={item.key} className="flex flex-wrap items-center justify-between gap-2">
+                <span><span className="font-medium">{item.label}</span> · {item.start} s/d {item.end}{extra > 0 ? ` (+${extra} hari)` : ''}</span>
+                <Badge variant={state.open ? 'default' : 'secondary'}>{windowLabel[state.open ? state.via : state.why]}</Badge>
+              </li>
+            );
+          })}
+        </ol>
+      )}
     </CardContent></Card>
   );
 }

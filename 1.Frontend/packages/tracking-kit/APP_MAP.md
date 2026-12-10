@@ -1,6 +1,6 @@
 # @hots/tracking-kit source map
 
-Generated: 2026-12-08T01:27:23.700Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
+Generated: 2026-12-10T17:35:42.292Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
 
 | File | Lines | Imports | Route definitions |
 |---|---:|---:|---|

@@ -7,6 +7,7 @@ HOTS in `D:/Kantor` is READ-ONLY reference for this project. Never edit its sour
 Cineva is a vendor customization: brown/gold/white presentation belongs in the Cineva vendor theme adapter, not HOTS engine/default package edits. HOTS original remains the reusable foundation. Future upstream capabilities must be additive and backward-compatible (retain old features/defaults); record proposals here for the owning Kantor project to implement, never modify Kantor from this workspace.
 
 - Frontend: `1.Frontend/HOTS`. Backend: `2.Backend/Integrated-API`. Knowledge: `3.Knowledge`.
+- UI/UX & Mobile Standard: Follow `3.Knowledge/architecture/ui_ux_simplification_mobile_standard_2026_12_10.md` (progressive disclosure, 3-5 KPI/item chunking, 1-2 primary CTAs, 44x44px+ touch targets, single-column mobile forms, zero horizontal overflow) for all frontend UI work and audits.
 - Root npm scripts delegate to each app. Run backend commands with backend working directory so environment, uploads and runtime paths remain correct.
 - Frontend dependency installation uses the workspace at `1.Frontend` and its single lockfile: `npm.cmd --prefix 1.Frontend ci`. Do not recreate a standalone HOTS lockfile. Vite and TypeScript peer resolution follow the host config.
 - Explain architectural impact before editing. New features follow a modular engine pattern and reuse shared HOTS packages before adding duplicate engines.

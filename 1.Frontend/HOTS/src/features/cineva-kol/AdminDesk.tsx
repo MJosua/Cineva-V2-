@@ -1,8 +1,17 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ReusableTableEngine } from '@hots/table-engine';
+import { MoreVertical } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { CinevaOpsPageShell, type CinevaOpsFilterPill, type CinevaOpsKpi } from '../cineva-shared/CinevaOpsPageShell';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { CinevaOpsPageShell, type CinevaOpsFilterPill } from '../cineva-shared/CinevaOpsPageShell';
 import {
   CINEVA_REPORT_KEYS, adaptApplicantsForTable, createLocalSavedViewsAdapter, exportAdminTableToXlsx,
   type ApplicantTableRow,
@@ -17,18 +26,58 @@ const savedViewsAdapter = createLocalSavedViewsAdapter();
 const NEW_DELIVERABLE: DeliverableDraft = { title: '', platform: '', deadline: '', brandOwned: false };
 const EMPTY_FORM: BriefForm = { sow: '', deliverables: '', fee: '', terms: '', niches: '', questions: [], minFollowers: '', deliverableRows: [{ ...NEW_DELIVERABLE }] };
 type TextKey = 'sow' | 'fee' | 'terms' | 'niches' | 'minFollowers';
+/** Same literal as OPS_REFRESH_EVENT in CinevaOpsSidebar: tells the sidebar counters to refetch after a change. */
+const OPS_REFRESH_EVENT = 'cineva:ops-refresh';
 const NEW_QUESTION: QuestionDraft = { label: '', type: 'text', required: true, options: '' };
 const STATUS_TEXT: Record<string, string> = { draft: 'Draft', open: 'Terbit', closed: 'Ditutup', assigned: 'Penuh', in_progress: 'Berjalan', cancelled: 'Dibatalkan' };
 
 /** Job & Pelamar. Buttons are never hidden by role: the server answers 403 with a readable reason. */
 export function AdminDesk() {
-  const [status, setStatus] = useState('');
-  const [selectedId, setSelectedId] = useState<number | null>(null);
+  // Selected job, status filter and the "new" shortcut live in the URL so refreshes, Back and deep links (Ringkasan Hari Ini, sidebar) land on the same job.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const isNew = searchParams.get('new') === '1';
+  const rawStatus = searchParams.get('status');
+  const status = STATUSES.some(item => item.key === rawStatus) && rawStatus !== null ? rawStatus : (isNew ? 'draft' : '');
+  const rawJobId = Number(searchParams.get('jobId'));
+  const selectedId = Number.isInteger(rawJobId) && rawJobId > 0 ? rawJobId : null;
+  const updateParams = useCallback((patch: Record<string, string | null>) => {
+    setSearchParams(previous => {
+      const next = new URLSearchParams(previous);
+      for (const [key, value] of Object.entries(patch)) { if (value === null || value === '') next.delete(key); else next.set(key, value); }
+      return next;
+    }, { replace: true });
+  }, [setSearchParams]);
+  const setStatus = (value: string) => updateParams({ status: value || null, jobId: null, new: null });
+  const setSelectedId = (id: number | null) => updateParams({ jobId: id === null ? null : String(id), new: null });
+  const [searchQuery, setSearchQuery] = useState('');
+  const [onlyPending, setOnlyPending] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
   const [cachedCounts, setCachedCounts] = useState<Record<string, number> | null>(null);
   const fetchPage = useCallback((cursor: string | null, signal: AbortSignal) => kolPilotApi.adminJobs(status, cursor, signal), [status]);
   const list = useCursorList<AdminJob>(fetchPage);
   // Derived from the list so counts and the brief revision stay current after publish or approval.
   const selected = list.items.find(job => job.job_id === selectedId) ?? null;
+  const selectedJobId = selected?.job_id ?? null;
+
+  // Deep link to a job that sits on a later page: keep loading until it appears or the list ends.
+  useEffect(() => {
+    if (selectedId !== null && !selected && list.state === 'ready' && list.hasMore && !list.loadingMore) list.loadMore();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- loadMore is recreated every render; the guards above prevent loops.
+  }, [selectedId, selected, list.state, list.hasMore, list.loadingMore]);
+
+  // `?new=1` (sidebar "Terbitkan Job"): jump straight to the first draft job so its publish form is open.
+  useEffect(() => {
+    if (!isNew || list.state !== 'ready' || status !== 'draft') return;
+    const draft = list.items.find(job => job.status === 'draft');
+    if (draft) updateParams({ status: 'draft', jobId: String(draft.job_id), new: null });
+  }, [isNew, list.state, list.items, status, updateParams]);
+
+  // Phone layout stacks list above panel: bring the opened job into view instead of leaving it below the fold.
+  useEffect(() => {
+    if (selectedJobId !== null && typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 767px)').matches) {
+      panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [selectedJobId]);
 
   useEffect(() => {
     if (status === '' && list.state === 'ready') {
@@ -49,13 +98,16 @@ export function AdminDesk() {
 
   const pendingTotal = useMemo(() => list.items.reduce((sum, job) => sum + job.pending, 0), [list.items]);
 
-  const kpis: CinevaOpsKpi[] = [
-    { key: '', label: 'Total Job', value: counts[''] ?? list.items.length, active: status === '', onClick: () => { setStatus(''); setSelectedId(null); } },
-    { key: 'draft', label: 'Draft', value: counts.draft ?? (status === 'draft' ? list.items.length : '-'), tone: 'warning', active: status === 'draft', onClick: () => { setStatus('draft'); setSelectedId(null); } },
-    { key: 'open', label: 'Terbit', value: counts.open ?? (status === 'open' ? list.items.length : '-'), tone: 'accent', active: status === 'open', onClick: () => { setStatus('open'); setSelectedId(null); } },
-    { key: 'pending', label: 'Pelamar Menunggu', value: pendingTotal, hint: 'Pada daftar aktif' },
-  ];
+  const filteredItems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return list.items.filter(job => {
+      if (onlyPending && job.pending <= 0) return false;
+      if (q && !job.title.toLowerCase().includes(q) && !(job.platform ?? '').toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }, [list.items, onlyPending, searchQuery]);
 
+  // One strip instead of KPI tiles + pills that duplicated each other: status pills carry the counts, the pending toggle carries the applicant total.
   const filters: CinevaOpsFilterPill[] = STATUSES.map(item => ({
     key: item.key,
     label: item.label,
@@ -68,20 +120,41 @@ export function AdminDesk() {
       breadcrumbs={[{ label: 'Operations Desk', to: '/ops/today' }, { label: 'Job & Pelamar' }]}
       title="Job & Pelamar"
       hint="Terbitkan job, periksa pelamar, dan konfirmasi slot."
-      kpis={kpis}
       filters={filters}
       activeFilter={status}
-      onFilterChange={(next) => { setStatus(next); setSelectedId(null); }}
+      onFilterChange={(next) => setStatus(next)}
     >
       <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-        <div>
-          <ListState state={list.state} error={list.error} onRetry={list.reload} isEmpty={list.items.length === 0} emptyTitle="Belum ada job pada status ini.">
+        <div className="space-y-3">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={e => setSearchQuery(e.target.value)}
+              placeholder="Cari job atau platform…"
+              aria-label="Cari job atau platform"
+              className="min-h-[44px] w-full rounded-md border border-input bg-background px-3 text-base sm:text-sm"
+            />
+            <button
+              type="button"
+              onClick={() => setOnlyPending(prev => !prev)}
+              aria-pressed={onlyPending}
+              className={`min-h-[44px] shrink-0 rounded-md border px-3 text-xs font-medium transition-colors ${
+                onlyPending
+                  ? 'border-primary bg-primary text-primary-foreground'
+                  : 'border-border bg-card text-foreground hover:bg-muted'
+              }`}
+            >
+              Perlu Konfirmasi ({pendingTotal})
+            </button>
+          </div>
+          <ListState state={list.state} error={list.error} onRetry={list.reload} isEmpty={filteredItems.length === 0} emptyTitle={list.items.length === 0 ? 'Belum ada job pada status ini.' : 'Tidak ada job yang cocok dengan filter.'}>
             <ul className="space-y-2">
-              {list.items.map(job => (
+              {filteredItems.map(job => (
                 <li key={job.job_id}>
-                  <button type="button" onClick={() => setSelectedId(job.job_id)} aria-current={selected?.job_id === job.job_id} className="block w-full rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <button type="button" onClick={() => setSelectedId(job.job_id)} aria-current={selected?.job_id === job.job_id} className="block min-h-[44px] w-full rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                     <Card className={selected?.job_id === job.job_id ? 'border-primary' : ''}><CardContent className="space-y-1 p-3">
-                      <div className="flex items-start justify-between gap-2"><h3 className="text-sm font-semibold">{job.title}</h3><Badge variant="secondary">{STATUS_TEXT[job.status] ?? job.status}</Badge></div>
+                      <div className="flex items-start justify-between gap-2"><h3 className="text-sm font-semibold">{job.title}</h3><div className="flex shrink-0 flex-wrap justify-end gap-1">{job.pending > 0 && <Badge>{job.pending} menunggu</Badge>}<Badge variant="secondary">{STATUS_TEXT[job.status] ?? job.status}</Badge></div></div>
                       <p className="text-xs text-muted-foreground">{[job.platform ?? 'Platform belum diatur', deadlineLabel(job.deadline_at), `${job.pending} menunggu`, `${job.filled}/${job.quota ?? '∞'} slot`].join(' · ')}</p>
                     </CardContent></Card>
                   </button>
@@ -91,7 +164,16 @@ export function AdminDesk() {
             {list.hasMore && <button type="button" onClick={list.loadMore} disabled={list.loadingMore} className="mt-3 min-h-[44px] w-full rounded-md border border-border">{list.loadingMore ? 'Memuat…' : 'Muat lebih banyak'}</button>}
           </ListState>
         </div>
-        <div>{selected ? <JobPanel key={selected.job_id} job={selected} onChanged={list.reload} /> : <p className="rounded-md border border-dashed border-border p-6 text-sm text-muted-foreground">Pilih job untuk menerbitkan atau melihat pelamar.</p>}</div>
+        <div ref={panelRef} className="scroll-mt-4">
+          {selected ? <JobPanel key={selected.job_id} job={selected} onChanged={() => { list.reload(); window.dispatchEvent(new Event(OPS_REFRESH_EVENT)); }} />
+            : selectedId !== null && list.state === 'ready' && !list.hasMore ? (
+              <div role="status" className="space-y-2 rounded-md border border-dashed border-border p-6 text-sm text-muted-foreground">
+                <p>Job #{selectedId} tidak ada pada daftar status ini.</p>
+                <button type="button" onClick={() => setStatus('')} className="min-h-[44px] rounded-md border border-border px-4 font-medium text-foreground">Tampilkan semua job</button>
+              </div>
+            )
+              : <p className="rounded-md border border-dashed border-border p-6 text-sm text-muted-foreground">{isNew && list.state === 'ready' && list.items.length === 0 ? 'Tidak ada job draft untuk diterbitkan.' : 'Pilih job untuk menerbitkan atau melihat pelamar.'}</p>}
+        </div>
       </div>
     </CinevaOpsPageShell>
   );
@@ -109,7 +191,12 @@ function JobPanel({ job, onChanged }: { job: AdminJob; onChanged: () => void }) 
   const [bulkRejectOpen, setBulkRejectOpen] = useState(false);
   const [bulkReason, setBulkReason] = useState('');
   const [visibleCols, setVisibleCols] = useState<Record<string, boolean>>({});
-  const [form, setForm] = useState<BriefForm>(EMPTY_FORM);
+  const [publishStep, setPublishStep] = useState<1 | 2 | 3>(1);
+  const defaultDeadline = job.deadline_at ? String(job.deadline_at).slice(0, 10) : '';
+  const [form, setForm] = useState<BriefForm>(() => ({
+    ...EMPTY_FORM,
+    deliverableRows: [{ ...NEW_DELIVERABLE, platform: job.platform ?? '', deadline: defaultDeadline }],
+  }));
   const [errors, setErrors] = useState<BriefErrors>({});
 
   const loadApplicants = useCallback(async () => {
@@ -287,8 +374,35 @@ function JobPanel({ job, onChanged }: { job: AdminJob; onChanged: () => void }) 
               </div>
               {applicant.status === 'requested' && rejecting !== applicant.application_id && (
                 <div className="flex flex-wrap items-center justify-end gap-2">
-                  {full ? <p className="max-w-[9rem] text-right text-xs text-muted-foreground">Kuota penuh. Pelamar ini belum bisa dikonfirmasi.</p> : <button type="button" disabled={busy !== null} onClick={() => void approve(applicant)} className="min-h-[44px] rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-60">{busy === applicant.application_id ? 'Memproses…' : 'Konfirmasi slot'}</button>}
-                  <button type="button" disabled={busy !== null} onClick={() => { setRejecting(applicant.application_id); setReason(''); setMessage(null); }} className="min-h-[44px] rounded-md border border-border px-4 text-sm font-medium disabled:opacity-60">Tolak</button>
+                  {full ? (
+                    <p className="max-w-[9rem] text-right text-xs text-muted-foreground">Kuota penuh. Pelamar ini belum bisa dikonfirmasi.</p>
+                  ) : (
+                    <Button type="button" disabled={busy !== null} onClick={() => void approve(applicant)} className="min-h-[44px] px-4 text-sm font-semibold">
+                      {busy === applicant.application_id ? 'Memproses…' : 'Konfirmasi slot'}
+                    </Button>
+                  )}
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        disabled={busy !== null}
+                        aria-label={`Aksi lainnya untuk ${applicant.name}`}
+                        className="min-h-[44px] min-w-[44px]"
+                      >
+                        <MoreVertical className="h-4 w-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem
+                        className="text-destructive focus:text-destructive"
+                        onClick={() => { setRejecting(applicant.application_id); setReason(''); setMessage(null); }}
+                      >
+                        Tolak lamaran
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </div>)}
               {rejecting === applicant.application_id && (
                 <div className="w-full space-y-2 pt-2" role="group" aria-label={`Tolak ${applicant.name}`}>
@@ -303,60 +417,136 @@ function JobPanel({ job, onChanged }: { job: AdminJob; onChanged: () => void }) 
       </section>
 
       <section aria-labelledby="publish-title">
-        <h3 id="publish-title" className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">{job.brief_revision ? `Terbitkan revisi brief ${job.brief_revision + 1}` : 'Terbitkan job'}</h3>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 id="publish-title" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+            {job.brief_revision ? `Terbitkan revisi brief ${job.brief_revision + 1}` : 'Terbitkan job'}
+          </h3>
+          <div className="flex items-center gap-1" role="tablist" aria-label="Langkah pembuatan brief">
+            {([
+              { step: 1 as const, label: '1. Inti' },
+              { step: 2 as const, label: '2. Deliverable' },
+              { step: 3 as const, label: '3. Opsional' },
+            ]).map(item => (
+              <button
+                key={item.step}
+                type="button"
+                role="tab"
+                aria-selected={publishStep === item.step}
+                onClick={() => setPublishStep(item.step)}
+                className={`min-h-[36px] rounded-md px-2.5 text-xs font-medium transition-colors ${
+                  publishStep === item.step
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-muted text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="space-y-3">
-          <FieldBox label="SOW" id="brief-sow" error={errors.sow}><textarea {...field('sow')} rows={3} className={`${input} py-2`} /></FieldBox>
-          <fieldset className="space-y-3 rounded-md border border-border p-3" aria-describedby={errors.deliverables ? 'deliverables-error' : undefined}>
-            <legend className="px-1 text-sm font-medium">Deliverable</legend>
-            <p className="text-xs text-muted-foreground">Tambahkan lebih dari 1 baris untuk SOW multi-postingan atau lintas platform (mis. 1x TikTok + 1x IG Reels). Isi tenggat semua baris agar KOL yang dikonfirmasi otomatis masuk ke Campaign Operations.</p>
-            {rows.map((row, index) => (
-              <div key={index} className="space-y-2 rounded-md bg-muted/50 p-2">
-                <label htmlFor={`deliverable-${index}-title`} className="block text-sm font-medium">Deliverable {index + 1}</label>
-                <input id={`deliverable-${index}-title`} value={row.title} onChange={event => setRow(index, { title: event.target.value })} maxLength={200} placeholder="Contoh: 1x Reels TikTok" className={input} />
-                <div className="flex flex-wrap items-end gap-2">
-                  <div><label htmlFor={`deliverable-${index}-platform`} className="mb-1 block text-sm">Platform</label>
-                    <select id={`deliverable-${index}-platform`} value={row.platform ?? ''} onChange={event => setRow(index, { platform: event.target.value })} className="min-h-[44px] rounded-md border border-input bg-background px-2 text-sm">
-                      <option value="">Ikuti platform job</option>
-                      {DELIVERABLE_PLATFORMS.map(platform => <option key={platform} value={platform}>{platform}</option>)}
-                    </select></div>
-                  <div><label htmlFor={`deliverable-${index}-deadline`} className="mb-1 block text-sm">Tenggat</label>
-                    <input id={`deliverable-${index}-deadline`} type="date" value={row.deadline} onChange={event => setRow(index, { deadline: event.target.value })} className="min-h-[44px] rounded-md border border-input bg-background px-2 text-base" /></div>
-                  <label className="flex min-h-[44px] items-center gap-2 text-sm"><input type="checkbox" checked={row.brandOwned} onChange={event => setRow(index, { brandOwned: event.target.checked })} className="h-5 w-5" />Output milik brand (tanpa posting)</label>
-                  {rows.length > 1 && <button type="button" onClick={() => setForm(current => ({ ...current, deliverableRows: (current.deliverableRows ?? []).filter((_, i) => i !== index) }))} className="ml-auto min-h-[44px] rounded-md border border-border px-3 text-sm">Hapus</button>}
-                </div>
+          {publishStep === 1 && (
+            <>
+              <FieldBox label="SOW" id="brief-sow" error={errors.sow}><textarea {...field('sow')} rows={3} className={`${input} py-2`} /></FieldBox>
+              <FieldBox label="Fee (IDR)" id="brief-fee" error={errors.fee}><input {...field('fee')} inputMode="numeric" placeholder="350000" className={input} /></FieldBox>
+              <FieldBox label="Niche (pisahkan koma)" id="brief-niches"><input {...field('niches')} placeholder="Foodies, Lifestyle" className={input} /></FieldBox>
+              <div className="flex justify-end pt-1">
+                <Button type="button" onClick={() => setPublishStep(2)} className="min-h-[44px] w-full md:w-auto">
+                  Lanjut: Deliverable
+                </Button>
               </div>
-            ))}
-            {errors.deliverables && <p id="deliverables-error" className="text-sm text-destructive">{errors.deliverables}</p>}
-            {rows.length < MAX_DELIVERABLES && <button type="button" onClick={() => setForm(current => ({ ...current, deliverableRows: [...(current.deliverableRows ?? []), { ...NEW_DELIVERABLE }] }))} className="min-h-[44px] rounded-md border border-border px-4 text-sm font-medium">Tambah deliverable</button>}
-          </fieldset>
-          <FieldBox label="Fee (IDR)" id="brief-fee" error={errors.fee}><input {...field('fee')} inputMode="numeric" placeholder="350000" className={input} /></FieldBox>
-          <FieldBox label="Niche (pisahkan koma)" id="brief-niches"><input {...field('niches')} placeholder="Foodies, Lifestyle" className={input} /></FieldBox>
-          <FieldBox label="Syarat (opsional)" id="brief-terms"><textarea {...field('terms')} rows={2} className={`${input} py-2`} /></FieldBox>
-          <FieldBox label="Minimal pengikut (opsional)" id="brief-minFollowers" error={errors.minFollowers}><input {...field('minFollowers')} inputMode="numeric" placeholder="Contoh: 5000" className={input} /></FieldBox>
-          <fieldset className="space-y-3 rounded-md border border-border p-3" aria-describedby={errors.questions ? 'questions-error' : undefined}>
-            <legend className="px-1 text-sm font-medium">Pertanyaan untuk pelamar (opsional)</legend>
-            {questions.map((question, index) => (
-              <div key={index} className="space-y-2 rounded-md bg-muted/50 p-2">
-                <label htmlFor={`question-${index}-label`} className="block text-sm font-medium">Pertanyaan {index + 1}</label>
-                <input id={`question-${index}-label`} value={question.label} onChange={event => setQuestion(index, { label: event.target.value })} maxLength={100} placeholder="Contoh: Hari kunjungan" className={input} />
-                <div className="flex flex-wrap items-center gap-2">
-                  <label htmlFor={`question-${index}-type`} className="sr-only">Tipe pertanyaan {index + 1}</label>
-                  <select id={`question-${index}-type`} value={question.type} onChange={event => setQuestion(index, { type: event.target.value as FormFieldType })} className="min-h-[44px] rounded-md border border-input bg-background px-2 text-sm">
-                    {(Object.keys(FORM_TYPE_LABELS) as FormFieldType[]).map(type => <option key={type} value={type}>{FORM_TYPE_LABELS[type]}</option>)}
-                  </select>
-                  <label className="flex min-h-[44px] items-center gap-2 text-sm"><input type="checkbox" checked={question.required} onChange={event => setQuestion(index, { required: event.target.checked })} className="h-5 w-5" />Wajib diisi</label>
-                  <button type="button" onClick={() => setForm(current => ({ ...current, questions: (current.questions ?? []).filter((_, i) => i !== index) }))} className="ml-auto min-h-[44px] rounded-md border border-border px-3 text-sm">Hapus</button>
+            </>
+          )}
+
+          {publishStep === 2 && (
+            <>
+              <fieldset className="space-y-3 rounded-md border border-border p-3" aria-describedby={errors.deliverables ? 'deliverables-error' : undefined}>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <legend className="px-1 text-sm font-medium">Deliverable</legend>
+                  <button
+                    type="button"
+                    onClick={() => setForm(current => ({
+                      ...current,
+                      deliverableRows: [
+                        { title: '1x TikTok Video', platform: 'TikTok', deadline: defaultDeadline, brandOwned: false },
+                        { title: '1x IG Reels', platform: 'Instagram', deadline: defaultDeadline, brandOwned: false },
+                      ],
+                    }))}
+                    className="min-h-[36px] rounded-md border border-border px-2.5 text-xs font-medium hover:bg-muted"
+                  >
+                    Preset: 1x TikTok + 1x IG Reels
+                  </button>
                 </div>
-                {question.type === 'select' && (
-                  <div><label htmlFor={`question-${index}-options`} className="mb-1 block text-sm">Pilihan (pisahkan koma)</label>
-                    <input id={`question-${index}-options`} value={question.options} onChange={event => setQuestion(index, { options: event.target.value })} placeholder="Sabtu, Minggu" className={input} /></div>
-                )}
+                <p className="text-xs text-muted-foreground">Platform &amp; tenggat otomatis mengikuti job jika tersedia. Isi tenggat semua baris agar KOL yang dikonfirmasi otomatis masuk ke Campaign Operations.</p>
+                {rows.map((row, index) => (
+                  <div key={index} className="space-y-2 rounded-md bg-muted/50 p-2">
+                    <label htmlFor={`deliverable-${index}-title`} className="block text-sm font-medium">Deliverable {index + 1}</label>
+                    <input id={`deliverable-${index}-title`} value={row.title} onChange={event => setRow(index, { title: event.target.value })} maxLength={200} placeholder="Contoh: 1x Reels TikTok" className={input} />
+                    <div className="flex flex-wrap items-end gap-2">
+                      <div><label htmlFor={`deliverable-${index}-platform`} className="mb-1 block text-sm">Platform</label>
+                        <select id={`deliverable-${index}-platform`} value={row.platform ?? ''} onChange={event => setRow(index, { platform: event.target.value })} className="min-h-[44px] rounded-md border border-input bg-background px-2 text-base sm:text-sm">
+                          <option value="">Ikuti platform job</option>
+                          {DELIVERABLE_PLATFORMS.map(platform => <option key={platform} value={platform}>{platform}</option>)}
+                        </select></div>
+                      <div><label htmlFor={`deliverable-${index}-deadline`} className="mb-1 block text-sm">Tenggat</label>
+                        <input id={`deliverable-${index}-deadline`} type="date" value={row.deadline} onChange={event => setRow(index, { deadline: event.target.value })} className="min-h-[44px] rounded-md border border-input bg-background px-2 text-base" /></div>
+                      <label className="flex min-h-[44px] items-center gap-2 text-sm"><input type="checkbox" checked={row.brandOwned} onChange={event => setRow(index, { brandOwned: event.target.checked })} className="h-5 w-5" />Output milik brand (tanpa posting)</label>
+                      {rows.length > 1 && <button type="button" onClick={() => setForm(current => ({ ...current, deliverableRows: (current.deliverableRows ?? []).filter((_, i) => i !== index) }))} className="ml-auto min-h-[44px] rounded-md border border-border px-3 text-sm">Hapus</button>}
+                    </div>
+                  </div>
+                ))}
+                {errors.deliverables && <p id="deliverables-error" className="text-sm text-destructive">{errors.deliverables}</p>}
+                {rows.length < MAX_DELIVERABLES && <button type="button" onClick={() => setForm(current => ({ ...current, deliverableRows: [...(current.deliverableRows ?? []), { ...NEW_DELIVERABLE, platform: job.platform ?? '', deadline: defaultDeadline }] }))} className="min-h-[44px] rounded-md border border-border px-4 text-sm font-medium">Tambah deliverable</button>}
+              </fieldset>
+              <div className="flex flex-wrap justify-between gap-2 pt-1">
+                <Button type="button" variant="outline" onClick={() => setPublishStep(1)} className="min-h-[44px]">
+                  Kembali
+                </Button>
+                <Button type="button" onClick={() => setPublishStep(3)} className="min-h-[44px]">
+                  Lanjut: Opsional
+                </Button>
               </div>
-            ))}
-            {errors.questions && <p id="questions-error" className="text-sm text-destructive">{errors.questions}</p>}
-            {questions.length < MAX_QUESTIONS && <button type="button" onClick={() => setForm(current => ({ ...current, questions: [...(current.questions ?? []), { ...NEW_QUESTION }] }))} className="min-h-[44px] rounded-md border border-border px-4 text-sm font-medium">Tambah pertanyaan</button>}
-          </fieldset>
-          <button type="button" disabled={busy !== null} onClick={() => void publish()} className="min-h-[44px] w-full rounded-md bg-primary px-4 font-semibold text-primary-foreground disabled:opacity-60 md:w-auto">{busy === 'publish' ? 'Menerbitkan…' : 'Terbitkan'}</button>
+            </>
+          )}
+
+          {publishStep === 3 && (
+            <>
+              <FieldBox label="Syarat (opsional)" id="brief-terms"><textarea {...field('terms')} rows={2} className={`${input} py-2`} /></FieldBox>
+              <FieldBox label="Minimal pengikut (opsional)" id="brief-minFollowers" error={errors.minFollowers}><input {...field('minFollowers')} inputMode="numeric" placeholder="Contoh: 5000" className={input} /></FieldBox>
+              <fieldset className="space-y-3 rounded-md border border-border p-3" aria-describedby={errors.questions ? 'questions-error' : undefined}>
+                <legend className="px-1 text-sm font-medium">Pertanyaan untuk pelamar (opsional)</legend>
+                {questions.map((question, index) => (
+                  <div key={index} className="space-y-2 rounded-md bg-muted/50 p-2">
+                    <label htmlFor={`question-${index}-label`} className="block text-sm font-medium">Pertanyaan {index + 1}</label>
+                    <input id={`question-${index}-label`} value={question.label} onChange={event => setQuestion(index, { label: event.target.value })} maxLength={100} placeholder="Contoh: Hari kunjungan" className={input} />
+                    <div className="flex flex-wrap items-center gap-2">
+                      <label htmlFor={`question-${index}-type`} className="sr-only">Tipe pertanyaan {index + 1}</label>
+                      <select id={`question-${index}-type`} value={question.type} onChange={event => setQuestion(index, { type: event.target.value as FormFieldType })} className="min-h-[44px] rounded-md border border-input bg-background px-2 text-base sm:text-sm">
+                        {(Object.keys(FORM_TYPE_LABELS) as FormFieldType[]).map(type => <option key={type} value={type}>{FORM_TYPE_LABELS[type]}</option>)}
+                      </select>
+                      <label className="flex min-h-[44px] items-center gap-2 text-sm"><input type="checkbox" checked={question.required} onChange={event => setQuestion(index, { required: event.target.checked })} className="h-5 w-5" />Wajib diisi</label>
+                      <button type="button" onClick={() => setForm(current => ({ ...current, questions: (current.questions ?? []).filter((_, i) => i !== index) }))} className="ml-auto min-h-[44px] rounded-md border border-border px-3 text-sm">Hapus</button>
+                    </div>
+                    {question.type === 'select' && (
+                      <div><label htmlFor={`question-${index}-options`} className="mb-1 block text-sm">Pilihan (pisahkan koma)</label>
+                        <input id={`question-${index}-options`} value={question.options} onChange={event => setQuestion(index, { options: event.target.value })} placeholder="Sabtu, Minggu" className={input} /></div>
+                    )}
+                  </div>
+                ))}
+                {errors.questions && <p id="questions-error" className="text-sm text-destructive">{errors.questions}</p>}
+                {questions.length < MAX_QUESTIONS && <button type="button" onClick={() => setForm(current => ({ ...current, questions: [...(current.questions ?? []), { ...NEW_QUESTION }] }))} className="min-h-[44px] rounded-md border border-border px-4 text-sm font-medium">Tambah pertanyaan</button>}
+              </fieldset>
+              <div className="flex flex-wrap justify-between gap-2 pt-1">
+                <Button type="button" variant="outline" onClick={() => setPublishStep(2)} className="min-h-[44px]">
+                  Kembali
+                </Button>
+                <Button type="button" disabled={busy !== null} onClick={() => void publish()} className="min-h-[44px] w-full font-semibold md:w-auto">
+                  {busy === 'publish' ? 'Menerbitkan…' : 'Terbitkan'}
+                </Button>
+              </div>
+            </>
+          )}
         </div>
       </section>
     </div>

@@ -11,17 +11,38 @@ import { todayWIB, type WorkAssignment, type WorkCampaign } from '@/features/cin
 import { CinevaOpsPageShell, type CinevaOpsFilterPill, type CinevaOpsKpi } from './CinevaOpsPageShell';
 
 type TodayCategory = 'all' | 'applicants' | 'reviews' | 'late' | 'deadlines';
+type ItemCategory = Exclude<TodayCategory, 'all'>;
+type Tone = 'default' | 'accent' | 'warning' | 'destructive';
 
+/** Campaigns whose assignments are scanned for the daily summary (one request per campaign, so the scan is capped). */
+const CAMPAIGN_SCAN_LIMIT = 20;
+
+interface TodayBadge {
+  label: string;
+  tone: Tone;
+}
+
+/** One actionable row. A deliverable that is both awaiting review and past deadline is ONE item with several badges. */
 interface TodayItem {
   id: string;
-  category: Exclude<TodayCategory, 'all'>;
+  categories: ItemCategory[];
   title: string;
   subtitle: string;
-  badge: string;
-  tone: 'default' | 'accent' | 'warning' | 'destructive';
+  badges: TodayBadge[];
   to: string;
   ctaLabel: string;
+  /** Lower = more urgent. Items are listed by ascending priority. */
+  priority: number;
 }
+
+const PRIORITY = { late: 0, overdue: 1, review: 2, dueToday: 3, applicants: 4 } as const;
+
+const withQuery = (path: string, params: Record<string, string | undefined>) => {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) if (value) query.set(key, value);
+  const text = query.toString();
+  return text ? `${path}?${text}` : path;
+};
 
 export function OpsTodayPage() {
   const [filter, setFilter] = useState<TodayCategory>('all');
@@ -44,7 +65,7 @@ export function OpsTodayPage() {
       setCampaigns(campaignRes.items);
 
       const assignmentLists = await Promise.all(
-        campaignRes.items.slice(0, 20).map((campaign) =>
+        campaignRes.items.slice(0, CAMPAIGN_SCAN_LIMIT).map((campaign) =>
           kolWorkApi.listAssignments(campaign.id, signal).catch(() => ({ items: [] as WorkAssignment[] })),
         ),
       );
@@ -74,13 +95,13 @@ export function OpsTodayPage() {
       if (job.pending > 0) {
         next.push({
           id: `app-${job.job_id}`,
-          category: 'applicants',
+          categories: ['applicants'],
           title: job.title,
           subtitle: `${job.pending} pelamar menunggu konfirmasi · Terisi ${job.filled}/${job.quota ?? '-'}`,
-          badge: `${job.pending} pelamar`,
-          tone: 'accent',
-          to: '/kol/admin',
+          badges: [{ label: `${job.pending} pelamar`, tone: 'accent' }],
+          to: withQuery('/kol/admin', { jobId: String(job.job_id) }),
           ctaLabel: 'Tinjau pelamar',
+          priority: PRIORITY.applicants,
         });
       }
     }
@@ -88,64 +109,73 @@ export function OpsTodayPage() {
     for (const assignment of assignments) {
       const campaignName = campaignTitleById.get(assignment.campaignId) ?? assignment.campaignId;
       for (const deliv of assignment.deliverables) {
-        if (deliv.status === 'submitted') {
-          next.push({
-            id: `rev-${assignment.id}-${deliv.id}`,
-            category: 'reviews',
-            title: `${assignment.creatorName} · ${deliv.title}`,
-            subtitle: `${campaignName} · Draft menunggu review QC`,
-            badge: 'Menunggu review',
-            tone: 'accent',
-            to: '/kol/admin/review',
-            ctaLabel: 'Buka Review',
-          });
-        }
+        // Review Desk lists Creator-owned outputs only; a brand-owned row would be a dead-end link.
+        if (deliv.outputOwner !== 'creator') continue;
 
+        const awaitingReview = deliv.status === 'submitted';
         const pendingLate = (deliv.lateRequests ?? []).filter((req) => req.status === 'pending');
+        const hasDeadlineIssue = Boolean(deliv.deadline) && deliv.deadline <= today && deliv.status !== 'approved';
+        if (!awaitingReview && pendingLate.length === 0 && !hasDeadlineIssue) continue;
+
+        const overdue = hasDeadlineIssue && deliv.deadline < today;
+        const categories: ItemCategory[] = [];
+        const badges: TodayBadge[] = [];
+        const notes: string[] = [];
+        let priority: number = PRIORITY.applicants;
+
         if (pendingLate.length > 0) {
-          next.push({
-            id: `late-${assignment.id}-${deliv.id}`,
-            category: 'late',
-            title: `${assignment.creatorName} · ${deliv.title}`,
-            subtitle: `${campaignName} · ${pendingLate[0].reason || 'Permintaan submit terlambat'}`,
-            badge: `${pendingLate.length} izin telat`,
-            tone: 'warning',
-            to: '/kol/admin/review',
-            ctaLabel: 'Putuskan izin',
-          });
+          categories.push('late');
+          badges.push({ label: `${pendingLate.length} izin telat`, tone: 'warning' });
+          notes.push(pendingLate[0].reason || 'Permintaan submit terlambat');
+          priority = Math.min(priority, PRIORITY.late);
+        }
+        if (awaitingReview) {
+          categories.push('reviews');
+          badges.push({ label: 'Menunggu review', tone: 'accent' });
+          notes.push('Draft menunggu review QC');
+          priority = Math.min(priority, PRIORITY.review);
+        }
+        if (hasDeadlineIssue) {
+          categories.push('deadlines');
+          badges.push({ label: overdue ? 'Lewat deadline' : 'Deadline hari ini', tone: overdue ? 'destructive' : 'warning' });
+          notes.push(`Deadline WIB ${deliv.deadline}`);
+          priority = Math.min(priority, overdue ? PRIORITY.overdue : PRIORITY.dueToday);
         }
 
-        if (deliv.deadline && deliv.deadline <= today && deliv.status !== 'approved') {
-          const overdue = deliv.deadline < today;
-          next.push({
-            id: `ddl-${assignment.id}-${deliv.id}`,
-            category: 'deadlines',
-            title: `${assignment.creatorName} · ${deliv.title}`,
-            subtitle: `${campaignName} · Deadline WIB ${deliv.deadline}`,
-            badge: overdue ? 'Lewat deadline' : 'Deadline hari ini',
-            tone: overdue ? 'destructive' : 'warning',
-            to: '/kol/admin/review',
-            ctaLabel: 'Cek progres',
-          });
-        }
+        const focus = pendingLate.length > 0 ? 'late' : awaitingReview ? 'review' : undefined;
+        next.push({
+          id: `deliv-${assignment.id}-${deliv.id}`,
+          categories,
+          title: `${assignment.creatorName} · ${deliv.title}`,
+          subtitle: `${campaignName} · ${notes.join(' · ')}`,
+          badges,
+          to: withQuery('/kol/admin/review', { campaignId: assignment.campaignId, assignmentId: assignment.id, focus }),
+          ctaLabel: pendingLate.length > 0 ? 'Putuskan izin' : awaitingReview ? 'Buka Review' : 'Cek progres',
+          priority,
+        });
       }
     }
 
-    return next;
+    return next.sort((a, b) => a.priority - b.priority);
   }, [assignments, campaigns, jobs, today]);
 
-  const counts = useMemo(() => ({
-    all: items.length,
-    applicants: items.filter((i) => i.category === 'applicants').length,
-    reviews: items.filter((i) => i.category === 'reviews').length,
-    late: items.filter((i) => i.category === 'late').length,
-    deadlines: items.filter((i) => i.category === 'deadlines').length,
-  }), [items]);
+  const counts = useMemo(() => {
+    const has = (category: ItemCategory) => items.filter((item) => item.categories.includes(category)).length;
+    return {
+      all: items.length,
+      applicants: has('applicants'),
+      reviews: has('reviews'),
+      late: has('late'),
+      deadlines: has('deadlines'),
+    };
+  }, [items]);
 
   const visibleItems = useMemo(
-    () => (filter === 'all' ? items : items.filter((item) => item.category === filter)),
+    () => (filter === 'all' ? items : items.filter((item) => item.categories.includes(filter))),
     [filter, items],
   );
+
+  const toggle = (category: ItemCategory) => () => setFilter((prev) => (prev === category ? 'all' : category));
 
   const kpis: CinevaOpsKpi[] = [
     {
@@ -155,7 +185,7 @@ export function OpsTodayPage() {
       hint: `${counts.applicants} job aktif`,
       tone: 'accent',
       active: filter === 'applicants',
-      onClick: () => setFilter((prev) => (prev === 'applicants' ? 'all' : 'applicants')),
+      onClick: toggle('applicants'),
     },
     {
       key: 'reviews',
@@ -164,7 +194,7 @@ export function OpsTodayPage() {
       hint: 'Siap diperiksa QC',
       tone: 'default',
       active: filter === 'reviews',
-      onClick: () => setFilter((prev) => (prev === 'reviews' ? 'all' : 'reviews')),
+      onClick: toggle('reviews'),
     },
     {
       key: 'late',
@@ -173,7 +203,7 @@ export function OpsTodayPage() {
       hint: 'Menunggu keputusan',
       tone: counts.late > 0 ? 'warning' : 'default',
       active: filter === 'late',
-      onClick: () => setFilter((prev) => (prev === 'late' ? 'all' : 'late')),
+      onClick: toggle('late'),
     },
     {
       key: 'deadlines',
@@ -182,7 +212,7 @@ export function OpsTodayPage() {
       hint: `Per ${today} WIB`,
       tone: counts.deadlines > 0 ? 'destructive' : 'default',
       active: filter === 'deadlines',
-      onClick: () => setFilter((prev) => (prev === 'deadlines' ? 'all' : 'deadlines')),
+      onClick: toggle('deadlines'),
     },
   ];
 
@@ -194,20 +224,22 @@ export function OpsTodayPage() {
     { key: 'deadlines', label: 'Deadline Hari Ini', count: counts.deadlines },
   ];
 
+  const scanTruncated = campaigns.length > CAMPAIGN_SCAN_LIMIT;
+
   return (
     <CinevaOpsPageShell
       wrapTheme={false}
       title="Ringkasan: Yang perlu dikerjakan hari ini"
-      hint={`Prioritas harian operasional Cineva per ${today} WIB.`}
+      hint={`Prioritas harian operasional Cineva per ${today} WIB. Ketuk satu baris untuk langsung ke job atau KOL yang dimaksud.`}
       actions={
         <>
-          <Button asChild variant="outline">
+          <Button asChild variant="outline" className="min-h-[44px]">
             <Link to="/kol/admin">
               <Users className="mr-2 h-4 w-4" />
               Kelola Job
             </Link>
           </Button>
-          <Button asChild>
+          <Button asChild className="min-h-[44px]">
             <Link to="/kol/admin/review">
               <ClipboardCheck className="mr-2 h-4 w-4" />
               Buka Review Desk
@@ -240,12 +272,18 @@ export function OpsTodayPage() {
         </div>
       )}
 
+      {!loading && !error && scanTruncated && (
+        <p role="status" className="mb-3 rounded-md border border-amber-500/40 bg-amber-50/50 p-3 text-xs text-foreground dark:bg-amber-950/20">
+          Review, izin terlambat, dan deadline hanya dipindai dari {CAMPAIGN_SCAN_LIMIT} campaign pertama dari {campaigns.length}. Buka Review Desk untuk campaign lainnya.
+        </p>
+      )}
+
       {!loading && !error && visibleItems.length === 0 && (
         <Card className="border-dashed">
           <CardContent className="py-10 text-center">
             <p className="font-medium text-foreground">Semua tugas pada kategori ini sudah tertangani.</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Gunakan pintasan di atas untuk membuka daftar campaign atau review lengkap.
+              Gunakan pintasan di atas untuk membuka daftar job atau Review Desk lengkap.
             </p>
           </CardContent>
         </Card>
@@ -258,16 +296,18 @@ export function OpsTodayPage() {
               <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    {item.category === 'late' && <ClockAlert className="h-4 w-4 text-amber-600" />}
-                    {item.category === 'deadlines' && <CalendarClock className="h-4 w-4 text-destructive" />}
-                    <p className="font-medium text-foreground">{item.title}</p>
-                    <Badge variant={item.tone === 'destructive' ? 'destructive' : 'secondary'}>
-                      {item.badge}
-                    </Badge>
+                    {item.categories.includes('late') && <ClockAlert className="h-4 w-4 text-amber-600" aria-hidden="true" />}
+                    {item.categories.includes('deadlines') && <CalendarClock className="h-4 w-4 text-destructive" aria-hidden="true" />}
+                    <p className="min-w-0 break-words font-medium text-foreground">{item.title}</p>
+                    {item.badges.map((badge) => (
+                      <Badge key={badge.label} variant={badge.tone === 'destructive' ? 'destructive' : 'secondary'}>
+                        {badge.label}
+                      </Badge>
+                    ))}
                   </div>
-                  <p className="text-sm text-muted-foreground">{item.subtitle}</p>
+                  <p className="break-words text-sm text-muted-foreground">{item.subtitle}</p>
                 </div>
-                <Button asChild variant="outline" className="min-h-[44px] shrink-0">
+                <Button asChild variant="outline" className="min-h-[44px] w-full shrink-0 sm:w-auto">
                   <Link to={item.to}>
                     {item.ctaLabel}
                     <ArrowRight className="ml-2 h-4 w-4" />

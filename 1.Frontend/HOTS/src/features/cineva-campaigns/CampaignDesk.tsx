@@ -1,5 +1,14 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { MoreVertical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import type { Actor } from '../cineva-inquiries/domain';
 import { demoIdentities } from '../cineva-inquiries/repository';
@@ -136,36 +145,50 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <label className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-            <span>Akun aktif</span>
-            <select
-              aria-label="Akun aktif"
-              className="h-9 rounded-md border border-input bg-background px-2.5 text-sm text-foreground"
-              value={actor.id}
-              onChange={event => {
-                onIdentityChange(event.target.value);
-                setSelected('');
-                setSelectedAssignmentId('');
-                setCreating(false);
-                setAdding(false);
-                setError('');
-              }}
-            >
-              {demoIdentities[actor.product].map(id => (
-                <option key={id} value={id}>{id}</option>
-              ))}
-            </select>
-          </label>
-          {isHq && rows.length > 0 && (
-            <Button variant="outline" size="sm" onClick={() => setShowRekap(value => !value)}>
-              {showRekap ? 'Tutup Rekap 2026' : `Rekap 2026 (${rows.length})`}
-            </Button>
-          )}
           {isHq && (
-            <Button variant="outline" size="sm" onClick={() => setCreating(value => !value)}>
+            <Button size="sm" className="min-h-[44px]" onClick={() => setCreating(value => !value)}>
               {creating ? 'Tutup form' : 'Buat campaign'}
             </Button>
           )}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                aria-label="Menu lainnya campaign"
+                className="min-h-[44px] min-w-[44px]"
+              >
+                <MoreVertical className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-60">
+              {isHq && rows.length > 0 && (
+                <DropdownMenuItem onClick={() => setShowRekap(value => !value)}>
+                  {showRekap ? 'Tutup Rekap 2026' : `Rekap 2026 (${rows.length})`}
+                </DropdownMenuItem>
+              )}
+              <DropdownMenuSeparator />
+              <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">
+                Akun aktif ({actor.id})
+              </DropdownMenuLabel>
+              {demoIdentities[actor.product].map(id => (
+                <DropdownMenuItem
+                  key={id}
+                  onClick={() => {
+                    onIdentityChange(id);
+                    setSelected('');
+                    setSelectedAssignmentId('');
+                    setCreating(false);
+                    setAdding(false);
+                    setError('');
+                  }}
+                >
+                  {id === actor.id ? `✓ ${id}` : id}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
 
@@ -196,7 +219,29 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
                 Tutup
               </Button>
             </div>
-            <div className="w-full max-w-full overflow-x-auto rounded border border-border">
+            <div className="space-y-2 sm:hidden">
+              {rekapRows.map((line, rIdx) => {
+                const isTotalRow = line[1] === 'TOTAL';
+                return (
+                  <div
+                    key={`m-${line[1]}-${rIdx}`}
+                    className={`rounded-md border border-border p-3 text-xs ${isTotalRow ? 'bg-muted/30 font-semibold' : 'bg-background'}`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-foreground">{line[1]}</span>
+                      <span className="text-muted-foreground">{line[0]}</span>
+                    </div>
+                    <div className="mt-2 grid grid-cols-2 gap-1.5 text-muted-foreground">
+                      <div>Talent: <span className="text-foreground tabular-nums">{line[3]}/{line[4]}</span></div>
+                      <div>Tayang: <span className="text-foreground tabular-nums">{line[5]}/{line[6]}</span></div>
+                      <div>Plafon: <span className="text-foreground tabular-nums">{formatRekapRupiah(line[7])}</span></div>
+                      <div>Realisasi: <span className="text-foreground tabular-nums">{formatRekapRupiah(line[8])}</span></div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="hidden sm:block w-full max-w-full overflow-x-auto rounded border border-border">
               <table className="min-w-[960px] w-full text-xs">
                 <thead>
                   <tr className="border-b border-border bg-muted/40">
