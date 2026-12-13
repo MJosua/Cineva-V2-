@@ -46,6 +46,7 @@ Diverifikasi di preview pada 1440/1024/390, terang dan gelap. Konsol tanpa error
 - Standar HOTS bersama `D:/Standard/hots-design-standards` dipelajari. Yang diadopsi dan yang diganti vendor dicatat di PANDUAN bagian 11, standar 3C, dan skill `cineva-design` (bagian Hierarki + 2 butir checklist).
 - Ditambahkan ke `D:/Standard`: `README.md` (hierarki dan alur standardisasi), `hots-design-standards/references/visual-craft-lessons.md` (pelajaran umum), `references/vendor-cineva.md`, salinan skill `cineva-design` dan `apple-design`. `SKILL.md` HOTS hanya ditambah satu butir dan satu baris indeks; versi sebelumnya ada di `D:/Standard/_archive/`.
 - Tidak menyentuh `D:/Kantor` maupun `D:/Kantor-Brain`.
+- Atas permintaan pengguna, isi `D:/Standard` disalin ke repo di `3.Knowledge/standard/` (termasuk SKILL HOTS; pengguna memilih memasukkannya walau repo publik). Skill tidak diduplikasi; tetap di `.claude/skills/`.
 
 ## Langkah berikutnya (perubahan kode)
 Yang sudah selesai dicoret dari daftar ini; sisanya berurutan menurut `05-audit-app.md` bagian 6 (status per temuan ada di banner berkas itu):

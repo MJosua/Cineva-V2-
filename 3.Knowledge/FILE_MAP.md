@@ -1,6 +1,6 @@
 # Cineva file map
 
-Generated: 2026-12-13T12:49:39.631Z. Static extraction only; route paths can be relative to mount prefixes.
+Generated: 2026-12-13T12:59:55.563Z. Static extraction only; route paths can be relative to mount prefixes.
 
 | Area | Root | Source files | App map |
 |---|---|---:|---|
@@ -179,6 +179,10 @@ Generated: 2026-12-13T12:49:39.631Z. Static extraction only; route paths can be 
 - [Panduan Desain Cineva: Ketenangan Apple, Kehangatan Cineva](riset-desain/PANDUAN-DESAIN.md)
 - [Cineva V2 — Standalone New Database DDL (`cineva_v2`)](scripts/cineva_db_new_2026_12_07/README.md)
 - [Build demo Cineva satu file HTML](scripts/cineva_demo/README.md)
+- [D:/Standard: standar desain dan skill](standard/README.md)
+- [HOTS — standar desain, arsitektur, dan panduan kerja AI](standard/hots-design-standards/SKILL.md)
+- [Profil vendor: Cineva (Apple × Cineva)](standard/hots-design-standards/references/vendor-cineva.md)
+- [Pelajaran craft visual yang terbukti (13 Desember 2026)](standard/hots-design-standards/references/visual-craft-lessons.md)
 
 ## Retrieval rules
 

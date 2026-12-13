@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T12:49:39.631Z",
+  "generatedAt": "2026-12-13T12:59:55.563Z",
   "documents": [
     {
       "path": "1.Frontend/HOTS/docs/CHANGELOG.md",
@@ -1336,7 +1336,7 @@
     },
     {
       "path": "3.Knowledge/KNOWLEDGE_INDEX.md",
-      "sha256": "64105d2b3caea14904081c665c2bb8498f819aee066f4706bfc3664d66e150c5",
+      "sha256": "242d71c05a12fbb01cf357899a4132cf24dc1077dcb73b80b65d7f6fd1715766",
       "title": "Cineva knowledge entry point",
       "headings": [
         {
@@ -1349,15 +1349,15 @@
         },
         {
           "heading": "Upgrade decisions to preserve",
-          "line": 112
+          "line": 113
         },
         {
           "heading": "Verification boundaries",
-          "line": 123
+          "line": 124
         },
         {
           "heading": "Reproduce audit",
-          "line": 127
+          "line": 128
         }
       ]
     },
@@ -3499,7 +3499,7 @@
     },
     {
       "path": "3.Knowledge/architecture/ui_ux_simplification_mobile_standard_2026_12_10.md",
-      "sha256": "11bd662c2ff6138cc57ec007094f95025e2d4ca3311ca7cfe68ada2c02d14969",
+      "sha256": "5f199bb6cb9734a2d5c2334f4d70d1a0ee1db7b6a527f2a4a1956b0afb4fd11d",
       "title": "Standar Simplifikasi UI/UX & Fundamental Mobile Web (Cineva)",
       "headings": [
         {
@@ -6534,7 +6534,7 @@
     },
     {
       "path": "3.Knowledge/riset-desain/CATATAN-UPDATE-STANDAR.md",
-      "sha256": "ce892b6e9e8cb58a4e9371de99ccfa90f9555a4ca81d1ad05443fca3b97e9f5a",
+      "sha256": "76381f8d113505c492729c0420b54c1722716e4a3d58c7b823e4049668878daa",
       "title": "Catatan Lanjutan: Update Standar Desain (13 Des 2026)",
       "headings": [
         {
@@ -6567,17 +6567,17 @@
         },
         {
           "heading": "Langkah berikutnya (perubahan kode)",
-          "line": 50
+          "line": 51
         },
         {
           "heading": "Catatan",
-          "line": 61
+          "line": 62
         }
       ]
     },
     {
       "path": "3.Knowledge/riset-desain/PANDUAN-DESAIN.md",
-      "sha256": "ef7bfa68a8bf4a43e7a147a7be73a9fc445f8f6f9899fb5b099c0e62c1d77318",
+      "sha256": "47f5caf43a6d4d5e1b83303dc985b0aa0df047c17163d767e13166ae88f56261",
       "title": "Panduan Desain Cineva: Ketenangan Apple, Kehangatan Cineva",
       "headings": [
         {
@@ -6681,6 +6681,154 @@
         {
           "heading": "Build demo Cineva satu file HTML",
           "line": 1
+        }
+      ]
+    },
+    {
+      "path": "3.Knowledge/standard/README.md",
+      "sha256": "911d2dbf777dcd380d5411cd11ea03ae4a9bca61c70504bc6aa1ebed3bc6e5de",
+      "title": "D:/Standard: standar desain dan skill",
+      "headings": [
+        {
+          "heading": "D:/Standard: standar desain dan skill",
+          "line": 1
+        },
+        {
+          "heading": "Isi",
+          "line": 7
+        },
+        {
+          "heading": "Hierarki (dari dasar ke paling spesifik)",
+          "line": 16
+        },
+        {
+          "heading": "Standardisasi: alur pembaruan",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "path": "3.Knowledge/standard/hots-design-standards/SKILL.md",
+      "sha256": "2fa86309c1dc294b78a4a405da93074df9c8fef83d07c263b717181efd229955",
+      "title": "HOTS — standar desain, arsitektur, dan panduan kerja AI",
+      "headings": [
+        {
+          "heading": "HOTS — standar desain, arsitektur, dan panduan kerja AI",
+          "line": 6
+        },
+        {
+          "heading": "1. Alat bawaan Knowledge Brain",
+          "line": 10
+        },
+        {
+          "heading": "2. Cara merancang dan memeriksa alur",
+          "line": 41
+        },
+        {
+          "heading": "Psikologi dan evaluasi",
+          "line": 49
+        },
+        {
+          "heading": "Keputusan pemilik yang aktif",
+          "line": 59
+        },
+        {
+          "heading": "3. Visual, spacing, dan sistem warna",
+          "line": 66
+        },
+        {
+          "heading": "4. Pola komponen dan informasi",
+          "line": 76
+        },
+        {
+          "heading": "Motion S16",
+          "line": 91
+        },
+        {
+          "heading": "5. Arsitektur dan struktur kode",
+          "line": 95
+        },
+        {
+          "heading": "6. Framework HOTS standalone",
+          "line": 107
+        },
+        {
+          "heading": "7. Catatan penting dan batas bukti",
+          "line": 112
+        },
+        {
+          "heading": "8. Pemeriksaan penerimaan",
+          "line": 120
+        },
+        {
+          "heading": "9. Indeks sumber Knowledge",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "path": "3.Knowledge/standard/hots-design-standards/references/vendor-cineva.md",
+      "sha256": "9aefe7f96262a3056160b0398dcb87df349f32e51cbd6832b7b0e67fa7be9fd5",
+      "title": "Profil vendor: Cineva (Apple × Cineva)",
+      "headings": [
+        {
+          "heading": "Profil vendor: Cineva (Apple × Cineva)",
+          "line": 1
+        },
+        {
+          "heading": "Hierarki di proyek Cineva",
+          "line": 5
+        },
+        {
+          "heading": "Yang diganti dari default HOTS (hanya tampilan)",
+          "line": 12
+        },
+        {
+          "heading": "Keputusan pemilik Cineva (2026-12-13)",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "path": "3.Knowledge/standard/hots-design-standards/references/visual-craft-lessons.md",
+      "sha256": "6cd15cde7e9dd6754e366342c80b5362da9ce47c5ef52cf6f3cdecd8cc5d88a7",
+      "title": "Pelajaran craft visual yang terbukti (13 Desember 2026)",
+      "headings": [
+        {
+          "heading": "Pelajaran craft visual yang terbukti (13 Desember 2026)",
+          "line": 1
+        },
+        {
+          "heading": "1. Gejala \"polos, tanpa jiwa\" dan penyebabnya",
+          "line": 7
+        },
+        {
+          "heading": "2. Bentuk: radius konsentris",
+          "line": 18
+        },
+        {
+          "heading": "3. Kedalaman: shadow yang terlihat",
+          "line": 25
+        },
+        {
+          "heading": "4. Identitas: warna dari thumbnail atau nama",
+          "line": 38
+        },
+        {
+          "heading": "5. Glass dengan syarat",
+          "line": 53
+        },
+        {
+          "heading": "6. Tipografi praktis",
+          "line": 60
+        },
+        {
+          "heading": "7. Jebakan teknis yang berulang",
+          "line": 67
+        },
+        {
+          "heading": "8. Proses yang mengurangi revisi",
+          "line": 77
         }
       ]
     }

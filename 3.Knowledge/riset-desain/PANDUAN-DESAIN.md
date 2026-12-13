@@ -255,7 +255,7 @@ Urutan dari yang paling dasar. Lapisan di bawah hanya boleh **menambah atau meng
 
 | # | Lapisan | Lokasi | Mengatur |
 |---|---|---|---|
-| 1 | Standar HOTS bersama | `D:/Standard/hots-design-standards/SKILL.md` (kanonik `D:/Kantor/3.Knowledge`, read-only) | psikologi, alur, arsitektur paket, state, motion, gerbang penerimaan UI01–UI13 |
+| 1 | Standar HOTS bersama | `3.Knowledge/standard/hots-design-standards/SKILL.md` (salinan dari `D:/Standard`; kanonik `D:/Kantor/3.Knowledge`, read-only) | psikologi, alur, arsitektur paket, state, motion, gerbang penerimaan UI01–UI13 |
 | 2 | Standar Cineva | `3.Knowledge/architecture/ui_ux_simplification_mobile_standard_2026_12_10.md` (L1–L6, **3C**) | aturan mengikat proyek Cineva |
 | 3 | Panduan ini | `3.Knowledge/riset-desain/PANDUAN-DESAIN.md` | **nilai** visual yang berlaku |
 | 4 | Skill penerapan | `.claude/skills/cineva-design` | masalah → perbaikan D1–D24, detektor, checklist |

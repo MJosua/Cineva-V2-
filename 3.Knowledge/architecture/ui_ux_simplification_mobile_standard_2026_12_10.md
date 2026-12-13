@@ -123,7 +123,7 @@ Status:
 
 ## 3C. Sistem Visual Apple × Cineva (ditambahkan 2026-12-13, **wajib**)
 
-Bagian ini berdiri di atas standar HOTS bersama `D:/Standard/hots-design-standards` (alur, aksesibilitas, state, motion tetap berlaku) dan hanya mengganti tampilan lewat adapter vendor; tabel adopsi dan penggantiannya ada di PANDUAN bagian 11. Panduan lengkap, sumber angka, dan alasannya ada di `3.Knowledge/riset-desain/PANDUAN-DESAIN.md` (riset Apple HIG, apple.com, skill GitHub, desain aplikasi, dan audit app/demo). Bagian ini adalah ringkasan yang mengikat.
+Bagian ini berdiri di atas standar HOTS bersama `3.Knowledge/standard/hots-design-standards` (salinan `D:/Standard`) (alur, aksesibilitas, state, motion tetap berlaku) dan hanya mengganti tampilan lewat adapter vendor; tabel adopsi dan penggantiannya ada di PANDUAN bagian 11. Panduan lengkap, sumber angka, dan alasannya ada di `3.Knowledge/riset-desain/PANDUAN-DESAIN.md` (riset Apple HIG, apple.com, skill GitHub, desain aplikasi, dan audit app/demo). Bagian ini adalah ringkasan yang mengikat.
 
 **Arah:** prinsip Apple yang menahan diri, dengan identitas Cineva (espresso + emas). Warna biru Apple dan aset Apple **tidak** dipakai.
 

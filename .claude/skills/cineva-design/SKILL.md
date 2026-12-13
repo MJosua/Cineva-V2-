@@ -15,7 +15,7 @@ jadi **satu bahasa**, dan revisi berulang dari pengguna berhenti. Baca juga:
 
 ## Hierarki (dari dasar)
 
-1. Standar HOTS bersama `D:/Standard/hots-design-standards` (alur, aksesibilitas, state, motion, UI01–UI13).
+1. Standar HOTS bersama `3.Knowledge/standard/hots-design-standards` (salinan `D:/Standard`) (alur, aksesibilitas, state, motion, UI01–UI13).
 2. Standar Cineva §3C → 3. `PANDUAN-DESAIN.md` (nilai yang berlaku, bagian 10 = yang usang, bagian 11 = tabel adopsi/penggantian HOTS) → 4. skill ini → 5. `apple-design` sebagai reviewer.
 Lapisan bawah hanya mengganti **tampilan** lewat adapter; aturan aksesibilitas dan arsitektur dari lapisan atas tetap berlaku. Berkas riset dan dokumen lama = bukti, bukan aturan.
 
@@ -106,4 +106,4 @@ Preview: `http://127.0.0.1:48174/hots/cineva-preview.html#/hq/dashboard` (launch
 - [ ] Kartu job: palet dari thumbnail/client, Today untuk aktif, Wallet untuk sekunder; kaca hanya di atas thumbnail dengan lapisan pekat
 - [ ] Gerbang HOTS tetap lulus: satu aksi utama per area, `aria-current`, nama aksesibel ikon, state kosong/galat/memuat, reduced motion
 - [ ] Uji 5 detik untuk layar baru: identitas layar, tujuan, langkah pertama
-- [ ] Knowledge + katalog skill ini diperbarui; bila pelajaran berlaku umum, salin juga ke `D:/Standard/hots-design-standards/references/visual-craft-lessons.md`
+- [ ] Knowledge + katalog skill ini diperbarui; bila pelajaran berlaku umum, salin juga ke `3.Knowledge/standard/hots-design-standards/references/visual-craft-lessons.md` dan `D:/Standard`
