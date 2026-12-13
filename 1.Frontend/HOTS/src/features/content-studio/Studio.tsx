@@ -15,6 +15,7 @@ import {
   Save,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { focusAction } from '../cineva-shared/focus';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -181,14 +182,61 @@ export function ContentStudio({ port, canApprove = false, initialDocumentId }: {
 
   return (
     <section className="cineva-studio space-y-5" aria-label="Cineva Content Studio">
-      <div className="studio-hero">
-        <div className="min-w-0">
-          <p className="studio-eyebrow">CINEVA / CONTENT STUDIO</p>
-          <h2>Ide yang siap menjadi cerita.</h2>
-          <p>Buat konten, rapikan bersama tim, lalu kelola publikasinya.</p>
-        </div>
-        <Button onClick={() => setCreating(true)} disabled={busy || !state}><Plus size={16} /> Konten baru</Button>
-      </div>
+      {(() => {
+        // F4/F5: hero = langkah berikutnya dari data (bukan slogan). Peninjau melihat antrean tinjauan lebih dulu.
+        const docs = state?.documents ?? [];
+        const review = docs.find(d => d.status === 'in_review');
+        const draftDoc = docs.find(d => d.status === 'draft');
+        const target = isReviewer ? review ?? draftDoc : draftDoc;
+        const waiting = isReviewer ? 0 : docs.filter(d => d.status === 'in_review').length;
+        const verb = target?.status === 'in_review' ? 'Tinjau' : 'Lanjutkan';
+        const openDoc = (id: string) => {
+          if (dirty) {
+            setError('Simpan perubahan sebelum berpindah konten.');
+            return;
+          }
+          switchTab('editor');
+          setSelected(id);
+        };
+        return (
+          <div className="studio-hero" data-testid="studio-next-step">
+            <div className="min-w-0">
+              <p className="studio-eyebrow">LANGKAH BERIKUTNYA · CONTENT STUDIO</p>
+              <h2>
+                {!state
+                  ? 'Memuat konten…'
+                  : target
+                    ? `${verb}: ${target.title}`
+                    : waiting
+                      ? `${waiting} konten menunggu persetujuan.`
+                      : docs.length
+                        ? 'Semua konten sudah disetujui.'
+                        : 'Mulai konten pertama.'}
+              </h2>
+              <p>
+                {target
+                  ? `${statusLabels[target.status]} · ${target.slides.length} slide · ${docs.length} konten di riwayat`
+                  : 'Pilih satu dari 8 template awal, lalu rapikan bersama tim.'}
+              </p>
+            </div>
+            <div className="studio-hero-actions">
+              {target && (
+                <Button className={focusAction} onClick={() => openDoc(target.id)}>
+                  {verb} sekarang
+                </Button>
+              )}
+              <Button
+                variant={target ? 'ghost' : 'default'}
+                className={target ? 'studio-hero-secondary' : focusAction}
+                onClick={() => setCreating(true)}
+                disabled={busy || !state}
+              >
+                <Plus size={16} /> Konten baru
+              </Button>
+            </div>
+          </div>
+        );
+      })()}
 
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
         <Badge variant="outline">{port.mode === 'preview' ? 'Preview lokal · tanpa posting nyata' : 'Workspace server · akses terverifikasi'}</Badge>
@@ -207,7 +255,7 @@ export function ContentStudio({ port, canApprove = false, initialDocumentId }: {
 
       <nav className="studio-tabs" aria-label="Navigasi Content Studio">
         {tabs.map(([key, label, Icon]) => (
-          <Button key={key} variant={tab === key ? 'default' : 'ghost'} onClick={() => switchTab(key)}>
+          <Button key={key} aria-pressed={tab === key} variant={tab === key ? 'default' : 'ghost'} onClick={() => switchTab(key)}>
             <Icon size={16} />
             {label}
           </Button>
@@ -252,8 +300,8 @@ export function ContentStudio({ port, canApprove = false, initialDocumentId }: {
             <div className="studio-empty">
               <Layers size={36} />
               <h3>Ruang untuk cerita berikutnya</h3>
-              <p>Mulai dengan dokumen baru, lalu pilih salah satu dari 8 template awal.</p>
-              <Button onClick={() => setCreating(true)}>Buat konten pertama</Button>
+              {/* F5: satu CTA per empty state — aksinya sudah ada di hero ("Konten baru"). */}
+              <p>Pilih konten dari Riwayat, atau mulai dari tombol Konten baru di atas.</p>
             </div>
           )}
 
@@ -312,7 +360,7 @@ export function ContentStudio({ port, canApprove = false, initialDocumentId }: {
 
                   <div className="flex gap-2 flex-wrap">
                     {working.slides.map((s, i) => (
-                      <Button key={s.id} size="sm" variant={i === slideIndex ? 'default' : 'outline'} aria-label={`Pilih slide ${i + 1}`} onClick={() => setSlideIndex(i)}>
+                      <Button key={s.id} size="sm" aria-pressed={i === slideIndex} variant={i === slideIndex ? 'default' : 'outline'} aria-label={`Pilih slide ${i + 1}`} onClick={() => setSlideIndex(i)}>
                         {i + 1}
                       </Button>
                     ))}
@@ -415,7 +463,7 @@ export function ContentStudio({ port, canApprove = false, initialDocumentId }: {
                 <h3 className="flex items-center gap-2"><Sparkles size={17} /> {port.mode === 'preview' ? 'Susun teks menjadi slide' : 'Generate draft dengan AI'}</h3>
                 <div className="flex gap-2 flex-wrap">
                   {[['link', 'Link'], ['text', 'Teks'], ['idea', 'Ide']].map(([value, label]) => (
-                    <Button size="sm" key={value} variant={kind === value ? 'default' : 'outline'} onClick={() => setKind(value)}>{label}</Button>
+                    <Button size="sm" key={value} aria-pressed={kind === value} variant={kind === value ? 'default' : 'outline'} onClick={() => setKind(value)}>{label}</Button>
                   ))}
                 </div>
                 <Textarea
@@ -505,7 +553,7 @@ export function ContentStudio({ port, canApprove = false, initialDocumentId }: {
           <Input placeholder="Cari template" aria-label="Cari template" value={query} onChange={e => setQuery(e.target.value)} />
           <div className="flex gap-2 flex-wrap">
             {['Semua', 'Berita', 'Bersih', 'Tegas', 'Gelap', 'Sosial', 'Favorit'].map(c => (
-              <Button key={c} size="sm" variant={category === c ? 'default' : 'outline'} onClick={() => setCategory(c)}>{c}</Button>
+              <Button key={c} size="sm" aria-pressed={category === c} variant={category === c ? 'default' : 'outline'} onClick={() => setCategory(c)}>{c}</Button>
             ))}
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

@@ -32,14 +32,14 @@ export function FinancePanel({ assignment, actor, onChange, sowFee }: { assignme
   return <section className="space-y-4 rounded-md border border-border bg-card p-4" data-testid="campaign-finance">
     <div>
       <h3 className="font-semibold">Keuangan talent dan insight</h3>
-      <p className="text-sm text-muted-foreground">Fee Creator terpisah dari penawaran client, biaya marketing, dan benefit produk non-cash.</p>
+      <p className="text-sm text-muted-foreground">{hq ? 'Fee Creator terpisah dari penawaran client, biaya marketing, dan benefit produk non-cash.' : 'Fee kamu terpisah dari benefit produk non-cash.'}</p>
     </div>
     {localError && <p role="alert" className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">{localError}</p>}
     <dl className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-3 lg:grid-cols-6">
       <div className="rounded-md border border-border/70 bg-background/60 p-2.5">
         <dt className="text-xs text-muted-foreground">Fee cash Creator</dt>
         <dd className="mt-0.5 font-semibold">{showSowHint ? `Acuan SOW ${money(sowFee)}` : money(finance.feeAmount)}</dd>
-        {showSowHint && <p className="mt-0.5 text-[11px] text-muted-foreground">Nominal per talent belum ditetapkan HQ.</p>}
+        {showSowHint && <p className="mt-0.5 text-xs text-muted-foreground">Nominal per talent belum ditetapkan HQ.</p>}
       </div>
       {hq && <div className="rounded-md border border-border/70 bg-background/60 p-2.5"><dt className="text-xs text-muted-foreground">Biaya marketing internal</dt><dd className="mt-0.5 font-semibold">{money(finance.marketingAmount)}</dd></div>}
       <div className="rounded-md border border-border/70 bg-background/60 p-2.5"><dt className="text-xs text-muted-foreground">Benefit produk non-cash</dt><dd className="mt-0.5 font-semibold">{money(finance.productBenefitAmount)}</dd></div>

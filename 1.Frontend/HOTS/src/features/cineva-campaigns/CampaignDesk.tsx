@@ -1,5 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { MoreVertical } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { badgeVariants } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -10,6 +12,9 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
+import { focusAction } from '../cineva-shared/focus';
+import { NextStepCard } from '../cineva-shared/NextStepCard';
+import { workflowSteps } from './workflow';
 import type { Actor } from '../cineva-inquiries/domain';
 import { demoIdentities } from '../cineva-inquiries/repository';
 import type { Campaign, TalentAssignment } from './model';
@@ -42,6 +47,18 @@ const formatRekapRupiah = (value: string | number) =>
   typeof value === 'number' ? `Rp${Math.round(value).toLocaleString('id-ID')}` : String(value || '—');
 
 type DeskTab = 'overview' | 'setup' | 'planner' | 'talent';
+const DESK_TABS: readonly DeskTab[] = ['overview', 'setup', 'planner', 'talent'];
+const PENDING_QC_FILTER = 'pending_qc';
+
+/** Sama dengan predikat hqMonitoring di CinevaProgram: draft berstatus submitted atau storyline versi terakhir belum direview. */
+const needsQc = (assignment: TalentAssignment) => {
+  const deliveries = Object.values(assignment.execution?.deliverables ?? {});
+  if (deliveries.some(delivery => delivery.status === 'submitted')) return true;
+  const storyline = assignment.workflow?.storyline;
+  if (!storyline || storyline.submissions.length === 0) return false;
+  const latestVersion = storyline.submissions[storyline.submissions.length - 1].version;
+  return !storyline.reviews.some(review => review.version === latestVersion);
+};
 
 export interface AssignmentPanelProps {
   assignment: TalentAssignment;
@@ -60,10 +77,16 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
   renderExecution?: (props: AssignmentPanelProps) => ReactNode;
   renderFinance?: (props: AssignmentPanelProps) => ReactNode;
 }) {
+  const [searchParams] = useSearchParams();
   const [, refresh] = useState(0);
-  const [selected, setSelected] = useState('');
-  const [activeTab, setActiveTab] = useState<DeskTab>('overview');
-  const [selectedAssignmentId, setSelectedAssignmentId] = useState('');
+  const [selected, setSelected] = useState(() => searchParams.get('campaign') ?? '');
+  const [activeTab, setActiveTab] = useState<DeskTab>(() => {
+    const requested = searchParams.get('tab');
+    return DESK_TABS.find(tab => tab === requested) ?? 'overview';
+  });
+  const [selectedAssignmentId, setSelectedAssignmentId] = useState(() =>
+    actor.product === 'hq' && searchParams.get('filter') === 'qc' ? PENDING_QC_FILTER : '',
+  );
   const [creating, setCreating] = useState(false);
   const [showRekap, setShowRekap] = useState(false);
   const [adding, setAdding] = useState(false);
@@ -123,6 +146,7 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
     if (!campaign || !campaign.assignments.length) return '';
     if (isHq) {
       if (!selectedAssignmentId || selectedAssignmentId === 'all') return 'all';
+      if (selectedAssignmentId === PENDING_QC_FILTER) return PENDING_QC_FILTER;
       return campaign.assignments.some(item => item.id === selectedAssignmentId) ? selectedAssignmentId : 'all';
     }
     return campaign.assignments.some(item => item.id === selectedAssignmentId)
@@ -130,11 +154,49 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
       : campaign.assignments[0].id;
   })();
 
+  const pendingQcCount = campaign && isHq ? campaign.assignments.filter(needsQc).length : 0;
+
   const visibleAssignments = !campaign
     ? []
     : effectiveAssignmentFilter === 'all'
       ? campaign.assignments
-      : campaign.assignments.filter(item => item.id === effectiveAssignmentFilter);
+      : effectiveAssignmentFilter === PENDING_QC_FILTER
+        ? campaign.assignments.filter(needsQc)
+        : campaign.assignments.filter(item => item.id === effectiveAssignmentFilter);
+  const collapsePerCreator = isHq && visibleAssignments.length > 1;
+
+  // F5 (Creator): langkah berikutnya dari alur kerja assignment yang sedang dipilih.
+  // Urutan prioritas: perlu tindakan → sedang berjalan → belum dimulai.
+  const creatorNext = (() => {
+    if (isHq || !campaign || visibleAssignments.length !== 1) return null;
+    const assignment = visibleAssignments[0];
+    const steps = workflowSteps(assignment);
+    const step =
+      steps.find(item => item.state === 'issue') ??
+      steps.find(item => item.state === 'active') ??
+      steps.find(item => item.state === 'pending');
+    return { assignment, step, index: step ? steps.indexOf(step) : -1, done: steps.filter(item => item.state === 'done').length, total: steps.length };
+  })();
+  // F4/F5 (HQ): langkah berikutnya campaign terpilih — antrean QC dulu, lalu progres seluruh talent.
+  const hqNext = (() => {
+    if (!isHq || !campaign || !campaign.assignments.length) return null;
+    const steps = campaign.assignments.flatMap(item => workflowSteps(item));
+    return { done: steps.filter(item => item.state === 'done').length, total: steps.length };
+  })();
+  const createIsFocus = !creating && !(hqNext && pendingQcCount > 0);
+  const reviewQc = () => {
+    setActiveTab('talent');
+    setSelectedAssignmentId(PENDING_QC_FILTER);
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => document.getElementById('campaign-talent')?.scrollIntoView({ block: 'start' })),
+    );
+  };
+  const goToWork = (assignmentId: string) => {
+    setActiveTab('talent');
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => document.getElementById(`kerjakan-${assignmentId}`)?.scrollIntoView({ block: 'start' })),
+    );
+  };
 
   return (
     <section className="space-y-4 min-w-0 max-w-full" aria-label="Campaign operations">
@@ -146,7 +208,12 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {isHq && (
-            <Button size="sm" className="min-h-[44px]" onClick={() => setCreating(value => !value)}>
+            <Button
+              size="sm"
+              variant={createIsFocus ? 'default' : 'outline'}
+              className={createIsFocus ? `min-h-[44px] ${focusAction}` : 'min-h-[44px]'}
+              onClick={() => setCreating(value => !value)}
+            >
               {creating ? 'Tutup form' : 'Buat campaign'}
             </Button>
           )}
@@ -170,7 +237,7 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
               )}
               <DropdownMenuSeparator />
               <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">
-                Akun aktif ({actor.id})
+                Pengaturan demo · akun ({actor.id})
               </DropdownMenuLabel>
               {demoIdentities[actor.product].map(id => (
                 <DropdownMenuItem
@@ -191,6 +258,60 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
           </DropdownMenu>
         </div>
       </div>
+
+      {hqNext && campaign && (
+        <NextStepCard
+          testId="hq-campaign-next-step"
+          eyebrow={`Langkah berikutnya · ${campaign.title}`}
+          title={pendingQcCount ? `${pendingQcCount} talent menunggu QC` : 'Tidak ada antrean QC'}
+          detail={
+            pendingQcCount
+              ? 'Periksa kiriman dan storyline yang belum ditinjau.'
+              : `${campaign.assignments.length} talent di campaign ini.`
+          }
+          progress={{
+            done: hqNext.done,
+            total: hqNext.total,
+            label: `${hqNext.done} dari ${hqNext.total} langkah talent selesai`,
+          }}
+          action={
+            pendingQcCount > 0 && (
+              <Button className={`min-h-11 ${focusAction}`} onClick={reviewQc}>
+                Tinjau QC
+              </Button>
+            )
+          }
+        />
+      )}
+
+      {creatorNext && campaign && (
+        <NextStepCard
+          testId="creator-campaign-next-step"
+          eyebrow="Langkah berikutnya"
+          title={
+            creatorNext.step
+              ? `Langkah ${creatorNext.index + 1}: ${creatorNext.step.label} — ${creatorNext.step.detail}`
+              : 'Semua langkah selesai'
+          }
+          detail={
+            creatorNext.step
+              ? `${campaign.title} · dikerjakan di tab Talent & QC.`
+              : 'Tidak ada tugas tersisa untuk assignment ini.'
+          }
+          progress={{
+            done: creatorNext.done,
+            total: creatorNext.total,
+            label: `${creatorNext.done} dari ${creatorNext.total} langkah selesai`,
+          }}
+          action={
+            creatorNext.step && (
+              <Button className={`min-h-11 ${focusAction}`} onClick={() => goToWork(creatorNext.assignment.id)}>
+                {creatorNext.step.state === 'issue' ? 'Perbaiki sekarang' : 'Kerjakan sekarang'}
+              </Button>
+            )
+          }
+        />
+      )}
 
       {(error || readError) && (
         <p role="alert" className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
@@ -318,6 +439,7 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
                 <button
                   key={row.id}
                   type="button"
+                  aria-pressed={isActive}
                   onClick={() => selectCampaign(row.id)}
                   className={`max-w-full rounded-md border px-3.5 py-2 text-left text-sm font-medium leading-snug whitespace-normal transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                     isActive
@@ -351,10 +473,11 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
         return (
         <article key={campaign.id} className="space-y-4 rounded-lg border border-border bg-card p-4 sm:p-5 min-w-0">
           <header className="space-y-3 border-b border-border pb-4">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="min-w-0 flex-1 space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-lg font-semibold leading-snug break-words sm:text-xl">{campaign.title}</h2>
+            <div className="space-y-2">
+              {/* Baris 1: judul + badge identitas, aksi Export di kanan (tidak memakan kolom sendiri). */}
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+                <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+                  <h2 className="text-base font-semibold leading-snug break-words sm:text-lg">{campaign.title}</h2>
                   <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
                     {campaign.brand}
                   </span>
@@ -364,7 +487,14 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
                     </span>
                   ) : null}
                 </div>
-                <p className="text-sm text-muted-foreground break-words">{campaign.brief}</p>
+                {isHq && (
+                  <div className="self-start sm:shrink-0">
+                    <WorksheetExportMenu campaign={campaign} allCampaigns={rows} />
+                  </div>
+                )}
+              </div>
+              {/* Baris 2: deskripsi selebar kartu. */}
+              <p className="text-sm text-muted-foreground break-words">{campaign.brief}</p>
                 <div className="flex flex-wrap items-center gap-1.5 pt-1 text-xs" aria-label="Ringkasan singkat campaign">
                   {campaign.jobRules?.sowFee ? (
                     <span className="rounded-md border border-primary/30 bg-primary/5 px-2.5 py-0.5 font-medium text-primary">
@@ -440,11 +570,9 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
                     )}
                   </div>
                 )}
-              </div>
-              {isHq && <WorksheetExportMenu campaign={campaign} allCampaigns={rows} />}
             </div>
 
-            <nav className="flex flex-wrap gap-2" aria-label="Bagian campaign" role="tablist">
+            <nav className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" aria-label="Bagian campaign" role="tablist">
               {tabs.map(tab => {
                 const selectedTab = activeTab === tab.id;
                 return (
@@ -606,6 +734,7 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
             />
           )}
 
+          {activeTab === 'talent' && <span id="campaign-talent" className="block scroll-mt-24" aria-hidden="true" />}
           {activeTab === 'talent' && (
             <div className="space-y-4">
               {isHq && (
@@ -633,11 +762,12 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
                     <span>{isHq ? 'Filter kreator' : 'Pilih assignment'}</span>
                     <select
                       aria-label={isHq ? 'Filter kreator' : 'Pilih assignment'}
-                      className="h-9 w-full min-w-0 rounded-md border border-input bg-card px-2.5 text-sm font-normal text-foreground"
+                      className="h-11 w-full min-w-0 rounded-md border border-input bg-card px-2.5 font-normal text-foreground"
                       value={effectiveAssignmentFilter}
                       onChange={event => setSelectedAssignmentId(event.target.value)}
                     >
                       {isHq && <option value="all">Semua kreator ({campaign.assignments.length})</option>}
+                      {isHq && <option value={PENDING_QC_FILTER}>Menunggu QC ({pendingQcCount})</option>}
                       {campaign.assignments.map(item => (
                         <option key={item.id} value={item.id}>
                           {item.creatorName}
@@ -650,7 +780,9 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
 
               {visibleAssignments.length === 0 ? (
                 <p className="rounded-md border border-dashed border-border p-4 text-center text-sm text-muted-foreground">
-                  Belum ada talent assignment pada campaign ini.
+                  {effectiveAssignmentFilter === PENDING_QC_FILTER
+                    ? 'Tidak ada assignment yang menunggu QC pada campaign ini.'
+                    : 'Belum ada talent assignment pada campaign ini.'}
                 </p>
               ) : (
                 visibleAssignments.map((assignment, assignmentIndex) => {
@@ -667,7 +799,7 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
                   const batchLabel = campaign.batches.find(batch => batch.id === assignment.batchId)?.name;
                   const assignmentExt = assignment as MatrixAssignmentExt;
                   const dataStatusBadge = assignmentExt.dataStatus ? DATA_STATUS_META[assignmentExt.dataStatus] : null;
-                  return (
+                  const assignmentSection = (
                     <section
                       key={assignment.id}
                       aria-label={`Assignment ${assignment.creatorName}`}
@@ -679,7 +811,7 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
                             {assignment.creatorName}{batchLabel ? ` · ${batchLabel}` : ''}
                           </h4>
                           {dataStatusBadge && (
-                            <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${dataStatusBadge.className}`}>
+                            <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${dataStatusBadge.className}`}>
                               {dataStatusBadge.label}
                             </span>
                           )}
@@ -689,12 +821,12 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
                                 href={assignmentExt.allDataDriveUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="rounded border border-border bg-card px-2 py-0.5 text-[11px] font-medium text-primary underline hover:bg-muted"
+                                className="inline-flex min-h-11 items-center rounded border border-border bg-card px-3 text-xs font-medium text-primary underline hover:bg-muted"
                               >
                                 All Data Drive
                               </a>
                             ) : (
-                              <span className="text-[11px] text-muted-foreground">
+                              <span className="text-xs text-muted-foreground">
                                 Drive: {assignmentExt.allDataDriveUrl}
                               </span>
                             )
@@ -719,6 +851,7 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
 
                       {isHq && <DeliverableEditor onChange={props.onChange} />}
 
+                      <div id={`kerjakan-${assignment.id}`} className="scroll-mt-24">
                       <CreatorWorkflowPanel
                         assignment={assignment}
                         actor={actor}
@@ -727,6 +860,7 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
                         products={campaign.products}
                         stagePlan={campaign.stagePlan}
                       />
+                      </div>
 
                       {renderExecution && (
                         <details className="rounded-md border border-border/70 bg-card/60 p-3" open={defaultExpanded}>
@@ -759,6 +893,20 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
                         </div>
                       </details>
                     </section>
+                  );
+                  if (!collapsePerCreator) return assignmentSection;
+                  return (
+                    <details
+                      key={assignment.id}
+                      open={assignmentIndex === 0}
+                      className="space-y-3 rounded-md border border-border bg-background/60 p-3"
+                    >
+                      <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-2 font-semibold">
+                        <span className="break-words">{assignment.creatorName}</span>
+                        {needsQc(assignment) && <span className={badgeVariants({ variant: 'secondary' })}>Perlu QC</span>}
+                      </summary>
+                      <div className="mt-3">{assignmentSection}</div>
+                    </details>
                   );
                 })
               )}

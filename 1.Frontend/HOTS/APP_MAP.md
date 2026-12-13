@@ -1,6 +1,6 @@
 # cineva-frontend source map
 
-Generated: 2026-12-10T17:35:42.292Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
+Generated: 2026-12-13T11:41:34.251Z. Regex-based inventory; imports/route strings are source observations, not runtime validation.
 
 | File | Lines | Imports | Route definitions |
 |---|---:|---:|---|
@@ -21,7 +21,7 @@ Generated: 2026-12-10T17:35:42.292Z. Regex-based inventory; imports/route string
 | [src/blog/draft.jsx](src/blog/draft.jsx) | 263 | 13 |  |
 | [src/blog/edit.jsx](src/blog/edit.jsx) | 246 | 12 |  |
 | [src/blog/index.jsx](src/blog/index.jsx) | 24 | 7 |  |
-| [src/cineva-preview.tsx](src/cineva-preview.tsx) | 14 | 9 |  |
+| [src/cineva-preview.tsx](src/cineva-preview.tsx) | 15 | 10 |  |
 | [src/components/AddCommentComp.jsx](src/components/AddCommentComp.jsx) | 43 | 1 |  |
 | [src/components/BannerComponent.jsx](src/components/BannerComponent.jsx) | 90 | 9 |  |
 | [src/components/BannerComponentGlobal.jsx](src/components/BannerComponentGlobal.jsx) | 126 | 9 |  |
@@ -259,19 +259,19 @@ Generated: 2026-12-10T17:35:42.292Z. Regex-based inventory; imports/route string
 | [src/features/cineva-campaigns/AssessmentReport.tsx](src/features/cineva-campaigns/AssessmentReport.tsx) | 318 | 4 |  |
 | [src/features/cineva-campaigns/AssignmentEditor.tsx](src/features/cineva-campaigns/AssignmentEditor.tsx) | 56 | 3 |  |
 | [src/features/cineva-campaigns/BudgetPanel.tsx](src/features/cineva-campaigns/BudgetPanel.tsx) | 181 | 7 |  |
-| [src/features/cineva-campaigns/CampaignDesk.tsx](src/features/cineva-campaigns/CampaignDesk.tsx) | 773 | 20 |  |
+| [src/features/cineva-campaigns/CampaignDesk.tsx](src/features/cineva-campaigns/CampaignDesk.tsx) | 921 | 25 |  |
 | [src/features/cineva-campaigns/CampaignEditor.tsx](src/features/cineva-campaigns/CampaignEditor.tsx) | 28 | 3 |  |
 | [src/features/cineva-campaigns/CampaignSetup.tsx](src/features/cineva-campaigns/CampaignSetup.tsx) | 34 | 3 |  |
-| [src/features/cineva-campaigns/CampaignSourceDesk.tsx](src/features/cineva-campaigns/CampaignSourceDesk.tsx) | 78 | 8 |  |
+| [src/features/cineva-campaigns/CampaignSourceDesk.tsx](src/features/cineva-campaigns/CampaignSourceDesk.tsx) | 83 | 8 |  |
 | [src/features/cineva-campaigns/ContentPlannerGridView.tsx](src/features/cineva-campaigns/ContentPlannerGridView.tsx) | 261 | 5 |  |
-| [src/features/cineva-campaigns/ContentPlannerSheetPanel.tsx](src/features/cineva-campaigns/ContentPlannerSheetPanel.tsx) | 974 | 9 |  |
-| [src/features/cineva-campaigns/CreatorWorkflowPanel.tsx](src/features/cineva-campaigns/CreatorWorkflowPanel.tsx) | 170 | 10 |  |
+| [src/features/cineva-campaigns/ContentPlannerSheetPanel.tsx](src/features/cineva-campaigns/ContentPlannerSheetPanel.tsx) | 990 | 9 |  |
+| [src/features/cineva-campaigns/CreatorWorkflowPanel.tsx](src/features/cineva-campaigns/CreatorWorkflowPanel.tsx) | 173 | 10 |  |
 | [src/features/cineva-campaigns/ExecutionPanel.tsx](src/features/cineva-campaigns/ExecutionPanel.tsx) | 184 | 10 |  |
 | [src/features/cineva-campaigns/FinancePanel.tsx](src/features/cineva-campaigns/FinancePanel.tsx) | 115 | 10 |  |
 | [src/features/cineva-campaigns/RatingPanel.tsx](src/features/cineva-campaigns/RatingPanel.tsx) | 59 | 7 |  |
 | [src/features/cineva-campaigns/RegistrationDesk.tsx](src/features/cineva-campaigns/RegistrationDesk.tsx) | 80 | 7 |  |
 | [src/features/cineva-campaigns/StageGantt.tsx](src/features/cineva-campaigns/StageGantt.tsx) | 60 | 1 |  |
-| [src/features/cineva-campaigns/StagePlanPanel.tsx](src/features/cineva-campaigns/StagePlanPanel.tsx) | 119 | 9 |  |
+| [src/features/cineva-campaigns/StagePlanPanel.tsx](src/features/cineva-campaigns/StagePlanPanel.tsx) | 124 | 9 |  |
 | [src/features/cineva-campaigns/WorksheetExportMenu.tsx](src/features/cineva-campaigns/WorksheetExportMenu.tsx) | 169 | 4 |  |
 | [src/features/cineva-campaigns/apiMapping.ts](src/features/cineva-campaigns/apiMapping.ts) | 175 | 3 |  |
 | [src/features/cineva-campaigns/apiRepository.test.ts](src/features/cineva-campaigns/apiRepository.test.ts) | 130 | 8 |  |
@@ -303,16 +303,16 @@ Generated: 2026-12-10T17:35:42.292Z. Regex-based inventory; imports/route string
 | [src/features/cineva-campaigns/workflow.ts](src/features/cineva-campaigns/workflow.ts) | 121 | 4 |  |
 | [src/features/cineva-campaigns/worksheetExport.ts](src/features/cineva-campaigns/worksheetExport.ts) | 553 | 5 |  |
 | [src/features/cineva-hq/BookingConfirmation.tsx](src/features/cineva-hq/BookingConfirmation.tsx) | 24 | 3 |  |
-| [src/features/cineva-hq/ClientsView.tsx](src/features/cineva-hq/ClientsView.tsx) | 109 | 8 |  |
-| [src/features/cineva-hq/EstimatorView.tsx](src/features/cineva-hq/EstimatorView.tsx) | 389 | 8 |  |
-| [src/features/cineva-hq/PlansMock.tsx](src/features/cineva-hq/PlansMock.tsx) | 183 | 4 |  |
-| [src/features/cineva-hq/ResourceScheduler.tsx](src/features/cineva-hq/ResourceScheduler.tsx) | 51 | 9 |  |
+| [src/features/cineva-hq/ClientsView.tsx](src/features/cineva-hq/ClientsView.tsx) | 117 | 10 |  |
+| [src/features/cineva-hq/EstimatorView.tsx](src/features/cineva-hq/EstimatorView.tsx) | 393 | 9 |  |
+| [src/features/cineva-hq/PlansMock.tsx](src/features/cineva-hq/PlansMock.tsx) | 185 | 4 |  |
+| [src/features/cineva-hq/ResourceScheduler.tsx](src/features/cineva-hq/ResourceScheduler.tsx) | 53 | 9 |  |
 | [src/features/cineva-hq/booking.ts](src/features/cineva-hq/booking.ts) | 43 | 1 |  |
 | [src/features/cineva-hq/crewEstimator.test.ts](src/features/cineva-hq/crewEstimator.test.ts) | 44 | 4 |  |
 | [src/features/cineva-hq/crewEstimator.ts](src/features/cineva-hq/crewEstimator.ts) | 53 | 1 |  |
 | [src/features/cineva-inquiries/InquiryDetail.tsx](src/features/cineva-inquiries/InquiryDetail.tsx) | 26 | 7 |  |
 | [src/features/cineva-inquiries/QuoteNegotiation.tsx](src/features/cineva-inquiries/QuoteNegotiation.tsx) | 41 | 8 |  |
-| [src/features/cineva-inquiries/ServiceDesk.tsx](src/features/cineva-inquiries/ServiceDesk.tsx) | 39 | 9 |  |
+| [src/features/cineva-inquiries/ServiceDesk.tsx](src/features/cineva-inquiries/ServiceDesk.tsx) | 52 | 11 |  |
 | [src/features/cineva-inquiries/domain.ts](src/features/cineva-inquiries/domain.ts) | 66 | 6 |  |
 | [src/features/cineva-inquiries/quotes.ts](src/features/cineva-inquiries/quotes.ts) | 51 | 2 |  |
 | [src/features/cineva-inquiries/repository.ts](src/features/cineva-inquiries/repository.ts) | 80 | 7 |  |
@@ -342,7 +342,7 @@ Generated: 2026-12-10T17:35:42.292Z. Regex-based inventory; imports/route string
 | [src/features/cineva-offline/model.ts](src/features/cineva-offline/model.ts) | 24 | 0 |  |
 | [src/features/cineva-offline/portableExport.ts](src/features/cineva-offline/portableExport.ts) | 17 | 2 |  |
 | [src/features/cineva-offline/validation.ts](src/features/cineva-offline/validation.ts) | 39 | 2 |  |
-| [src/features/cineva-reference/ReferenceAccounts.tsx](src/features/cineva-reference/ReferenceAccounts.tsx) | 43 | 8 |  |
+| [src/features/cineva-reference/ReferenceAccounts.tsx](src/features/cineva-reference/ReferenceAccounts.tsx) | 48 | 10 |  |
 | [src/features/cineva-reference/ReferenceSummary.tsx](src/features/cineva-reference/ReferenceSummary.tsx) | 13 | 4 |  |
 | [src/features/cineva-reference/liveSource.ts](src/features/cineva-reference/liveSource.ts) | 11 | 0 |  |
 | [src/features/cineva-reference/profileMapping.ts](src/features/cineva-reference/profileMapping.ts) | 24 | 1 |  |
@@ -358,34 +358,40 @@ Generated: 2026-12-10T17:35:42.292Z. Regex-based inventory; imports/route string
 | [src/features/cineva-services/rules.test.ts](src/features/cineva-services/rules.test.ts) | 74 | 3 |  |
 | [src/features/cineva-services/rules.ts](src/features/cineva-services/rules.ts) | 134 | 1 |  |
 | [src/features/cineva-services/workflow.ts](src/features/cineva-services/workflow.ts) | 72 | 2 |  |
-| [src/features/cineva-shared/CalendarView.tsx](src/features/cineva-shared/CalendarView.tsx) | 20 | 8 |  |
+| [src/features/cineva-shared/CalendarView.tsx](src/features/cineva-shared/CalendarView.tsx) | 71 | 12 |  |
+| [src/features/cineva-shared/CinevaBottomNav.tsx](src/features/cineva-shared/CinevaBottomNav.tsx) | 68 | 6 |  |
 | [src/features/cineva-shared/CinevaOpsPageShell.tsx](src/features/cineva-shared/CinevaOpsPageShell.tsx) | 174 | 5 |  |
 | [src/features/cineva-shared/CinevaOpsSidebar.tsx](src/features/cineva-shared/CinevaOpsSidebar.tsx) | 246 | 11 |  |
-| [src/features/cineva-shared/CinevaProgram.tsx](src/features/cineva-shared/CinevaProgram.tsx) | 346 | 32 |  |
+| [src/features/cineva-shared/CinevaProgram.tsx](src/features/cineva-shared/CinevaProgram.tsx) | 453 | 39 |  |
 | [src/features/cineva-shared/CinevaVendorTheme.tsx](src/features/cineva-shared/CinevaVendorTheme.tsx) | 18 | 1 |  |
-| [src/features/cineva-shared/HotsForm.tsx](src/features/cineva-shared/HotsForm.tsx) | 28 | 4 |  |
-| [src/features/cineva-shared/JobCards.tsx](src/features/cineva-shared/JobCards.tsx) | 149 | 10 |  |
+| [src/features/cineva-shared/HeaderActions.tsx](src/features/cineva-shared/HeaderActions.tsx) | 26 | 2 |  |
+| [src/features/cineva-shared/HotsForm.tsx](src/features/cineva-shared/HotsForm.tsx) | 31 | 4 |  |
+| [src/features/cineva-shared/JobCards.tsx](src/features/cineva-shared/JobCards.tsx) | 216 | 14 |  |
 | [src/features/cineva-shared/JobDetail.tsx](src/features/cineva-shared/JobDetail.tsx) | 231 | 10 |  |
 | [src/features/cineva-shared/JobEditor.tsx](src/features/cineva-shared/JobEditor.tsx) | 47 | 6 |  |
+| [src/features/cineva-shared/NextStepCard.tsx](src/features/cineva-shared/NextStepCard.tsx) | 62 | 2 |  |
 | [src/features/cineva-shared/OpsTodayPage.tsx](src/features/cineva-shared/OpsTodayPage.tsx) | 326 | 11 |  |
-| [src/features/cineva-shared/ProductSidebar.tsx](src/features/cineva-shared/ProductSidebar.tsx) | 144 | 7 |  |
+| [src/features/cineva-shared/PageActions.tsx](src/features/cineva-shared/PageActions.tsx) | 17 | 2 |  |
+| [src/features/cineva-shared/ProductSidebar.tsx](src/features/cineva-shared/ProductSidebar.tsx) | 180 | 7 |  |
 | [src/features/cineva-shared/RoleRoute.tsx](src/features/cineva-shared/RoleRoute.tsx) | 38 | 4 |  |
-| [src/features/cineva-shared/SummaryCards.tsx](src/features/cineva-shared/SummaryCards.tsx) | 60 | 3 |  |
+| [src/features/cineva-shared/ScreenTabs.tsx](src/features/cineva-shared/ScreenTabs.tsx) | 35 | 2 |  |
+| [src/features/cineva-shared/SummaryCards.tsx](src/features/cineva-shared/SummaryCards.tsx) | 71 | 4 |  |
 | [src/features/cineva-shared/WorkspaceContext.tsx](src/features/cineva-shared/WorkspaceContext.tsx) | 70 | 2 |  |
 | [src/features/cineva-shared/assistant.ts](src/features/cineva-shared/assistant.ts) | 25 | 1 |  |
 | [src/features/cineva-shared/deepLinks.ts](src/features/cineva-shared/deepLinks.ts) | 55 | 0 |  |
 | [src/features/cineva-shared/dummyRepository.ts](src/features/cineva-shared/dummyRepository.ts) | 119 | 2 |  |
 | [src/features/cineva-shared/eavCellAdapter.ts](src/features/cineva-shared/eavCellAdapter.ts) | 66 | 2 |  |
+| [src/features/cineva-shared/focus.ts](src/features/cineva-shared/focus.ts) | 8 | 0 |  |
 | [src/features/cineva-shared/kolTableAdapter.ts](src/features/cineva-shared/kolTableAdapter.ts) | 185 | 5 |  |
-| [src/features/cineva-shared/model.ts](src/features/cineva-shared/model.ts) | 106 | 1 |  |
-| [src/features/cineva-shared/navigation.ts](src/features/cineva-shared/navigation.ts) | 113 | 2 |  |
+| [src/features/cineva-shared/model.ts](src/features/cineva-shared/model.ts) | 113 | 1 |  |
+| [src/features/cineva-shared/navigation.ts](src/features/cineva-shared/navigation.ts) | 131 | 2 |  |
 | [src/features/cineva-shared/roleLanding.ts](src/features/cineva-shared/roleLanding.ts) | 47 | 0 |  |
 | [src/features/cineva-shared/scheduling.ts](src/features/cineva-shared/scheduling.ts) | 31 | 2 |  |
 | [src/features/cineva-support/ConversationPanel.tsx](src/features/cineva-support/ConversationPanel.tsx) | 31 | 7 |  |
-| [src/features/cineva-support/SupportQueue.tsx](src/features/cineva-support/SupportQueue.tsx) | 26 | 5 |  |
+| [src/features/cineva-support/SupportQueue.tsx](src/features/cineva-support/SupportQueue.tsx) | 30 | 7 |  |
 | [src/features/cineva-support/assignment.ts](src/features/cineva-support/assignment.ts) | 47 | 1 |  |
 | [src/features/cineva-support/support.ts](src/features/cineva-support/support.ts) | 35 | 3 |  |
-| [src/features/content-studio/Studio.tsx](src/features/content-studio/Studio.tsx) | 553 | 14 |  |
+| [src/features/content-studio/Studio.tsx](src/features/content-studio/Studio.tsx) | 601 | 15 |  |
 | [src/features/content-studio/TikTokOptions.tsx](src/features/content-studio/TikTokOptions.tsx) | 7 | 2 |  |
 | [src/features/content-studio/Views.tsx](src/features/content-studio/Views.tsx) | 523 | 11 |  |
 | [src/features/content-studio/export.ts](src/features/content-studio/export.ts) | 13 | 1 |  |
@@ -398,7 +404,8 @@ Generated: 2026-12-10T17:35:42.292Z. Regex-based inventory; imports/route string
 | [src/features/content-studio/preview.ts](src/features/content-studio/preview.ts) | 31 | 3 |  |
 | [src/features/content-studio/server.ts](src/features/content-studio/server.ts) | 11 | 4 |  |
 | [src/features/content-studio/types.ts](src/features/content-studio/types.ts) | 5 | 1 |  |
-| [src/features/creator-space/CreatorViews.tsx](src/features/creator-space/CreatorViews.tsx) | 261 | 10 |  |
+| [src/features/creator-space/CreatorHeader.tsx](src/features/creator-space/CreatorHeader.tsx) | 115 | 8 |  |
+| [src/features/creator-space/CreatorViews.tsx](src/features/creator-space/CreatorViews.tsx) | 393 | 14 |  |
 | [src/features/tenant-platform/PilotTicketList.tsx](src/features/tenant-platform/PilotTicketList.tsx) | 32 | 3 |  |
 | [src/features/tenant-platform/WorkspacePage.tsx](src/features/tenant-platform/WorkspacePage.tsx) | 69 | 10 |  |
 | [src/function/function.jsx](src/function/function.jsx) | 9 | 0 |  |

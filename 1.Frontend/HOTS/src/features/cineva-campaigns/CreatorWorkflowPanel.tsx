@@ -37,13 +37,13 @@ export function WorkflowBoard({ campaign }: { campaign: Campaign }) {
   return <section className="space-y-2 rounded-md border border-border bg-card p-4" aria-label="Progres creator" data-testid="workflow-board">
     <h3 className="font-semibold">Progres per creator</h3>
     <div className="w-full max-w-full overflow-x-auto"><table className="min-w-[720px] w-full text-xs">
-      <thead><tr><th className="p-1.5 text-left">Creator</th>{rows[0].steps.map(step => <th key={step.key} className="p-1.5 text-left">{step.label}</th>)}</tr></thead>
+      <thead><tr><th className="sticky left-0 z-10 bg-card p-1.5 text-left">Creator</th>{rows[0].steps.map(step => <th key={step.key} className="p-1.5 text-left">{step.label}</th>)}</tr></thead>
       <tbody>{rows.map(({ item, steps }) => <tr key={item.id} className="border-t border-border">
-        <td className="p-1.5 font-medium">{item.creatorName}</td>
+        <td className="sticky left-0 z-10 bg-card p-1.5 font-medium">{item.creatorName}</td>
         {steps.map(step => <td key={step.key} className="p-1.5"><span className={`block rounded px-1.5 py-0.5 ${tone[step.state]}`} title={step.detail}>{stateLabel[step.state]}</span></td>)}
       </tr>)}</tbody>
     </table></div>
-    <p className="text-xs text-muted-foreground">Arahkan kursor ke sel untuk detail. Draft, posting, insight, dan payment dibaca dari panel pelaksanaan dan keuangan.</p>
+    <p className="text-xs text-muted-foreground">Detail tiap tahap ada di panel creator di bawah. Draft, posting, insight, dan payment dibaca dari panel pelaksanaan dan keuangan.</p>
   </section>;
 }
 
@@ -83,7 +83,7 @@ export function CreatorWorkflowPanel({ assignment, actor, onChange, storylineReq
       {flow.address ? <p className="break-words">{own || hq ? `${flow.address.recipient} · ${flow.address.phone} · ${flow.address.full}` : 'Sudah diisi'}</p> : !own && <p className="text-muted-foreground">Belum diisi creator.</p>}
       {own && !flow.address && <form className="grid grid-cols-1 gap-2 sm:grid-cols-2" onSubmit={event => { event.preventDefault(); act(row => saveAddress(row, actor, { recipient, phone, full }, now())); }}>
         <Input className="w-full min-w-0" aria-label="Nama penerima" placeholder="Nama penerima" value={recipient} onChange={event => setRecipient(event.target.value)}/>
-        <Input className="w-full min-w-0" aria-label="Telepon penerima" placeholder="Nomor telepon aktif" value={phone} onChange={event => setPhone(event.target.value)}/>
+        <Input className="w-full min-w-0" aria-label="Telepon penerima" type="tel" inputMode="tel" autoComplete="tel" placeholder="Nomor telepon aktif" value={phone} onChange={event => setPhone(event.target.value)}/>
         <Textarea className="w-full min-w-0 sm:col-span-2" aria-label="Alamat lengkap" placeholder="Alamat rumah lengkap + patokan" value={full} onChange={event => setFull(event.target.value)}/>
         <Button type="submit" className="sm:col-span-2">Simpan alamat</Button>
       </form>}
@@ -132,7 +132,10 @@ export function CreatorWorkflowPanel({ assignment, actor, onChange, storylineReq
       )}
       {own && flow.receipt && !flow.receipt.issue && <form className="grid grid-cols-1 gap-2 sm:grid-cols-2" onSubmit={event => { event.preventDefault(); act(row => reportProductIssue(row, actor, issue, photo, now())); }}>
         <Input className="w-full min-w-0" aria-label="Masalah produk" placeholder="Cacat produksi / salah kirim" value={issue} onChange={event => setIssue(event.target.value)}/>
-        <Input className="w-full min-w-0" aria-label="Foto bukti produk" type="file" accept=".png,.jpg,.jpeg" onChange={event => setPhoto(event.target.files?.[0]?.name ?? '')}/>
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <label className="inline-flex min-h-11 cursor-pointer items-center rounded-md border border-input px-4 text-sm focus-within:outline focus-within:outline-2 focus-within:outline-primary">Pilih berkas<input className="sr-only" aria-label="Foto bukti produk" type="file" accept=".png,.jpg,.jpeg" onChange={event => setPhoto(event.target.files?.[0]?.name ?? '')}/></label>
+          <span className="min-w-0 break-all text-muted-foreground">{photo || 'Belum ada berkas'}</span>
+        </div>
         <Button type="submit" variant="outline" className="whitespace-normal text-center sm:col-span-2">Laporkan produk tidak sesuai (maks 1x24 jam)</Button>
       </form>}
     </div>

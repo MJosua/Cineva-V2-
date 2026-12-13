@@ -65,12 +65,19 @@ export interface CinevaRepository {
 }
 export const demoClock = new Date('2026-10-18T08:00:00+07:00');
 export const money = (n: number) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
-export const statusLabels: Record<JobStatus, string> = { running: 'Running', wait_pay: 'Wait Pay', done: 'Done' };
+export const statusLabels: Record<JobStatus, string> = { running: 'Berjalan', wait_pay: 'Menunggu bayar', done: 'Selesai' };
 export const jobDate = (value: string) => new Date(value + '+07:00');
+/** Tahap job untuk progres (goal gradient): Berjalan 1 → Menunggu bayar 2 → Selesai 3. */
+export const jobStage: Record<JobStatus, number> = { running: 1, wait_pay: 2, done: 3 };
+/** F5: job aktif berikutnya — yang masih berjalan lebih dulu, lalu menunggu bayar; di dalamnya jadwal terdekat. */
+export const nextJob = (jobs: Job[]) =>
+  jobs
+    .filter((job) => !job.archived && job.status !== 'done')
+    .sort((a, b) => jobStage[a.status] - jobStage[b.status] || a.scheduledAt.localeCompare(b.scheduledAt))[0];
 export function financials(jobs: Job[]) {
     return jobs.reduce((total, job) => ({ fee: total.fee + job.fee, paid: total.paid + job.paid, unpaid: total.unpaid + Math.max(0, job.fee - job.paid), barter: total.barter + job.barter }), { fee: 0, paid: 0, unpaid: 0, barter: 0 });
 }
-export const paymentLabel = (job: Job) => job.fee === 0 ? 'Barter / tanpa cash' : job.paid >= job.fee ? 'Paid' : job.paid > 0 ? 'Partial' : 'Unpaid';
+export const paymentLabel = (job: Job) => job.fee === 0 ? 'Barter / tanpa cash' : job.paid >= job.fee ? 'Lunas' : job.paid > 0 ? 'Sebagian' : 'Belum dibayar';
 export function validateDraft(draft: JobDraft, workspace: Workspace, excludeId?: string) {
     if (!draft.title.trim() || !workspace.clients.some(c => c.id === draft.clientId))
         throw new Error('Judul dan client wajib diisi.');

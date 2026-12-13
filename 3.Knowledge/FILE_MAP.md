@@ -1,13 +1,13 @@
 # Cineva file map
 
-Generated: 2026-12-10T17:35:42.292Z. Static extraction only; route paths can be relative to mount prefixes.
+Generated: 2026-12-13T11:41:34.251Z. Static extraction only; route paths can be relative to mount prefixes.
 
 | Area | Root | Source files | App map |
 |---|---|---:|---|
 | @hots/tenant-contracts | 1.Frontend/packages/tenant-contracts | 3 | [APP_MAP](../1.Frontend/packages/tenant-contracts/APP_MAP.md) |
 | @hots/tenant-client | 1.Frontend/packages/tenant-client | 3 | [APP_MAP](../1.Frontend/packages/tenant-client/APP_MAP.md) |
 | @hots/tenant-server | 2.Backend/packages/tenant-server | 11 | [APP_MAP](../2.Backend/packages/tenant-server/APP_MAP.md) |
-| cineva-frontend | 1.Frontend/HOTS | 631 | [APP_MAP](../1.Frontend/HOTS/APP_MAP.md) |
+| cineva-frontend | 1.Frontend/HOTS | 638 | [APP_MAP](../1.Frontend/HOTS/APP_MAP.md) |
 | cineva-backend | 2.Backend/Integrated-API | 245 | [APP_MAP](../2.Backend/Integrated-API/APP_MAP.md) |
 | @hots/dynamic-form | 1.Frontend/dynamic-form | 10 | [APP_MAP](../1.Frontend/dynamic-form/APP_MAP.md) |
 | @hots/service-form-runtime | 1.Frontend/service-form-runtime | 5 | [APP_MAP](../1.Frontend/service-form-runtime/APP_MAP.md) |
@@ -92,14 +92,17 @@ Generated: 2026-12-10T17:35:42.292Z. Static extraction only; route paths can be 
 - [Usulan DDL Cineva dan uji coba di database terpisah (2 Nov 2026)](architecture/cineva_ddl_trial_2026_11_02.md)
 - [Arah produk Cineva HQ dan Creator Space](architecture/cineva_dual_product_direction_2026_10_18.md)
 - [Audit & E2E Siklus Penuh Admin ↔ KOL — 7 Desember 2026](architecture/cineva_e2e_audit_2026_12_07.md)
+- [Audit psikologi fokus: titik fokus, warna fokus, dan langkah berikutnya (13 Des 2026)](architecture/cineva_focus_hierarchy_audit_2026_12_13.md)
 - [Cineva-Kantor Modernization & Verification Summary (7 Dec 2026)](architecture/cineva_kantor_modernization_2026_12_07.md)
 - [Cineva Matrix 2026 Implementation & Verification Summary (2026-12-07)](architecture/cineva_matrix_2026_implementation_2026_12_07.md)
 - [Pemantapan Cineva: workflow, penawaran, CS dan booking](architecture/cineva_maturity_2026_10_18.md)
+- [Catatan Keputusan Audit Mobile UX Cineva HOTS (13 Desember 2026)](architecture/cineva_mobile_ux_audit_decisions_2026_12_13.md)
 - [Cineva layanan, inquiry dan CS — implementasi frontend dummy](architecture/cineva_service_flow_2026_10_18.md)
 - [USULAN DDL TERKONSOLIDASI untuk Persetujuan Pemilik Skema (BUKAN DDL Otoritatif)](architecture/cineva_target_ddl_consolidated_2026_12_07.md)
 - [Cineva UX Overhaul & Responsive Verification (2026-12-07)](architecture/cineva_ux_overhaul_2026_12_07.md)
 - [Cineva UX/UI Upgrade (P0, P1, P2) — 2026-12-04](architecture/cineva_ux_ui_upgrade_2026_12_04.md)
 - [Theme vendor Cineva — coklat, emas dan putih](architecture/cineva_vendor_theme_2026_10_18.md)
+- [Arah Visual Cineva: Kepadatan, Bentuk, Kedalaman, dan Warna (13 Desember 2026)](architecture/cineva_visual_direction_density_shape_color_2026_12_13.md)
 - [Review pandangan client: assessment kualitas akun dan DP anti-cancel](architecture/client_assessment_dp_review_2026_11_01.md)
 - [Paket demo client: dokumen Melin dan HTML mandiri](architecture/client_demo_melin_2026_10_18.md)
 - [Audit referensi client InstaDeck — 22 Oktober 2026](architecture/client_reference_instadeck_2026_10_22.md)

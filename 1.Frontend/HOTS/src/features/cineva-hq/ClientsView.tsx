@@ -6,6 +6,8 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { HotsForm } from '../cineva-shared/HotsForm';
 import { useWorkspace } from '../cineva-shared/WorkspaceContext';
+import { focusAction } from '../cineva-shared/focus';
+import { NextStepCard } from '../cineva-shared/NextStepCard';
 
 export function ClientsView() {
   const { data, mutate } = useWorkspace();
@@ -21,13 +23,19 @@ export function ClientsView() {
 
   return (
     <section className="space-y-4 min-w-0">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-semibold">Brand &amp; client CRM</h2>
-          <p className="text-sm text-muted-foreground">{data.clients.length} brand terdaftar pada workspace ini.</p>
-        </div>
-        <Button onClick={() => setOpen(true)}>Tambah client</Button>
-      </div>
+      {/* F4/F5: titik fokus = keadaan portofolio brand; judul "Brand & client CRM" mengulang judul halaman (L6). */}
+      {(() => {
+        const active = data.clients.filter(c => data.jobs.some(j => j.clientId === c.id && !j.archived && j.status !== 'done')).length;
+        return (
+          <NextStepCard
+            testId="clients-next-step"
+            eyebrow="Brand & client"
+            title={`${data.clients.length} brand · ${active} dengan project aktif`}
+            detail={`${data.clients.length - active} brand belum punya project berjalan.`}
+            action={<Button className={`min-h-11 ${focusAction}`} onClick={() => setOpen(true)}>Tambah client</Button>}
+          />
+        );
+      })()}
 
       <Input
         className="min-w-0 w-full max-w-md"

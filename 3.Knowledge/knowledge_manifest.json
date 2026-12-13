@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T17:35:42.292Z",
+  "generatedAt": "2026-12-13T11:41:34.251Z",
   "documents": [
     {
       "path": "1.Frontend/HOTS/docs/CHANGELOG.md",
@@ -1692,6 +1692,81 @@
       ]
     },
     {
+      "path": "3.Knowledge/architecture/cineva_focus_hierarchy_audit_2026_12_13.md",
+      "sha256": "8fb072849d84dd185ba9a4d23afd27b87e7d63ed0d4caa8fdb63a246d95a60fb",
+      "title": "Audit psikologi fokus: titik fokus, warna fokus, dan langkah berikutnya (13 Des 2026)",
+      "headings": [
+        {
+          "heading": "Audit psikologi fokus: titik fokus, warna fokus, dan langkah berikutnya (13 Des 2026)",
+          "line": 1
+        },
+        {
+          "heading": "1. Riset: prinsip yang dipakai",
+          "line": 15
+        },
+        {
+          "heading": "2. Metode",
+          "line": 28
+        },
+        {
+          "heading": "3. Hasil ukur",
+          "line": 43
+        },
+        {
+          "heading": "3.1 Desktop 1440×900",
+          "line": 45
+        },
+        {
+          "heading": "3.2 HP 390×844",
+          "line": 62
+        },
+        {
+          "heading": "3.3 Kontras warna fokus",
+          "line": 74
+        },
+        {
+          "heading": "3.4 Squint test (blur 6px, 1440)",
+          "line": 84
+        },
+        {
+          "heading": "3.5 Gerak",
+          "line": 89
+        },
+        {
+          "heading": "4. Diagnosis",
+          "line": 95
+        },
+        {
+          "heading": "5. Usulan aturan fokus (F1–F6)",
+          "line": 110
+        },
+        {
+          "heading": "6. Penerapan per layar (usulan)",
+          "line": 140
+        },
+        {
+          "heading": "7. Urutan implementasi yang disarankan",
+          "line": 152
+        },
+        {
+          "heading": "7.1 Hasil setelah F1–F3 (13 Des 2026)",
+          "line": 161
+        },
+        {
+          "heading": "7.2 Hasil setelah F4–F5 (13 Des 2026)",
+          "line": 173
+        },
+        {
+          "heading": "7.3 F4 di semua layar, alat ukur dikoreksi (13 Des 2026, K27)",
+          "line": 189
+        },
+        {
+          "heading": "8. Belum dicakup",
+          "line": 209
+        }
+      ]
+    },
+    {
       "path": "3.Knowledge/architecture/cineva_kantor_modernization_2026_12_07.md",
       "sha256": "03fe11bba72525774c83a7567b8226e0dd41e99e62581f1289347bb2e14068db",
       "title": "Cineva-Kantor Modernization & Verification Summary (7 Dec 2026)",
@@ -1797,6 +1872,153 @@
         {
           "heading": "Batas lanjutan",
           "line": 75
+        }
+      ]
+    },
+    {
+      "path": "3.Knowledge/architecture/cineva_mobile_ux_audit_decisions_2026_12_13.md",
+      "sha256": "9076e04e92ca5ea3935cd432e80073bff3ac743491773c95c20327f4a93da661",
+      "title": "Catatan Keputusan Audit Mobile UX Cineva HOTS (13 Desember 2026)",
+      "headings": [
+        {
+          "heading": "Catatan Keputusan Audit Mobile UX Cineva HOTS (13 Desember 2026)",
+          "line": 1
+        },
+        {
+          "heading": "Cara kerja dan sumber bukti",
+          "line": 13
+        },
+        {
+          "heading": "Hasil audit otomatis 390px: sebelum dan sesudah",
+          "line": 24
+        },
+        {
+          "heading": "Kasus keputusan",
+          "line": 37
+        },
+        {
+          "heading": "K1. Navigasi HP hanya lewat hamburger",
+          "line": 41
+        },
+        {
+          "heading": "K2. Ring fokus emas hampir tidak terlihat",
+          "line": 56
+        },
+        {
+          "heading": "K3. Checkbox jadi batang tipis dan tinggi",
+          "line": 65
+        },
+        {
+          "heading": "K4. Kolom isian bikin iPhone zoom sendiri",
+          "line": 74
+        },
+        {
+          "heading": "K5. Tipe keyboard salah di form",
+          "line": 82
+        },
+        {
+          "heading": "K6. Kartu \"Menunggu QC\" tidak bisa diketuk",
+          "line": 89
+        },
+        {
+          "heading": "K7. Kalender selalu terbuka 19 Oktober",
+          "line": 100
+        },
+        {
+          "heading": "K8. Label status campur bahasa Inggris",
+          "line": 113
+        },
+        {
+          "heading": "K9. Angka rupiah terpotong di tengah",
+          "line": 123
+        },
+        {
+          "heading": "K10. Dashboard HQ terlalu panjang (8 KPI)",
+          "line": 128
+        },
+        {
+          "heading": "K11. Kontrol demo bercampur dengan kerja nyata",
+          "line": 135
+        },
+        {
+          "heading": "K12. Halaman campaign sangat panjang dan ada petunjuk hover-only",
+          "line": 144
+        },
+        {
+          "heading": "K13. Target sentuh dan teks kecil di area campaign",
+          "line": 152
+        },
+        {
+          "heading": "K14. Header lipatan `<summary>` setinggi 20–24px",
+          "line": 162
+        },
+        {
+          "heading": "K15. Shell: drawer, pindah produk, scroll, loading, error",
+          "line": 168
+        },
+        {
+          "heading": "K16. Dashboard Creator tanpa \"apa berikutnya\"",
+          "line": 184
+        },
+        {
+          "heading": "K17. Tombol Export memakan kolom sendiri di header campaign",
+          "line": 192
+        },
+        {
+          "heading": "K18. Pita header kosong di kanan atas (pelanggaran L3, L6)",
+          "line": 214
+        },
+        {
+          "heading": "K19. Sidebar: semua grup terbuka, tidak ada menu utama (pelanggaran L5)",
+          "line": 227
+        },
+        {
+          "heading": "K20. Campaign Creator: daftar dan detail ditumpuk di satu halaman (pelanggaran L2, L4) — **TERBUKA**",
+          "line": 236
+        },
+        {
+          "heading": "K21. Kontrol bulan dobel di halaman kalender (pelanggaran L6)",
+          "line": 247
+        },
+        {
+          "heading": "K22. Baris judul halaman kosong di kanan (pelanggaran L3)",
+          "line": 257
+        },
+        {
+          "heading": "K23. Pengingat ada di sidebar, padahal kanan atas header kosong",
+          "line": 268
+        },
+        {
+          "heading": "K24. Audit menu Creator: 13 menu untuk fungsi yang masih sederhana",
+          "line": 297
+        },
+        {
+          "heading": "K25. Fokus: satu warna = \"lakukan ini\" (F1–F3 dari audit fokus)",
+          "line": 347
+        },
+        {
+          "heading": "K26. Fokus: titik fokus dominan + langkah berikutnya selalu terlihat (F4–F5)",
+          "line": 379
+        },
+        {
+          "heading": "K27. F4 wajib di semua layar + koreksi alat ukur",
+          "line": 422
+        },
+        {
+          "heading": "K28. Konsistensi radius, padding, warna (USULAN, belum diterapkan)",
+          "line": 476
+        },
+        {
+          "heading": "Diagnosis yang dikoreksi",
+          "line": 500
+        },
+        {
+          "heading": "Ditunda (bukan bagian perubahan ini)",
+          "line": 506
+        },
+        {
+          "heading": "Dampak ke pengujian",
+          "line": 515
         }
       ]
     },
@@ -1980,6 +2202,65 @@
         {
           "heading": "Validasi",
           "line": 26
+        }
+      ]
+    },
+    {
+      "path": "3.Knowledge/architecture/cineva_visual_direction_density_shape_color_2026_12_13.md",
+      "sha256": "28b99b6cbb60b1b98144de269c90ebbaa8040585ff45e93170c370e875c14ba6",
+      "title": "Arah Visual Cineva: Kepadatan, Bentuk, Kedalaman, dan Warna (13 Desember 2026)",
+      "headings": [
+        {
+          "heading": "Arah Visual Cineva: Kepadatan, Bentuk, Kedalaman, dan Warna (13 Desember 2026)",
+          "line": 1
+        },
+        {
+          "heading": "1. Kondisi saat ini [Ukur]",
+          "line": 20
+        },
+        {
+          "heading": "2. Kepadatan (compact view)",
+          "line": 35
+        },
+        {
+          "heading": "Temuan riset",
+          "line": 37
+        },
+        {
+          "heading": "Kesimpulan untuk Cineva",
+          "line": 48
+        },
+        {
+          "heading": "3. Bentuk: radius, border, shadow",
+          "line": 59
+        },
+        {
+          "heading": "Temuan riset (angka terverifikasi dari file token)",
+          "line": 61
+        },
+        {
+          "heading": "Token usulan untuk Cineva",
+          "line": 75
+        },
+        {
+          "heading": "4. Warna: gradasi dan glass",
+          "line": 95
+        },
+        {
+          "heading": "Temuan riset",
+          "line": 97
+        },
+        {
+          "heading": "Kesimpulan untuk Cineva",
+          "line": 110
+        },
+        {
+          "heading": "5. Pelanggaran aksesibilitas yang ditemukan saat riset (harus diperbaiki terlepas dari arah visual)",
+          "line": 132
+        },
+        {
+          "heading": "6. Urutan penerapan yang disarankan",
+          "line": 136
         }
       ]
     },
@@ -3218,7 +3499,7 @@
     },
     {
       "path": "3.Knowledge/architecture/ui_ux_simplification_mobile_standard_2026_12_10.md",
-      "sha256": "4608c4aaf02f3c2d4fba36037455f07e9ac0f2a314b4859d00f39b0636183685",
+      "sha256": "2fed214ed76a7a4490014f897208dbe7dba768bb574a337acffd022960e55336",
       "title": "Standar Simplifikasi UI/UX & Fundamental Mobile Web (Cineva)",
       "headings": [
         {
@@ -3234,8 +3515,20 @@
           "line": 33
         },
         {
-          "heading": "3. Checklist Audit Pass/Fail (Sebelum Selesai Edit UI)",
+          "heading": "3A. Aturan Tata Letak Tanpa Ruang Mati (ditambahkan 2026-12-13)",
           "line": 56
+        },
+        {
+          "heading": "3B. Aturan Fokus (usulan, ditambahkan 2026-12-13)",
+          "line": 98
+        },
+        {
+          "heading": "3C. Sistem Visual Apple × Cineva (ditambahkan 2026-12-13, **wajib**)",
+          "line": 124
+        },
+        {
+          "heading": "3. Checklist Audit Pass/Fail (Sebelum Selesai Edit UI)",
+          "line": 165
         }
       ]
     },

@@ -52,7 +52,7 @@ export function StagePlanPanel({ campaign, actor, onChange }: { campaign: Campai
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h3 className="font-semibold">Kalender tahap campaign</h3>
       <div className="flex flex-wrap items-center gap-2">
-        {hq && <select aria-label="Mode kalender HQ" className="h-9 rounded-md border border-input bg-background px-2 text-xs" value={icsMode} onChange={event => setIcsMode(event.target.value as 'aggregated' | 'per_task')}><option value="aggregated">Gabungan per tahap</option><option value="per_task">Per task KOL</option></select>}
+        {hq && <select aria-label="Mode kalender HQ" className="h-11 rounded-md border border-input bg-background px-2 text-sm" value={icsMode} onChange={event => setIcsMode(event.target.value as 'aggregated' | 'per_task')}><option value="aggregated">Gabungan per tahap</option><option value="per_task">Per task KOL</option></select>}
         <Button type="button" variant="outline" size="sm" onClick={exportCalendar}>Unduh Kalender (.ics)</Button>
       </div>
     </div>
@@ -60,7 +60,7 @@ export function StagePlanPanel({ campaign, actor, onChange }: { campaign: Campai
     {!plan && !hq && <p className="text-sm text-muted-foreground">Kalender tahap belum disusun HQ.</p>}
     {!plan && hq && <form className="grid gap-3 sm:grid-cols-3" onSubmit={event => { event.preventDefault();
       act(() => { const next: StagePlan = { templateId, startDate, holidays: dateList(holidays), extensions: [] }; stagePlanCalendar(next); onChange(row => ({ ...row, stagePlan: next })); }); }}>
-      <label className="text-sm">Template tahap<select aria-label="Template tahap" className="mt-1 block h-10 w-full rounded-md border border-input bg-background px-3" value={templateId} onChange={event => setTemplateId(event.target.value)}>{defaultStageTemplates.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+      <label className="text-sm">Template tahap<select aria-label="Template tahap" className="mt-1 block h-11 w-full rounded-md border border-input bg-background px-3" value={templateId} onChange={event => setTemplateId(event.target.value)}>{defaultStageTemplates.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
       <label className="text-sm">Tanggal mulai<Input aria-label="Tanggal mulai tahap" type="date" required value={startDate} onChange={event => setStartDate(event.target.value)}/></label>
       <label className="text-sm sm:col-span-3">Libur nasional dan cuti bersama (YYYY-MM-DD, pisahkan koma; kosongkan bila tidak ada)<Textarea aria-label="Daftar libur" value={holidays} onChange={event => setHolidays(event.target.value)}/></label>
       <Button type="submit" className="sm:col-span-3">Susun kalender tahap</Button>
@@ -87,11 +87,11 @@ export function StagePlanPanel({ campaign, actor, onChange }: { campaign: Campai
             act(() => { const record: StageReopen = assertStageReopen({ stageKey: reopenKey || calendar[0].key, until: reopenUntil, openedBy: 'pic_campaign', clientApproved: clientOk as true, reason: reopenReason.trim() }, calendar);
               onChange(row => ({ ...row, stagePlan: { ...plan, reopens: [...(plan.reopens ?? []), record] } })); setReopenReason(''); setClientOk(false); }); }}>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="block min-w-0 text-sm">Tahap<select aria-label="Tahap dibuka ulang" className="mt-1 block h-10 w-full rounded-md border border-input bg-background px-3" value={reopenKey || calendar[0]?.key} onChange={event => setReopenKey(event.target.value)}>{calendar.map(stage => <option key={stage.key} value={stage.key}>{stage.label}</option>)}</select></label>
+              <label className="block min-w-0 text-sm">Tahap<select aria-label="Tahap dibuka ulang" className="mt-1 block h-11 w-full rounded-md border border-input bg-background px-3" value={reopenKey || calendar[0]?.key} onChange={event => setReopenKey(event.target.value)}>{calendar.map(stage => <option key={stage.key} value={stage.key}>{stage.label}</option>)}</select></label>
               <label className="block min-w-0 text-sm">Terbuka sampai<Input className="mt-1 w-full min-w-0" aria-label="Batas buka ulang" type="date" required value={reopenUntil} onChange={event => setReopenUntil(event.target.value)}/></label>
             </div>
             <label className="block text-sm">Alasan<Textarea aria-label="Alasan buka ulang" value={reopenReason} onChange={event => setReopenReason(event.target.value)} maxLength={2000}/></label>
-            <label className="flex items-center gap-2 text-sm"><input type="checkbox" aria-label="Disetujui klien" checked={clientOk} onChange={event => setClientOk(event.target.checked)}/> Klien sudah menyetujui</label>
+            <label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" checked={clientOk} onChange={event => setClientOk(event.target.checked)}/> Klien sudah menyetujui</label>
             <Button type="submit" size="sm">Buka ulang</Button>
           </form>
         </details>
@@ -101,13 +101,18 @@ export function StagePlanPanel({ campaign, actor, onChange }: { campaign: Campai
             act(() => { const record = validateExtension({ stageKey: stageKey || template.stages[0].key, days: Number(days), reason, proof: proof() }, plan.extensions, template);
               onChange(row => ({ ...row, stagePlan: { ...plan, extensions: [...plan.extensions, record] } })); setReason(''); setProofText(''); setFile(null); }); }}>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="block min-w-0 text-sm">Tahap<select aria-label="Tahap diperpanjang" className="mt-1 block h-10 w-full rounded-md border border-input bg-background px-3" value={stageKey || template.stages[0].key} onChange={event => setStageKey(event.target.value)}>{template.stages.map(stage => <option key={stage.key} value={stage.key}>{stage.label}</option>)}</select></label>
+              <label className="block min-w-0 text-sm">Tahap<select aria-label="Tahap diperpanjang" className="mt-1 block h-11 w-full rounded-md border border-input bg-background px-3" value={stageKey || template.stages[0].key} onChange={event => setStageKey(event.target.value)}>{template.stages.map(stage => <option key={stage.key} value={stage.key}>{stage.label}</option>)}</select></label>
               <label className="block min-w-0 text-sm">Tambahan hari<Input className="mt-1 w-full min-w-0" aria-label="Tambahan hari" type="number" min="1" max={Math.min(extensionLeft, maxExtensionDaysPerRequest)} step="1" value={days} onChange={event => setDays(event.target.value)}/></label>
             </div>
             <label className="block text-sm">Alasan (sakit, bencana, krisis digital, dll.)<Textarea aria-label="Alasan perpanjangan" value={reason} onChange={event => setReason(event.target.value)} maxLength={2000}/></label>
-            <label className="block text-sm">Jenis bukti<select aria-label="Jenis bukti" className="mt-1 block h-10 w-full rounded-md border border-input bg-background px-3" value={proofKind} onChange={event => setProofKind(event.target.value as 'text' | 'png' | 'jpeg')}><option value="text">Teks</option><option value="png">PNG</option><option value="jpeg">JPEG</option></select></label>
+            <label className="block text-sm">Jenis bukti<select aria-label="Jenis bukti" className="mt-1 block h-11 w-full rounded-md border border-input bg-background px-3" value={proofKind} onChange={event => setProofKind(event.target.value as 'text' | 'png' | 'jpeg')}><option value="text">Teks</option><option value="png">PNG</option><option value="jpeg">JPEG</option></select></label>
             {proofKind === 'text' ? <label className="block text-sm">Bukti (teks)<Textarea aria-label="Bukti teks" value={proofText} onChange={event => setProofText(event.target.value)} maxLength={2000}/></label>
-              : <label className="block text-sm">Bukti (berkas {proofKind.toUpperCase()})<Input aria-label="Berkas bukti" type="file" accept={proofKind === 'png' ? '.png' : '.jpg,.jpeg'} onChange={event => { const picked = event.target.files?.[0]; setFile(picked ? { name: picked.name, size: picked.size } : null); }}/></label>}
+              : <div className="space-y-1 text-sm"><span className="block">Bukti (berkas {proofKind.toUpperCase()})</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <label className="inline-flex min-h-11 cursor-pointer items-center rounded-md border border-input px-4 text-sm focus-within:outline focus-within:outline-2 focus-within:outline-primary">Pilih berkas<input aria-label="Berkas bukti" type="file" className="sr-only" accept={proofKind === 'png' ? '.png' : '.jpg,.jpeg'} onChange={event => { const picked = event.target.files?.[0]; setFile(picked ? { name: picked.name, size: picked.size } : null); }}/></label>
+                  <span className="min-w-0 break-all text-muted-foreground">{file?.name ?? 'Belum ada berkas'}</span>
+                </div>
+              </div>}
             <Button type="submit" size="sm">Simpan perpanjangan</Button>
             <p className="text-xs text-muted-foreground">Maksimal 2 kali di waktu berbeda, paling lama 2 hari berturut-turut per izin. Jadwal payment ikut bergeser.</p>
           </form>

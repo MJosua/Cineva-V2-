@@ -1,17 +1,66 @@
-✔ Cash and barter remain distinct, including archived agreements (1.6632ms)
-✔ Payment allows partial/full, rejects zero/negative/overpayment without changing input (1.1031ms)
-✔ Schedule rejects true resource overlap, permits adjacent and independent bookings (18.6236ms)
-✔ Workspace rejects unknown clients/resources, invalid dates and negative fee (0.66ms)
-✔ Starter counts only active jobs; Pro permits additional synthetic jobs (0.5726ms)
-✔ Estimator calculates dummy crew/day/gear rates and rejects invalid counts (0.1984ms)
-✔ Assistant handles Indonesian and English amounts, WIB tomorrow and AM/PM (1.0852ms)
-✔ Assistant ambiguity and invalid hour never produce a job (0.3247ms)
-✔ Dummy repository partitions products and clones data across load/save (0.6468ms)
-ℹ tests 9
-ℹ suites 0
-ℹ pass 9
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 111.6282
+TAP version 13
+# Subtest: Cash and barter remain distinct, including archived agreements
+ok 1 - Cash and barter remain distinct, including archived agreements
+  ---
+  duration_ms: 2.7785
+  ...
+# Subtest: Payment allows partial/full, rejects zero/negative/overpayment without changing input
+ok 2 - Payment allows partial/full, rejects zero/negative/overpayment without changing input
+  ---
+  duration_ms: 0.9331
+  ...
+# Subtest: Schedule rejects true resource overlap, permits adjacent and independent bookings
+not ok 3 - Schedule rejects true resource overlap, permits adjacent and independent bookings
+  ---
+  duration_ms: 19.5854
+  location: 'Y:\\Project\\cineva\\Cineva-V2-\\3.Knowledge\\scripts\\dual_product_2026_10_18\\contracts.bundle.cjs:3468:30'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (Y:\Project\cineva\Cineva-V2-\3.Knowledge\scripts\dual_product_2026_10_18\contracts.bundle.cjs:3470:25)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: Workspace rejects unknown clients/resources, invalid dates and negative fee
+ok 4 - Workspace rejects unknown clients/resources, invalid dates and negative fee
+  ---
+  duration_ms: 1.2816
+  ...
+# Subtest: Starter counts only active jobs; Pro permits additional synthetic jobs
+ok 5 - Starter counts only active jobs; Pro permits additional synthetic jobs
+  ---
+  duration_ms: 0.9825
+  ...
+# Subtest: Estimator calculates dummy crew/day/gear rates and rejects invalid counts
+ok 6 - Estimator calculates dummy crew/day/gear rates and rejects invalid counts
+  ---
+  duration_ms: 0.2741
+  ...
+# Subtest: Assistant handles Indonesian and English amounts, WIB tomorrow and AM/PM
+ok 7 - Assistant handles Indonesian and English amounts, WIB tomorrow and AM/PM
+  ---
+  duration_ms: 1.3402
+  ...
+# Subtest: Assistant ambiguity and invalid hour never produce a job
+ok 8 - Assistant ambiguity and invalid hour never produce a job
+  ---
+  duration_ms: 0.3891
+  ...
+# Subtest: Dummy repository partitions products and clones data across load/save
+ok 9 - Dummy repository partitions products and clones data across load/save
+  ---
+  duration_ms: 0.9403
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 8
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 133.5499

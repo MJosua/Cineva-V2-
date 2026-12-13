@@ -118,7 +118,7 @@ export function WorksheetExportMenu({ campaign, allCampaigns }: WorksheetExportM
             className="flex w-full items-center justify-between rounded px-2.5 py-1.5 text-left text-xs font-medium text-foreground hover:bg-muted disabled:opacity-50"
           >
             <span>Unduh Worksheet (.xlsx)</span>
-            <span className="text-[10px] text-muted-foreground">4 tab</span>
+            <span className="text-xs text-muted-foreground">4 tab</span>
           </button>
           <button
             type="button"
@@ -128,7 +128,7 @@ export function WorksheetExportMenu({ campaign, allCampaigns }: WorksheetExportM
             className="flex w-full items-center justify-between rounded px-2.5 py-1.5 text-left text-xs font-medium text-foreground hover:bg-muted disabled:opacity-50"
           >
             <span>Salin TSV (Google Sheets)</span>
-            <span className="text-[10px] text-muted-foreground">3 blok</span>
+            <span className="text-xs text-muted-foreground">3 blok</span>
           </button>
           <button
             type="button"
@@ -138,7 +138,7 @@ export function WorksheetExportMenu({ campaign, allCampaigns }: WorksheetExportM
             className="flex w-full items-center justify-between rounded px-2.5 py-1.5 text-left text-xs font-medium text-foreground hover:bg-muted disabled:opacity-50"
           >
             <span>Salin Format Google Docs</span>
-            <span className="text-[10px] text-muted-foreground">HTML</span>
+            <span className="text-xs text-muted-foreground">HTML</span>
           </button>
           <button
             type="button"
@@ -148,7 +148,7 @@ export function WorksheetExportMenu({ campaign, allCampaigns }: WorksheetExportM
             className="flex w-full items-center justify-between rounded px-2.5 py-1.5 text-left text-xs font-medium text-foreground hover:bg-muted disabled:opacity-50"
           >
             <span>Cetak / Simpan PDF</span>
-            <span className="text-[10px] text-muted-foreground">Print</span>
+            <span className="text-xs text-muted-foreground">Print</span>
           </button>
         </div>
       )}

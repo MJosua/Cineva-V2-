@@ -1,11 +1,11 @@
 [
   {
     "file": "cineva-campaigns/ContentPlannerSheetPanel.tsx",
-    "lines": 973
+    "lines": 989
   },
   {
     "file": "cineva-campaigns/CampaignDesk.tsx",
-    "lines": 772
+    "lines": 815
   },
   {
     "file": "cineva-kol/ReviewDesk.tsx",
@@ -40,12 +40,12 @@
     "lines": 467
   },
   {
-    "file": "cineva-hq/EstimatorView.tsx",
-    "lines": 388
+    "file": "cineva-shared/CinevaProgram.tsx",
+    "lines": 428
   },
   {
-    "file": "cineva-shared/CinevaProgram.tsx",
-    "lines": 345
+    "file": "cineva-hq/EstimatorView.tsx",
+    "lines": 388
   },
   {
     "file": "cineva-campaigns/ics.ts",
@@ -61,7 +61,7 @@
   },
   {
     "file": "creator-space/CreatorViews.tsx",
-    "lines": 260
+    "lines": 313
   },
   {
     "file": "cineva-campaigns/ContentPlannerGridView.tsx",
@@ -108,12 +108,12 @@
     "lines": 173
   },
   {
-    "file": "cineva-kol/JobDetailScreen.tsx",
-    "lines": 171
+    "file": "cineva-campaigns/CreatorWorkflowPanel.tsx",
+    "lines": 172
   },
   {
-    "file": "cineva-campaigns/CreatorWorkflowPanel.tsx",
-    "lines": 169
+    "file": "cineva-kol/JobDetailScreen.tsx",
+    "lines": 171
   },
   {
     "file": "cineva-campaigns/WorksheetExportMenu.tsx",
@@ -128,20 +128,20 @@
     "lines": 158
   },
   {
+    "file": "cineva-shared/JobCards.tsx",
+    "lines": 152
+  },
+  {
     "file": "cineva-campaigns/execution.ts",
     "lines": 152
   },
   {
-    "file": "cineva-shared/JobCards.tsx",
-    "lines": 148
+    "file": "cineva-shared/ProductSidebar.tsx",
+    "lines": 150
   },
   {
     "file": "cineva-kol/KolShell.tsx",
     "lines": 147
-  },
-  {
-    "file": "cineva-shared/ProductSidebar.tsx",
-    "lines": 143
   },
   {
     "file": "cineva-campaigns/assessment.ts",
@@ -176,6 +176,10 @@
     "lines": 125
   },
   {
+    "file": "cineva-campaigns/StagePlanPanel.tsx",
+    "lines": 123
+  },
+  {
     "file": "cineva-campaigns/apiRepository.ts",
     "lines": 120
   },
@@ -188,11 +192,11 @@
     "lines": 120
   },
   {
-    "file": "cineva-shared/dummyRepository.ts",
-    "lines": 118
+    "file": "cineva-shared/navigation.ts",
+    "lines": 119
   },
   {
-    "file": "cineva-campaigns/StagePlanPanel.tsx",
+    "file": "cineva-shared/dummyRepository.ts",
     "lines": 118
   },
   {
@@ -202,10 +206,6 @@
   {
     "file": "cineva-campaigns/FinancePanel.tsx",
     "lines": 114
-  },
-  {
-    "file": "cineva-shared/navigation.ts",
-    "lines": 112
   },
   {
     "file": "cineva-campaigns/stages.test.ts",
@@ -244,6 +244,10 @@
     "lines": 84
   },
   {
+    "file": "cineva-campaigns/CampaignSourceDesk.tsx",
+    "lines": 82
+  },
+  {
     "file": "cineva-services/PolicySimulators.tsx",
     "lines": 79
   },
@@ -254,10 +258,6 @@
   {
     "file": "cineva-campaigns/RegistrationDesk.tsx",
     "lines": 79
-  },
-  {
-    "file": "cineva-campaigns/CampaignSourceDesk.tsx",
-    "lines": 77
   },
   {
     "file": "cineva-services/rules.test.ts",
@@ -296,12 +296,20 @@
     "lines": 65
   },
   {
+    "file": "cineva-shared/CinevaBottomNav.tsx",
+    "lines": 64
+  },
+  {
     "file": "cineva-shared/SummaryCards.tsx",
     "lines": 59
   },
   {
     "file": "cineva-campaigns/StageGantt.tsx",
     "lines": 59
+  },
+  {
+    "file": "cineva-shared/CalendarView.tsx",
+    "lines": 58
   },
   {
     "file": "cineva-campaigns/RatingPanel.tsx",
@@ -332,15 +340,15 @@
     "lines": 52
   },
   {
+    "file": "cineva-hq/ResourceScheduler.tsx",
+    "lines": 52
+  },
+  {
     "file": "cineva-kol/kolPilotApi.ts",
     "lines": 50
   },
   {
     "file": "cineva-inquiries/quotes.ts",
-    "lines": 50
-  },
-  {
-    "file": "cineva-hq/ResourceScheduler.tsx",
     "lines": 50
   },
   {
@@ -506,10 +514,6 @@
   {
     "file": "cineva-hq/BookingConfirmation.tsx",
     "lines": 23
-  },
-  {
-    "file": "cineva-shared/CalendarView.tsx",
-    "lines": 19
   },
   {
     "file": "content-studio/offline/model.ts",

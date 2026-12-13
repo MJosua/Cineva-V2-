@@ -329,7 +329,7 @@ export function CalendarPanel(props: Props) {
         </label>
         <div className="flex gap-1">
           {[['week', 'Minggu'], ['month', 'Bulan'], ['list', 'Daftar']].map(([v, l]) => (
-            <Button key={v} size="sm" variant={view === v ? 'default' : 'outline'} onClick={() => setView(v)}>{l}</Button>
+            <Button key={v} size="sm" aria-pressed={view === v} variant={view === v ? 'default' : 'outline'} onClick={() => setView(v)}>{l}</Button>
           ))}
         </div>
         <label className="studio-label">

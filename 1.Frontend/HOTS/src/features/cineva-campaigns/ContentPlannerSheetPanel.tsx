@@ -133,6 +133,8 @@ export function ContentPlannerSheetPanel({
   const [importText, setImportText] = useState('');
   const [showMatrixImport, setShowMatrixImport] = useState(false);
   const [matrixImportText, setMatrixImportText] = useState('');
+  const [matrixFileName, setMatrixFileName] = useState('');
+  const [importFileName, setImportFileName] = useState('');
 
   const insightsMap = useMemo(() => buildInsightsMap(campaign), [campaign]);
   const rows = useMemo(() => toContentPlannerRows(campaign, insightsMap), [campaign, insightsMap]);
@@ -386,7 +388,7 @@ export function ContentPlannerSheetPanel({
               </Button>
               <Button
                 type="button"
-                variant={showGridMode ? 'default' : 'outline'}
+                variant="outline"
                 size="sm"
                 onClick={() => setShowGridMode(value => !value)}
               >
@@ -446,19 +448,26 @@ export function ContentPlannerSheetPanel({
                 Tempel baris dari TEMPLATE MATRIX (IC 100 LIQUID / DJIWA ICE LIQUID) untuk pratinjau campaign, KOL, dan ER.
               </p>
             </div>
-            <label className="text-xs">
-              Unggah (.tsv / .csv)
-              <Input
-                aria-label="Unggah berkas Matrix 2026"
-                type="file"
-                accept=".tsv,.csv,.txt"
-                className="mt-1 h-8 text-xs"
-                onChange={event => {
-                  const file = event.target.files?.[0];
-                  if (file) file.text().then(setMatrixImportText).catch(() => setError('Gagal membaca berkas Matrix 2026.'));
-                }}
-              />
-            </label>
+            <div className="space-y-1 text-xs">
+              <span className="block">Unggah (.tsv / .csv)</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <label className="inline-flex min-h-11 cursor-pointer items-center rounded-md border border-input px-4 text-sm focus-within:outline focus-within:outline-2 focus-within:outline-primary">
+                  Pilih berkas
+                  <input
+                    aria-label="Unggah berkas Matrix 2026"
+                    type="file"
+                    accept=".tsv,.csv,.txt"
+                    className="sr-only"
+                    onChange={event => {
+                      const file = event.target.files?.[0];
+                      setMatrixFileName(file?.name ?? '');
+                      if (file) file.text().then(setMatrixImportText).catch(() => setError('Gagal membaca berkas Matrix 2026.'));
+                    }}
+                  />
+                </label>
+                <span className="min-w-0 break-all text-muted-foreground">{matrixFileName || 'Belum ada berkas'}</span>
+              </div>
+            </div>
           </div>
           <label className="block space-y-1 text-xs">
             Tempel data 3-blok Matrix (TSV/CSV)
@@ -523,20 +532,27 @@ export function ContentPlannerSheetPanel({
         <div className="space-y-3 rounded-md border border-border bg-muted/30 p-3" aria-label="Import Content Planner">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h4 className="text-sm font-medium">Import CSV / TSV dari Google Sheets</h4>
-            <label className="text-xs">
-              Unggah berkas (.csv / .tsv)
-              <Input
-                aria-label="Unggah berkas CSV atau TSV"
-                type="file"
-                accept=".csv,.tsv,.txt"
-                className="mt-1 h-8 text-xs"
-                onChange={event => {
-                  const file = event.target.files?.[0];
-                  if (!file) return;
-                  file.text().then(text => setImportText(text)).catch(() => setError('Gagal membaca berkas impor.'));
-                }}
-              />
-            </label>
+            <div className="space-y-1 text-xs">
+              <span className="block">Unggah berkas (.csv / .tsv)</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <label className="inline-flex min-h-11 cursor-pointer items-center rounded-md border border-input px-4 text-sm focus-within:outline focus-within:outline-2 focus-within:outline-primary">
+                  Pilih berkas
+                  <input
+                    aria-label="Unggah berkas CSV atau TSV"
+                    type="file"
+                    accept=".csv,.tsv,.txt"
+                    className="sr-only"
+                    onChange={event => {
+                      const file = event.target.files?.[0];
+                      setImportFileName(file?.name ?? '');
+                      if (!file) return;
+                      file.text().then(text => setImportText(text)).catch(() => setError('Gagal membaca berkas impor.'));
+                    }}
+                  />
+                </label>
+                <span className="min-w-0 break-all text-muted-foreground">{importFileName || 'Belum ada berkas'}</span>
+              </div>
+            </div>
           </div>
           <label className="block space-y-1 text-xs">
             Tempel isi CSV atau TSV (baris pertama harus header kolom Content Planner)
@@ -648,7 +664,7 @@ export function ContentPlannerSheetPanel({
               Tipe Konten
               <select
                 aria-label="Tipe Konten"
-                className="mt-1 block h-9 w-full rounded-md border border-input bg-background px-2 text-sm"
+                className="mt-1 block h-11 w-full rounded-md border border-input bg-background px-2 text-sm"
                 value={metaForm.contentType}
                 onChange={event => setMetaForm(prev => ({ ...prev, contentType: event.target.value }))}
               >
@@ -664,7 +680,7 @@ export function ContentPlannerSheetPanel({
               Format Konten
               <select
                 aria-label="Format Konten"
-                className="mt-1 block h-9 w-full rounded-md border border-input bg-background px-2 text-sm"
+                className="mt-1 block h-11 w-full rounded-md border border-input bg-background px-2 text-sm"
                 value={metaForm.format}
                 onChange={event => setMetaForm(prev => ({ ...prev, format: event.target.value }))}
               >
@@ -680,7 +696,7 @@ export function ContentPlannerSheetPanel({
               Content Pillar
               <select
                 aria-label="Content Pillar"
-                className="mt-1 block h-9 w-full rounded-md border border-input bg-background px-2 text-sm"
+                className="mt-1 block h-11 w-full rounded-md border border-input bg-background px-2 text-sm"
                 value={metaForm.contentPillar}
                 onChange={event => setMetaForm(prev => ({ ...prev, contentPillar: event.target.value }))}
               >
@@ -696,7 +712,7 @@ export function ContentPlannerSheetPanel({
               Goals
               <select
                 aria-label="Goals"
-                className="mt-1 block h-9 w-full rounded-md border border-input bg-background px-2 text-sm"
+                className="mt-1 block h-11 w-full rounded-md border border-input bg-background px-2 text-sm"
                 value={metaForm.goal}
                 onChange={event => setMetaForm(prev => ({ ...prev, goal: event.target.value }))}
               >
@@ -713,7 +729,7 @@ export function ContentPlannerSheetPanel({
               <Input
                 aria-label="Jam Posting"
                 placeholder="19:00"
-                className="mt-1 h-9"
+                className="mt-1 h-11"
                 value={metaForm.publishTime}
                 onChange={event => setMetaForm(prev => ({ ...prev, publishTime: event.target.value }))}
               />
@@ -724,7 +740,7 @@ export function ContentPlannerSheetPanel({
                 aria-label="Reach"
                 inputMode="numeric"
                 placeholder="0"
-                className="mt-1 h-9"
+                className="mt-1 h-11"
                 value={metaForm.reach}
                 onChange={event => setMetaForm(prev => ({ ...prev, reach: event.target.value }))}
               />
@@ -734,7 +750,7 @@ export function ContentPlannerSheetPanel({
               <Input
                 aria-label="Referensi URL"
                 placeholder="https://..."
-                className="mt-1 h-9"
+                className="mt-1 h-11"
                 value={metaForm.referenceUrl}
                 onChange={event => setMetaForm(prev => ({ ...prev, referenceUrl: event.target.value }))}
               />
@@ -744,7 +760,7 @@ export function ContentPlannerSheetPanel({
               <Input
                 aria-label="Brief Content"
                 placeholder="https://... atau catatan singkat"
-                className="mt-1 h-9"
+                className="mt-1 h-11"
                 value={metaForm.briefLink}
                 onChange={event => setMetaForm(prev => ({ ...prev, briefLink: event.target.value }))}
               />
@@ -765,19 +781,19 @@ export function ContentPlannerSheetPanel({
             </label>
             <label className="text-xs">
               Batch (Editor)
-              <Input aria-label="Batch Editor" placeholder="Batch 1" className="mt-1 h-9" value={metaForm.batchName} onChange={e => setMetaForm(p => ({ ...p, batchName: e.target.value }))} />
+              <Input aria-label="Batch Editor" placeholder="Batch 1" className="mt-1 h-11" value={metaForm.batchName} onChange={e => setMetaForm(p => ({ ...p, batchName: e.target.value }))} />
             </label>
             <label className="text-xs">
               Editor
-              <Input aria-label="Nama Editor" placeholder="Nama video editor" className="mt-1 h-9" value={metaForm.editorName} onChange={e => setMetaForm(p => ({ ...p, editorName: e.target.value }))} />
+              <Input aria-label="Nama Editor" placeholder="Nama video editor" className="mt-1 h-11" value={metaForm.editorName} onChange={e => setMetaForm(p => ({ ...p, editorName: e.target.value }))} />
             </label>
             <label className="text-xs">
               DL Revision
-              <Input aria-label="DL Revision" placeholder="YYYY-MM-DD" className="mt-1 h-9" value={metaForm.revisionDeadline} onChange={e => setMetaForm(p => ({ ...p, revisionDeadline: e.target.value }))} />
+              <Input aria-label="DL Revision" placeholder="YYYY-MM-DD" className="mt-1 h-11" value={metaForm.revisionDeadline} onChange={e => setMetaForm(p => ({ ...p, revisionDeadline: e.target.value }))} />
             </label>
             <label className="text-xs sm:col-span-2">
               E-Link (Hasil Edit / Drive)
-              <Input aria-label="E-Link" placeholder="https://drive.google.com/..." className="mt-1 h-9" value={metaForm.eLink} onChange={e => setMetaForm(p => ({ ...p, eLink: e.target.value }))} />
+              <Input aria-label="E-Link" placeholder="https://drive.google.com/..." className="mt-1 h-11" value={metaForm.eLink} onChange={e => setMetaForm(p => ({ ...p, eLink: e.target.value }))} />
             </label>
             <label className="text-xs sm:col-span-2 lg:col-span-3">
               Copywriting / Script
@@ -905,7 +921,7 @@ export function ContentPlannerSheetPanel({
                       {row.publishTime ? ` ${row.publishTime}` : ''}
                     </div>
                     {!requiresPosting && (
-                      <span className="mt-0.5 inline-block rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
+                      <span className="mt-0.5 inline-block rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">
                         Asset brand (tanpa posting)
                       </span>
                     )}

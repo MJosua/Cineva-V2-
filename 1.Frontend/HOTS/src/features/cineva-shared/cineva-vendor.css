@@ -17,7 +17,7 @@ html[data-hots-vendor="cineva"] {
   --accent-foreground: 28 40% 20%;
   --border: 36 12% 84%;
   --input: 30 10% 58%;
-  --ring: 38 72% 44%;
+  --ring: 28 46% 30%;
   --sidebar-background: 25 28% 11%;
   --sidebar-foreground: 40 30% 92%;
   --sidebar-primary: 41 72% 62%;
@@ -34,6 +34,13 @@ html[data-hots-vendor="cineva"] {
   --radius: 0.375rem;
   --cineva-gold: #c8922a;
   --cineva-gold-hover: #a87a20;
+  /* F3 (cineva_focus_hierarchy_audit_2026_12_13): satu warna fokus = "lakukan ini". Emas sebagai latar,
+     teks gelap 5,77:1, tepi emas tua 5,07:1 terhadap latar halaman. Emas tidak dipakai sebagai warna teks. */
+  --cineva-focus: 39 65% 47%;
+  --cineva-focus-hover: 40 70% 55%;
+  --cineva-focus-foreground: 25 28% 13%;
+  --cineva-focus-border: 38 77% 31%;
+  color-scheme: light;
 }
 
 html.dark[data-hots-vendor="cineva"] {
@@ -68,6 +75,11 @@ html.dark[data-hots-vendor="cineva"] {
   --destructive: 0 75% 73%;
   --destructive-foreground: 25 16% 8%;
   --radius: 0.375rem;
+  --cineva-focus: 41 72% 62%;
+  --cineva-focus-hover: 41 78% 70%;
+  --cineva-focus-foreground: 25 28% 11%;
+  --cineva-focus-border: 41 72% 70%;
+  color-scheme: dark;
 }
 
 /* Founder / Production-House layout & typography (scoped to cineva vendor) */
@@ -125,6 +137,39 @@ html.dark[data-hots-vendor="cineva"] .text-primary-foreground {
   color: hsl(var(--primary-foreground));
 }
 
+/* F1/F3: aksi "langkah berikutnya" (maks. 1 per layar). Dipasang lewat kelas `cineva-focus` (lihat focus.ts).
+   Ditaruh setelah aturan .bg-primary agar menang pada spesifisitas yang sama. */
+html[data-hots-vendor="cineva"] :is(a, button).cineva-focus,
+html.dark[data-hots-vendor="cineva"] :is(a, button).cineva-focus,
+html[data-hots-vendor="cineva"] [data-cineva-focus-submit] .hdf-submit {
+  background-color: hsl(var(--cineva-focus));
+  color: hsl(var(--cineva-focus-foreground));
+  border: 1px solid hsl(var(--cineva-focus-border));
+  font-weight: 600;
+  box-shadow: 0 1px 2px hsl(25 40% 20% / 0.12);
+}
+html[data-hots-vendor="cineva"] :is(a, button).cineva-focus:hover,
+html.dark[data-hots-vendor="cineva"] :is(a, button).cineva-focus:hover,
+html[data-hots-vendor="cineva"] [data-cineva-focus-submit] .hdf-submit:hover {
+  background-color: hsl(var(--cineva-focus-hover));
+  color: hsl(var(--cineva-focus-foreground));
+}
+
+/* F2: status terpilih (tab, chip, tanggal, filter) bukan warna aksi. Netral terang + teks tebal + cincin dalam
+   espresso (emas di tema gelap). Berlaku untuk elemen yang mengumumkan statusnya lewat ARIA. */
+html[data-hots-vendor="cineva"] :is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"]).bg-primary,
+html.dark[data-hots-vendor="cineva"] :is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"]).bg-primary {
+  background-color: hsl(var(--accent));
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--primary));
+  box-shadow: inset 0 0 0 1px hsl(var(--primary));
+  font-weight: 600;
+}
+html[data-hots-vendor="cineva"] :is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"]).bg-primary .text-primary-foreground,
+html.dark[data-hots-vendor="cineva"] :is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"]).bg-primary .text-primary-foreground {
+  color: inherit;
+}
+
 /* Flat crisp cards, clean select controls & accessible gold focus */
 html[data-hots-vendor="cineva"] main :is(article, section, details, form).border {
   border-radius: 6px;
@@ -134,9 +179,10 @@ html[data-hots-vendor="cineva"] main article.rounded-lg {
   background: hsl(var(--card));
   padding: 1.25rem 1.5rem;
 }
-html[data-hots-vendor="cineva"] :is(button, input, select, textarea, summary):focus-visible {
-  outline: 2px solid var(--cineva-gold);
+html[data-hots-vendor="cineva"] :is(a, button, input, select, textarea, summary, [role="checkbox"], [role="tab"], [tabindex]):focus-visible {
+  outline: 2px solid hsl(var(--primary));
   outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgb(200 146 42 / 0.45);
 }
 html[data-hots-vendor="cineva"] main :is(input, select, textarea) {
   border-color: hsl(var(--input));
@@ -178,8 +224,8 @@ html[data-hots-vendor="cineva"] [data-cineva-login="card"] form > div.mt-6.text-
 
 /* Tablet & touch ergonomics + mobile 390px overflow prevention */
 @media (pointer: coarse) {
-  html[data-hots-vendor="cineva"] main :is(button, select, input:not([type="checkbox"]):not([type="radio"])) {
-    min-height: 44px;
+  html[data-hots-vendor="cineva"] main :is(button:not([role="checkbox"]):not([role="switch"]):not([role="radio"]), select, input:not([type="checkbox"]):not([type="radio"])) {
+    min-height: 2.75rem;
   }
 }
 @media (max-width: 768px) {
@@ -190,22 +236,67 @@ html[data-hots-vendor="cineva"] [data-cineva-login="card"] form > div.mt-6.text-
   html[data-hots-vendor="cineva"] main article.rounded-lg {
     padding: 1rem;
   }
-  html[data-hots-vendor="cineva"] main button {
+  html[data-hots-vendor="cineva"] main button:not([role="checkbox"]):not([role="switch"]):not([role="radio"]) {
     white-space: normal;
     height: auto;
-    min-height: 2.5rem;
+    min-height: 2.75rem;
     max-width: 100%;
     overflow-wrap: anywhere;
   }
 }
 
 /* Decorative brand accents only: no font/spacing/radius or engine behavior overrides. */
-html[data-hots-vendor="cineva"] [data-cineva-surface="summary"] > div {
-  border-top: 2px solid var(--cineva-gold);
+/* F3/F4: garis emas hanya pada satu KPI yang disorot (data-highlight), bukan semua kartu ringkasan. */
+html[data-hots-vendor="cineva"] [data-cineva-surface="summary"] > [data-highlight="true"] {
+  border-top: 3px solid hsl(var(--cineva-focus));
 }
 html[data-hots-vendor="cineva"] [data-cineva-surface="job"] {
   border-top-color: var(--cineva-gold);
 }
 html[data-hots-vendor="cineva"] [data-sidebar="sidebar"][data-mobile="true"] > div {
   background-color: hsl(var(--sidebar-background));
+}
+
+/* Checkbox / radio sizing (never stretched by the button min-height rules above) */
+html[data-hots-vendor="cineva"] main :is([role="checkbox"], input[type="checkbox"], input[type="radio"]) {
+  width: 1.25rem;
+  height: 1.25rem;
+  min-height: 0;
+  flex-shrink: 0;
+}
+html[data-hots-vendor="cineva"] main input:is([type="checkbox"], [type="radio"]) {
+  accent-color: hsl(var(--primary));
+}
+
+/* Header sidebar trigger lives outside main: keep a 44px touch target */
+html[data-hots-vendor="cineva"] [data-sidebar="trigger"] {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Prevent iOS focus zoom on form controls (16px minimum) */
+@media (max-width: 767px) {
+  html[data-hots-vendor="cineva"] :is(main, [role="dialog"]) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    font-size: 16px;
+  }
+  /* Disclosure headers and button-styled links (Button asChild) reach 44px on phones.
+     summary keeps display:list-item so the native ▸ marker stays. */
+  html[data-hots-vendor="cineva"] main summary {
+    min-height: 2.75rem;
+    padding-block: 0.625rem;
+  }
+  html[data-hots-vendor="cineva"] main a.inline-flex:is(.h-9, .h-10) {
+    min-height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-hots-vendor="cineva"] *,
+  html[data-hots-vendor="cineva"] *::before,
+  html[data-hots-vendor="cineva"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

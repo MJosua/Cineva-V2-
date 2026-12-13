@@ -11,7 +11,7 @@ page.on('pageerror',e=>errors.push(e.message));
 await page.route('**/*',route=>{const url=new URL(route.request().url());if(url.origin!==origin||/\/(auth|api|hotsdashboard|hotsprefs|hots_settings)(\/|$)/.test(url.pathname)){blocked.push(url.href);return route.abort();}return route.continue();});
 const check=async(name,fn)=>{await fn();checks.push({name,status:'passed'});process.stdout.write(`[SERVICES-E2E][PASS] : ${name}\n`);};
 const button=name=>page.getByRole('button',{name,exact:true});
-const nav=label=>page.getByRole('link',{name:label,exact:true}).click();
+const nav=async label=>{const closed=page.locator('[data-sidebar="group-label"][aria-expanded="false"]');for(let i=0;i<8&&await closed.count();i++)await closed.first().click();await page.getByRole('link',{name:label,exact:true}).click();}; // sidebar groups start collapsed (2026-12-13)
 const detail=()=>page.getByTestId('inquiry-detail');
 const open=()=>page.getByRole('button',{name:/^E2E Graduation ·/}).click();
 try {
@@ -45,7 +45,7 @@ try {
    await detail().getByText(/Snapshot tarif DUMMY-2/).waitFor();assert.match(await detail().getByTestId('service-quote').textContent(),/8\.550\.000/);await button('Kirim penawaran').click();await detail().getByText('quoted',{exact:true}).waitFor();
  });
  await check('Other Creator cannot see the inquiry; owner accepts the quote',async()=>{
-   await nav('Creator Space');await nav('Layanan Cineva');await page.getByLabel('Workspace dummy').selectOption('creator-2');await page.getByText('Belum ada permintaan untuk workspace ini.',{exact:true}).waitFor();
+   await nav('Creator Space');await nav('Bantuan & Layanan');await page.getByLabel('Workspace dummy').selectOption('creator-2');await page.getByText('Belum ada permintaan untuk workspace ini.',{exact:true}).waitFor();
    await page.getByLabel('Workspace dummy').selectOption('creator-1');await open();assert.match(await detail().textContent(),/PIC dummy membantu/);await button('Setujui penawaran').click();await detail().getByText('accepted',{exact:true}).waitFor();
  });
  await check('Accepted request converts to one HOTS-compatible dummy project',async()=>{

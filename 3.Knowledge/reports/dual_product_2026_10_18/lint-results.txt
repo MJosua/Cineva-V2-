@@ -1,0 +1,45 @@
+
+Y:\Project\cineva\Cineva-V2-\1.Frontend\HOTS\src\features\cineva-campaigns\AssessmentReport.tsx
+  13:8  warning  Function 'AssessmentReport' has too many lines (173). Maximum allowed is 150  max-lines-per-function
+
+Y:\Project\cineva\Cineva-V2-\1.Frontend\HOTS\src\features\cineva-campaigns\CampaignDesk.tsx
+  700:18  error  Parsing error: Identifier expected. 'const' is a reserved word that cannot be used here
+
+Y:\Project\cineva\Cineva-V2-\1.Frontend\HOTS\src\features\cineva-campaigns\ContentPlannerGridView.tsx
+  54:8  warning  Function 'ContentPlannerGridView' has too many lines (190). Maximum allowed is 150  max-lines-per-function
+
+Y:\Project\cineva\Cineva-V2-\1.Frontend\HOTS\src\features\cineva-campaigns\ContentPlannerSheetPanel.tsx
+  78:8  warning  Function 'ContentPlannerSheetPanel' has too many lines (889). Maximum allowed is 150  max-lines-per-function
+
+Y:\Project\cineva\Cineva-V2-\1.Frontend\HOTS\src\features\cineva-hq\EstimatorView.tsx
+  94:1  warning  Function 'CancellationSimulatorTab' has too many lines (169). Maximum allowed is 150  max-lines-per-function
+
+Y:\Project\cineva\Cineva-V2-\1.Frontend\HOTS\src\features\cineva-kol\AdminDesk.tsx
+   65:5  error    Definition for rule 'react-hooks/exhaustive-deps' was not found       react-hooks/exhaustive-deps
+  182:1  warning  Function 'JobPanel' has too many lines (361). Maximum allowed is 150  max-lines-per-function
+
+Y:\Project\cineva\Cineva-V2-\1.Frontend\HOTS\src\features\cineva-kol\CatalogScreen.tsx
+  38:3  error  Definition for rule 'react-hooks/exhaustive-deps' was not found  react-hooks/exhaustive-deps
+
+Y:\Project\cineva\Cineva-V2-\1.Frontend\HOTS\src\features\cineva-kol\ReviewDesk.tsx
+  36:8  warning  Function 'ReviewDesk' has too many lines (375). Maximum allowed is 150  max-lines-per-function
+
+Y:\Project\cineva\Cineva-V2-\1.Frontend\HOTS\src\features\cineva-shared\CinevaOpsSidebar.tsx
+  84:8  warning  Function 'CinevaOpsSidebar' has too many lines (151). Maximum allowed is 150  max-lines-per-function
+
+Y:\Project\cineva\Cineva-V2-\1.Frontend\HOTS\src\features\cineva-shared\CinevaProgram.tsx
+  111:1  warning  Function 'WorkspaceScreen' has too many lines (306). Maximum allowed is 150  max-lines-per-function
+
+Y:\Project\cineva\Cineva-V2-\1.Frontend\HOTS\src\features\cineva-shared\JobDetail.tsx
+  18:8  warning  Function 'JobDetail' has too many lines (200). Maximum allowed is 150  max-lines-per-function
+
+Y:\Project\cineva\Cineva-V2-\1.Frontend\HOTS\src\features\cineva-shared\OpsTodayPage.tsx
+  47:8  warning  Function 'OpsTodayPage' has too many lines (253). Maximum allowed is 150  max-lines-per-function
+
+Y:\Project\cineva\Cineva-V2-\1.Frontend\HOTS\src\features\content-studio\Studio.tsx
+  78:8  warning  Function 'ContentStudio' has too many lines (445). Maximum allowed is 150  max-lines-per-function
+
+Y:\Project\cineva\Cineva-V2-\1.Frontend\HOTS\src\features\content-studio\Views.tsx
+  210:8  warning  Function 'CalendarPanel' has too many lines (161). Maximum allowed is 150  max-lines-per-function
+
+✖ 15 problems (3 errors, 12 warnings)

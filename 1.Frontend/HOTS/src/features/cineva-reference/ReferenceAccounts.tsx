@@ -6,6 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { readLiveExcel, type ExcelField, type LiveExcel } from './liveSource';
+import { NextStepCard } from '../cineva-shared/NextStepCard';
+import { focusAction } from '../cineva-shared/focus';
 const raw = (value: ExcelField['value']) => value === null || value === '' ? 'Kosong di Excel' : String(value);
 /** Live local reader only; no source cells copied into application ledgers. */
 export function ReferenceAccounts({ basePath }: { basePath: string }) {
@@ -19,14 +21,17 @@ export function ReferenceAccounts({ basePath }: { basePath: string }) {
   useEffect(() => { const timer = window.setInterval(() => setRefresh(n => n + 1), 30000); return () => window.clearInterval(timer); }, []);
   const requested = new URLSearchParams(location.search).get('account');
   const selected = data?.accounts.find(account => account.id === requested) ?? data?.accounts[0];
+  const blocked = !data && Boolean(error);
   return <section className="space-y-5" data-testid="reference-accounts">
+    {/* F4/F5: bila Excel belum terbaca, langkah berikutnya = menjalankan pembaca lokal lalu coba lagi. */}
+    {blocked && <NextStepCard testId="reference-next-step" eyebrow="Langkah berikutnya" title="Jalankan pembaca Excel lokal" detail={<span role="alert">{error}</span>} action={<Button className={`min-h-11 ${focusAction}`} disabled={loading} onClick={() => setRefresh(n => n + 1)}>{loading ? 'Membaca Excel...' : 'Coba baca lagi'}</Button>}/>}
     <div className="space-y-3 rounded-md border border-border bg-muted/40 p-4 text-sm">
       <Badge variant="secondary">Excel live · data asli · hanya baca</Badge>
       <p>Nama dan isi sel ditampilkan apa adanya dari tiga akun terpilih. Data tidak dimasukkan ke database, localStorage atau ledger aplikasi.</p>
       <p>Otomatis baca ulang setiap 30 detik, atau gunakan tombol di bawah. Simpan perubahan di Excel terlebih dahulu. Formula menampilkan nilai cache Excel dan rumus sumber; pembaca tidak menghitung ulang formula.</p>
-      <Button variant="outline" disabled={loading} onClick={() => setRefresh(n => n + 1)}>{loading ? 'Membaca Excel...' : 'Muat ulang dari Excel'}</Button>
+      {!blocked && <Button variant="outline" disabled={loading} onClick={() => setRefresh(n => n + 1)}>{loading ? 'Membaca Excel...' : 'Muat ulang dari Excel'}</Button>}
       {data && <p>Terakhir dibaca: {new Date(data.readAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB</p>}
-      {error && <p role="alert" className="text-destructive">{error}{data ? ' Tampilan masih memakai pembacaan terakhir; belum terbaru.' : ''}</p>}
+      {error && !blocked && <p role="alert" className="text-destructive">{error}{data ? ' Tampilan masih memakai pembacaan terakhir; belum terbaru.' : ''}</p>}
     </div>
     {selected && <>
       <nav className="flex flex-wrap gap-2" aria-label="Pilih akun referensi">{data!.accounts.map(account => <Link key={account.id} aria-current={selected.id === account.id ? 'page' : undefined} className={`rounded-md border px-4 py-2 text-sm font-medium ${selected.id === account.id ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-foreground'}`} to={`${basePath}/creator/reference?account=${account.id}`}>{account.name}</Link>)}</nav>

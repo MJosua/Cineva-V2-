@@ -121,7 +121,7 @@ export function PlansMock() {
     <section className="space-y-5 min-w-0" data-testid="plans-mock" aria-label="Paket Basic, Pro, dan Ultra">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-semibold">Paket layanan Cineva</h2>
+          <h2 className="text-base font-semibold">Paket layanan Cineva</h2>
           <p className="text-sm text-muted-foreground">
             Perbandingan tier Basic, Pro, dan Ultra untuk {activePlan.name} — {activePlan.tagline.toLowerCase()}.
           </p>
@@ -145,7 +145,9 @@ export function PlansMock() {
           <Card
             key={tierItem.tier}
             data-testid={`plan-${activePlan.id}-${tierItem.tier}`}
-            className={`flex flex-col justify-between min-w-0 ${tierItem.highlight ? 'border-primary' : ''}`}
+            // F4 (Von Restorff): hanya tier unggulan yang menonjol — garis emas + harga lebih besar.
+            data-highlight={tierItem.highlight ? 'true' : undefined}
+            className={`flex flex-col justify-between min-w-0 ${tierItem.highlight ? 'border-[hsl(var(--cineva-focus))] border-t-4' : ''}`}
           >
             <CardHeader className="space-y-2">
               <div className="flex items-center justify-between gap-2">
@@ -153,7 +155,7 @@ export function PlansMock() {
                 {tierItem.highlight && <Badge variant="secondary">{tierItem.highlight}</Badge>}
               </div>
               <p className="text-sm text-muted-foreground">{tierItem.subtitle}</p>
-              <p className="pt-1 text-2xl font-semibold tabular-nums">
+              <p className={`pt-1 font-semibold tabular-nums ${tierItem.highlight ? 'text-3xl' : 'text-xl text-muted-foreground'}`}>
                 {rupiah(tierItem.price)}
                 <span className="text-xs font-normal text-muted-foreground"> / bulan</span>
               </p>

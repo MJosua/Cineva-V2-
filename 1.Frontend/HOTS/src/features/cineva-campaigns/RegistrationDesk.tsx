@@ -39,20 +39,20 @@ export function RegistrationDesk({ campaign, actor, repository = registrationRep
     }); }}>
       <Input className="w-full min-w-0" aria-label="Nama lengkap" placeholder="Nama lengkap" value={form.name} onChange={set('name')}/>
       <Input className="w-full min-w-0" aria-label="Domisili" placeholder="Domisili" value={form.city} onChange={set('city')}/>
-      <Input className="w-full min-w-0" aria-label="Umur" type="number" placeholder="Umur" value={form.age} onChange={set('age')}/>
+      <Input className="w-full min-w-0" aria-label="Umur" type="number" inputMode="numeric" placeholder="Umur" value={form.age} onChange={set('age')}/>
       <select aria-label="Gender" className={`${select} w-full min-w-0`} value={form.gender} onChange={set('gender')}><option>Wanita</option><option>Pria</option></select>
-      <Input className="w-full min-w-0" aria-label="WhatsApp" placeholder="No WhatsApp" value={form.whatsapp} onChange={set('whatsapp')}/>
+      <Input className="w-full min-w-0" aria-label="WhatsApp" type="tel" inputMode="tel" autoComplete="tel" placeholder="No WhatsApp" value={form.whatsapp} onChange={set('whatsapp')}/>
       <Input className="w-full min-w-0" aria-label="Pekerjaan" placeholder="Pekerjaan / info" value={form.occupation} onChange={set('occupation')}/>
       <Input className="w-full min-w-0" aria-label="Username Instagram" placeholder="Username Instagram" value={form.ig} onChange={set('ig')}/>
-      <Input className="w-full min-w-0" aria-label="Followers Instagram" placeholder="Followers IG" value={form.igF} onChange={set('igF')}/>
+      <Input className="w-full min-w-0" aria-label="Followers Instagram" inputMode="numeric" placeholder="Followers IG" value={form.igF} onChange={set('igF')}/>
       <Input className="w-full min-w-0" aria-label="Niche Instagram" placeholder="Niche IG" value={form.igN} onChange={set('igN')}/>
       <Input className="w-full min-w-0" aria-label="Username TikTok" placeholder="Username TikTok" value={form.tt} onChange={set('tt')}/>
-      <Input className="w-full min-w-0" aria-label="Followers TikTok" placeholder="Followers TikTok" value={form.ttF} onChange={set('ttF')}/>
+      <Input className="w-full min-w-0" aria-label="Followers TikTok" inputMode="numeric" placeholder="Followers TikTok" value={form.ttF} onChange={set('ttF')}/>
       <Input className="w-full min-w-0" aria-label="Niche TikTok" placeholder="Niche TikTok" value={form.ttN} onChange={set('ttN')}/>
       <Button type="submit" className="md:col-span-2 lg:col-span-3">Kirim pendaftaran</Button>
     </form>}
     {actor.product === 'hq' && <>
-      <div className="flex flex-wrap items-center gap-2 text-sm">{(['semua', 'baru', 'acc', 'ditolak'] as const).map(key => <Button key={key} size="sm" variant={filter === key ? 'default' : 'outline'} onClick={() => setFilter(key)}>{key === 'semua' ? 'Semua' : statusLabels[key]} ({counts[key]})</Button>)}
+      <div className="flex flex-wrap items-center gap-2 text-sm">{(['semua', 'baru', 'acc', 'ditolak'] as const).map(key => <Button key={key} aria-pressed={filter === key} variant={filter === key ? 'default' : 'outline'} onClick={() => setFilter(key)}>{key === 'semua' ? 'Semua' : statusLabels[key]} ({counts[key]})</Button>)}
         <Input aria-label="PIC screening" className="w-full sm:w-44" placeholder="Nama PIC screening" value={pic} onChange={event => setPic(event.target.value)}/></div>
       {filteredRows.length === 0 ? (
         <p className="rounded-md border border-dashed border-border bg-muted/20 px-3 py-4 text-center text-sm text-muted-foreground">
@@ -60,10 +60,10 @@ export function RegistrationDesk({ campaign, actor, repository = registrationRep
         </p>
       ) : (
         <div className="w-full max-w-full overflow-x-auto"><table className="min-w-[860px] w-full text-xs"><thead><tr className="text-left">
-          <th className="p-1.5">Nama</th><th className="p-1.5">Domisili</th><th className="p-1.5">Umur</th><th className="p-1.5">Instagram</th><th className="p-1.5">TikTok</th><th className="p-1.5">WA</th><th className="p-1.5">Status</th><th className="p-1.5">PIC</th><th className="p-1.5">Aksi</th></tr></thead>
+          <th className="sticky left-0 z-10 bg-card p-1.5">Nama</th><th className="p-1.5">Domisili</th><th className="p-1.5">Umur</th><th className="p-1.5">Instagram</th><th className="p-1.5">TikTok</th><th className="p-1.5">WA</th><th className="p-1.5">Status</th><th className="p-1.5">PIC</th><th className="p-1.5">Aksi</th></tr></thead>
           <tbody>{filteredRows.map((row: CreatorRegistration) => { const ig = row.accounts.find(a => a.platform === 'Instagram'), tt = row.accounts.find(a => a.platform === 'TikTok'), dup = dupeOf(row.id);
             return <tr key={row.id} className="border-t border-border align-top" data-testid={`registration-${row.id}`}>
-              <td className="p-1.5 font-medium">{row.name}{dup.map((match, i) => <span key={i} className={`mt-0.5 block rounded px-1 ${match.confirmed ? 'bg-destructive/20 text-destructive' : 'bg-muted'}`}>{match.confirmed ? 'Ganda' : 'Mirip'} ({match.by.join(', ')}) dengan {nameOf(match.ids.find(id => id !== row.id)!)}</span>)}</td>
+              <td className="sticky left-0 z-10 bg-card p-1.5 font-medium">{row.name}{dup.map((match, i) => <span key={i} className={`mt-0.5 block rounded px-1 ${match.confirmed ? 'bg-destructive/20 text-destructive' : 'bg-muted'}`}>{match.confirmed ? 'Ganda' : 'Mirip'} ({match.by.join(', ')}) dengan {nameOf(match.ids.find(id => id !== row.id)!)}</span>)}</td>
               <td className="p-1.5">{row.city}</td><td className="p-1.5">{row.age}</td>
               <td className="p-1.5">{ig ? `@${ig.username} · ${ig.followers?.toLocaleString('id-ID') ?? '-'} · ${ig.niche}` : '-'}</td>
               <td className="p-1.5">{tt ? `@${tt.username} · ${tt.followers?.toLocaleString('id-ID') ?? '-'} · ${tt.niche}` : '-'}</td>

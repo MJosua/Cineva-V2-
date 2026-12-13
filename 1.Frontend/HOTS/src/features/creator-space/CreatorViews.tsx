@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Sparkles, CalendarDays } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -6,19 +7,49 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { useWorkspace } from '../cineva-shared/WorkspaceContext';
 import { JobEditor } from '../cineva-shared/JobEditor';
+import { focusAction } from '../cineva-shared/focus';
+import { NextStepCard } from '../cineva-shared/NextStepCard';
+import { SummaryCards } from '../cineva-shared/SummaryCards';
 import { draftFromPrompt } from '../cineva-shared/assistant';
-import { money, paymentLabel, jobDate, type Job, type JobDraft } from '../cineva-shared/model';
+import { money, paymentLabel, jobDate, jobStage, statusLabels, type Job, type JobDraft } from '../cineva-shared/model';
 
-const creatorReferenceClock = new Date('2026-12-07T08:00:00+07:00');
+export const creatorReferenceClock = new Date('2026-12-07T08:00:00+07:00');
 
 export function PaymentsView({ onSelect }: { onSelect: (job: Job) => void }) {
   const { data } = useWorkspace();
   if (!data) return null;
 
+  // F5: langkah berikutnya = job aktif dengan sisa cash terbesar.
+  const owed = data.jobs
+    .filter((job) => !job.archived && job.fee > job.paid)
+    .sort((a, b) => b.fee - b.paid - (a.fee - a.paid));
+  const next = owed[0];
+
   return (
     <section className="space-y-4">
+      {next ? (
+        <NextStepCard
+          testId="payments-next-step"
+          eyebrow={`Langkah berikutnya · ${owed.length} job belum lunas`}
+          title={`Catat pembayaran ${next.title}`}
+          detail={`Sisa ${money(next.fee - next.paid)} dari fee ${money(next.fee)}`}
+          progress={{
+            done: next.paid,
+            total: next.fee,
+            label: `${money(next.paid)} dari ${money(next.fee)} sudah diterima`,
+          }}
+          action={
+            <Button className={`min-h-11 ${focusAction}`} onClick={() => onSelect(next)}>
+              Catat pembayaran
+            </Button>
+          }
+        />
+      ) : (
+        <NextStepCard eyebrow="Pembayaran" title="Semua fee cash sudah lunas" detail="Tidak ada sisa pembayaran yang perlu dicatat." />
+      )}
+      <SummaryCards jobs={data.jobs} />
       <div>
-        <h2 className="text-xl font-semibold">Pembayaran cash &amp; barter</h2>
+        <h2 className="text-base font-semibold">Pembayaran cash &amp; barter</h2>
         <p className="text-sm text-muted-foreground">
           Catat penerimaan melalui detail job. Pembayaran tidak otomatis menyelesaikan workflow.
         </p>
@@ -30,7 +61,7 @@ export function PaymentsView({ onSelect }: { onSelect: (job: Job) => void }) {
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="font-semibold">{job.title}</h3>
-                  <Badge variant="secondary" className="shrink-0">
+                  <Badge variant="secondary" className="shrink-0 whitespace-nowrap">
                     {paymentLabel(job)}
                   </Badge>
                 </div>
@@ -52,24 +83,107 @@ export function PaymentsView({ onSelect }: { onSelect: (job: Job) => void }) {
   );
 }
 
+export const upcomingJobs = (jobs: Job[]) =>
+  jobs
+    .filter((j) => !j.archived && j.status !== 'done' && jobDate(j.scheduledAt) >= creatorReferenceClock)
+    .sort((a, b) => a.scheduledAt.localeCompare(b.scheduledAt));
+
+export const formatWib = (value: string) =>
+  jobDate(value).toLocaleString('id-ID', {
+    timeZone: 'Asia/Jakarta',
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
+
+/** F4/F5: kartu utama dashboard Creator = jadwal berikutnya + tahap job (goal gradient). */
+export function NextScheduleCard({ onSelect }: { onSelect: (job: Job) => void }) {
+  const { data } = useWorkspace();
+  const { pathname } = useLocation();
+  if (!data) return null;
+
+  const upcoming = upcomingJobs(data.jobs);
+  const next = upcoming[0];
+  const sibling = (screen: string) => {
+    const segments = pathname.replace(/\/+$/, '').split('/');
+    segments[segments.length - 1] = screen;
+    return segments.join('/') || `/${screen}`;
+  };
+  const reminders = (
+    <Link
+      to={sibling('reminders')}
+      className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-4 hover:underline"
+    >
+      Semua pengingat ({upcoming.length})
+    </Link>
+  );
+
+  if (!next) {
+    return (
+      <NextStepCard
+        eyebrow="Jadwal berikutnya"
+        title="Belum ada jadwal mendatang"
+        detail="Tambahkan kolaborasi baru agar jadwal dan pengingat muncul di sini."
+        action={
+          <Button asChild className={`min-h-11 ${focusAction}`}>
+            <Link to={sibling('jobs')}>Buka Kolaborasi</Link>
+          </Button>
+        }
+      />
+    );
+  }
+
+  const step = jobStage[next.status];
+  return (
+    <NextStepCard
+      testId="next-schedule"
+      eyebrow="Jadwal berikutnya"
+      title={next.title}
+      detail={
+        <span className="inline-flex flex-wrap items-center gap-x-2">
+          <CalendarDays className="h-4 w-4 shrink-0" aria-hidden="true" />
+          {formatWib(next.scheduledAt)} WIB · {next.platform}
+        </span>
+      }
+      progress={{ done: step, total: 3, label: `Tahap ${step} dari 3 · ${statusLabels[next.status]}` }}
+      action={
+        <Button className={`min-h-11 ${focusAction}`} onClick={() => onSelect(next)}>
+          Buka detail
+        </Button>
+      }
+      secondary={reminders}
+    />
+  );
+}
+
 export function RemindersView({ onSelect }: { onSelect: (job: Job) => void }) {
   const { data } = useWorkspace();
   if (!data) return null;
 
-  const upcoming = data.jobs
-    .filter((j) => !j.archived && j.status !== 'done' && jobDate(j.scheduledAt) >= creatorReferenceClock)
-    .sort((a, b) => a.scheduledAt.localeCompare(b.scheduledAt));
+  const upcoming = upcomingJobs(data.jobs);
+  const next = upcoming[0];
 
   return (
     <section className="space-y-4">
-      <div>
-        <h2 className="text-xl font-semibold">Pengingat jadwal</h2>
-        <p className="text-sm text-muted-foreground">
-          Referensi tanggal: 7 Desember 2026, 08.00 WIB. Pengingat jadwal tampil langsung di aplikasi.
-        </p>
-      </div>
+      {/* F4/F5: titik fokus = pengingat terdekat (judul "Pengingat jadwal" mengulang judul halaman, L6). */}
+      <NextStepCard
+        testId="reminders-next-step"
+        eyebrow={`Pengingat terdekat · ${upcoming.length} jadwal mendatang`}
+        title={next ? next.title : 'Tidak ada jadwal mendatang'}
+        detail={
+          next
+            ? `${formatWib(next.scheduledAt)} WIB · ${next.platform} · referensi 7 Des 2026, 08.00 WIB`
+            : 'Referensi tanggal: 7 Desember 2026, 08.00 WIB.'
+        }
+        action={
+          next && (
+            <Button className={`min-h-11 ${focusAction}`} onClick={() => onSelect(next)}>
+              Lihat job
+            </Button>
+          )
+        }
+      />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {upcoming.map((job) => (
+        {upcoming.slice(1).map((job) => (
           <Card key={job.id} className="min-w-0">
             <CardContent className="flex h-full flex-col justify-between gap-4 p-5">
               <div>
@@ -78,12 +192,7 @@ export function RemindersView({ onSelect }: { onSelect: (job: Job) => void }) {
                   <span className="break-words">{job.title}</span>
                 </p>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  {jobDate(job.scheduledAt).toLocaleString('id-ID', {
-                    timeZone: 'Asia/Jakarta',
-                    dateStyle: 'medium',
-                    timeStyle: 'short',
-                  })}{' '}
-                  WIB · {job.platform}
+                  {formatWib(job.scheduledAt)} WIB · {job.platform}
                 </p>
               </div>
               <Button variant="outline" className="w-full" onClick={() => onSelect(job)}>
@@ -107,15 +216,34 @@ export function RemindersView({ onSelect }: { onSelect: (job: Job) => void }) {
 export function SubscriptionView() {
   const { data, mutate, busy } = useWorkspace();
   if (!data) return null;
+  const activeJobs = data.jobs.filter((job) => !job.archived && job.status !== 'done').length;
+  const starter = data.plan !== 'pro';
 
   return (
     <section className="space-y-4">
-      <div>
-        <h2 className="text-xl font-semibold">Paket Creator Space</h2>
-        <p className="text-sm text-muted-foreground">
-          Pilih paket yang sesuai dengan kebutuhan kolaborasi dan jadwal produksi kamu.
-        </p>
-      </div>
+      {/* F4/F5: titik fokus = paket aktif + kuota job; satu aksi = naik ke Pro bila masih Starter. */}
+      <NextStepCard
+        testId="plan-next-step"
+        eyebrow="Paket aktif"
+        title={starter ? `Starter · ${activeJobs} dari 3 job aktif` : `Creator Pro · ${activeJobs} job aktif`}
+        detail={
+          starter
+            ? 'Naik ke Creator Pro bila butuh lebih dari 3 job berjalan bersamaan.'
+            : 'Job aktif tanpa batas untuk kolaborasi yang berjalan bersamaan.'
+        }
+        progress={starter ? { done: Math.min(activeJobs, 3), total: 3, label: `Kuota Starter terpakai ${Math.min(activeJobs, 3)} dari 3` } : undefined}
+        action={
+          starter && (
+            <Button
+              className={`min-h-11 ${focusAction}`}
+              disabled={busy}
+              onClick={() => void mutate((current) => ({ ...current, plan: 'pro' }))}
+            >
+              Upgrade ke Creator Pro
+            </Button>
+          )
+        }
+      />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {(['starter', 'pro'] as const).map((plan) => (
           <Card key={plan} className="min-w-0">
@@ -131,12 +259,13 @@ export function SubscriptionView() {
               <p className="text-sm text-muted-foreground">
                 {plan === 'pro'
                   ? 'Job aktif tanpa batas untuk kreator dengan banyak kolaborasi berjalan.'
-                  : 'Maksimal 3 job aktif (Running / Wait Pay) dalam satu waktu.'}
+                  : 'Maksimal 3 job aktif (Berjalan / Menunggu bayar) dalam satu waktu.'}
               </p>
               <div>
                 <Button
                   disabled={busy || data.plan === plan}
-                  variant={plan === 'pro' ? 'default' : 'outline'}
+                  // F1: aksi fokus sudah di kartu paket aktif; tombol perbandingan tetap sekunder.
+                  variant="outline"
                   onClick={() => void mutate((current) => ({ ...current, plan }))}
                 >
                   {data.plan === plan
@@ -166,9 +295,10 @@ export function AssistantView() {
       <Card className="min-w-0">
         <CardHeader>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <CardTitle className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-primary" />
-              Cineva Assistant
+            {/* F4: judul kartu = langkah yang harus dilakukan (judul halaman sudah "Cineva Assistant", L6). */}
+            <CardTitle className="flex items-center gap-2 text-2xl sm:text-3xl">
+              <Sparkles className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+              Ceritakan pekerjaanmu
             </CardTitle>
             <Badge variant="secondary">Asisten Draft Jadwal</Badge>
           </div>
@@ -209,7 +339,7 @@ export function AssistantView() {
               }
             }}
           >
-            <label htmlFor="assistant-prompt" className="block text-sm font-medium">
+            <label htmlFor="assistant-prompt" className="sr-only">
               Ceritakan pekerjaanmu
             </label>
             <Textarea
@@ -220,7 +350,9 @@ export function AssistantView() {
               maxLength={2000}
               required
             />
-            <Button type="submit">Siapkan draft jadwal</Button>
+            <Button type="submit" variant={draft ? 'outline' : 'default'} className={draft ? undefined : focusAction}>
+              Siapkan draft jadwal
+            </Button>
           </form>
           {error && (
             <p role="alert" className="text-sm text-destructive">
@@ -237,11 +369,11 @@ export function AssistantView() {
         <CardContent className="space-y-3">
           {draft ? (
             <div className="space-y-3 rounded-md border border-border p-4" aria-live="polite">
-              <h3 className="font-semibold">{draft.title}</h3>
+              <h3 className="text-xl font-semibold">{draft.title}</h3>
               <p className="text-sm text-muted-foreground">
                 {draft.scheduledAt.replace('T', ' ')} WIB · {money(draft.fee)}
               </p>
-              <Button className="w-full" onClick={() => setOpen(true)}>
+              <Button className={`w-full ${focusAction}`} onClick={() => setOpen(true)}>
                 Periksa &amp; buat job
               </Button>
             </div>

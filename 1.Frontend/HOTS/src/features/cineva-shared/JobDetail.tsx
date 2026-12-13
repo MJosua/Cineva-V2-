@@ -91,7 +91,7 @@ export function JobDetail({ id, onClose }: { id: string; onClose: () => void }) 
             Status pekerjaan
             <select
               aria-label="Status pekerjaan"
-              className="h-10 w-full rounded-md border border-input bg-background px-3"
+              className="h-11 w-full rounded-md border border-input bg-background px-3"
               value={job.status}
               disabled={busy}
               onChange={(e) => void status(e.target.value as JobStatus)}

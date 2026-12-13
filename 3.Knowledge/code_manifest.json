@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T17:35:42.292Z",
+  "generatedAt": "2026-12-13T11:41:34.251Z",
   "files": [
     {
       "app": "@hots/tenant-contracts",
@@ -933,8 +933,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/cineva-preview.tsx",
-      "sha256": "094fc03555e37434b5cf046cd9ba2d7fe84a84261736fdfc4e0cfd3ef584321f",
-      "lines": 14,
+      "sha256": "60f839405d403059ed7af320367de5bbb097225dc9058036e2423665ce3bebf0",
+      "lines": 15,
       "imports": [
         "react",
         "react-dom/client",
@@ -944,7 +944,8 @@
         "./contexts/HeaderContext",
         "./features/cineva-shared/CinevaProgram",
         "./features/cineva-shared/CinevaVendorTheme",
-        "./components/ui/button"
+        "./components/ui/button",
+        "lucide-react"
       ],
       "symbols": [
         "Preview"
@@ -6509,14 +6510,19 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/CampaignDesk.tsx",
-      "sha256": "355c784608b55920877d1ee4c7f3bddcf618c11cb746303797e00ba9b6b340b4",
-      "lines": 773,
+      "sha256": "05bddd0150a0bc42c1c669e23bb877aeed2740c680c2e35736574c4b2e22f556",
+      "lines": 921,
       "imports": [
         "react",
         "lucide-react",
+        "react-router-dom",
+        "@/components/ui/badge",
         "@/components/ui/button",
         "@/components/ui/dropdown-menu",
         "@/components/ui/input",
+        "../cineva-shared/focus",
+        "../cineva-shared/NextStepCard",
+        "./workflow",
         "../cineva-inquiries/domain",
         "../cineva-inquiries/repository",
         "./model",
@@ -6537,7 +6543,14 @@
         "isHttpUrl",
         "DATA_STATUS_META",
         "formatRekapRupiah",
+        "DESK_TABS",
+        "PENDING_QC_FILTER",
+        "needsQc",
+        "deliveries",
+        "storyline",
+        "latestVersion",
         "CampaignDesk",
+        "requested",
         "rows",
         "readError",
         "campaign",
@@ -6548,7 +6561,17 @@
         "selectCampaign",
         "tabs",
         "effectiveAssignmentFilter",
+        "pendingQcCount",
         "visibleAssignments",
+        "collapsePerCreator",
+        "creatorNext",
+        "assignment",
+        "steps",
+        "step",
+        "hqNext",
+        "createIsFocus",
+        "reviewQc",
+        "goToWork",
         "rekapAoA",
         "rekapHeaders",
         "rekapRows",
@@ -6562,7 +6585,8 @@
         "props",
         "batchLabel",
         "assignmentExt",
-        "dataStatusBadge"
+        "dataStatusBadge",
+        "assignmentSection"
       ],
       "endpoints": []
     },
@@ -6602,8 +6626,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/CampaignSourceDesk.tsx",
-      "sha256": "7d38e90155325d9c5adcdf25cd39995c912d2bc3440a6e2ea264dadc5c1e4a3f",
-      "lines": 78,
+      "sha256": "d7a66d6b3886da0572adaf952eae243c7378a3fb7a4d7fcd445bef21099d4f36",
+      "lines": 83,
       "imports": [
         "react",
         "@/components/ui/button",
@@ -6681,8 +6705,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/ContentPlannerSheetPanel.tsx",
-      "sha256": "2756ec905de9083f765b7d2d0a12a00923975e160988cad74282ab6bbc314347",
-      "lines": 974,
+      "sha256": "eec7040ef0ad4821ed8556ac91806a1a22e05a412c8eebf8464071720103530a",
+      "lines": 990,
       "imports": [
         "react",
         "@/components/ui/button",
@@ -6744,8 +6768,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/CreatorWorkflowPanel.tsx",
-      "sha256": "20318a6e6ced710ee8cae81fb45431875d48427717b80c58e7f5cf4af4a9dcd8",
-      "lines": 170,
+      "sha256": "feda232406caf1f3b880610b1389220815f3ba77640e3f7f1eb7ffa46638c2d5",
+      "lines": 173,
       "imports": [
         "react",
         "@/components/ui/button",
@@ -6785,7 +6809,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/ExecutionPanel.tsx",
-      "sha256": "aefc2925fbc0a8f5b5c1d49dc86261e278a2c0e42346ff3ddfa9a00669151510",
+      "sha256": "66e852f99ff37db9709c748b0956d8d9d0f282642446a8d76ea6541b2a421193",
       "lines": 184,
       "imports": [
         "react",
@@ -6825,7 +6849,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/FinancePanel.tsx",
-      "sha256": "46dc727a8366f0bbf494aa0d02550faeeda03765011814801b490e09225d90b5",
+      "sha256": "eb194e6f1c3f18a7e209a7c52020a6784f5b36d2fc72e871f26cdc7cc60372a6",
       "lines": 115,
       "imports": [
         "react",
@@ -6889,7 +6913,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/RegistrationDesk.tsx",
-      "sha256": "1d0f7a20555aa162e5ab7a7a479127f20351eb3c41abe152ab352bcf84aea603",
+      "sha256": "3772d784fca3135354e2b33842d0bd0eb159a4ce79baf02cd74d344f89c59c13",
       "lines": 80,
       "imports": [
         "react",
@@ -6921,7 +6945,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/StageGantt.tsx",
-      "sha256": "2b571cb28a0854cc9d598fe3bc6fcea89420da9b20e7ebd2f69ce314b218555f",
+      "sha256": "2c2d12ddbf70121e180f7837856122ce991cc5880b67acaf0aae2efd28c20a39",
       "lines": 60,
       "imports": [
         "./stages"
@@ -6950,8 +6974,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/StagePlanPanel.tsx",
-      "sha256": "117264c3898407e1d46dfd0740acc897111944e1533150e33c4f9366b33f456c",
-      "lines": 119,
+      "sha256": "58e1931cdcd9e87b738beceffec1aa76049d597e55efa7433c357d715c132672",
+      "lines": 124,
       "imports": [
         "react",
         "@/components/ui/button",
@@ -6990,7 +7014,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/WorksheetExportMenu.tsx",
-      "sha256": "c86eaeb50c9940eb40e8d82dec9d35174a1e42dd585ade5c8958e93d341b88b7",
+      "sha256": "499a0ebe874b025948092593ef9915b1c3c322e20362d233a0616bb9fa4526b8",
       "lines": 169,
       "imports": [
         "react",
@@ -8160,8 +8184,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-hq/ClientsView.tsx",
-      "sha256": "3e2fd9a3afb071322e1b63e2a51ac68a1d0a1c64c625c82d0f381092f4322931",
-      "lines": 109,
+      "sha256": "fecf2900fb28ed600bf1acf56f78b48d759a2f9a1037efbb8419ed79c2bd0813",
+      "lines": 117,
       "imports": [
         "react",
         "@/components/ui/card",
@@ -8170,11 +8194,14 @@
         "@/components/ui/input",
         "@/components/ui/badge",
         "../cineva-shared/HotsForm",
-        "../cineva-shared/WorkspaceContext"
+        "../cineva-shared/WorkspaceContext",
+        "../cineva-shared/focus",
+        "../cineva-shared/NextStepCard"
       ],
       "symbols": [
         "ClientsView",
         "filtered",
+        "active",
         "projectCount",
         "name"
       ],
@@ -8183,12 +8210,13 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-hq/EstimatorView.tsx",
-      "sha256": "2e88fc87f2d7ebc7b12e7c2e4146dc41662565454986dd086d60dfe87e968ba5",
-      "lines": 389,
+      "sha256": "9355ed2087ab6152cd4f1e7bdc7dca859a6764549078d7679012f74f0bc3ca18",
+      "lines": 393,
       "imports": [
         "react",
         "@/components/ui/card",
         "@/components/ui/button",
+        "../cineva-shared/focus",
         "@/components/ui/input",
         "../cineva-shared/HotsForm",
         "../cineva-shared/JobEditor",
@@ -8219,8 +8247,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-hq/PlansMock.tsx",
-      "sha256": "eb4f3f9dc724ddbfc9b4d508080acedc2e2f7ba4287cc600e00cb714ad80bf79",
-      "lines": 183,
+      "sha256": "2bcaf81e392e21682cb9d4dabd5fd982c92a49735a0d35d6678799959a198cd3",
+      "lines": 185,
       "imports": [
         "react",
         "@/components/ui/card",
@@ -8238,8 +8266,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-hq/ResourceScheduler.tsx",
-      "sha256": "e51a0f6f867b6783766f327d6b474ee4937231a04dfbd8e2de7a2860998405cf",
-      "lines": 51,
+      "sha256": "c0862f2be8f6e1aa37b27d2fd94c75d60775185f5320e352b2b93d2a70d2d201",
+      "lines": 53,
       "imports": [
         "react",
         "@/components/ui/card",
@@ -8252,6 +8280,7 @@
         "./BookingConfirmation"
       ],
       "symbols": [
+        "todayWib",
         "ResourceScheduler",
         "job",
         "dirty",
@@ -8371,11 +8400,13 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-inquiries/ServiceDesk.tsx",
-      "sha256": "bcc12e32469a3b7c9ff7726ea0d7cc81b24c49b15cb8c43e668fbed12009b907",
-      "lines": 39,
+      "sha256": "01cb5cffae36b935c6e30f26cc5d9034fc522f9987d0684ae4488ff2452bf7ba",
+      "lines": 52,
       "imports": [
         "react",
         "@/components/ui/button",
+        "../cineva-shared/focus",
+        "../cineva-shared/NextStepCard",
         "../cineva-services/ServiceBriefForm",
         "../cineva-services/RateCardEditor",
         "../cineva-shared/WorkspaceContext",
@@ -8387,6 +8418,11 @@
       "symbols": [
         "ServiceDesk",
         "rows",
+        "isHqActor",
+        "awaiting",
+        "newIsFocus",
+        "serviceTitle",
+        "serviceDetail",
         "run",
         "saved",
         "latest",
@@ -9349,8 +9385,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-reference/ReferenceAccounts.tsx",
-      "sha256": "0354369a3fd0682448014610d78f7a115c77de66304c55d26ba1952165c8cc6e",
-      "lines": 43,
+      "sha256": "6e256ed948dda51c6f6f17b2886a11a15559ad475d65aa3c4eeac87b6037e68f",
+      "lines": 48,
       "imports": [
         "./ReferenceSummary",
         "./profileMapping",
@@ -9359,7 +9395,9 @@
         "@/components/ui/card",
         "@/components/ui/badge",
         "@/components/ui/button",
-        "./liveSource"
+        "./liveSource",
+        "../cineva-shared/NextStepCard",
+        "../cineva-shared/focus"
       ],
       "symbols": [
         "raw",
@@ -9368,7 +9406,8 @@
         "controller",
         "timer",
         "requested",
-        "selected"
+        "selected",
+        "blocked"
       ],
       "endpoints": []
     },
@@ -9471,7 +9510,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-services/RateCardEditor.tsx",
-      "sha256": "ee0bec88bc5148c1b30155615b84830d40d0419b880fbc84d4ee74b60e726808",
+      "sha256": "be137cfbd93143e850a1010b7c02985b43cbc11181f348f68154a62e8eb87777",
       "lines": 11,
       "imports": [
         "../cineva-shared/HotsForm",
@@ -9711,21 +9750,66 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/CalendarView.tsx",
-      "sha256": "90bd4ff48b7ca88c7ee8897ac3373ae7bf97f007fc729349bb290cae65cfeb44",
-      "lines": 20,
+      "sha256": "47caf0666fde474b86a599e14f5bc67fb61ca1bc2029b5c2e03d267225cca4d9",
+      "lines": 71,
       "imports": [
         "react",
+        "lucide-react",
+        "./PageActions",
         "@/components/ui/card",
         "@/components/ui/button",
-        "@/components/ui/input",
         "./JobCards",
+        "./JobEditor",
+        "./NextStepCard",
+        "./focus",
         "./WorkspaceContext",
         "./model",
         "../cineva-hq/ResourceScheduler"
       ],
       "symbols": [
+        "STORAGE_KEY",
+        "todayWib",
+        "isValidDay",
+        "initialDay",
+        "stored",
+        "shiftDay",
+        "ty",
+        "monthTitle",
         "CalendarView",
+        "dayJobs",
+        "dayLabel",
+        "dayCard",
+        "setMonth",
         "day"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-shared/CinevaBottomNav.tsx",
+      "sha256": "cd56037c51b19c6b45102deec180fb0bc949ec8cfbb60ec385f1766191661a29",
+      "lines": 68,
+      "imports": [
+        "react-router-dom",
+        "lucide-react",
+        "@/components/ui/sidebar",
+        "@/lib/utils",
+        "./navigation",
+        "./model"
+      ],
+      "symbols": [
+        "getPrimaryNav",
+        "itemClass",
+        "activeClass",
+        "CinevaBottomNav",
+        "location",
+        "items",
+        "prefix",
+        "screen",
+        "activeKey",
+        "anyActive",
+        "target",
+        "active"
       ],
       "endpoints": []
     },
@@ -9801,17 +9885,17 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/CinevaProgram.tsx",
-      "sha256": "739ae01631aa85bb895ad918aaadb0a19bdfcd03a834251d7c106f880c98e586",
-      "lines": 346,
+      "sha256": "09521cb0168a9bb2c975eab598a8e6ca283224b05ed2c2b60fd3d647e45151c2",
+      "lines": 453,
       "imports": [
         "react",
         "react-router-dom",
         "lucide-react",
         "@hots/app-core",
         "@/components/ui/button",
-        "@/components/ui/badge",
         "@/components/ui/card",
         "@/components/layout/AppLayout",
+        "@/lib/utils",
         "../cineva-reference/ReferenceAccounts",
         "../content-studio/Studio",
         "../cineva-inquiries/ServiceDesk",
@@ -9827,6 +9911,13 @@
         "./dummyRepository",
         "./WorkspaceContext",
         "./ProductSidebar",
+        "./CinevaBottomNav",
+        "./PageActions",
+        "./NextStepCard",
+        "./focus",
+        "./HeaderActions",
+        "./ScreenTabs",
+        "../creator-space/CreatorHeader",
         "./navigation",
         "./SummaryCards",
         "./JobCards",
@@ -9850,15 +9941,23 @@
         "next",
         "WorkspaceScreen",
         "hqMonitoring",
+        "empty",
         "campaigns",
         "pendingQc",
+        "qcCampaign",
+        "qcCampaignCount",
         "campaign",
+        "campaignPending",
         "assignment",
         "deliveries",
         "delivery",
         "storyline",
         "latestVersion",
         "reviewed",
+        "base",
+        "headerActions",
+        "bottomPad",
+        "qcLink",
         "title",
         "activeJobsCount",
         "unpaidJobsCount"
@@ -9882,9 +9981,25 @@
     },
     {
       "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-shared/HeaderActions.tsx",
+      "sha256": "b131f8b07f7558e900981a565569ab8e3bb93004bacb4aecbd1f0caa9f8205ff",
+      "lines": 26,
+      "imports": [
+        "react",
+        "react-dom"
+      ],
+      "symbols": [
+        "HEADER_RIGHT",
+        "HeaderActions",
+        "content"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/HotsForm.tsx",
-      "sha256": "19653269fcaccc9c402960b024d6a117f5fb7093f11ac08b317540fb05ac2b70",
-      "lines": 28,
+      "sha256": "f7cd3ee08aaca510ee9b6301467db5fe1272b48db6447777e0ee780daf666e63",
+      "lines": 31,
       "imports": [
         "react",
         "@hots/dynamic-form",
@@ -9901,15 +10016,16 @@
         "scopedSchema",
         "registry",
         "base",
-        "type"
+        "type",
+        "form"
       ],
       "endpoints": []
     },
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/JobCards.tsx",
-      "sha256": "9f57205678c1dba14dab895ac91829cf5b660b3cc206bef0c471229634bcd692",
-      "lines": 149,
+      "sha256": "6fa06502ae86c9a7066f44e8d267be59122b8307e49bc9bbe33c97674f8ed1f3",
+      "lines": 216,
       "imports": [
         "react",
         "lucide-react",
@@ -9919,19 +10035,30 @@
         "@/components/ui/input",
         "@/components/ui/tabs",
         "./model",
+        "./NextStepCard",
         "./WorkspaceContext",
-        "./JobEditor"
+        "./JobEditor",
+        "./PageActions",
+        "./focus",
+        "@/lib/utils"
       ],
       "symbols": [
         "JobCards",
-        "rows"
+        "rows",
+        "noun",
+        "inScope",
+        "activeCount",
+        "next",
+        "addIsFocus",
+        "when",
+        "add"
       ],
       "endpoints": []
     },
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/JobDetail.tsx",
-      "sha256": "126d752d141a2fecea8b5bea1ac1dda8153dc934e029ebe21d51310a85765872",
+      "sha256": "d98ad6b0e0d73d981be5541d8af4d44f9b8d606feb1af8c5042bd3e289580cff",
       "lines": 231,
       "imports": [
         "react",
@@ -9973,6 +10100,21 @@
         "schema",
         "next",
         "ok"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-shared/NextStepCard.tsx",
+      "sha256": "b819bda68be265005e32838b0756087e4614c9bf1968696d11e0df837e5b71fd",
+      "lines": 62,
+      "imports": [
+        "react",
+        "@/components/ui/card"
+      ],
+      "symbols": [
+        "NextStepCard",
+        "pct"
       ],
       "endpoints": []
     },
@@ -10033,9 +10175,26 @@
     },
     {
       "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-shared/PageActions.tsx",
+      "sha256": "53132763313d6d54886c50a01c8dfbd3cf0c9d05c3c21f9a75a1c8c50a05c1de",
+      "lines": 17,
+      "imports": [
+        "react",
+        "react-dom"
+      ],
+      "symbols": [
+        "PageActionsSlot",
+        "PageActionsProvider",
+        "PageActions",
+        "slot"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/ProductSidebar.tsx",
-      "sha256": "c229e6c5ccadf3cec901c7faa83b83fcc1c2e841eb2286f19551cc704f031fd8",
-      "lines": 144,
+      "sha256": "2822d25a99efd6b193da5be0a4e9e70d35bb545ecf0af94f3827354b969d6e82",
+      "lines": 180,
       "imports": [
         "react",
         "react-router-dom",
@@ -10046,13 +10205,23 @@
         "./model"
       ],
       "symbols": [
+        "GROUPS_KEY",
+        "productLinkClass",
         "ProductSidebar",
         "location",
         "toggleGroup",
-        "isCollapsed",
-        "hasActiveItem",
-        "expanded",
-        "target"
+        "next",
+        "groups",
+        "flagged",
+        "pinned",
+        "pinnedKeys",
+        "prefix",
+        "screen",
+        "isActive",
+        "renderItem",
+        "target",
+        "items",
+        "expanded"
       ],
       "endpoints": []
     },
@@ -10076,18 +10245,35 @@
     },
     {
       "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-shared/ScreenTabs.tsx",
+      "sha256": "b4cdf6a598487b144b61d7ebd5e4298b4a47355e3c6e36448b1bb5d3886d0ad9",
+      "lines": 35,
+      "imports": [
+        "react-router-dom",
+        "@/lib/utils"
+      ],
+      "symbols": [
+        "ScreenTabs",
+        "active"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/SummaryCards.tsx",
-      "sha256": "43bf024fe1252bab7b546e2d1ee6844eca262ea5a2ae486fe4647ccef4194f43",
-      "lines": 60,
+      "sha256": "8a819a5819bd8b4ae81843e00fb3c0464b9629ff0e14aa57414a0e16a50e1e50",
+      "lines": 71,
       "imports": [
         "lucide-react",
         "@/components/ui/card",
+        "@/lib/utils",
         "./model"
       ],
       "symbols": [
         "SummaryCards",
         "totals",
-        "cards"
+        "cards",
+        "highlight"
       ],
       "endpoints": []
     },
@@ -10210,6 +10396,17 @@
     },
     {
       "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-shared/focus.ts",
+      "sha256": "f326a82629da3c52f6898ecd5554bc76a1c5d5851fc6337a1c3df4efd0992916",
+      "lines": 8,
+      "imports": [],
+      "symbols": [
+        "focusAction"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/kolTableAdapter.ts",
       "sha256": "93c58ded6621d9cdcf57204fa33402dd902e23f4ff033d09f5e6cea2c596b4a9",
       "lines": 185,
@@ -10250,8 +10447,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/model.ts",
-      "sha256": "c611a8dbd77d91ae1cfa2dc6c1f3966ff373668a71bcfa948d436ebb6f2974a9",
-      "lines": 106,
+      "sha256": "20e4905fcfa7d90e372e2077f68f16b6f030fe3157ca835e71c676612f6cfc51",
+      "lines": 113,
       "imports": [
         "./scheduling.ts"
       ],
@@ -10260,6 +10457,8 @@
         "money",
         "statusLabels",
         "jobDate",
+        "jobStage",
+        "nextJob",
         "financials",
         "paymentLabel",
         "validateDraft",
@@ -10274,15 +10473,17 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/navigation.ts",
-      "sha256": "bf74e285fc27c5d5fe7b4b119605cbbe824574886026da1e364bbcc99809c24a",
-      "lines": 113,
+      "sha256": "105480fd4bc0434b79214423444ba723bedcf95447b8b62cf26ce57ecf06376e",
+      "lines": 131,
       "imports": [
         "lucide-react",
         "./model"
       ],
       "symbols": [
         "productNavigationGroups",
-        "productNavigation"
+        "productHiddenScreens",
+        "productNavigation",
+        "menuKeyFor"
       ],
       "endpoints": []
     },
@@ -10351,12 +10552,14 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-support/SupportQueue.tsx",
-      "sha256": "4d4f96cb9b9f0f639cf5a5a2a39295f35890e441fef0d6730b5726e7c936b265",
-      "lines": 26,
+      "sha256": "381f2ca20ad30c766b7f38356719d9b2dd998084d00fb8a04b4f0c22f8963d5d",
+      "lines": 30,
       "imports": [
         "react",
         "@/components/ui/button",
         "@/components/ui/input",
+        "../cineva-shared/NextStepCard",
+        "../cineva-shared/focus",
         "../cineva-inquiries/domain",
         "./assignment"
       ],
@@ -10365,7 +10568,8 @@
         "SupportQueue",
         "counts",
         "agents",
-        "rows"
+        "rows",
+        "waiting"
       ],
       "endpoints": []
     },
@@ -10414,12 +10618,13 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/content-studio/Studio.tsx",
-      "sha256": "72c2b4f43bada55b9e472b568c5edf20844d14d29fb82a8572665bb9bf1d7ee0",
-      "lines": 553,
+      "sha256": "3cab4eb3e91f0011ea83c87c5535566423ffe2b497b6216c91c599fe77ce59c9",
+      "lines": 601,
       "imports": [
         "react",
         "lucide-react",
         "@/components/ui/button",
+        "../cineva-shared/focus",
         "@/components/ui/input",
         "@/components/ui/textarea",
         "@/components/ui/dialog",
@@ -10457,6 +10662,12 @@
         "manifest",
         "review",
         "isReviewer",
+        "docs",
+        "draftDoc",
+        "target",
+        "waiting",
+        "verb",
+        "openDoc",
         "file",
         "slides",
         "thumb"
@@ -10481,7 +10692,7 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/content-studio/Views.tsx",
-      "sha256": "d067a367bf16a46d0f160b81730101e197df5cf9cb2595712222e626c877b61f",
+      "sha256": "0cc9fc48b086df01ac322feee4e626e8bfd6436a17513d1167935011dbb6893c",
       "lines": 523,
       "imports": [
         "react",
@@ -10770,11 +10981,37 @@
     },
     {
       "app": "cineva-frontend",
-      "path": "1.Frontend/HOTS/src/features/creator-space/CreatorViews.tsx",
-      "sha256": "6b1498b2a97497b816618b06d6fe7d09ddcc96b42d1a29fe087885ee59e63513",
-      "lines": 261,
+      "path": "1.Frontend/HOTS/src/features/creator-space/CreatorHeader.tsx",
+      "sha256": "962bce1d2816314a503f5cd132542383a5fef5409eb50a4a028c80536a4f1c65",
+      "lines": 115,
       "imports": [
         "react",
+        "react-router-dom",
+        "lucide-react",
+        "@/components/ui/popover",
+        "@/components/ui/dropdown-menu",
+        "../cineva-shared/WorkspaceContext",
+        "../cineva-shared/model",
+        "./CreatorViews"
+      ],
+      "symbols": [
+        "iconButton",
+        "WEEK",
+        "ReminderBell",
+        "upcoming",
+        "thisWeek",
+        "AccountMenu"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/creator-space/CreatorViews.tsx",
+      "sha256": "91ab9104a1a1cbdae71749a90702927f7f9eab699f59a842a79e911f52c3992b",
+      "lines": 393,
+      "imports": [
+        "react",
+        "react-router-dom",
         "lucide-react",
         "@/components/ui/button",
         "@/components/ui/card",
@@ -10782,15 +11019,29 @@
         "@/components/ui/badge",
         "../cineva-shared/WorkspaceContext",
         "../cineva-shared/JobEditor",
+        "../cineva-shared/focus",
+        "../cineva-shared/NextStepCard",
+        "../cineva-shared/SummaryCards",
         "../cineva-shared/assistant",
         "../cineva-shared/model"
       ],
       "symbols": [
         "creatorReferenceClock",
         "PaymentsView",
-        "RemindersView",
+        "owed",
+        "next",
+        "upcomingJobs",
+        "formatWib",
+        "NextScheduleCard",
         "upcoming",
+        "sibling",
+        "segments",
+        "reminders",
+        "step",
+        "RemindersView",
         "SubscriptionView",
+        "activeJobs",
+        "starter",
         "AssistantView"
       ],
       "endpoints": []

@@ -117,7 +117,7 @@ function DeliverableProgress({ assignment, actor, onChange, deliverableId, stage
     {actor.product === 'hq' && delivery.status === 'submitted' && draft && <div className="space-y-2.5">
       <label className="block min-w-0 space-y-1 text-sm">Catatan QC<Textarea className="mt-1 w-full min-w-0" aria-label={`Catatan QC ${target.title}`} value={reviewNote} onChange={event => setReviewNote(event.target.value)} maxLength={2000}/></label>
       <fieldset className="space-y-1 text-sm"><legend className="font-medium">Persetujuan hasil kerja (dua lapis)</legend>
-        {contentApprovalKeys.map(key => <label key={key} className="flex items-center gap-2"><input type="checkbox" aria-label={`${approvalLabels[key]} ${target.title}`} checked={approvals.includes(key)}
+        {contentApprovalKeys.map(key => <label key={key} className="flex min-h-11 items-center gap-3"><input type="checkbox" aria-label={`${approvalLabels[key]} ${target.title}`} checked={approvals.includes(key)}
           onChange={event => setApprovals(list => event.target.checked ? [...list, key] : list.filter(item => item !== key))}/>{approvalLabels[key]}{key === 'client' ? ' (pemegang utama)' : ''}</label>)}
         {!approvalGate.open && <p className="text-xs text-muted-foreground">Setujui hanya setelah {approvalGate.missing.map(key => approvalLabels[key]).join(' dan ')} diterima. HQ mencatat keduanya.</p>}
       </fieldset>

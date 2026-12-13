@@ -3341,23 +3341,81 @@ var HotsCoreContext = (0, import_react2.createContext)(null);
 // 1.Frontend/HOTS/src/features/cineva-shared/dummyRepository.ts
 var clone = (value) => JSON.parse(JSON.stringify(value));
 var specialists = [
-  { id: "hq-photographer", name: "Fotografer dummy", kind: "crew", role: "photographer" },
-  { id: "hq-videographer", name: "Videografer dummy", kind: "crew", role: "videographer" }
+  { id: "hq-photographer", name: "Fotografer Cineva", kind: "crew", role: "photographer" },
+  { id: "hq-videographer", name: "Videografer Cineva", kind: "crew", role: "videographer" }
 ];
 function upgrade(workspace) {
   if (workspace.product !== "hq") return workspace;
   const resources = workspace.resources ?? [];
-  return { ...workspace, resources: [...resources, ...specialists.filter((candidate) => !resources.some((resource) => resource.id === candidate.id))] };
+  return {
+    ...workspace,
+    resources: [
+      ...resources,
+      ...specialists.filter((candidate) => !resources.some((resource) => resource.id === candidate.id))
+    ]
+  };
 }
 function seed(product) {
   const prefix = product === "hq" ? "hq" : "creator";
-  const clients = [{ id: `${prefix}-navi`, name: "Navi Cafe (Dummy)", contact: "Tim Navi", email: "navi@example.test" }, { id: `${prefix}-brand`, name: "Luma Studio (Dummy)", contact: "Tim Luma", email: "luma@example.test" }];
-  const resources = product === "hq" ? [{ id: "hq-camera", name: "Kamera A", kind: "gear" }, { id: "hq-light", name: "Lighting kit", kind: "gear" }, { id: "hq-director", name: "Crew Director", kind: "crew" }, { id: "hq-editor", name: "Crew Editor", kind: "crew" }] : [];
-  const shared = { archived: false, platform: "Instagram", brief: "Konten sintetis untuk preview Cineva.", durationHours: 2, deliverables: ["Draft brief dummy", "Preview deliverable CMS \u2014 belum terhubung"], resourceIds: [] };
+  const clients = [
+    { id: `${prefix}-navi`, name: "Navi Cafe", contact: "Tim Navi", email: "navi@example.test" },
+    { id: `${prefix}-brand`, name: "Luma Studio", contact: "Tim Luma", email: "luma@example.test" }
+  ];
+  const resources = product === "hq" ? [
+    { id: "hq-camera", name: "Kamera A", kind: "gear" },
+    { id: "hq-light", name: "Lighting kit", kind: "gear" },
+    { id: "hq-director", name: "Crew Director", kind: "crew" },
+    { id: "hq-editor", name: "Crew Editor", kind: "crew" }
+  ] : [];
+  const shared = {
+    archived: false,
+    platform: "Instagram",
+    brief: "Konten kampanye kolaborasi untuk jadwal Desember 2026.",
+    durationHours: 2,
+    deliverables: ["Brief konten & referensi visual", "Draft video / foto untuk review QC"],
+    resourceIds: []
+  };
   const jobs = [
-    { ...shared, id: `${prefix}-1`, ticketId: `DUMMY-${prefix}-1`, clientId: clients[0].id, title: product === "hq" ? "Campaign Navi Oktober" : "Visit Navi Cafe", type: "Campaign", status: "running", scheduledAt: "2026-10-19T10:00", fee: product === "hq" ? 6e6 : 3e5, paid: 0, barter: 15e4, resourceIds: product === "hq" ? ["hq-camera", "hq-director"] : [] },
-    { ...shared, id: `${prefix}-2`, ticketId: `DUMMY-${prefix}-2`, clientId: clients[1].id, title: product === "hq" ? "Production Luma DVC" : "Reels Luma Studio", type: "Production", status: "wait_pay", scheduledAt: "2026-10-20T09:00", fee: product === "hq" ? 12e6 : 5e5, paid: product === "hq" ? 4e6 : 2e5, barter: 0 },
-    { ...shared, id: `${prefix}-3`, ticketId: `DUMMY-${prefix}-3`, clientId: clients[0].id, title: product === "hq" ? "Content Shoot Navi" : "Konten Navi selesai", type: "Content Shoot", status: "done", scheduledAt: "2026-10-16T14:00", fee: product === "hq" ? 2e6 : 2e5, paid: product === "hq" ? 2e6 : 2e5, barter: 1e5 }
+    {
+      ...shared,
+      id: `${prefix}-1`,
+      ticketId: `CNV-${prefix.toUpperCase()}-1`,
+      clientId: clients[0].id,
+      title: product === "hq" ? "Campaign Navi Desember" : "Visit Navi Cafe",
+      type: "Campaign",
+      status: "running",
+      scheduledAt: "2026-12-12T10:00",
+      fee: product === "hq" ? 6e6 : 3e5,
+      paid: 0,
+      barter: 15e4,
+      resourceIds: product === "hq" ? ["hq-camera", "hq-director"] : []
+    },
+    {
+      ...shared,
+      id: `${prefix}-2`,
+      ticketId: `CNV-${prefix.toUpperCase()}-2`,
+      clientId: clients[1].id,
+      title: product === "hq" ? "Production Luma DVC" : "Reels Luma Studio",
+      type: "Production",
+      status: "wait_pay",
+      scheduledAt: "2026-12-15T09:00",
+      fee: product === "hq" ? 12e6 : 5e5,
+      paid: product === "hq" ? 4e6 : 2e5,
+      barter: 0
+    },
+    {
+      ...shared,
+      id: `${prefix}-3`,
+      ticketId: `CNV-${prefix.toUpperCase()}-3`,
+      clientId: clients[0].id,
+      title: product === "hq" ? "Content Shoot Navi" : "Konten Navi selesai",
+      type: "Content Shoot",
+      status: "done",
+      scheduledAt: "2026-12-05T14:00",
+      fee: product === "hq" ? 2e6 : 2e5,
+      paid: product === "hq" ? 2e6 : 2e5,
+      barter: 1e5
+    }
   ];
   return upgrade({ product, clients, resources, jobs, plan: "starter" });
 }
@@ -3366,13 +3424,18 @@ function createDummyRepository(namespace = "cineva_dummy_v1") {
   return {
     async load(product) {
       const stored = storage2.get(product);
-      return clone(upgrade(stored?.product === product && Array.isArray(stored.jobs) && Array.isArray(stored.clients) ? stored : seed(product)));
+      return clone(
+        upgrade(
+          stored?.product === product && Array.isArray(stored.jobs) && Array.isArray(stored.clients) ? stored : seed(product)
+        )
+      );
     },
     async save(workspace) {
       const next = clone(workspace);
       storage2.set(workspace.product, next);
-      if (JSON.stringify(storage2.get(workspace.product)) !== JSON.stringify(next))
-        throw new Error("Penyimpanan dummy browser gagal. Data sebelumnya dipertahankan.");
+      if (JSON.stringify(storage2.get(workspace.product)) !== JSON.stringify(next)) {
+        throw new Error("Penyimpanan lokal browser gagal. Data sebelumnya dipertahankan.");
+      }
     },
     async reset(product) {
       const data = seed(product);

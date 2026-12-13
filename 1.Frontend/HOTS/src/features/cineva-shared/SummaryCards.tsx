@@ -1,5 +1,6 @@
 import { Wallet, CheckCircle2, Clock, Gift } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
 import { financials, money, type Job } from './model';
 
 export function SummaryCards({ jobs }: { jobs: Job[] }) {
@@ -31,21 +32,31 @@ export function SummaryCards({ jobs }: { jobs: Job[] }) {
     },
   ];
 
+  // F4: hanya satu KPI disorot, yaitu yang menuntut tindakan (sisa belum dibayar). Sisanya netral.
+  const highlight = totals.unpaid > 0 ? 'Belum dibayar' : null;
+
   return (
     <div
-      className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
+      className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4"
       data-testid="financial-summary"
       data-cineva-surface="summary"
     >
       {cards.map((card) => (
-        <Card key={card.label} className="min-w-0">
+        <Card
+          key={card.label}
+          className="min-w-0"
+          data-highlight={card.label === highlight ? 'true' : undefined}
+        >
           <CardContent className="p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2 text-muted-foreground">
               <p className="truncate text-xs font-medium sm:text-sm">{card.label}</p>
               <card.icon className="h-4 w-4 shrink-0" />
             </div>
             <p
-              className="mt-2 break-words text-lg font-semibold tracking-tight sm:mt-3 sm:text-2xl"
+              className={cn(
+                'mt-2 whitespace-nowrap font-semibold tabular-nums tracking-tight sm:mt-3',
+                card.label === highlight ? 'text-lg sm:text-xl xl:text-2xl' : 'text-base text-muted-foreground sm:text-lg xl:text-xl'
+              )}
               data-testid={card.label}
             >
               {money(card.value)}

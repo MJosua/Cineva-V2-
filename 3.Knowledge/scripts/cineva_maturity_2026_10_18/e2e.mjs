@@ -12,7 +12,7 @@ page.on('pageerror',e=>errors.push(e.message));
 await page.context().route('**/*',route=>{const url=new URL(route.request().url());if(url.origin!==origin||/^\/(auth|api|hotsdashboard|hotsprefs|hots_settings)(\/|$)/.test(url.pathname.replace(/^\/hots/,''))){blocked.push(url.href);return route.abort();}return route.continue();});
 let stalePage;
 const check=async(name,fn)=>{await fn();checks.push({name,status:'passed'});process.stdout.write(`[MATURITY-E2E][PASS] : ${name}\n`);};
-const button=name=>page.getByRole('button',{name,exact:true}),nav=label=>page.getByRole('link',{name:label,exact:true}).click();
+const button=name=>page.getByRole('button',{name,exact:true}),nav=async label=>{const closed=page.locator('[data-sidebar="group-label"][aria-expanded="false"]');for(let i=0;i<8&&await closed.count();i++)await closed.first().click();await page.getByRole('link',{name:label,exact:true}).click();}; // sidebar groups start collapsed (2026-12-13)
 const detail=()=>page.getByTestId('inquiry-detail'),open=()=>page.getByRole('button',{name:/^Maturity Film ·/}).click();
 try {
  await page.goto(`${origin}/hots/cineva-preview.html#/creator/services`,{timeout:60000});await page.getByTestId('service-desk').waitFor();
@@ -27,7 +27,7 @@ try {
  });
  await check('Owner requests quote changes and HQ creates a new scoped version',async()=>{
    await nav('Cineva HQ');await nav('Layanan & inquiry');await open();await button('Mulai review').click();await button('Kirim penawaran').click();
-   await nav('Creator Space');await nav('Layanan Cineva');await open();
+   await nav('Creator Space');await nav('Bantuan & Layanan');await open();
    stalePage=await page.context().newPage();stalePage.on('pageerror',error=>errors.push(error.message));await stalePage.goto(`${origin}/hots/cineva-preview.html#/creator/services`);await stalePage.getByRole('button',{name:/^Maturity Film ·/}).click();
    await page.getByLabel('Perubahan yang diinginkan').fill('Kurangi crew menjadi satu orang');await button('Minta perubahan').click();await detail().getByText('changes_requested',{exact:true}).waitFor();assert.equal(await button('Setujui penawaran').count(),0);
    await nav('Cineva HQ');await nav('Layanan & inquiry');await open();await page.getByLabel('Crew penawaran',{exact:true}).fill('1');await button('Revisi dengan tarif terbaru').click();await detail().getByText('reviewing',{exact:true}).waitFor();
@@ -38,17 +38,17 @@ try {
    assert.equal(await stalePage.evaluate(()=>JSON.parse(localStorage.getItem('cineva_services_dummy_v1_shared-requests')).requests.find(row=>row.brief.title==='Maturity Film').status),'quoted');await stalePage.close();
  });
  await check('Exact quote version is approved, history retained and project fee pinned',async()=>{
-   await nav('Creator Space');await nav('Layanan Cineva');await open();await button('Setujui penawaran').click();await detail().getByText('Disetujui: revisi 2. Nominal terkunci untuk project.',{exact:true}).waitFor();
+   await nav('Creator Space');await nav('Bantuan & Layanan');await open();await button('Setujui penawaran').click();await detail().getByText('Disetujui: revisi 2. Nominal terkunci untuk project.',{exact:true}).waitFor();
    await page.getByText('Riwayat versi penawaran',{exact:true}).click();await page.getByText(/Snapshot revisi 1:/).waitFor();assert.equal(await button('Revisi dengan tarif terbaru').count(),0);
    await nav('Cineva HQ');await nav('Layanan & inquiry');await open();await button('Jadikan project').click();await button('Project sudah dibuat').waitFor();
    await nav('Projects');await page.getByTestId('job-card').filter({hasText:'Maturity Film'}).getByRole('button',{name:'Buka detail',exact:true}).click();assert.match(await page.getByRole('dialog').textContent(),/8\.100\.000/);
  });
  await check('Production workflow progresses separately from payment and survives reload',async()=>{
-   const dialog=page.getByRole('dialog');await dialog.getByRole('button',{name:'Lanjut ke Produksi',exact:true}).click();await dialog.getByText('2. Produksi · Saat ini',{exact:true}).waitFor();await dialog.getByRole('button',{name:'Lanjut ke Pascaproduksi',exact:true}).click();await dialog.getByText('Pembayaran: Unpaid',{exact:true}).waitFor();assert.equal(await dialog.getByLabel('Status pekerjaan').inputValue(),'running');
+   const dialog=page.getByRole('dialog');await dialog.getByRole('button',{name:'Lanjut ke Produksi',exact:true}).click();await dialog.getByText('2. Produksi · Saat ini',{exact:true}).waitFor();await dialog.getByRole('button',{name:'Lanjut ke Pascaproduksi',exact:true}).click();await dialog.getByText('Pembayaran: Belum dibayar',{exact:true}).waitFor();assert.equal(await dialog.getByLabel('Status pekerjaan').inputValue(),'running');
    await page.keyboard.press('Escape');await page.reload();await page.getByTestId('job-card').filter({hasText:'Maturity Film'}).getByRole('button',{name:'Buka detail',exact:true}).click();await page.getByRole('dialog').getByText('3. Pascaproduksi · Saat ini',{exact:true}).waitFor();await page.keyboard.press('Escape');
  });
  await check('CS queue filters, assigns agents and audits reassignment/handover',async()=>{
-   await nav('Creator Space');await nav('Bantuan & CS');await open();await button('Bantuan manusia').click();
+   await nav('Creator Space');await nav('Bantuan & Layanan');await page.getByRole('link',{name:'Bantuan & CS',exact:true}).click();await page.waitForURL(/#\/creator\/support/);await open();await button('Bantuan manusia').click();
    await nav('Cineva HQ');await nav('Inbox CS');await page.getByLabel('Cari percakapan CS').fill('no-match');assert.equal(await page.getByRole('button',{name:/^Maturity Film ·/}).count(),0);await page.getByLabel('Cari percakapan CS').fill('maturity');await page.getByLabel('Filter mode CS').selectOption('waiting');await page.getByText(/Menunggu agen: 1/).waitFor();await open();await button('Ambil percakapan').click();
    await page.getByLabel('Filter mode CS').selectOption('human');await page.getByLabel('Penanggung jawab CS').selectOption('hq-1-agent-2');await page.getByLabel('Filter agen CS').selectOption('hq-1-agent-2');assert.equal(await page.getByRole('button',{name:/^Maturity Film ·/}).count(),1);await page.getByText('Riwayat penanganan CS',{exact:true}).click();await page.getByText(/human → human/).waitFor();
    await button('Selesaikan percakapan').click();await button('Kembali ke AI').click();await page.getByText('Mode: ai',{exact:true}).waitFor();

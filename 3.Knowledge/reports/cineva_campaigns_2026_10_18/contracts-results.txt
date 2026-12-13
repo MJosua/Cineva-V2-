@@ -2,301 +2,301 @@ TAP version 13
 # Subtest: ER is views-based and matches every ER cached in the reference sheet
 ok 1 - ER is views-based and matches every ER cached in the reference sheet
   ---
-  duration_ms: 3.1836
+  duration_ms: 2.1838
   ...
 # Subtest: missing data is unavailable, never zero
 ok 2 - missing data is unavailable, never zero
   ---
-  duration_ms: 0.3612
+  duration_ms: 0.2389
   ...
 # Subtest: descriptive statistics follow Excel/SPSS conventions
 ok 3 - descriptive statistics follow Excel/SPSS conventions
   ---
-  duration_ms: 1.2659
+  duration_ms: 0.9931
   ...
 # Subtest: histogram uses fixed edges, includes the top edge in the last bin, and rejects bad edges
 ok 4 - histogram uses fixed edges, includes the top edge in the last bin, and rejects bad edges
   ---
-  duration_ms: 0.4135
+  duration_ms: 0.3498
   ...
 # Subtest: engagement bands exist only when the admin sets thresholds
 ok 5 - engagement bands exist only when the admin sets thresholds
   ---
-  duration_ms: 0.2931
+  duration_ms: 0.2939
   ...
 # Subtest: goal progress separates achieved, near, behind, and unavailable
 ok 6 - goal progress separates achieved, near, behind, and unavailable
   ---
-  duration_ms: 0.3859
+  duration_ms: 0.4185
   ...
 # Subtest: assessment over the reference posts: totals, goals, bands, and unavailable counts
 ok 7 - assessment over the reference posts: totals, goals, bands, and unavailable counts
   ---
-  duration_ms: 1.0372
+  duration_ms: 1.0369
   ...
 # Subtest: assessment keeps incomplete posts out of the statistics and says so
 ok 8 - assessment keeps incomplete posts out of the statistics and says so
   ---
-  duration_ms: 0.3752
+  duration_ms: 0.3284
   ...
 # Subtest: numbers use Indonesian formatting and never print NaN
 ok 9 - numbers use Indonesian formatting and never print NaN
   ---
-  duration_ms: 0.5196
+  duration_ms: 0.5795
   ...
 # Subtest: budget validation: counts, money, and a required ceiling
 ok 10 - budget validation: counts, money, and a required ceiling
   ---
-  duration_ms: 0.8507
+  duration_ms: 0.883
   ...
 # Subtest: example 1: client Rp1,5jt per talent x 20, creators Rp1jt: ceiling 30jt, cost 20jt, margin 10jt
 ok 11 - example 1: client Rp1,5jt per talent x 20, creators Rp1jt: ceiling 30jt, cost 20jt, margin 10jt
   ---
-  duration_ms: 0.6228
+  duration_ms: 0.626
   ...
 # Subtest: example 2: budget 25jt, creators differ, final 23,7jt: the remaining 1,3jt is visible
 ok 12 - example 2: budget 25jt, creators differ, final 23,7jt: the remaining 1,3jt is visible
   ---
-  duration_ms: 0.2775
+  duration_ms: 0.279
   ...
 # Subtest: rates that are not agreed yet are projected from the planned allocation, not assumed
 ok 13 - rates that are not agreed yet are projected from the planned allocation, not assumed
   ---
-  duration_ms: 0.1999
+  duration_ms: 0.2057
   ...
 # Subtest: marketing and product value count as Cineva cost only when the budget says so
 ok 14 - marketing and product value count as Cineva cost only when the budget says so
   ---
-  duration_ms: 0.1857
+  duration_ms: 0.1872
   ...
 # Subtest: cap status, open slots, revenue cap, and no budget
 ok 15 - cap status, open slots, revenue cap, and no budget
   ---
-  duration_ms: 0.2193
+  duration_ms: 0.2148
   ...
 # Subtest: the ceiling is hard for increases and decreases stay possible
 ok 16 - the ceiling is hard for increases and decreases stay possible
   ---
-  duration_ms: 0.7493
+  duration_ms: 0.721
   ...
 # Subtest: repository: only the owning HQ sees and sets the budget, and the ceiling is enforced on fees
 ok 17 - repository: only the owning HQ sees and sets the budget, and the ceiling is enforced on fees
   ---
-  duration_ms: 14.0126
+  duration_ms: 14.3793
   ...
 # Subtest: the trial API does not pretend to store a budget
 ok 18 - the trial API does not pretend to store a budget
   ---
-  duration_ms: 0.1979
+  duration_ms: 0.1955
   ...
 # Subtest: admin fee per talent: Cece budget Rp4.000.000 already includes Rp30.000 per KOL (client note, 2 Dec 2026)
 ok 19 - admin fee per talent: Cece budget Rp4.000.000 already includes Rp30.000 per KOL (client note, 2 Dec 2026)
   ---
-  duration_ms: 0.4
+  duration_ms: 0.3623
   ...
 # Subtest: handling percent: a budget outside the usual campaign total pays 25-30% (client note, 2 Dec 2026)
 ok 20 - handling percent: a budget outside the usual campaign total pays 25-30% (client note, 2 Dec 2026)
   ---
-  duration_ms: 0.3384
+  duration_ms: 0.3477
   ...
 # Subtest: grade boundaries follow the approved table and are inclusive at the lower edge
 ok 21 - grade boundaries follow the approved table and are inclusive at the lower edge
   ---
-  duration_ms: 0.3724
+  duration_ms: 0.3563
   ...
 # Subtest: grade uses the mean of the latest 10 posts and flags fewer than 10 as insufficient
 ok 22 - grade uses the mean of the latest 10 posts and flags fewer than 10 as insufficient
   ---
-  duration_ms: 0.1409
+  duration_ms: 0.135
   ...
 # Subtest: missing or invalid ER is dropped, never counted as zero
 ok 23 - missing or invalid ER is dropped, never counted as zero
   ---
-  duration_ms: 0.1247
+  duration_ms: 0.1347
   ...
 # Subtest: thresholds can be changed by an admin but must descend
 ok 24 - thresholds can be changed by an admin but must descend
   ---
-  duration_ms: 0.1761
+  duration_ms: 0.1913
   ...
 # Subtest: Choice and fulfillment remain independent of deliverable and payout state
 ok 25 - Choice and fulfillment remain independent of deliverable and payout state
   ---
-  duration_ms: 0.4346
+  duration_ms: 0.4582
   ...
 # Subtest: Creator draft -> HQ revision -> newer draft -> QC approval preserves version history
 ok 26 - Creator draft -> HQ revision -> newer draft -> QC approval preserves version history
   ---
-  duration_ms: 0.977
+  duration_ms: 0.9094
   ...
 # Subtest: Posting requires QC approved creator output, valid URL/date and is stored separately
 ok 27 - Posting requires QC approved creator output, valid URL/date and is stored separately
   ---
-  duration_ms: 16.4688
+  duration_ms: 15.7598
   ...
 # Subtest: Creator identity, HQ QC role and stale execution revisions are enforced
 ok 28 - Creator identity, HQ QC role and stale execution revisions are enforced
   ---
-  duration_ms: 0.8282
+  duration_ms: 0.9329
   ...
 # Subtest: HTTP(S) URLs reject executable/file schemes, credentials and malformed values
 ok 29 - HTTP(S) URLs reject executable/file schemes, credentials and malformed values
   ---
-  duration_ms: 0.2777
+  duration_ms: 0.2703
   ...
 # Subtest: Repository execution guard replays legal actions and rejects forged QC/history or fulfillment
 ok 30 - Repository execution guard replays legal actions and rejects forged QC/history or fulfillment
   ---
-  duration_ms: 1.9378
+  duration_ms: 2.0117
   ...
 # Subtest: Creator cash fee, marketing and non-cash benefit remain separate from paid ledger
 ok 31 - Creator cash fee, marketing and non-cash benefit remain separate from paid ledger
   ---
-  duration_ms: 0.8111
+  duration_ms: 0.744
   ...
 # Subtest: Payout validates owner, HQ permissions, proof, date, exact retry and remaining fee
 ok 32 - Payout validates owner, HQ permissions, proof, date, exact retry and remaining fee
   ---
-  duration_ms: 0.7502
+  duration_ms: 0.5302
   ...
 # Subtest: Engagement uses views percentage points and does not invent values for missing metrics
 ok 33 - Engagement uses views percentage points and does not invent values for missing metrics
   ---
-  duration_ms: 0.2545
+  duration_ms: 0.1962
   ...
 # Subtest: Insight stores independent immutable snapshots, validates own post and rejects rewritten IDs
 ok 34 - Insight stores independent immutable snapshots, validates own post and rejects rewritten IDs
   ---
-  duration_ms: 0.4325
+  duration_ms: 0.349
   ...
 # Subtest: Insight H+7 is date-stable and requires a snapshot on or after the due date
 ok 35 - Insight H+7 is date-stable and requires a snapshot on or after the due date
   ---
-  duration_ms: 0.2947
+  duration_ms: 0.2561
   ...
 # Subtest: Repository mutation guard rejects financial bypass and rewritten/deleted/duplicated history
 ok 36 - Repository mutation guard rejects financial bypass and rewritten/deleted/duplicated history
   ---
-  duration_ms: 0.7209
+  duration_ms: 0.6468
   ...
 # Subtest: Repository persists HQ amounts, Creator request and partial payout while keeping projection private
 ok 37 - Repository persists HQ amounts, Creator request and partial payout while keeping projection private
   ---
-  duration_ms: 26.9538
+  duration_ms: 26.2469
   ...
 # Subtest: Campaign HQ ownership and Creator assignment projection isolate both actors
 ok 38 - Campaign HQ ownership and Creator assignment projection isolate both actors
   ---
-  duration_ms: 2.227
+  duration_ms: 2.1706
   ...
 # Subtest: Persistence reload, stale campaign revisions, identity changes and rejected storage writes
 ok 39 - Persistence reload, stale campaign revisions, identity changes and rejected storage writes
   ---
-  duration_ms: 5.1005
+  duration_ms: 4.4239
   ...
 # Subtest: Campaign validation preserves unknown followers and rejects invalid references/date/quantity
 ok 40 - Campaign validation preserves unknown followers and rejects invalid references/date/quantity
   ---
-  duration_ms: 0.5887
+  duration_ms: 0.5119
   ...
 # Subtest: Malformed saved campaign state produces actionable error and is never replaced with seed
 ok 41 - Malformed saved campaign state produces actionable error and is never replaced with seed
   ---
-  duration_ms: 0.1806
+  duration_ms: 0.1718
   ...
 # Subtest: New campaign or assignment cannot smuggle progress or paid ledger into master writes
 ok 42 - New campaign or assignment cannot smuggle progress or paid ledger into master writes
   ---
-  duration_ms: 0.902
+  duration_ms: 0.883
   ...
 # Subtest: Assignment outputs become immutable once operations start; new output remains additive
 ok 43 - Assignment outputs become immutable once operations start; new output remains additive
   ---
-  duration_ms: 4.2616
+  duration_ms: 3.9581
   ...
 # Subtest: Cineva ICS calendar generator (RFC 5545)
     # Subtest: generates valid CRLF VCALENDAR with exclusive DTEND for multi-day events and VALARM
     ok 1 - generates valid CRLF VCALENDAR with exclusive DTEND for multi-day events and VALARM
       ---
-      duration_ms: 0.6748
+      duration_ms: 0.9281
       ...
     # Subtest: folds lines longer than 75 octets and escapes special characters
     ok 2 - folds lines longer than 75 octets and escapes special characters
       ---
-      duration_ms: 0.2482
+      duration_ms: 0.2335
       ...
     # Subtest: builds multi-task KOL events across campaigns and excludes brand-owned outputs
     ok 3 - builds multi-task KOL events across campaigns and excludes brand-owned outputs
       ---
-      duration_ms: 0.8383
+      duration_ms: 0.9024
       ...
     # Subtest: builds Admin approval events in aggregated mode (multi-day + multi-task) and per_task mode
     ok 4 - builds Admin approval events in aggregated mode (multi-day + multi-task) and per_task mode
       ---
-      duration_ms: 1.6376
+      duration_ms: 1.6411
       ...
     # Subtest: handles Admin aggregated mode without stagePlan by spanning min..max task deadlines
     ok 5 - handles Admin aggregated mode without stagePlan by spanning min..max task deadlines
       ---
-      duration_ms: 0.2335
+      duration_ms: 0.2045
       ...
     # Subtest: rejects invalid dates and deduplicates identical UIDs
     ok 6 - rejects invalid dates and deduplicates identical UIDs
       ---
-      duration_ms: 0.3723
+      duration_ms: 0.382
       ...
     1..6
 ok 44 - Cineva ICS calendar generator (RFC 5545)
   ---
-  duration_ms: 4.3777
+  duration_ms: 4.6734
   type: 'suite'
   ...
 # Subtest: Cineva late-submission penalty (2-10% of agreed fee + product replacement)
     # Subtest: computes 2% and 10% boundary deductions accurately
     ok 1 - computes 2% and 10% boundary deductions accurately
       ---
-      duration_ms: 0.2473
+      duration_ms: 0.2401
       ...
     # Subtest: adds product replacement cost when brandSentProduct is true and tracks remainingDebt if deduction exceeds fee
     ok 2 - adds product replacement cost when brandSentProduct is true and tracks remainingDebt if deduction exceeds fee
       ---
-      duration_ms: 0.1277
+      duration_ms: 0.1203
       ...
     # Subtest: rejects out-of-range percentages, non-integers, negative amounts, and product cost without brand shipment
     ok 3 - rejects out-of-range percentages, non-integers, negative amounts, and product cost without brand shipment
       ---
-      duration_ms: 0.2192
+      duration_ms: 0.1996
       ...
     1..3
 ok 45 - Cineva late-submission penalty (2-10% of agreed fee + product replacement)
   ---
-  duration_ms: 0.7156
+  duration_ms: 0.6767
   type: 'suite'
   ...
 # Subtest: a draft submit is detected as the draft action
 ok 46 - a draft submit is detected as the draft action
   ---
-  duration_ms: 0.384
+  duration_ms: 0.2945
   ...
 # Subtest: creator actions are open inside the stage window and locked after it closes
 ok 47 - creator actions are open inside the stage window and locked after it closes
   ---
-  duration_ms: 0.9147
+  duration_ms: 0.9273
   ...
 # Subtest: only the PIC reopening (with client approval) lets a creator act after closing
 ok 48 - only the PIC reopening (with client approval) lets a creator act after closing
   ---
-  duration_ms: 0.6584
+  duration_ms: 0.6411
   ...
 # Subtest: HQ, campaigns without a plan, and unmapped templates are never locked
 ok 49 - HQ, campaigns without a plan, and unmapped templates are never locked
   ---
-  duration_ms: 0.219
+  duration_ms: 0.2535
   ...
 # Subtest: repository enforces the window on a real creator submit
 ok 50 - repository enforces the window on a real creator submit
   ---
-  duration_ms: 7.0698
+  duration_ms: 6.5605
   ...
 1..50
 # tests 57
@@ -306,4 +306,4 @@ ok 50 - repository enforces the window on a real creator submit
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 218.6262
+# duration_ms 209.6216

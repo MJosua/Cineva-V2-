@@ -35,6 +35,25 @@
   margin-top: 10px;
 }
 
+.cineva-studio .studio-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Aksi sekunder di hero: garis tipis, bukan isi, agar hanya satu aksi yang menonjol (F1). */
+.cineva-studio .studio-hero .studio-hero-secondary {
+  background: transparent;
+  color: #f4e6cc;
+  border: 1px solid rgb(244 230 204 / 0.5);
+}
+.cineva-studio .studio-hero .studio-hero-secondary:hover {
+  background: rgb(244 230 204 / 0.12);
+  color: #fff;
+}
+
 .cineva-studio .studio-hero button {
   background: #f4e6cc;
   color: #423020;

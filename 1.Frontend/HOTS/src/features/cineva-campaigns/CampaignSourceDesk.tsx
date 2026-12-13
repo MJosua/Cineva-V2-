@@ -58,20 +58,25 @@ export function CampaignSourceDesk(props: { actor: Actor; onIdentityChange: (id:
   }), [applied, hasLiveToken]);
   const choose = (value: 'local' | 'api') => { setSource(value); write('cineva_campaign_source', value); };
   return <div className="space-y-4">
-    <div className="flex flex-wrap items-end gap-3 rounded-md border border-border p-3 text-sm" data-testid="campaign-source">
-      <label className="block">Sumber data campaign
-        <select aria-label="Sumber data campaign" className="mt-1 block h-10 rounded-md border border-input bg-background px-3" value={source} onChange={event => choose(event.target.value as 'local' | 'api')}>
-          <option value="local">Dummy lokal (browser)</option><option value="api">API Live (MySQL cineva_v2)</option></select></label>
-      {source === 'api' && <>
-        <label className="block min-w-[18rem] flex-1">Alamat API<Input aria-label="Alamat API" value={url} onChange={event => setUrl(event.target.value)}/></label>
-        <Button variant="outline" onClick={() => { write('cineva_campaign_api_url', url); setApplied(url); setVersion(value => value + 1); }}>Terapkan alamat</Button>
-        <Button variant="outline" onClick={() => { void api.reload(); setVersion(value => value + 1); }}>Muat ulang</Button>
-        <p className="w-full text-xs text-muted-foreground">
-          {hasLiveToken
-            ? 'Terhubung ke API Live (MySQL cineva_v2) menggunakan sesi login aktif.'
-            : 'Mode percobaan tanpa token login: memakai header x-test-principal (hq-1, hq-2, creator-1, creator-2).'}
-        </p></>}
-    </div>
     <CampaignDesk key={`${source}-${applied}-${version}`} {...props} repository={(source === 'api' ? api : campaignRepository) as typeof campaignRepository}/>
+    <details className="rounded-md border border-border p-3 text-sm" data-testid="campaign-source">
+      <summary className="flex min-h-11 cursor-pointer items-center font-medium text-muted-foreground">
+        {`Pengaturan demo · sumber data: ${source === 'api' ? 'API' : 'Dummy lokal'}`}
+      </summary>
+      <div className="mt-3 flex flex-wrap items-end gap-3">
+        <label className="block">Sumber data campaign
+          <select aria-label="Sumber data campaign" className="mt-1 block h-11 rounded-md border border-input bg-background px-3" value={source} onChange={event => choose(event.target.value as 'local' | 'api')}>
+            <option value="local">Dummy lokal (browser)</option><option value="api">API Live (MySQL cineva_v2)</option></select></label>
+        {source === 'api' && <>
+          <label className="block w-full flex-1 sm:min-w-[18rem]">Alamat API<Input aria-label="Alamat API" value={url} onChange={event => setUrl(event.target.value)}/></label>
+          <Button variant="outline" onClick={() => { write('cineva_campaign_api_url', url); setApplied(url); setVersion(value => value + 1); }}>Terapkan alamat</Button>
+          <Button variant="outline" onClick={() => { void api.reload(); setVersion(value => value + 1); }}>Muat ulang</Button>
+          <p className="w-full text-xs text-muted-foreground">
+            {hasLiveToken
+              ? 'Terhubung ke API Live (MySQL cineva_v2) menggunakan sesi login aktif.'
+              : 'Mode percobaan tanpa token login: memakai header x-test-principal (hq-1, hq-2, creator-1, creator-2).'}
+          </p></>}
+      </div>
+    </details>
   </div>;
 }

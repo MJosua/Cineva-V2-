@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { focusAction } from '../cineva-shared/focus';
 import { Input } from '@/components/ui/input';
 import { HotsForm } from '../cineva-shared/HotsForm';
 import { JobEditor } from '../cineva-shared/JobEditor';
@@ -287,7 +288,8 @@ export function EstimatorView() {
     <section className="space-y-5 min-w-0" aria-label="Estimator & simulasi">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-semibold">Estimator &amp; simulasi</h2>
+          {/* L6/F4: judul halaman sudah "Budget estimator"; ini hanya label kelompok alat. */}
+          <h2 className="text-base font-semibold">Estimator &amp; simulasi</h2>
           <p className="text-sm text-muted-foreground">Hitung estimasi budget produksi, campaign KOL, atau simulasi pembatalan.</p>
         </div>
       </div>
@@ -311,7 +313,8 @@ export function EstimatorView() {
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
           <Card className="min-w-0">
             <CardHeader>
-              <CardTitle>Budget estimator</CardTitle>
+              {/* F4: sebelum ada hasil, fokus = form; setelah dihitung, fokus pindah ke total estimasi. */}
+              <CardTitle className={result ? 'text-base' : 'text-2xl sm:text-3xl'}>Isi kebutuhan shoot</CardTitle>
             </CardHeader>
             <CardContent className="[&_select]:block [&_select]:w-full [&_select]:min-w-0 [&_select]:max-w-full">
               <p className="mb-4 text-sm text-muted-foreground">
@@ -328,6 +331,7 @@ export function EstimatorView() {
                   ],
                 }}
                 initialValues={{ type: 'Content Shoot', crew: 2, days: 1, gear: 1 }}
+                focusSubmit={!result}
                 submitLabel="Hitung estimasi"
                 onSubmit={values => {
                   try {
@@ -346,7 +350,7 @@ export function EstimatorView() {
 
           <Card className="min-w-0">
             <CardHeader>
-              <CardTitle>Rincian penawaran</CardTitle>
+              <CardTitle className="text-base">Rincian penawaran</CardTitle>
             </CardHeader>
             <CardContent>
               {result ? (
@@ -367,9 +371,9 @@ export function EstimatorView() {
                   </div>
                   <div className="border-t border-border pt-4">
                     <p className="text-xs text-muted-foreground">Total estimasi</p>
-                    <p className="text-2xl font-semibold tabular-nums">{money(result.total)}</p>
+                    <p className="text-3xl font-semibold tabular-nums">{money(result.total)}</p>
                   </div>
-                  <Button onClick={() => setOpen(true)}>Gunakan untuk project</Button>
+                  <Button className={focusAction} onClick={() => setOpen(true)}>Gunakan untuk project</Button>
                 </div>
               ) : (
                 <p className="text-sm text-muted-foreground">Isi kebutuhan shoot untuk melihat rincian.</p>

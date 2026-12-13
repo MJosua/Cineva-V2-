@@ -1,8 +1,8 @@
 {
-  "contractsPassed": 9,
-  "contractExit": 0,
-  "lintErrors": 0,
-  "lintWarnings": 0,
+  "contractsPassed": 8,
+  "contractExit": 1,
+  "lintErrors": 3,
+  "lintWarnings": 12,
   "newDiagnostics": [],
   "totalDiagnostics": 101
 }

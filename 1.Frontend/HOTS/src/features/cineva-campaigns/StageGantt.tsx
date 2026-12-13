@@ -37,11 +37,11 @@ export function StageGantt({ calendar, today, reopens }: { calendar: StageDate[]
         return <div key={stage.key} className="flex items-center gap-2" data-testid={`gantt-row-${stage.key}`}>
           <div className="w-48 shrink-0 pr-1">
             <p className="truncate font-medium leading-tight" title={stage.label}>{stage.label}</p>
-            <p className="whitespace-nowrap text-[11px] text-muted-foreground leading-tight">{rangeText}</p>
+            <p className="whitespace-nowrap text-xs text-muted-foreground leading-tight">{rangeText}</p>
           </div>
           <div className="relative h-7 flex-1 rounded bg-muted/40">
             <div className={`absolute top-1 flex h-5 items-center min-w-0 max-w-full overflow-hidden rounded px-1 sm:px-1.5 whitespace-nowrap ${tone}`} style={{ left: pct(start), width: `${Math.max(widthRatio, 2)}%` }} title={`${stage.label}: ${stage.start} s/d ${stage.end}`}>
-              {showInsideLabel ? <span className="truncate text-[11px] font-medium">{rangeText}</span> : null}
+              {showInsideLabel ? <span className="truncate text-xs font-medium">{rangeText}</span> : null}
             </div>
             {now >= first && now <= last && <div className="absolute inset-y-0 w-px bg-destructive" style={{ left: pct(now + 0.5) }} aria-hidden/>}
           </div>
