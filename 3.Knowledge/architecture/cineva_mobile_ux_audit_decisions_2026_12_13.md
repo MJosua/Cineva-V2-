@@ -493,7 +493,7 @@ Fakta diambil dari `CinevaProgram.tsx` (pemetaan `screen`) dan `CreatorViews.tsx
   3. **Padding kartu 2 nilai:** 16 (padat/HP) dan 24 (hero/form desktop).
   4. **Warna:** hex Studio diganti token, dan alfa `muted` disatukan menjadi 2 tingkat (0,4 latar, 0,6 hover).
   5. **Squircle:** `@supports (corner-shape: squircle)` hanya untuk kartu dan hero, dengan cadangan `border-radius` biasa.
-- **Status:** menunggu persetujuan pengguna, termasuk pilihan skala (12/10/8 vs 10/8/6). Lihat keputusan terbuka D3 di `riset-desain/PANDUAN-DESAIN.md`.
+- **Status:** menunggu persetujuan pengguna, termasuk pilihan skala (12/10/8 vs 10/8/6). Lihat keputusan terbuka D3 di `3.Knowledge/riset-desain/PANDUAN-DESAIN.md`.
 
 ---
 

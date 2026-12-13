@@ -123,7 +123,7 @@ Status:
 
 ## 3C. Sistem Visual Apple × Cineva (ditambahkan 2026-12-13, **wajib**)
 
-Panduan lengkap, sumber angka, dan alasannya ada di `Y:/Project/cineva/riset-desain/PANDUAN-DESAIN.md` (riset Apple HIG, apple.com, skill GitHub, desain aplikasi, dan audit app/demo). Bagian ini adalah ringkasan yang mengikat.
+Panduan lengkap, sumber angka, dan alasannya ada di `3.Knowledge/riset-desain/PANDUAN-DESAIN.md` (riset Apple HIG, apple.com, skill GitHub, desain aplikasi, dan audit app/demo). Bagian ini adalah ringkasan yang mengikat.
 
 **Arah:** prinsip Apple yang menahan diri, dengan identitas Cineva (espresso + emas). Warna biru Apple dan aset Apple **tidak** dipakai.
 

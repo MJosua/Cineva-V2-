@@ -1,6 +1,6 @@
 # Cineva file map
 
-Generated: 2026-12-13T11:41:34.251Z. Static extraction only; route paths can be relative to mount prefixes.
+Generated: 2026-12-13T11:52:05.868Z. Static extraction only; route paths can be relative to mount prefixes.
 
 | Area | Root | Source files | App map |
 |---|---|---:|---|
@@ -168,6 +168,15 @@ Generated: 2026-12-13T11:41:34.251Z. Static extraction only; route paths can be 
 - [Referensi client: campaign Vape Liquid IC 100 (Okt–Nov 2026)](reference/client_ic100/README.md)
 - [Audit HOTS Kantor → Cineva](reports/hots_cineva_2026_10_14/AUDIT_HOTS_CINEVA.md)
 - [Transkrip otomatis voice note Cineva](reports/voice_requirements_2026_10_18/TRANSCRIPT.md)
+- [Pola Revisi dari Pengguna (sumber: transkrip sesi Cineva, 1 Nov – 13 Des 2026)](riset-desain/00-pola-revisi-pengguna.md)
+- [01 — Apple Human Interface Guidelines (HIG) resmi](riset-desain/01-apple-hig.md)
+- [02 — Cara Apple Mendesain Web-nya Sendiri](riset-desain/02-apple-web.md)
+- [Riset 03: Skill desain & design system dari GitHub (fokus gaya Apple)](riset-desain/03-github-skills.md)
+- [04 — Desain Aplikasi/Program (bukan landing page)](riset-desain/04-app-design.md)
+- [Audit Desain Aplikasi Cineva (HOTS Frontend)](riset-desain/05-audit-app.md)
+- [06 — Audit Desain Demo Klien Cineva](riset-desain/06-audit-demo.md)
+- [Catatan Lanjutan: Update Standar Desain (13 Des 2026)](riset-desain/CATATAN-UPDATE-STANDAR.md)
+- [Panduan Desain Cineva: Ketenangan Apple, Kehangatan Cineva](riset-desain/PANDUAN-DESAIN.md)
 - [Cineva V2 — Standalone New Database DDL (`cineva_v2`)](scripts/cineva_db_new_2026_12_07/README.md)
 - [Build demo Cineva satu file HTML](scripts/cineva_demo/README.md)
 
