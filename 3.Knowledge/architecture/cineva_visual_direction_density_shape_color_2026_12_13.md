@@ -1,5 +1,8 @@
 # Arah Visual Cineva: Kepadatan, Bentuk, Kedalaman, dan Warna (13 Desember 2026)
 
+> **Status (13 Des 2026, malam):** Usulan di dokumen ini sudah **diputuskan ulang** pada 13 Des malam: radius kontrol 10 (bukan 8), tab 6, tanpa chip/tombol pill; elevation 0 kini punya shadow terlihat; gradien juga di kartu job dan pita Album; glass juga di atas thumbnail kartu Today; garis aksen emas tinggal di satu KPI sorotan dan tier Populer (tidak di kartu job). Nilai yang berlaku ada di `3.Knowledge/riset-desain/PANDUAN-DESAIN.md` dan standar 3C.
+
+
 Status: **usulan, belum diterapkan ke kode.** Dokumen ini merangkum dua riset (internet dan skill GitHub) serta hasil pengukuran langsung di preview. Tujuannya menjawab tiga keluhan pemilik produk:
 1. Baris dan kartu terlalu banyak ruang kosong (tidak compact).
 2. Aturan radius, border, dan shadow untuk kartu dan tombol belum jelas.

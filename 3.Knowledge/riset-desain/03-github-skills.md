@@ -1,5 +1,8 @@
 # Riset 03: Skill desain & design system dari GitHub (fokus gaya Apple)
 
+> **Status (13 Des 2026, malam):** berkas ini adalah **bukti riset/audit per 13 Des pagi** dan tidak diubah isinya. Nilai yang sudah diputuskan dan terpasang ada di `PANDUAN-DESAIN.md` (lihat bagian 10 "Yang sudah tidak berlaku"). Bila berbeda, panduan yang berlaku. Skill yang akhirnya dipasang: `apple-design` (reviewer) dan skill proyek buatan sendiri `cineva-design` (katalog D1–D24).
+
+
 Disusun 2026-12-13. Hanya riset: tidak ada repo yang di-clone atau dijalankan, tidak ada file proyek yang diubah. Semua isi dibaca lewat `raw.githubusercontent.com` dan GitHub REST API (baca saja).
 
 Label sumber:

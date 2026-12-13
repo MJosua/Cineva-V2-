@@ -55,7 +55,8 @@ export function SummaryCards({ jobs }: { jobs: Job[] }) {
             <p
               className={cn(
                 'mt-2 whitespace-nowrap font-semibold tabular-nums tracking-tight sm:mt-3',
-                card.label === highlight ? 'text-lg sm:text-xl xl:text-2xl' : 'text-base text-muted-foreground sm:text-lg xl:text-xl'
+                // 3C V2: angka uang = Title 1 untuk KPI yang disorot, Title 2 untuk sisanya.
+                card.label === highlight ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl'
               )}
               data-testid={card.label}
             >

@@ -1,5 +1,8 @@
 # 06 — Audit Desain Demo Klien Cineva
 
+> **Status (13 Des 2026, malam):** berkas ini adalah **bukti riset/audit per 13 Des pagi** dan tidak diubah isinya. Nilai yang sudah diputuskan dan terpasang ada di `PANDUAN-DESAIN.md` (lihat bagian 10 "Yang sudah tidak berlaku"). Bila berbeda, panduan yang berlaku. Yang berubah: font klien diganti font sistem (D2); kartu gelap sudah espresso (B1); garis emas kartu dihapus.
+
+
 Tanggal: 13 Desember 2026. Cakupan: demo HTML saja (aplikasi React diaudit di `05-audit-app.md`). Tidak ada file demo yang diubah.
 
 Standar acuan: `KNOWLEDGE-UI-UX-PSIKOLOGI.md` §7 (anti-pattern) dan §8 (checklist), `STANDAR-MOBILE-RESPONSIVE.md` §4, `00-pola-revisi-pengguna.md` (R1–R8), dan `3.Knowledge/architecture/cineva_visual_direction_density_shape_color_2026_12_13.md`.

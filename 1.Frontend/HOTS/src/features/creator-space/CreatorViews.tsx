@@ -9,15 +9,21 @@ import { useWorkspace } from '../cineva-shared/WorkspaceContext';
 import { JobEditor } from '../cineva-shared/JobEditor';
 import { focusAction } from '../cineva-shared/focus';
 import { NextStepCard } from '../cineva-shared/NextStepCard';
+import { albumProps, initialsOf, tierPalettes } from '../cineva-shared/jobPalette';
 import { SummaryCards } from '../cineva-shared/SummaryCards';
 import { draftFromPrompt } from '../cineva-shared/assistant';
-import { money, paymentLabel, jobDate, jobStage, statusLabels, type Job, type JobDraft } from '../cineva-shared/model';
+import { referenceClock, money, paymentLabel, jobDate, jobStage, statusLabels, type Job, type JobDraft } from '../cineva-shared/model';
 
-export const creatorReferenceClock = new Date('2026-12-07T08:00:00+07:00');
+export const creatorReferenceClock = referenceClock;
 
 export function PaymentsView({ onSelect }: { onSelect: (job: Job) => void }) {
   const { data } = useWorkspace();
   if (!data) return null;
+  // Opsi A (Album): kartu job di menu ini ikut palet thumbnail/client yang sama dengan kartu Today/Wallet.
+  const jobAlbum = (job: Job) => {
+    const name = data.clients.find((c) => c.id === job.clientId)?.name ?? '';
+    return albumProps(name, { palette: job.palette, image: job.thumbnail, label: initialsOf(name) });
+  };
 
   // F5: langkah berikutnya = job aktif dengan sisa cash terbesar.
   const owed = data.jobs
@@ -56,7 +62,7 @@ export function PaymentsView({ onSelect }: { onSelect: (job: Job) => void }) {
       </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {data.jobs.map((job) => (
-          <Card key={job.id} className="min-w-0">
+          <Card key={job.id} className="min-w-0" {...jobAlbum(job)}>
             <CardContent className="flex h-full flex-col justify-between gap-4 p-5">
               <div>
                 <div className="flex items-start justify-between gap-2">
@@ -94,6 +100,30 @@ export const formatWib = (value: string) =>
     dateStyle: 'medium',
     timeStyle: 'short',
   });
+
+/**
+ * 3C V8 (personalitas Creator): sapaan sesuai waktu Jakarta. Creator Space adalah "ruang milik kreator",
+ * jadi dashboard dibuka dengan sapaan, bukan judul admin. `hour` = jam 0–23 WIB.
+ */
+export function greetingFor(hour: number): string {
+  // Konvensi lisan Indonesia: pagi s.d. 10.59, siang 11–14.59, sore 15–17.59, malam sisanya.
+  if (hour >= 4 && hour < 11) return 'Selamat pagi';
+  if (hour >= 11 && hour < 15) return 'Selamat siang';
+  if (hour >= 15 && hour < 18) return 'Selamat sore';
+  return 'Selamat malam';
+}
+
+export function CreatorGreeting({ name }: { name?: string }) {
+  const hour = Number(
+    new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta', hour: 'numeric', hourCycle: 'h23' })
+  );
+  return (
+    <p className="text-lg font-semibold tracking-tight sm:text-xl" data-testid="creator-greeting">
+      {greetingFor(hour)}
+      {name ? `, ${name}` : ''}.
+    </p>
+  );
+}
 
 /** F4/F5: kartu utama dashboard Creator = jadwal berikutnya + tahap job (goal gradient). */
 export function NextScheduleCard({ onSelect }: { onSelect: (job: Job) => void }) {
@@ -158,6 +188,11 @@ export function NextScheduleCard({ onSelect }: { onSelect: (job: Job) => void })
 export function RemindersView({ onSelect }: { onSelect: (job: Job) => void }) {
   const { data } = useWorkspace();
   if (!data) return null;
+  // Opsi A (Album): kartu job di menu ini ikut palet thumbnail/client yang sama dengan kartu Today/Wallet.
+  const jobAlbum = (job: Job) => {
+    const name = data.clients.find((c) => c.id === job.clientId)?.name ?? '';
+    return albumProps(name, { palette: job.palette, image: job.thumbnail, label: initialsOf(name) });
+  };
 
   const upcoming = upcomingJobs(data.jobs);
   const next = upcoming[0];
@@ -184,7 +219,7 @@ export function RemindersView({ onSelect }: { onSelect: (job: Job) => void }) {
       />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {upcoming.slice(1).map((job) => (
-          <Card key={job.id} className="min-w-0">
+          <Card key={job.id} className="min-w-0" {...jobAlbum(job)}>
             <CardContent className="flex h-full flex-col justify-between gap-4 p-5">
               <div>
                 <p className="flex items-center gap-2 font-medium">
@@ -246,7 +281,11 @@ export function SubscriptionView() {
       />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {(['starter', 'pro'] as const).map((plan) => (
-          <Card key={plan} className="min-w-0">
+          <Card
+            key={plan}
+            className="min-w-0"
+            {...albumProps(plan, { label: '', palette: tierPalettes[plan] })}
+          >
             <CardHeader>
               <div className="flex items-center justify-between gap-2">
                 <CardTitle>{plan === 'pro' ? 'Creator Pro' : 'Starter'}</CardTitle>

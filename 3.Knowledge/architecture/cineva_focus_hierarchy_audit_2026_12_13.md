@@ -1,5 +1,8 @@
 # Audit psikologi fokus: titik fokus, warna fokus, dan langkah berikutnya (13 Des 2026)
 
+> **Status (13 Des 2026, malam):** Angka kontras emas dan aturan F1–F4 tetap berlaku. Yang berubah: garis emas di semua kartu job dihapus (tinggal di satu KPI sorotan dan tier Populer); fokus visual kini dibantu shadow `--cv-shadow-cta` di tombol fokus dan shadow-2 di hero. Nilai yang berlaku ada di `3.Knowledge/riset-desain/PANDUAN-DESAIN.md` dan standar 3C.
+
+
 Status:
 - **F1–F3 diterapkan 13 Des 2026** (catatan keputusan K25).
 - **F4–F5 diterapkan 13 Des 2026** (K26).

@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { CalendarDays, ArrowUpRight, Plus } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
+import { Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { money, jobDate, jobStage, nextJob, paymentLabel, statusLabels, type Job } from './model';
+import { money, jobDate, jobStage, nextJob, statusLabels, type Job } from './model';
 import { NextStepCard } from './NextStepCard';
+import { JobTodayCard, JobWalletCard } from './JobVisualCards';
 import { useWorkspace } from './WorkspaceContext';
 import { JobEditor } from './JobEditor';
 import { PageActions } from './PageActions';
@@ -131,8 +131,9 @@ export function JobCards({
           onChange={(e) => setSearch(e.target.value)}
           className="w-full lg:max-w-md"
         />
-        <Tabs value={status} onValueChange={setStatus}>
-          <TabsList className="flex h-auto flex-wrap justify-start">
+        {/* L2: segmented control satu baris di desktop (tidak terbungkus 2 baris di 1440). */}
+        <Tabs value={status} onValueChange={setStatus} className="lg:shrink-0">
+          <TabsList className="flex h-auto flex-wrap justify-start lg:flex-nowrap">
             <TabsTrigger value="all">Semua</TabsTrigger>
             {Object.entries(statusLabels).map(([value, label]) => (
               <TabsTrigger key={value} value={value}>
@@ -144,63 +145,43 @@ export function JobCards({
       </div>
       )}
 
-      <div
-        className={`grid gap-4 ${
-          compact ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 md:grid-cols-2 xl:grid-cols-3'
-        }`}
-      >
-        {rows.map((job) => (
-          <Card key={job.id} data-testid="job-card" data-cineva-surface="job" className="min-w-0">
-            <CardContent className="flex h-full flex-col justify-between gap-4 p-5">
+      {/* Keputusan 13 Des: Today = daftar utama (job aktif), Wallet = daftar sekunder (selesai, arsip, kalender). */}
+      {(() => {
+        const clientName = (job: Job) => data.clients.find((c) => c.id === job.clientId)?.name ?? '';
+        const wallet = archived || compact ? rows : rows.filter((job) => job.status === 'done');
+        const today = archived || compact ? [] : rows.filter((job) => job.status !== 'done');
+        return (
+          <>
+            {today.length > 0 && (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" data-testid="job-list-today">
+                {today.map((job) => (
+                  <JobTodayCard key={job.id} job={job} clientName={clientName(job)} onSelect={onSelect} />
+                ))}
+              </div>
+            )}
+            {wallet.length > 0 && (
               <div className="space-y-3">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="truncate text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                      {data.clients.find((c) => c.id === job.clientId)?.name}
-                    </p>
-                    <h3 className="mt-1 break-words text-lg font-semibold">{job.title}</h3>
-                    <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{job.brief}</p>
-                  </div>
-                  <Badge variant="secondary" className="shrink-0 whitespace-nowrap">
-                    {job.type}
-                  </Badge>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                  <CalendarDays className="h-4 w-4 shrink-0" />
-                  <span>
-                    {when(job.scheduledAt)} WIB
-                  </span>
-                  <span>· {job.platform}</span>
+                {today.length > 0 && (
+                  <h3 className="text-base font-semibold">
+                    Selesai <span className="text-muted-foreground">{wallet.length}</span>
+                  </h3>
+                )}
+                <div
+                  className={cn(
+                    'grid grid-cols-1 gap-3',
+                    compact ? 'md:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-3'
+                  )}
+                  data-testid="job-list-wallet"
+                >
+                  {wallet.map((job) => (
+                    <JobWalletCard key={job.id} job={job} clientName={clientName(job)} onSelect={onSelect} />
+                  ))}
                 </div>
               </div>
-
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <p className="font-semibold">{money(job.fee)}</p>
-                    {job.barter > 0 && (
-                      <p className="text-xs text-muted-foreground">Barter {money(job.barter)}</p>
-                    )}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    <Badge variant="outline" className="whitespace-nowrap">
-                      {statusLabels[job.status]}
-                    </Badge>
-                    <Badge variant="secondary" className="whitespace-nowrap">
-                      {paymentLabel(job)}
-                    </Badge>
-                  </div>
-                </div>
-                <Button variant="outline" className="w-full" onClick={() => onSelect(job)}>
-                  Buka detail
-                  <ArrowUpRight className="ml-2 h-4 w-4" />
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+            )}
+          </>
+        );
+      })()}
 
       {!rows.length && !(standalone && !inScope.length) && (
         <Card>

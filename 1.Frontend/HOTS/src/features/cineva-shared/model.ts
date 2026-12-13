@@ -38,6 +38,10 @@ export interface Job {
     archived: boolean;
     resourceIds: string[];
     deliverables: string[];
+    /** Thumbnail job (data URL WebP ≤480px di demo; nanti URL upload). Menentukan palet kartu. */
+    thumbnail?: string;
+    /** Palet hasil ekstraksi thumbnail, disimpan agar tidak dihitung ulang tiap render. */
+    palette?: import('./jobPalette').JobPalette;
 }
 export interface Workspace {
     product: Product;
@@ -64,6 +68,13 @@ export interface CinevaRepository {
     reset(product: Product): Promise<Workspace>;
 }
 export const demoClock = new Date('2026-10-18T08:00:00+07:00');
+/** Tanggal acuan data demo (seed Des 2026). Satu sumber untuk "hari ini" di demo; ganti di sini bila seed dipindah. */
+export const referenceClock = new Date('2026-12-07T08:00:00+07:00');
+/** Jadwal default job baru: besok 14.00 WIB dari tanggal acuan, format input datetime-local. */
+export const defaultScheduledAt = (clock = referenceClock) => {
+    const next = new Date(clock.getTime() + 24 * 60 * 60 * 1000);
+    return `${next.toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' })}T14:00`;
+};
 export const money = (n: number) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
 export const statusLabels: Record<JobStatus, string> = { running: 'Berjalan', wait_pay: 'Menunggu bayar', done: 'Selesai' };
 export const jobDate = (value: string) => new Date(value + '+07:00');

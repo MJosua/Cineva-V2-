@@ -1,5 +1,8 @@
 # 01 — Apple Human Interface Guidelines (HIG) resmi
 
+> **Status (13 Des 2026, malam):** berkas ini adalah **bukti riset/audit per 13 Des pagi** dan tidak diubah isinya. Nilai yang sudah diputuskan dan terpasang ada di `PANDUAN-DESAIN.md` (lihat bagian 10 "Yang sudah tidak berlaku"). Bila berbeda, panduan yang berlaku. Skala teks yang terpasang di Cineva sedikit berbeda dari tabel HIG di sini: `text-xs` 13, Body 14, `text-xl` 22, `text-3xl` 32 (panduan 3.1).
+
+
 Riset 2026-12-13. Tema: HIG resmi, fokus untuk **aplikasi web/desktop dan iPad/Mac**.
 Pelengkap, tidak mengulang: `KNOWLEDGE-UI-UX-PSIKOLOGI.md` (hukum UX, Nielsen, psikologi warna) dan `STANDAR-MOBILE-RESPONSIVE.md` (WCAG, tab bar, dark mode umum).
 

@@ -1,5 +1,8 @@
 # Catatan Keputusan Audit Mobile UX Cineva HOTS (13 Desember 2026)
 
+> **Status (13 Des 2026, malam):** K28 (usulan radius) **sudah diterapkan** dengan nilai 6/10/12/16, tanpa squircle. Teks minimal kini 13px (`text-xs` dinaikkan). Kartu "Berikutnya" kini hero bergradasi dengan shadow-2; garis emas tinggal di satu KPI sorotan dan tier Populer; kartu paket kini Album. Keputusan K lain tetap berlaku. Nilai yang berlaku ada di `3.Knowledge/riset-desain/PANDUAN-DESAIN.md` dan standar 3C.
+
+
 Status: **diterapkan di working tree, belum di-commit.**
 
 Acuan:
@@ -473,7 +476,7 @@ Fakta diambil dari `CinevaProgram.tsx` (pemetaan `screen`) dan `CreatorViews.tsx
   - Keadaan "ada data" di Referensi Excel ("Hai, {nama}.") belum diukur karena pembaca Excel tidak berjalan.
   - Sidebar dominan (T4) dan F6 masih terbuka.
 
-### K28. Konsistensi radius, padding, warna (USULAN, belum diterapkan)
+### K28. Konsistensi radius, padding, warna (diterapkan 13 Des malam sebagai 6/10/12/16, lihat PANDUAN 3.3)
 
 - **Pemicu:** pengguna merasa terganggu karena radius tidak sama. Contohnya hero Content Studio (radius 20px) yang berisi tombol emas dengan radius 4px.
 - **Riset:**

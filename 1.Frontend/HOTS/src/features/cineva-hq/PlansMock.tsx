@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { albumProps, tierPalettes } from '../cineva-shared/jobPalette';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -145,6 +146,7 @@ export function PlansMock() {
           <Card
             key={tierItem.tier}
             data-testid={`plan-${activePlan.id}-${tierItem.tier}`}
+            {...albumProps(tierItem.label, { label: '', palette: tierPalettes[tierItem.tier] })}
             // F4 (Von Restorff): hanya tier unggulan yang menonjol — garis emas + harga lebih besar.
             data-highlight={tierItem.highlight ? 'true' : undefined}
             className={`flex flex-col justify-between min-w-0 ${tierItem.highlight ? 'border-[hsl(var(--cineva-focus))] border-t-4' : ''}`}

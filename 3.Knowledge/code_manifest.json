@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T11:52:05.868Z",
+  "generatedAt": "2026-12-13T12:49:39.631Z",
   "files": [
     {
       "app": "@hots/tenant-contracts",
@@ -6510,8 +6510,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-campaigns/CampaignDesk.tsx",
-      "sha256": "05bddd0150a0bc42c1c669e23bb877aeed2740c680c2e35736574c4b2e22f556",
-      "lines": 921,
+      "sha256": "91b1d942cb0b05f9558c8e4823df9c51c7450da17760a86cdeed54bf54881763",
+      "lines": 926,
       "imports": [
         "react",
         "lucide-react",
@@ -6522,6 +6522,7 @@
         "@/components/ui/input",
         "../cineva-shared/focus",
         "../cineva-shared/NextStepCard",
+        "../cineva-shared/jobPalette",
         "./workflow",
         "../cineva-inquiries/domain",
         "../cineva-inquiries/repository",
@@ -8184,10 +8185,11 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-hq/ClientsView.tsx",
-      "sha256": "fecf2900fb28ed600bf1acf56f78b48d759a2f9a1037efbb8419ed79c2bd0813",
-      "lines": 117,
+      "sha256": "f87ffa27379d47ec9592cc22fbed119cf2f4268d440900ed614bdc0d112dbb8d",
+      "lines": 118,
       "imports": [
         "react",
+        "../cineva-shared/jobPalette",
         "@/components/ui/card",
         "@/components/ui/button",
         "@/components/ui/dialog",
@@ -8247,10 +8249,11 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-hq/PlansMock.tsx",
-      "sha256": "2bcaf81e392e21682cb9d4dabd5fd982c92a49735a0d35d6678799959a198cd3",
-      "lines": 185,
+      "sha256": "5a54e7d46f3b25dd4d2717b952816a87da30734577ce64bc664415859376b8ea",
+      "lines": 187,
       "imports": [
         "react",
+        "../cineva-shared/jobPalette",
         "@/components/ui/card",
         "@/components/ui/button",
         "@/components/ui/badge"
@@ -9885,8 +9888,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/CinevaProgram.tsx",
-      "sha256": "09521cb0168a9bb2c975eab598a8e6ca283224b05ed2c2b60fd3d647e45151c2",
-      "lines": 453,
+      "sha256": "2d78cf80171f656e14307a3927d6614db1952a1682eed6674336fbf4d32eb30a",
+      "lines": 457,
       "imports": [
         "react",
         "react-router-dom",
@@ -9960,7 +9963,8 @@
         "qcLink",
         "title",
         "activeJobsCount",
-        "unpaidJobsCount"
+        "unpaidJobsCount",
+        "unpaidAmount"
       ],
       "endpoints": []
     },
@@ -10024,18 +10028,18 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/JobCards.tsx",
-      "sha256": "6fa06502ae86c9a7066f44e8d267be59122b8307e49bc9bbe33c97674f8ed1f3",
-      "lines": 216,
+      "sha256": "8cdf4f8c9c9e155bbbd852d2f75369432d903cdc937316c97abf49d4369b39c4",
+      "lines": 197,
       "imports": [
         "react",
         "lucide-react",
-        "@/components/ui/badge",
         "@/components/ui/button",
         "@/components/ui/card",
         "@/components/ui/input",
         "@/components/ui/tabs",
         "./model",
         "./NextStepCard",
+        "./JobVisualCards",
         "./WorkspaceContext",
         "./JobEditor",
         "./PageActions",
@@ -10051,7 +10055,10 @@
         "next",
         "addIsFocus",
         "when",
-        "add"
+        "add",
+        "clientName",
+        "wallet",
+        "today"
       ],
       "endpoints": []
     },
@@ -10084,22 +10091,47 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/JobEditor.tsx",
-      "sha256": "be69d1d97e50bf33a3a4e70b9610e36508202a85fde673c6b545335092fbf632",
-      "lines": 47,
+      "sha256": "a26026d1bff16ec230da058270aa91ea0dd0d5534eaf521cab41e72e4592270c",
+      "lines": 89,
       "imports": [
         "react",
         "@/components/ui/dialog",
         "./HotsForm",
         "./model",
         "./WorkspaceContext",
-        "../cineva-hq/booking"
+        "../cineva-hq/booking",
+        "@/components/ui/button",
+        "./jobPalette"
       ],
       "symbols": [
+        "ThumbnailField",
+        "file",
         "JobEditor",
         "initial",
         "schema",
         "next",
         "ok"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-shared/JobVisualCards.tsx",
+      "sha256": "2ff8ef8e7ca64acd9c5cab983ccfef1fd3d9f4a0fe74a43f05284842f101368f",
+      "lines": 91,
+      "imports": [
+        "react",
+        "lucide-react",
+        "./model",
+        "./jobPalette"
+      ],
+      "symbols": [
+        "when",
+        "Artwork",
+        "OpenOverlay",
+        "JobTodayCard",
+        "style",
+        "JobWalletCard"
       ],
       "endpoints": []
     },
@@ -10261,8 +10293,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/SummaryCards.tsx",
-      "sha256": "8a819a5819bd8b4ae81843e00fb3c0464b9629ff0e14aa57414a0e16a50e1e50",
-      "lines": 71,
+      "sha256": "822a4ab0be69d472f48e96320423a24000fab24c4f66a71526ba85b1e768f025",
+      "lines": 72,
       "imports": [
         "lucide-react",
         "@/components/ui/card",
@@ -10407,6 +10439,54 @@
     },
     {
       "app": "cineva-frontend",
+      "path": "1.Frontend/HOTS/src/features/cineva-shared/jobPalette.ts",
+      "sha256": "42ace65fe942e74ccbb017f46b7b4a103c8f482c6410aacfc114f72a7dc57612",
+      "lines": 144,
+      "imports": [
+        "react"
+      ],
+      "symbols": [
+        "MAX_SIDE",
+        "MAX_INPUT_BYTES",
+        "extractPalette",
+        "canvas",
+        "ctx",
+        "data",
+        "buckets",
+        "i",
+        "key",
+        "bucket",
+        "colors",
+        "dominant",
+        "vivid",
+        "clientPalette",
+        "hash",
+        "ch",
+        "paletteFor",
+        "paletteStyle",
+        "hsl",
+        "prepareThumbnail",
+        "bitmap",
+        "scale",
+        "webp",
+        "thumbnail",
+        "initialsOf",
+        "albumProps",
+        "style",
+        "tierPalettes",
+        "clamp",
+        "toHsl",
+        "max",
+        "min",
+        "l",
+        "d",
+        "s",
+        "h"
+      ],
+      "endpoints": []
+    },
+    {
+      "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/kolTableAdapter.ts",
       "sha256": "93c58ded6621d9cdcf57204fa33402dd902e23f4ff033d09f5e6cea2c596b4a9",
       "lines": 185,
@@ -10447,13 +10527,16 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/cineva-shared/model.ts",
-      "sha256": "20e4905fcfa7d90e372e2077f68f16b6f030fe3157ca835e71c676612f6cfc51",
-      "lines": 113,
+      "sha256": "68c74f017b44bfb032aea8c7dca2d53c5780049d83bd666a5fd6f85a30806923",
+      "lines": 124,
       "imports": [
         "./scheduling.ts"
       ],
       "symbols": [
         "demoClock",
+        "referenceClock",
+        "defaultScheduledAt",
+        "next",
         "money",
         "statusLabels",
         "jobDate",
@@ -11007,8 +11090,8 @@
     {
       "app": "cineva-frontend",
       "path": "1.Frontend/HOTS/src/features/creator-space/CreatorViews.tsx",
-      "sha256": "91ab9104a1a1cbdae71749a90702927f7f9eab699f59a842a79e911f52c3992b",
-      "lines": 393,
+      "sha256": "9322dd7d6bb3368f8a7b6de2b3089aa38477c9101761acff39e7494b9cb28b4a",
+      "lines": 432,
       "imports": [
         "react",
         "react-router-dom",
@@ -11021,6 +11104,7 @@
         "../cineva-shared/JobEditor",
         "../cineva-shared/focus",
         "../cineva-shared/NextStepCard",
+        "../cineva-shared/jobPalette",
         "../cineva-shared/SummaryCards",
         "../cineva-shared/assistant",
         "../cineva-shared/model"
@@ -11028,10 +11112,15 @@
       "symbols": [
         "creatorReferenceClock",
         "PaymentsView",
+        "jobAlbum",
+        "name",
         "owed",
         "next",
         "upcomingJobs",
         "formatWib",
+        "greetingFor",
+        "CreatorGreeting",
+        "hour",
         "NextScheduleCard",
         "upcoming",
         "sibling",

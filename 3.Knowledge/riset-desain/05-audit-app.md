@@ -1,5 +1,19 @@
 # Audit Desain Aplikasi Cineva (HOTS Frontend)
 
+> **Status (13 Des 2026, malam):** berkas ini adalah **bukti riset/audit per 13 Des pagi** dan tidak diubah isinya. Nilai yang sudah diputuskan dan terpasang ada di `PANDUAN-DESAIN.md` (lihat bagian 10 "Yang sudah tidak berlaku"). Bila berbeda, panduan yang berlaku.
+
+> | Temuan | Status 13 Des malam |
+> |---|---|
+> | B1 kartu gelap navy | **Selesai**: `rgb(35,30,26)`, selektor `.rounded-lg.border:is(.bg-card,.bg-white)` |
+> | B2 teks 12–14px, 6–7 ukuran | **Selesai sebagian**: tidak ada lagi teks 12px, skala token terpasang; batas "≤ 4 ukuran per layar" belum diaudit ulang |
+> | B3 terpilih = CTA | **Sebagian**: tab aktif terangkat (bukan isi espresso); varian terpilih untuk chip dan tanggal belum |
+> | M1 jarak tanpa ritme | Belum (token spasi belum dibuat) |
+> | M2 radius dan kedalaman | **Selesai**: radius 6/10/12/16, shadow 0/1/2/inset/cta |
+> | M3 lapisan override | Masih ada; aturan baru memakai token dan atribut data, bukan selektor kelas acak |
+> | M4 kartu di mana-mana | Sebagian: kartu entitas kini Album, kartu alat standar; kartu di dalam kartu campaign belum dikurangi |
+> | M5–M12, Minor | Belum dicek ulang |
+
+
 Disusun 13 Desember 2026. Hanya audit, tidak ada kode aplikasi yang diubah.
 
 **Objek:** `Cineva-V2-/1.Frontend/HOTS` lewat `cineva-preview.html`. Ini preview data dummy tanpa login. Lingkupnya fitur `src/features/cineva-*` dan `creator-space`, ditambah komponen bersama yang ikut tampil.

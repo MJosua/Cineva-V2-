@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T11:52:05.868Z",
+  "generatedAt": "2026-12-13T12:49:39.631Z",
   "documents": [
     {
       "path": "1.Frontend/HOTS/docs/CHANGELOG.md",
@@ -1336,7 +1336,7 @@
     },
     {
       "path": "3.Knowledge/KNOWLEDGE_INDEX.md",
-      "sha256": "2ca632cf1be9bdb4a17211a007d4fc54b315b4dc8f3a78b97b5251dcb6fc170b",
+      "sha256": "64105d2b3caea14904081c665c2bb8498f819aee066f4706bfc3664d66e150c5",
       "title": "Cineva knowledge entry point",
       "headings": [
         {
@@ -1349,15 +1349,15 @@
         },
         {
           "heading": "Upgrade decisions to preserve",
-          "line": 111
+          "line": 112
         },
         {
           "heading": "Verification boundaries",
-          "line": 122
+          "line": 123
         },
         {
           "heading": "Reproduce audit",
-          "line": 126
+          "line": 127
         }
       ]
     },
@@ -1507,7 +1507,7 @@
     },
     {
       "path": "3.Knowledge/architecture/cineva_client_feedback_2026_12_07.md",
-      "sha256": "9c56aeea52c8ebb25c3975b78efb6cb5ddbcb259334a7ff00e368d3d9c664994",
+      "sha256": "4f063181e4a79677402cba2a18d439c251c8ae484e65fa14b877d16773ccfb36",
       "title": "Implementasi Feedback Client Cineva — 7 Desember 2026",
       "headings": [
         {
@@ -1516,11 +1516,11 @@
         },
         {
           "heading": "1. Cakupan Perubahan",
-          "line": 5
+          "line": 8
         },
         {
           "heading": "2. Verifikasi",
-          "line": 27
+          "line": 30
         }
       ]
     },
@@ -1693,7 +1693,7 @@
     },
     {
       "path": "3.Knowledge/architecture/cineva_focus_hierarchy_audit_2026_12_13.md",
-      "sha256": "8fb072849d84dd185ba9a4d23afd27b87e7d63ed0d4caa8fdb63a246d95a60fb",
+      "sha256": "1d5d453ef56435673f34bc96fc17374ee3ff2a4441f844784648cc9867fb9652",
       "title": "Audit psikologi fokus: titik fokus, warna fokus, dan langkah berikutnya (13 Des 2026)",
       "headings": [
         {
@@ -1702,67 +1702,67 @@
         },
         {
           "heading": "1. Riset: prinsip yang dipakai",
-          "line": 15
+          "line": 18
         },
         {
           "heading": "2. Metode",
-          "line": 28
+          "line": 31
         },
         {
           "heading": "3. Hasil ukur",
-          "line": 43
+          "line": 46
         },
         {
           "heading": "3.1 Desktop 1440×900",
-          "line": 45
+          "line": 48
         },
         {
           "heading": "3.2 HP 390×844",
-          "line": 62
+          "line": 65
         },
         {
           "heading": "3.3 Kontras warna fokus",
-          "line": 74
+          "line": 77
         },
         {
           "heading": "3.4 Squint test (blur 6px, 1440)",
-          "line": 84
+          "line": 87
         },
         {
           "heading": "3.5 Gerak",
-          "line": 89
+          "line": 92
         },
         {
           "heading": "4. Diagnosis",
-          "line": 95
+          "line": 98
         },
         {
           "heading": "5. Usulan aturan fokus (F1–F6)",
-          "line": 110
+          "line": 113
         },
         {
           "heading": "6. Penerapan per layar (usulan)",
-          "line": 140
+          "line": 143
         },
         {
           "heading": "7. Urutan implementasi yang disarankan",
-          "line": 152
+          "line": 155
         },
         {
           "heading": "7.1 Hasil setelah F1–F3 (13 Des 2026)",
-          "line": 161
+          "line": 164
         },
         {
           "heading": "7.2 Hasil setelah F4–F5 (13 Des 2026)",
-          "line": 173
+          "line": 176
         },
         {
           "heading": "7.3 F4 di semua layar, alat ukur dikoreksi (13 Des 2026, K27)",
-          "line": 189
+          "line": 192
         },
         {
           "heading": "8. Belum dicakup",
-          "line": 209
+          "line": 212
         }
       ]
     },
@@ -1877,7 +1877,7 @@
     },
     {
       "path": "3.Knowledge/architecture/cineva_mobile_ux_audit_decisions_2026_12_13.md",
-      "sha256": "dc616523a0817aadd3f3c9176a67a67539b86e1f0ea79fa0e93af0d2da613311",
+      "sha256": "939f63b14b29b4b5656c82353f9757bfd8829faf25d70c98a2a6dfec938f6775",
       "title": "Catatan Keputusan Audit Mobile UX Cineva HOTS (13 Desember 2026)",
       "headings": [
         {
@@ -1886,139 +1886,139 @@
         },
         {
           "heading": "Cara kerja dan sumber bukti",
-          "line": 13
+          "line": 16
         },
         {
           "heading": "Hasil audit otomatis 390px: sebelum dan sesudah",
-          "line": 24
+          "line": 27
         },
         {
           "heading": "Kasus keputusan",
-          "line": 37
+          "line": 40
         },
         {
           "heading": "K1. Navigasi HP hanya lewat hamburger",
-          "line": 41
+          "line": 44
         },
         {
           "heading": "K2. Ring fokus emas hampir tidak terlihat",
-          "line": 56
+          "line": 59
         },
         {
           "heading": "K3. Checkbox jadi batang tipis dan tinggi",
-          "line": 65
+          "line": 68
         },
         {
           "heading": "K4. Kolom isian bikin iPhone zoom sendiri",
-          "line": 74
+          "line": 77
         },
         {
           "heading": "K5. Tipe keyboard salah di form",
-          "line": 82
+          "line": 85
         },
         {
           "heading": "K6. Kartu \"Menunggu QC\" tidak bisa diketuk",
-          "line": 89
+          "line": 92
         },
         {
           "heading": "K7. Kalender selalu terbuka 19 Oktober",
-          "line": 100
+          "line": 103
         },
         {
           "heading": "K8. Label status campur bahasa Inggris",
-          "line": 113
+          "line": 116
         },
         {
           "heading": "K9. Angka rupiah terpotong di tengah",
-          "line": 123
+          "line": 126
         },
         {
           "heading": "K10. Dashboard HQ terlalu panjang (8 KPI)",
-          "line": 128
+          "line": 131
         },
         {
           "heading": "K11. Kontrol demo bercampur dengan kerja nyata",
-          "line": 135
+          "line": 138
         },
         {
           "heading": "K12. Halaman campaign sangat panjang dan ada petunjuk hover-only",
-          "line": 144
+          "line": 147
         },
         {
           "heading": "K13. Target sentuh dan teks kecil di area campaign",
-          "line": 152
+          "line": 155
         },
         {
           "heading": "K14. Header lipatan `<summary>` setinggi 20–24px",
-          "line": 162
+          "line": 165
         },
         {
           "heading": "K15. Shell: drawer, pindah produk, scroll, loading, error",
-          "line": 168
+          "line": 171
         },
         {
           "heading": "K16. Dashboard Creator tanpa \"apa berikutnya\"",
-          "line": 184
+          "line": 187
         },
         {
           "heading": "K17. Tombol Export memakan kolom sendiri di header campaign",
-          "line": 192
+          "line": 195
         },
         {
           "heading": "K18. Pita header kosong di kanan atas (pelanggaran L3, L6)",
-          "line": 214
+          "line": 217
         },
         {
           "heading": "K19. Sidebar: semua grup terbuka, tidak ada menu utama (pelanggaran L5)",
-          "line": 227
+          "line": 230
         },
         {
           "heading": "K20. Campaign Creator: daftar dan detail ditumpuk di satu halaman (pelanggaran L2, L4) — **TERBUKA**",
-          "line": 236
+          "line": 239
         },
         {
           "heading": "K21. Kontrol bulan dobel di halaman kalender (pelanggaran L6)",
-          "line": 247
+          "line": 250
         },
         {
           "heading": "K22. Baris judul halaman kosong di kanan (pelanggaran L3)",
-          "line": 257
+          "line": 260
         },
         {
           "heading": "K23. Pengingat ada di sidebar, padahal kanan atas header kosong",
-          "line": 268
+          "line": 271
         },
         {
           "heading": "K24. Audit menu Creator: 13 menu untuk fungsi yang masih sederhana",
-          "line": 297
+          "line": 300
         },
         {
           "heading": "K25. Fokus: satu warna = \"lakukan ini\" (F1–F3 dari audit fokus)",
-          "line": 347
+          "line": 350
         },
         {
           "heading": "K26. Fokus: titik fokus dominan + langkah berikutnya selalu terlihat (F4–F5)",
-          "line": 379
+          "line": 382
         },
         {
           "heading": "K27. F4 wajib di semua layar + koreksi alat ukur",
-          "line": 422
+          "line": 425
         },
         {
-          "heading": "K28. Konsistensi radius, padding, warna (USULAN, belum diterapkan)",
-          "line": 476
+          "heading": "K28. Konsistensi radius, padding, warna (diterapkan 13 Des malam sebagai 6/10/12/16, lihat PANDUAN 3.3)",
+          "line": 479
         },
         {
           "heading": "Diagnosis yang dikoreksi",
-          "line": 500
+          "line": 503
         },
         {
           "heading": "Ditunda (bukan bagian perubahan ini)",
-          "line": 506
+          "line": 509
         },
         {
           "heading": "Dampak ke pengujian",
-          "line": 515
+          "line": 518
         }
       ]
     },
@@ -2180,7 +2180,7 @@
     },
     {
       "path": "3.Knowledge/architecture/cineva_vendor_theme_2026_10_18.md",
-      "sha256": "7bd58fc3d8c8a8a879210a7b57488e7e4a1f00b8228041a665f4c38f1ed18201",
+      "sha256": "abb280af62cefa584b440990b66e0cb8d7d6b54c7f81d5b3b3b05942d23308e4",
       "title": "Theme vendor Cineva — coklat, emas dan putih",
       "headings": [
         {
@@ -2189,25 +2189,25 @@
         },
         {
           "heading": "Lapisan implementasi",
-          "line": 5
+          "line": 8
         },
         {
           "heading": "Palette dan keterbacaan",
-          "line": 14
+          "line": 17
         },
         {
           "heading": "Batas arsitektur",
-          "line": 22
+          "line": 25
         },
         {
           "heading": "Validasi",
-          "line": 26
+          "line": 29
         }
       ]
     },
     {
       "path": "3.Knowledge/architecture/cineva_visual_direction_density_shape_color_2026_12_13.md",
-      "sha256": "28b99b6cbb60b1b98144de269c90ebbaa8040585ff45e93170c370e875c14ba6",
+      "sha256": "3bec05e33bd8b809cc82f2c3245b77fe284d5f573fc830ad03b44b3e9a199b4d",
       "title": "Arah Visual Cineva: Kepadatan, Bentuk, Kedalaman, dan Warna (13 Desember 2026)",
       "headings": [
         {
@@ -2216,51 +2216,51 @@
         },
         {
           "heading": "1. Kondisi saat ini [Ukur]",
-          "line": 20
+          "line": 23
         },
         {
           "heading": "2. Kepadatan (compact view)",
-          "line": 35
+          "line": 38
         },
         {
           "heading": "Temuan riset",
-          "line": 37
+          "line": 40
         },
         {
           "heading": "Kesimpulan untuk Cineva",
-          "line": 48
+          "line": 51
         },
         {
           "heading": "3. Bentuk: radius, border, shadow",
-          "line": 59
+          "line": 62
         },
         {
           "heading": "Temuan riset (angka terverifikasi dari file token)",
-          "line": 61
+          "line": 64
         },
         {
           "heading": "Token usulan untuk Cineva",
-          "line": 75
+          "line": 78
         },
         {
           "heading": "4. Warna: gradasi dan glass",
-          "line": 95
+          "line": 98
         },
         {
           "heading": "Temuan riset",
-          "line": 97
+          "line": 100
         },
         {
           "heading": "Kesimpulan untuk Cineva",
-          "line": 110
+          "line": 113
         },
         {
           "heading": "5. Pelanggaran aksesibilitas yang ditemukan saat riset (harus diperbaiki terlepas dari arah visual)",
-          "line": 132
+          "line": 135
         },
         {
           "heading": "6. Urutan penerapan yang disarankan",
-          "line": 136
+          "line": 139
         }
       ]
     },
@@ -3499,7 +3499,7 @@
     },
     {
       "path": "3.Knowledge/architecture/ui_ux_simplification_mobile_standard_2026_12_10.md",
-      "sha256": "fdfa47bced3e5c0b0cd568ea96eb2554531fd91eae8a7dbe21f9bb6dac8a535b",
+      "sha256": "11bd662c2ff6138cc57ec007094f95025e2d4ca3311ca7cfe68ada2c02d14969",
       "title": "Standar Simplifikasi UI/UX & Fundamental Mobile Web (Cineva)",
       "headings": [
         {
@@ -3528,7 +3528,7 @@
         },
         {
           "heading": "3. Checklist Audit Pass/Fail (Sebelum Selesai Edit UI)",
-          "line": 165
+          "line": 168
         }
       ]
     },
@@ -5817,7 +5817,7 @@
     },
     {
       "path": "3.Knowledge/riset-desain/00-pola-revisi-pengguna.md",
-      "sha256": "c38b11ced5334add13918cdb34e7fb05b6e99d3715b5d41704dd61fc6c4f77da",
+      "sha256": "5900321208e27d0eb7baca2ca3121eef9be79a8905bb2664aa5440f236384ba7",
       "title": "Pola Revisi dari Pengguna (sumber: transkrip sesi Cineva, 1 Nov – 13 Des 2026)",
       "headings": [
         {
@@ -5830,17 +5830,17 @@
         },
         {
           "heading": "2. Diagnosis: kenapa revisi terus terjadi",
-          "line": 20
+          "line": 25
         },
         {
           "heading": "3. Pertanyaan yang wajib dijawab sebelum menyerahkan desain",
-          "line": 27
+          "line": 32
         }
       ]
     },
     {
       "path": "3.Knowledge/riset-desain/01-apple-hig.md",
-      "sha256": "ecb446474999d4a1518c56be0a0464993320f2b64160de852329cc1a7b5cc23d",
+      "sha256": "928155a0f44dfe1984c59a2a40cf9c10caefe2ed75a942a779fe408886d3a89f",
       "title": "01 — Apple Human Interface Guidelines (HIG) resmi",
       "headings": [
         {
@@ -5849,193 +5849,193 @@
         },
         {
           "heading": "1. Prinsip inti",
-          "line": 15
+          "line": 18
         },
         {
           "heading": "1.1 Delapan prinsip desain (versi terbaru) — [Web: HIG/design-principles]",
-          "line": 17
+          "line": 20
         },
         {
           "heading": "1.2 Prinsip lama yang masih sering dikutip — [Ingatan, belum diverifikasi]",
-          "line": 31
+          "line": 34
         },
         {
           "heading": "1.3 Ciri khas Mac & iPad (bukan iPhone) — [Web: HIG/designing-for-macos], [Web: HIG/designing-for-ipados]",
-          "line": 36
+          "line": 39
         },
         {
           "heading": "2. Angka konkret",
-          "line": 43
+          "line": 46
         },
         {
           "heading": "2.1 Ukuran teks default & minimum — [Web: HIG/typography]",
-          "line": 45
+          "line": 48
         },
         {
           "heading": "2.2 Skala teks iOS/iPadOS (ukuran default \"Large\") — [Web: HIG/typography]",
-          "line": 56
+          "line": 59
         },
         {
           "heading": "2.3 Skala teks macOS — [Web: HIG/typography]",
-          "line": 73
+          "line": 76
         },
         {
           "heading": "2.4 Ukuran kontrol (target klik/sentuh) — [Web: HIG/accessibility]",
-          "line": 90
+          "line": 93
         },
         {
           "heading": "2.5 Kontras — [Web: HIG/accessibility], [Web: HIG/dark-mode]",
-          "line": 101
+          "line": 104
         },
         {
           "heading": "2.6 Warna sistem (palet 2025+, \"unified\") — [Web: HIG/color]",
-          "line": 110
+          "line": 113
         },
         {
           "heading": "2.7 Warna semantik (peran, bukan nilai) — [Web: HIG/color]; nilai [Ingatan, belum diverifikasi]",
-          "line": 140
+          "line": 143
         },
         {
           "heading": "2.8 Spasi, margin, radius — sebagian besar [Ingatan, belum diverifikasi]",
-          "line": 165
+          "line": 168
         },
         {
           "heading": "3. Aturan per komponen",
-          "line": 183
+          "line": 186
         },
         {
           "heading": "Layout — [Web: HIG/layout]",
-          "line": 185
+          "line": 188
         },
         {
           "heading": "Typography — [Web: HIG/typography]",
-          "line": 194
+          "line": 197
         },
         {
           "heading": "Color — [Web: HIG/color]",
-          "line": 201
+          "line": 204
         },
         {
           "heading": "Materials / Liquid Glass — [Web: HIG/materials]",
-          "line": 210
+          "line": 213
         },
         {
           "heading": "Motion — [Web: HIG/motion]",
-          "line": 217
+          "line": 220
         },
         {
           "heading": "Icons & SF Symbols — [Web: HIG/icons], [Web: HIG/sf-symbols]",
-          "line": 224
+          "line": 227
         },
         {
           "heading": "Buttons — [Web: HIG/buttons]",
-          "line": 231
+          "line": 234
         },
         {
           "heading": "Lists & tables — [Web: HIG/lists-and-tables]",
-          "line": 243
+          "line": 246
         },
         {
           "heading": "Sidebars — [Web: HIG/sidebars]",
-          "line": 250
+          "line": 253
         },
         {
           "heading": "Split views — [Web: HIG/split-views]",
-          "line": 258
+          "line": 261
         },
         {
           "heading": "Toolbars — [Web: HIG/toolbars]",
-          "line": 262
+          "line": 265
         },
         {
           "heading": "Sheets — [Web: HIG/sheets]",
-          "line": 271
+          "line": 274
         },
         {
           "heading": "Alerts — [Web: HIG/alerts]",
-          "line": 278
+          "line": 281
         },
         {
           "heading": "Menus — [Web: HIG/menus]",
-          "line": 288
+          "line": 291
         },
         {
           "heading": "Popovers — [Web: HIG/popovers]",
-          "line": 296
+          "line": 299
         },
         {
           "heading": "Segmented controls — [Web: HIG/segmented-controls]",
-          "line": 300
+          "line": 303
         },
         {
           "heading": "Text fields — [Web: HIG/text-fields]",
-          "line": 305
+          "line": 308
         },
         {
           "heading": "Writing (UX copy) — [Web: HIG/writing]",
-          "line": 311
+          "line": 314
         },
         {
           "heading": "Dark Mode (pelengkap, yang belum ada di STANDAR-MOBILE) — [Web: HIG/dark-mode]",
-          "line": 321
+          "line": 324
         },
         {
           "heading": "4. Terjemahan ke CSS/Tailwind untuk web — [Sintesis]",
-          "line": 329
-        },
-        {
-          "heading": "4.1 Font",
           "line": 332
         },
         {
+          "heading": "4.1 Font",
+          "line": 335
+        },
+        {
           "heading": "4.2 Skala tipe (Tailwind `theme.extend.fontSize`)",
-          "line": 340
+          "line": 343
         },
         {
           "heading": "4.3 Token warna (variabel CSS, gaya shadcn)",
-          "line": 360
+          "line": 363
         },
         {
           "heading": "4.4 Prominence tombol → varian shadcn",
-          "line": 390
+          "line": 393
         },
         {
           "heading": "4.5 Radius & spasi",
-          "line": 401
+          "line": 404
         },
         {
           "heading": "4.6 Material (pengganti Liquid Glass di web)",
-          "line": 415
+          "line": 418
         },
         {
           "heading": "4.7 Motion",
-          "line": 423
+          "line": 426
         },
         {
           "heading": "5. Yang membuat desain terasa \"Apple\" vs yang bukan — [Sintesis dari halaman di atas]",
-          "line": 428
+          "line": 431
         },
         {
           "heading": "Terasa Apple",
-          "line": 430
+          "line": 433
         },
         {
           "heading": "Bukan Apple (sering muncul di desain Claude/shadcn default)",
-          "line": 443
+          "line": 446
         },
         {
           "heading": "6. Celah dan halaman yang gagal dibaca",
-          "line": 459
+          "line": 462
         },
         {
           "heading": "Laporan singkat: apa yang paling berguna",
-          "line": 476
+          "line": 479
         }
       ]
     },
     {
       "path": "3.Knowledge/riset-desain/02-apple-web.md",
-      "sha256": "d06184ca52781b2342a32dd1af73a622dc6c9e1056f155a59b350abc218796ff",
+      "sha256": "ac3b969c7ee586c4715e51e1597b01f9ce023a8fb5d05ab1077b86b88099eac7",
       "title": "02 — Cara Apple Mendesain Web-nya Sendiri",
       "headings": [
         {
@@ -6044,121 +6044,121 @@
         },
         {
           "heading": "0. Ringkasan 10 baris (baca ini kalau waktu terbatas)",
-          "line": 10
+          "line": 13
         },
         {
           "heading": "1. Token terukur",
-          "line": 25
+          "line": 28
         },
         {
           "heading": "1.1 Tipografi",
-          "line": 27
+          "line": 30
         },
         {
           "heading": "1.2 Warna (hex)",
-          "line": 59
+          "line": 62
         },
         {
           "heading": "1.3 Geometri & jarak",
-          "line": 83
+          "line": 86
         },
         {
           "heading": "1.4 Breakpoint (dari media query di CSS)",
-          "line": 110
+          "line": 113
         },
         {
           "heading": "1.5 Motion",
-          "line": 120
+          "line": 123
         },
         {
           "heading": "2. Pola layout & ritme section",
-          "line": 135
+          "line": 138
         },
         {
           "heading": "2.1 Beranda (apple.com) — ritme vertikal",
-          "line": 137
+          "line": 140
         },
         {
           "heading": "2.2 Halaman produk (/apple-vision-pro, ±13.000px panjang section \"experiences\")",
-          "line": 158
+          "line": 161
         },
         {
           "heading": "2.3 Halaman produk standar (/macbook-pro)",
-          "line": 167
+          "line": 170
         },
         {
           "heading": "2.4 Dokumentasi (developer.apple.com HIG)",
-          "line": 173
+          "line": 176
         },
         {
           "heading": "3. Pola komponen",
-          "line": 184
+          "line": 187
         },
         {
           "heading": "3.1 Global nav",
-          "line": 186
+          "line": 189
         },
         {
           "heading": "3.2 CTA",
-          "line": 192
+          "line": 195
         },
         {
           "heading": "3.3 Kartu / tile",
-          "line": 204
+          "line": 207
         },
         {
           "heading": "3.4 Gambar & media",
-          "line": 209
+          "line": 212
         },
         {
           "heading": "3.5 Footer",
-          "line": 214
+          "line": 217
         },
         {
           "heading": "3.6 Dokumentasi (komponen yang paling relevan untuk internal)",
-          "line": 218
+          "line": 221
         },
         {
           "heading": "4. Pola copy",
-          "line": 223
+          "line": 226
         },
         {
           "heading": "5. Cuplikan CSS / Tailwind yang meniru *prinsipnya*",
-          "line": 244
+          "line": 247
         },
         {
           "heading": "5.1 CSS variabel (token inti)",
-          "line": 248
+          "line": 251
         },
         {
           "heading": "5.2 Tailwind (`tailwind.config`, tema `extend`)",
-          "line": 306
+          "line": 309
         },
         {
           "heading": "6. Cocok untuk internal vs hanya marketing",
-          "line": 355
+          "line": 358
         },
         {
           "heading": "6.1 ✅ Cocok dipakai di aplikasi internal Cineva (HIGH VALUE)",
-          "line": 357
+          "line": 360
         },
         {
           "heading": "6.2 ⚠️ Hanya cocok untuk halaman marketing / demo klien (jangan dibawa ke app)",
-          "line": 376
+          "line": 379
         },
         {
           "heading": "6.3 Peta ke komponen shadcn/Tailwind Cineva (usulan, belum diterapkan)",
-          "line": 393
+          "line": 396
         },
         {
           "heading": "7. Catatan metode & batasan",
-          "line": 409
+          "line": 412
         }
       ]
     },
     {
       "path": "3.Knowledge/riset-desain/03-github-skills.md",
-      "sha256": "a193e1a45f7e943b6a02ab98c84e61b37a13aa330cb6531282c0636c35fa68b7",
+      "sha256": "ea571a6f47b10019f398af609d09153801d0a1c0cee81a72c5f82a1aafd17b03",
       "title": "Riset 03: Skill desain & design system dari GitHub (fokus gaya Apple)",
       "headings": [
         {
@@ -6167,97 +6167,97 @@
         },
         {
           "heading": "1. Tabel repo",
-          "line": 15
+          "line": 18
         },
         {
           "heading": "2. Isi inti per repo",
-          "line": 37
+          "line": 40
         },
         {
           "heading": "2.1 dickwu/apple-design-skill [Repo]",
-          "line": 39
+          "line": 42
         },
         {
           "heading": "2.2 zanwei/design-dna [Repo]",
-          "line": 76
+          "line": 79
         },
         {
           "heading": "2.3 alchaincyf/huashu-design [Repo]",
-          "line": 88
+          "line": 91
         },
         {
           "heading": "2.4 VoltAgent/awesome-design-md [Repo]",
-          "line": 104
+          "line": 107
         },
         {
           "heading": "2.5 bergside/awesome-design-skills [Repo]",
-          "line": 124
+          "line": 127
         },
         {
           "heading": "2.6 anthropics/skills: frontend-design [Repo]",
-          "line": 130
+          "line": 133
         },
         {
           "heading": "3. Aturan konkret yang bisa dipakai ulang",
-          "line": 144
+          "line": 147
         },
         {
           "heading": "3.1 Tipografi",
-          "line": 148
+          "line": 151
         },
         {
           "heading": "3.2 Warna",
-          "line": 165
+          "line": 168
         },
         {
           "heading": "3.3 Spasi, bentuk, elevasi",
-          "line": 178
+          "line": 181
         },
         {
           "heading": "3.4 Kontrol dan interaksi",
-          "line": 193
+          "line": 196
         },
         {
           "heading": "3.5 Isi dan anti-slop",
-          "line": 209
+          "line": 212
         },
         {
           "heading": "3.6 Tiga pertanyaan cepat sebelum mengirim (digabung) [Ringkasan]",
-          "line": 221
+          "line": 224
         },
         {
           "heading": "4. Proses kerja terbaik (mengurangi revisi)",
-          "line": 229
+          "line": 232
         },
         {
           "heading": "5. Rekomendasi pemasangan",
-          "line": 275
+          "line": 278
         },
         {
           "heading": "Rekomendasi utama: pasang **dickwu/apple-design-skill** versi **plugin**, dalam mode review, dengan syarat",
-          "line": 277
+          "line": 280
         },
         {
           "heading": "Rekomendasi pendamping (tanpa memasang repo baru)",
-          "line": 292
+          "line": 295
         },
         {
           "heading": "Tidak direkomendasikan",
-          "line": 299
+          "line": 302
         },
         {
           "heading": "Urutan langkah bila disetujui",
-          "line": 304
+          "line": 307
         },
         {
           "heading": "6. Celah dan hal yang tidak saya verifikasi",
-          "line": 311
+          "line": 314
         }
       ]
     },
     {
       "path": "3.Knowledge/riset-desain/04-app-design.md",
-      "sha256": "fd09240354e1e7a0a89b4a05cbbfb7b22e611bd1ba6458d591f3d85056bbb2f0",
+      "sha256": "e9afe400addf605e3bcfe12ae528d3295d6e02adeae0695a4698113bdcedc73c",
       "title": "04 — Desain Aplikasi/Program (bukan landing page)",
       "headings": [
         {
@@ -6266,85 +6266,85 @@
         },
         {
           "heading": "1. Prinsip: aplikasi vs marketing",
-          "line": 14
+          "line": 17
         },
         {
           "heading": "2. Tabel angka konkret",
-          "line": 37
+          "line": 40
         },
         {
           "heading": "2.1 Tinggi baris tabel per densitas",
-          "line": 39
+          "line": 42
         },
         {
           "heading": "2.2 Tipografi UI",
-          "line": 55
+          "line": 58
         },
         {
           "heading": "2.3 Sidebar & toolbar",
-          "line": 70
+          "line": 73
         },
         {
           "heading": "2.4 Spasi, radius, kontainer [R, selaras skala 4px Carbon/Material/Tailwind]",
-          "line": 82
+          "line": 85
         },
         {
           "heading": "2.5 Status badge & warna",
-          "line": 96
+          "line": 99
         },
         {
           "heading": "2.6 Jumlah aksi",
-          "line": 105
+          "line": 108
         },
         {
           "heading": "3. Pola per jenis layar",
-          "line": 117
+          "line": 120
         },
         {
           "heading": "3.1 List/tabel (job, KOL, konten)",
-          "line": 119
+          "line": 122
         },
         {
           "heading": "3.2 Detail",
-          "line": 129
+          "line": 132
         },
         {
           "heading": "3.3 Form panjang (form dinamis Cineva)",
-          "line": 135
+          "line": 138
         },
         {
           "heading": "3.4 Dashboard",
-          "line": 143
+          "line": 146
         },
         {
           "heading": "3.5 Kanban (job marketplace)",
-          "line": 151
+          "line": 154
         },
         {
           "heading": "3.6 Approval",
-          "line": 159
+          "line": 162
         },
         {
           "heading": "3.7 Modal / sheet / state kosong-loading-error",
-          "line": 166
+          "line": 169
         },
         {
           "heading": "4. Membuat tampilan \"tenang & premium ala Apple\" di aplikasi padat data",
-          "line": 175
+          "line": 178
         },
         {
           "heading": "5. Pemetaan ke shadcn/ui + Tailwind",
-          "line": 196
+          "line": 199
         },
         {
           "heading": "Celah & verifikasi lanjutan",
-          "line": 229
+          "line": 232
         }
       ]
     },
     {
       "path": "3.Knowledge/riset-desain/05-audit-app.md",
-      "sha256": "ffc8d6655c6a5f508d81cfd549c001e378fa05e2dfc1705f91dcffccdc5fe94b",
+      "sha256": "43d5ed6888ad550eeb349f6a5cdb64e5cb21598142c0c428c5f18f4ba2469c70",
       "title": "Audit Desain Aplikasi Cineva (HOTS Frontend)",
       "headings": [
         {
@@ -6353,97 +6353,97 @@
         },
         {
           "heading": "0. Ringkasan dalam satu paragraf",
-          "line": 20
+          "line": 34
         },
         {
           "heading": "1. Data ukur",
-          "line": 39
+          "line": 53
         },
         {
           "heading": "1.1 Token di kode (`src/features/cineva-*`, `creator-space`)",
-          "line": 41
+          "line": 55
         },
         {
           "heading": "1.2 Di layar (DOM terukur)",
-          "line": 56
-        },
-        {
-          "heading": "2. Temuan",
-          "line": 68
-        },
-        {
-          "heading": "Blocker",
           "line": 70
         },
         {
+          "heading": "2. Temuan",
+          "line": 82
+        },
+        {
+          "heading": "Blocker",
+          "line": 84
+        },
+        {
           "heading": "Major",
-          "line": 95
+          "line": 109
         },
         {
           "heading": "Minor",
-          "line": 173
+          "line": 187
         },
         {
           "heading": "Yang sudah baik (pertahankan)",
-          "line": 183
+          "line": 197
         },
         {
           "heading": "3. Seberapa jauh dari \"tenang, rapi, premium\" ala Apple",
-          "line": 196
+          "line": 210
         },
         {
           "heading": "4. Pola kesalahan berulang: kenapa desain terus perlu revisi",
-          "line": 214
+          "line": 228
         },
         {
           "heading": "P1. Tidak ada sistem token visual sebelum layar digambar",
-          "line": 218
-        },
-        {
-          "heading": "P2. Menambal per kasus lewat CSS override, bukan memperbaiki sumbernya",
-          "line": 225
-        },
-        {
-          "heading": "P3. Satu gaya penekanan untuk segalanya, jadi hierarkinya datar",
           "line": 232
         },
         {
-          "heading": "P4. Desain bertambah, tidak pernah dikurangi (aditif)",
-          "line": 236
+          "heading": "P2. Menambal per kasus lewat CSS override, bukan memperbaiki sumbernya",
+          "line": 239
         },
         {
-          "heading": "P5. Diverifikasi dengan metrik, bukan dengan mata",
+          "heading": "P3. Satu gaya penekanan untuk segalanya, jadi hierarkinya datar",
+          "line": 246
+        },
+        {
+          "heading": "P4. Desain bertambah, tidak pernah dikurangi (aditif)",
           "line": 250
         },
         {
+          "heading": "P5. Diverifikasi dengan metrik, bukan dengan mata",
+          "line": 264
+        },
+        {
           "heading": "P6. Batasan teknis mengunci keputusan desain",
-          "line": 256
-        },
-        {
-          "heading": "P7. Tidak ada aturan bahasa dan suara",
-          "line": 262
-        },
-        {
-          "heading": "P8. Komponen dipakai bersama tanpa memisahkan persona",
           "line": 270
         },
         {
+          "heading": "P7. Tidak ada aturan bahasa dan suara",
+          "line": 276
+        },
+        {
+          "heading": "P8. Komponen dipakai bersama tanpa memisahkan persona",
+          "line": 284
+        },
+        {
           "heading": "5. Sepuluh aturan yang harus dipegang ke depan",
-          "line": 280
+          "line": 294
         },
         {
           "heading": "6. Urutan perbaikan yang disarankan",
-          "line": 316
+          "line": 330
         },
         {
           "heading": "Lampiran: screenshot",
-          "line": 325
+          "line": 339
         }
       ]
     },
     {
       "path": "3.Knowledge/riset-desain/06-audit-demo.md",
-      "sha256": "45dcdcad10cc348179eccd2108b9a7854576536c89843ea1bbe382b1e7e93184",
+      "sha256": "7a40d19b1a81dd78e046700577e3b89b083c25c151649ac2ca6ad21f29a6ed99",
       "title": "06 — Audit Desain Demo Klien Cineva",
       "headings": [
         {
@@ -6452,89 +6452,89 @@
         },
         {
           "heading": "0. Metode",
-          "line": 7
+          "line": 10
         },
         {
           "heading": "1. Inventaris dan silsilah",
-          "line": 15
+          "line": 18
         },
         {
           "heading": "2. Selera pengguna yang tersirat",
-          "line": 28
+          "line": 31
         },
         {
           "heading": "2.1 Referensi visual pengguna (Indira, 18 Okt)",
-          "line": 32
+          "line": 35
         },
         {
           "heading": "2.2 CSS redesign buatan klien (sinyal paling jujur: ini yang klien ubah sendiri)",
-          "line": 42
+          "line": 45
         },
         {
           "heading": "2.3 Arcova sebagai referensi HQ",
-          "line": 54
+          "line": 57
         },
         {
           "heading": "2.4 Keluhan pemilik produk (R1–R8, 13 Des)",
-          "line": 62
+          "line": 65
         },
         {
           "heading": "Ringkasan selera (dipakai sebagai kriteria audit)",
-          "line": 70
-        },
-        {
-          "heading": "3. Temuan per demo",
           "line": 73
         },
         {
+          "heading": "3. Temuan per demo",
+          "line": 76
+        },
+        {
           "heading": "3.1 Cineva Full Demo 2026-12-07 (versi terbaru, respons atas feedback klien)",
-          "line": 77
+          "line": 80
         },
         {
           "heading": "3.2 Cineva_demo_redesign.html (buatan klien, dinilai sebagai referensi)",
-          "line": 103
+          "line": 106
         },
         {
           "heading": "3.3 Cineva-Full-Demo.html (varian \"Ops Today\")",
-          "line": 109
+          "line": 112
         },
         {
           "heading": "3.4 Content Studio Demo",
-          "line": 117
+          "line": 120
         },
         {
           "heading": "3.5 Melin Creator Demo",
-          "line": 126
+          "line": 129
         },
         {
           "heading": "3.6 Arcova (referensi eksternal, dinilai agar tidak ditiru mentah)",
-          "line": 133
+          "line": 136
         },
         {
           "heading": "4. Perubahan antarversi (apa yang diminta pengguna)",
-          "line": 139
+          "line": 142
         },
         {
           "heading": "5. Pola kesalahan yang berulang",
-          "line": 156
+          "line": 159
         },
         {
           "heading": "6. Jarak dari gaya Apple",
-          "line": 168
+          "line": 171
         },
         {
           "heading": "7. Sepuluh aturan ke depan",
-          "line": 183
+          "line": 186
         },
         {
           "heading": "8. Lampiran: metrik terukur (1440px kecuali disebut lain)",
-          "line": 196
+          "line": 199
         }
       ]
     },
     {
       "path": "3.Knowledge/riset-desain/CATATAN-UPDATE-STANDAR.md",
-      "sha256": "bd4fe3a3e04be3bd1ca1b68ee91a641333d96a2a61fd2a5dec71c84f54c49c2c",
+      "sha256": "ce892b6e9e8cb58a4e9371de99ccfa90f9555a4ca81d1ad05443fca3b97e9f5a",
       "title": "Catatan Lanjutan: Update Standar Desain (13 Des 2026)",
       "headings": [
         {
@@ -6546,18 +6546,38 @@
           "line": 5
         },
         {
-          "heading": "Langkah berikutnya (perubahan kode)",
+          "heading": "Tahap 1 kode — selesai 13 Des 2026",
           "line": 15
         },
         {
+          "heading": "Revisi pengguna (13 Des, malam)",
+          "line": 23
+        },
+        {
+          "heading": "Kartu job \"thumbnail = palet\" (13 Des, malam)",
+          "line": 28
+        },
+        {
+          "heading": "Kartu entitas \"Album\" + tanggal default (13 Des, malam)",
+          "line": 39
+        },
+        {
+          "heading": "Hierarki standar + D:/Standard (13 Des, malam)",
+          "line": 45
+        },
+        {
+          "heading": "Langkah berikutnya (perubahan kode)",
+          "line": 50
+        },
+        {
           "heading": "Catatan",
-          "line": 25
+          "line": 61
         }
       ]
     },
     {
       "path": "3.Knowledge/riset-desain/PANDUAN-DESAIN.md",
-      "sha256": "8fb793445317f3845d713ab851eddc979ee17cf292ea9c1df23b2420bc007ebf",
+      "sha256": "ef7bfa68a8bf4a43e7a147a7be73a9fc445f8f6f9899fb5b099c0e62c1d77318",
       "title": "Panduan Desain Cineva: Ketenangan Apple, Kehangatan Cineva",
       "headings": [
         {
@@ -6566,55 +6586,67 @@
         },
         {
           "heading": "1. Kenapa desain sering direvisi (diagnosis)",
-          "line": 11
+          "line": 13
         },
         {
           "heading": "2. Proses wajib",
-          "line": 27
+          "line": 29
         },
         {
           "heading": "3. Token",
-          "line": 42
+          "line": 44
         },
         {
           "heading": "3.1 Tipografi (diputuskan 13 Des: D1 mengikuti riset HIG \"Mac+\", D2 font sistem)",
-          "line": 46
+          "line": 48
         },
         {
           "heading": "3.2 Warna",
-          "line": 67
+          "line": 81
         },
         {
           "heading": "3.3 Jarak, bentuk, kedalaman",
-          "line": 80
+          "line": 94
         },
         {
           "heading": "3.4 Ukuran dan densitas",
-          "line": 93
+          "line": 106
+        },
+        {
+          "heading": "3.5 Warna identitas: palet job dan client (keputusan D5, D6)",
+          "line": 112
         },
         {
           "heading": "4. Komposisi dan penempatan",
-          "line": 101
+          "line": 122
         },
         {
           "heading": "5. Komponen (ringkas)",
-          "line": 120
+          "line": 141
         },
         {
           "heading": "6. Terasa Apple vs bukan",
-          "line": 146
+          "line": 168
         },
         {
           "heading": "7. Checklist sebelum menyerahkan (semua harus \"ya\")",
-          "line": 154
+          "line": 176
         },
         {
           "heading": "8. Keputusan (dijawab pengguna 13 Des 2026)",
-          "line": 171
+          "line": 195
         },
         {
           "heading": "9. Sumber (semua di folder ini)",
-          "line": 189
+          "line": 216
+        },
+        {
+          "heading": "10. Yang sudah tidak berlaku (diganti 13 Des)",
+          "line": 236
+        },
+        {
+          "heading": "11. Hierarki standar (berlaku 13 Des 2026)",
+          "line": 252
         }
       ]
     },

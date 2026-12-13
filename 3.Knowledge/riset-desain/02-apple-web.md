@@ -1,5 +1,8 @@
 # 02 — Cara Apple Mendesain Web-nya Sendiri
 
+> **Status (13 Des 2026, malam):** berkas ini adalah **bukti riset/audit per 13 Des pagi** dan tidak diubah isinya. Nilai yang sudah diputuskan dan terpasang ada di `PANDUAN-DESAIN.md` (lihat bagian 10 "Yang sudah tidak berlaku"). Bila berbeda, panduan yang berlaku. Yang tidak dipakai: tombol kapsul apple.com (Cineva memakai radius konsentris 10/6 di dalam kartu 12) dan aksen biru. Glass diizinkan juga di atas thumbnail kartu job.
+
+
 > Riset terukur, diambil lewat browser (computed style) pada 13 Des 2026. Viewport uji: 1440, 1009, dan 375 px.
 > Sumber: `apple.com/` (beranda), `/macbook-pro/`, `/apple-vision-pro/`, `developer.apple.com/design/human-interface-guidelines/buttons`.
 > Hanya angka & pola. Tidak ada teks/gambar/aset Apple yang disalin. Font SF Pro **berlisensi** — jangan dipakai di produk Cineva (lihat §5 untuk pengganti).

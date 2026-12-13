@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arah kartu job: thumbnail = palet</title>
+<style>
+  :root { --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --bg: hsl(40 9% 95%); --fg: hsl(25 28% 13%); --muted: hsl(25 10% 40%); --card: #fff; --hair: hsl(30 14% 86%); }
+  html.dark { --bg: hsl(25 14% 7%); --fg: hsl(38 30% 92%); --muted: hsl(35 10% 65%); --card: hsl(25 16% 12%); --hair: hsl(27 14% 20%); }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; }
+  header { position: sticky; top: 0; z-index: 5; display: flex; gap: 12px; align-items: center; justify-content: space-between;
+    padding: 14px 28px; background: hsl(from var(--bg) h s l / .8); backdrop-filter: saturate(1.8) blur(20px); box-shadow: 0 1px 0 var(--hair); }
+  header h1 { font-size: 17px; margin: 0; letter-spacing: -.01em; }
+  header p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+  button.toggle { font: inherit; font-size: 14px; border: 0; border-radius: 10px; padding: 8px 14px; background: hsl(30 12% 50% / .12); color: var(--fg); cursor: pointer; }
+  main { padding: 24px 28px 60px; max-width: 1280px; margin: 0 auto; }
+  section { margin-bottom: 40px; }
+  section > h2 { font-size: 22px; margin: 0 0 4px; letter-spacing: -.01em; }
+  section > p { margin: 0 0 16px; color: var(--muted); font-size: 14px; max-width: 70ch; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .money { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .meta { font-size: 13px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .t { font-size: 17px; font-weight: 600; letter-spacing: -.01em; margin: 2px 0 0; line-height: 1.3; }
+  .c { font-size: 13px; opacity: .8; }
+  .swatches { display: flex; gap: 4px; margin-top: 8px; }
+  .swatches i { width: 14px; height: 14px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }
+
+  /* A — Album (Apple Music / Podcasts): thumbnail di atas, badan kartu diwarnai warna dominan. */
+  .a { border-radius: 12px; overflow: hidden; background: var(--p-base); color: var(--p-ink);
+    box-shadow: 0 1px 2px hsl(25 40% 20% / .08), 0 8px 24px var(--p-shadow); transition: transform .2s, box-shadow .2s; }
+  .a:hover { transform: translateY(-2px); }
+  .a img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+  .a .body { padding: 14px 16px 16px; display: grid; gap: 10px; }
+  .a .chip { background: var(--p-chip); color: var(--p-ink); }
+
+  /* B — Today (App Store): thumbnail penuh, panel kaca di bawah. */
+  .b { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 4/5; color: #fff;
+    box-shadow: 0 2px 4px hsl(25 40% 20% / .10), 0 16px 36px var(--p-shadow); transition: transform .2s; }
+  .b:hover { transform: translateY(-2px) scale(1.005); }
+  .b img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .b .top { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; }
+  .b .glass { position: absolute; left: 8px; right: 8px; bottom: 8px; border-radius: 10px; padding: 12px 14px; display: grid; gap: 8px;
+    background: color-mix(in oklch, var(--p-deep) 55%, transparent); backdrop-filter: saturate(1.6) blur(18px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), inset 0 0 0 1px rgb(255 255 255 / .10); }
+  .b .chip { background: rgb(255 255 255 / .18); color: #fff; backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2); }
+
+  /* C — Wallet (Apple Wallet pass): ringkas, gradasi dua warna palet, thumbnail kecil. */
+  .cw { border-radius: 12px; padding: 14px; display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: start; color: var(--p-on-deep);
+    background: linear-gradient(135deg in oklch, var(--p-deep), var(--p-vivid));
+    box-shadow: 0 1px 2px hsl(25 40% 20% / .10), 0 10px 26px var(--p-shadow), inset 0 1px 0 rgb(255 255 255 / .18); transition: transform .2s; }
+  .cw:hover { transform: translateY(-2px); }
+  .cw img { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; box-shadow: 0 0 0 1px rgb(255 255 255 / .25), 0 4px 10px rgb(0 0 0 / .25); }
+  .cw .foot { grid-column: 1 / -1; margin-top: 2px; padding-top: 10px; border-top: 1px dashed rgb(255 255 255 / .25); }
+  .cw .chip { background: rgb(255 255 255 / .16); color: inherit; backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22); }
+  .gold { background: #c68f2a !important; color: hsl(25 28% 13%) !important; box-shadow: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Kartu job: thumbnail menentukan palet</h1><p>Prototipe arah. Warna tiap kartu diambil otomatis dari thumbnail-nya (canvas, di browser).</p></div>
+  <button class="toggle" onclick="document.documentElement.classList.toggle('dark')">Terang / gelap</button>
+</header>
+<main>
+  <section><h2>A · Album</h2><p>Gaya Apple Music / Podcasts. Thumbnail 16:9 di atas, badan kartu memakai warna dominan yang dilembutkan. Paling tenang dan mudah dibaca, cocok untuk grid 3 kolom.</p><div class="grid" id="A"></div></section>
+  <section><h2>B · Today</h2><p>Gaya kartu App Store "Today". Thumbnail penuh, info di panel kaca (glassmorphism) yang ikut warna thumbnail. Paling menarik, tapi paling tinggi dan teksnya bergantung pada foto.</p><div class="grid" id="B"></div></section>
+  <section><h2>C · Wallet</h2><p>Gaya kartu Apple Wallet. Gradasi dua warna palet, thumbnail kecil, chip kaca. Paling ringkas dan paling cepat dibedakan saat daftarnya panjang.</p><div class="grid" id="C"></div></section>
+</main>
+<script>
+// Thumbnail contoh (SVG buatan, bukan foto klien) supaya palet berbeda per job.
+const svg = (a, b, c, shape) => 'data:image/svg+xml,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="320" height="180" fill="url(#g)"/>${shape(c)}</svg>`);
+const jobs = [
+  { client: 'Navi Cafe', title: 'Campaign Navi Desember', fee: 'Rp 6.000.000', when: '12 Des · 10.00 WIB', status: 'Berjalan', pay: 'Belum dibayar',
+    img: svg('#f3c98b', '#b4552c', '#5a2a14', c => `<circle cx="230" cy="70" r="46" fill="#ffe7b8" opacity=".9"/><rect x="40" y="96" width="120" height="60" rx="10" fill="${c}"/><rect x="58" y="80" width="84" height="22" rx="6" fill="#fff4e0"/>`) },
+  { client: 'Luma Studio', title: 'Production Luma DVC', fee: 'Rp 12.000.000', when: '15 Des · 09.00 WIB', status: 'Menunggu bayar', pay: 'Sebagian',
+    img: svg('#1d3b5c', '#3aa3b5', '#9be3e8', c => `<circle cx="90" cy="90" r="52" fill="none" stroke="${c}" stroke-width="10"/><rect x="170" y="50" width="110" height="80" rx="12" fill="#0d2238" opacity=".8"/><circle cx="225" cy="90" r="22" fill="${c}"/>`) },
+  { client: 'Navi Cafe', title: 'Content Shoot Navi', fee: 'Rp 2.000.000', when: '3 Des · 14.00 WIB', status: 'Selesai', pay: 'Lunas',
+    img: svg('#e9efd9', '#6c9a52', '#2f4f22', c => `<path d="M0 150 C80 90 140 170 220 110 S320 90 320 90 V180 H0Z" fill="${c}"/><circle cx="250" cy="50" r="26" fill="#fff6c9"/>`) },
+];
+
+// Palet otomatis: kecilkan ke 32px, kuantisasi 4 bit per kanal, ambil warna terbanyak (dasar) dan yang paling jenuh (vivid).
+function palette(img) {
+  const c = document.createElement('canvas'); c.width = c.height = 32;
+  const x = c.getContext('2d'); x.drawImage(img, 0, 0, 32, 32);
+  const d = x.getImageData(0, 0, 32, 32).data, buckets = new Map();
+  for (let i = 0; i < d.length; i += 4) {
+    const k = (d[i] >> 4) << 8 | (d[i + 1] >> 4) << 4 | (d[i + 2] >> 4);
+    const b = buckets.get(k) || { n: 0, r: 0, g: 0, b: 0 }; b.n++; b.r += d[i]; b.g += d[i + 1]; b.b += d[i + 2]; buckets.set(k, b);
+  }
+  const cols = [...buckets.values()].map(b => toHsl(b.r / b.n, b.g / b.n, b.b / b.n, b.n));
+  const dominant = cols.sort((a, b) => b.n - a.n)[0];
+  const vivid = [...cols].filter(c => c.n > 6 && c.l > .2 && c.l < .8).sort((a, b) => b.s - a.s)[0] || dominant;
+  return { dominant, vivid };
+}
+function toHsl(r, g, b, n) {
+  r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0;
+  if (mx !== mn) { const dd = mx - mn; s = l > .5 ? dd / (2 - mx - mn) : dd / (mx + mn);
+    h = mx === r ? (g - b) / dd + (g < b ? 6 : 0) : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4; h *= 60; }
+  return { h: Math.round(h), s, l, n };
+}
+const hsl = (h, s, l, a = 1) => `hsl(${h} ${Math.round(s * 100)}% ${Math.round(l * 100)}% / ${a})`;
+function vars(p) {
+  const dark = document.documentElement.classList.contains('dark'), v = p.vivid, s = Math.min(v.s, .6);
+  return {
+    '--p-base': dark ? hsl(v.h, s * .5, .16) : hsl(v.h, s * .55, .94),
+    '--p-chip': dark ? hsl(v.h, s * .5, .24) : hsl(v.h, s * .6, .86),
+    '--p-ink': dark ? hsl(v.h, s * .3, .92) : hsl(v.h, s * .7, .18),
+    '--p-deep': hsl(v.h, s * .8, .22), '--p-vivid': hsl(v.h, s, .38), '--p-on-deep': hsl(v.h, .3, .96),
+    '--p-shadow': hsl(v.h, s, .25, dark ? .5 : .22),
+  };
+}
+const sw = p => `<div class="swatches" title="Palet otomatis"><i style="background:${hsl(p.dominant.h, p.dominant.s, p.dominant.l)}"></i><i style="background:${hsl(p.vivid.h, p.vivid.s, p.vivid.l)}"></i></div>`;
+const tpl = {
+  A: (j, p) => `<article class="a"><img src="${j.img}" alt=""><div class="body"><div><div class="c">${j.client}</div><p class="t">${j.title}</p><div class="meta" style="opacity:.75">${j.when} · Instagram</div></div><div class="row"><span class="money">${j.fee}</span><span><span class="chip">${j.status}</span> <span class="chip">${j.pay}</span></span></div>${sw(p)}</div></article>`,
+  B: (j, p) => `<article class="b"><img src="${j.img}" alt=""><div class="top"><span class="chip">${j.client}</span><span class="chip">${j.status}</span></div><div class="glass"><p class="t" style="margin:0">${j.title}</p><div class="meta" style="opacity:.85">${j.when} · Instagram</div><div class="row"><span class="money">${j.fee}</span><span class="chip">${j.pay}</span></div></div></article>`,
+  C: (j, p) => `<article class="cw"><img src="${j.img}" alt=""><div><div class="c">${j.client}</div><p class="t">${j.title}</p><div class="meta" style="opacity:.8">${j.when}</div></div><div class="foot row"><span class="money">${j.fee}</span><span><span class="chip">${j.status}</span> <span class="chip">${j.pay}</span></span></div></article>`,
+};
+function render() {
+  for (const k of ['A', 'B', 'C']) {
+    const host = document.getElementById(k); host.innerHTML = '';
+    jobs.forEach(j => {
+      const wrap = document.createElement('div'); wrap.innerHTML = tpl[k](j, j.p); const el = wrap.firstChild;
+      Object.entries(vars(j.p)).forEach(([n, v]) => el.style.setProperty(n, v)); host.appendChild(el);
+    });
+  }
+}
+Promise.all(jobs.map(j => new Promise(r => { const im = new Image(); im.onload = () => { j.p = palette(im); r(); }; im.src = j.img; }))).then(render);
+new MutationObserver(() => jobs[0].p && render()).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+</script>
+</body>
+</html>

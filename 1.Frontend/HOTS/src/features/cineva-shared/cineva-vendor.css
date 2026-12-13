@@ -40,6 +40,40 @@ html[data-hots-vendor="cineva"] {
   --cineva-focus-hover: 40 70% 55%;
   --cineva-focus-foreground: 25 28% 13%;
   --cineva-focus-border: 38 77% 31%;
+
+  /* ── 3C Apple × Cineva tokens (V1–V7, standar ui_ux_simplification §3C) ─────────────────────── */
+  /* V2 tipografi: font sistem ala Apple (D2). SF di Mac/iPad, Segoe di Windows. Tidak di-embed. */
+  --cv-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --cv-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  /* Skala HIG "Mac+" (desktop). Layar sentuh menimpa di @media di bawah (skala iPad). */
+  --cv-text-caption: 0.8125rem;  /* 13 — kelas text-xs; 12px terbukti dipakai sebagai isi (57%), jadi dinaikkan */
+  --cv-text-body: 0.875rem;      /* 14 — text-sm */
+  --cv-text-callout: 1rem;       /* 16 — text-base */
+  --cv-text-title3: 1.0625rem;   /* 17 — text-lg */
+  --cv-text-title2: 1.375rem;    /* 22 — text-xl */
+  --cv-text-title1: 1.75rem;     /* 28 — text-2xl */
+  --cv-text-large: 2rem;         /* 32 — text-3xl, angka hero */
+  /* V5 bentuk (revisi pengguna 13 Des): radius kontrol mengikuti border luar, tidak jauh beda.
+     Tombol/input/segmented 10 · kartu 12 · overlay 16. Elemen di dalam wadah = radius wadah − padding (konsentris). */
+  --cv-radius-control: 0.625rem;
+  --cv-radius-inner: calc(var(--cv-radius-control) - 0.25rem); /* tab di dalam tablist (padding 4px) = 6px */
+  --cv-radius-card: 0.75rem;
+  --cv-radius-overlay: 1rem;
+  /* V5 elevation bernuansa espresso (bukan abu dingin). */
+  /* Revisi pengguna 13 Des: shadow harus TERLIHAT. Tiga tingkat naik + satu tingkat masuk (inset). */
+  --cv-shadow-0: 0 1px 2px hsl(25 40% 20% / 0.08), 0 4px 14px hsl(25 40% 20% / 0.08);   /* kartu diam */
+  --cv-shadow-1: 0 2px 4px hsl(25 40% 20% / 0.10), 0 12px 28px hsl(25 40% 20% / 0.14);  /* kartu hover */
+  --cv-shadow-2: 0 6px 16px hsl(25 40% 18% / 0.18), 0 20px 44px hsl(25 40% 18% / 0.22); /* hero, overlay */
+  --cv-shadow-inset: inset 0 1px 3px hsl(25 40% 20% / 0.14), inset 0 0 0 1px hsl(25 30% 30% / 0.06); /* input, segmented, track */
+  --cv-shadow-cta: 0 1px 2px hsl(38 70% 25% / 0.30), 0 4px 12px hsl(38 70% 35% / 0.28), inset 0 1px 0 hsl(45 90% 85% / 0.45);
+  --cv-hairline: hsl(30 14% 86%);
+  /* V3 tombol Gray (Apple): isian abu transparan tanpa border. */
+  --cv-fill: hsl(30 12% 50% / 0.12);
+  --cv-fill-hover: hsl(30 12% 50% / 0.18);
+  /* V6 satu hero bergradasi espresso (in oklch). */
+  --cv-hero: linear-gradient(135deg in oklch, hsl(25 32% 12%), hsl(28 46% 24%) 60%, hsl(32 48% 30%));
+  --cv-hero-foreground: hsl(40 35% 96%);
+  --cv-hero-muted: hsl(38 22% 80%);
   color-scheme: light;
 }
 
@@ -79,6 +113,16 @@ html.dark[data-hots-vendor="cineva"] {
   --cineva-focus-hover: 41 78% 70%;
   --cineva-focus-foreground: 25 28% 11%;
   --cineva-focus-border: 41 72% 70%;
+  /* Gelap: bayangan lebih pekat + tepi atas terang (highlight) agar kartu tetap terbaca naik. */
+  --cv-shadow-0: 0 1px 2px hsl(25 40% 2% / 0.50), 0 4px 14px hsl(25 40% 2% / 0.35), inset 0 1px 0 hsl(40 30% 92% / 0.06);
+  --cv-shadow-1: 0 2px 4px hsl(25 40% 2% / 0.55), 0 12px 28px hsl(25 40% 2% / 0.50), inset 0 1px 0 hsl(40 30% 92% / 0.09);
+  --cv-shadow-2: 0 8px 28px hsl(25 40% 2% / 0.60), 0 24px 48px hsl(25 40% 2% / 0.45), inset 0 1px 0 hsl(40 30% 92% / 0.08);
+  --cv-shadow-inset: inset 0 1px 3px hsl(25 40% 2% / 0.55), inset 0 0 0 1px hsl(40 30% 92% / 0.04);
+  --cv-shadow-cta: 0 1px 2px hsl(25 40% 2% / 0.6), 0 4px 14px hsl(38 70% 30% / 0.35), inset 0 1px 0 hsl(45 90% 85% / 0.35);
+  --cv-hairline: hsl(27 14% 20%);
+  --cv-fill: hsl(38 20% 80% / 0.10);
+  --cv-fill-hover: hsl(38 20% 80% / 0.16);
+  --cv-hero: linear-gradient(135deg in oklch, hsl(25 20% 10%), hsl(28 36% 18%) 60%, hsl(32 40% 22%));
   color-scheme: dark;
 }
 
@@ -170,11 +214,7 @@ html.dark[data-hots-vendor="cineva"] :is([aria-pressed="true"], [aria-selected="
   color: inherit;
 }
 
-/* Flat crisp cards, clean select controls & accessible gold focus */
-html[data-hots-vendor="cineva"] main :is(article, section, details, form).border {
-  border-radius: 6px;
-  box-shadow: none;
-}
+/* Clean select controls & accessible gold focus. Radius/border kartu: lihat blok 3C V5 di bawah (token). */
 html[data-hots-vendor="cineva"] main article.rounded-lg {
   background: hsl(var(--card));
   padding: 1.25rem 1.5rem;
@@ -250,9 +290,7 @@ html[data-hots-vendor="cineva"] [data-cineva-login="card"] form > div.mt-6.text-
 html[data-hots-vendor="cineva"] [data-cineva-surface="summary"] > [data-highlight="true"] {
   border-top: 3px solid hsl(var(--cineva-focus));
 }
-html[data-hots-vendor="cineva"] [data-cineva-surface="job"] {
-  border-top-color: var(--cineva-gold);
-}
+/* 3C V6: garis aksen hanya untuk kartu yang menuntut tindakan; kartu job biasa tidak diberi garis emas. */
 html[data-hots-vendor="cineva"] [data-sidebar="sidebar"][data-mobile="true"] > div {
   background-color: hsl(var(--sidebar-background));
 }
@@ -298,5 +336,416 @@ html[data-hots-vendor="cineva"] [data-sidebar="trigger"] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* -- 3C V2: skala tipe Apple x Cineva. Kelas Tailwind text-* dipetakan ke token --cv-text-*.
+   Dibangkitkan skrip (lihat skill cineva-design); ubah token, bukan aturan ini. -- */
+html[data-hots-vendor="cineva"] .text-xs{font-size:var(--cv-text-caption);line-height:1.38}
+html[data-hots-vendor="cineva"] .text-sm{font-size:var(--cv-text-body);line-height:1.43}
+html[data-hots-vendor="cineva"] .text-base{font-size:var(--cv-text-callout);line-height:1.5}
+html[data-hots-vendor="cineva"] .text-lg{font-size:var(--cv-text-title3);line-height:1.35}
+html[data-hots-vendor="cineva"] .text-xl{font-size:var(--cv-text-title2);line-height:1.27}
+html[data-hots-vendor="cineva"] .text-2xl{font-size:var(--cv-text-title1);line-height:1.2}
+html[data-hots-vendor="cineva"] .text-3xl{font-size:var(--cv-text-large);line-height:1.15}
+@media (min-width: 640px) {
+  html[data-hots-vendor="cineva"] .sm\:text-xs{font-size:var(--cv-text-caption);line-height:1.38}
+  html[data-hots-vendor="cineva"] .sm\:text-sm{font-size:var(--cv-text-body);line-height:1.43}
+  html[data-hots-vendor="cineva"] .sm\:text-base{font-size:var(--cv-text-callout);line-height:1.5}
+  html[data-hots-vendor="cineva"] .sm\:text-lg{font-size:var(--cv-text-title3);line-height:1.35}
+  html[data-hots-vendor="cineva"] .sm\:text-xl{font-size:var(--cv-text-title2);line-height:1.27}
+  html[data-hots-vendor="cineva"] .sm\:text-2xl{font-size:var(--cv-text-title1);line-height:1.2}
+  html[data-hots-vendor="cineva"] .sm\:text-3xl{font-size:var(--cv-text-large);line-height:1.15}
+}
+@media (min-width: 768px) {
+  html[data-hots-vendor="cineva"] .md\:text-xs{font-size:var(--cv-text-caption);line-height:1.38}
+  html[data-hots-vendor="cineva"] .md\:text-sm{font-size:var(--cv-text-body);line-height:1.43}
+  html[data-hots-vendor="cineva"] .md\:text-base{font-size:var(--cv-text-callout);line-height:1.5}
+  html[data-hots-vendor="cineva"] .md\:text-lg{font-size:var(--cv-text-title3);line-height:1.35}
+  html[data-hots-vendor="cineva"] .md\:text-xl{font-size:var(--cv-text-title2);line-height:1.27}
+  html[data-hots-vendor="cineva"] .md\:text-2xl{font-size:var(--cv-text-title1);line-height:1.2}
+  html[data-hots-vendor="cineva"] .md\:text-3xl{font-size:var(--cv-text-large);line-height:1.15}
+}
+@media (min-width: 1024px) {
+  html[data-hots-vendor="cineva"] .lg\:text-xs{font-size:var(--cv-text-caption);line-height:1.38}
+  html[data-hots-vendor="cineva"] .lg\:text-sm{font-size:var(--cv-text-body);line-height:1.43}
+  html[data-hots-vendor="cineva"] .lg\:text-base{font-size:var(--cv-text-callout);line-height:1.5}
+  html[data-hots-vendor="cineva"] .lg\:text-lg{font-size:var(--cv-text-title3);line-height:1.35}
+  html[data-hots-vendor="cineva"] .lg\:text-xl{font-size:var(--cv-text-title2);line-height:1.27}
+  html[data-hots-vendor="cineva"] .lg\:text-2xl{font-size:var(--cv-text-title1);line-height:1.2}
+  html[data-hots-vendor="cineva"] .lg\:text-3xl{font-size:var(--cv-text-large);line-height:1.15}
+}
+@media (min-width: 1280px) {
+  html[data-hots-vendor="cineva"] .xl\:text-xs{font-size:var(--cv-text-caption);line-height:1.38}
+  html[data-hots-vendor="cineva"] .xl\:text-sm{font-size:var(--cv-text-body);line-height:1.43}
+  html[data-hots-vendor="cineva"] .xl\:text-base{font-size:var(--cv-text-callout);line-height:1.5}
+  html[data-hots-vendor="cineva"] .xl\:text-lg{font-size:var(--cv-text-title3);line-height:1.35}
+  html[data-hots-vendor="cineva"] .xl\:text-xl{font-size:var(--cv-text-title2);line-height:1.27}
+  html[data-hots-vendor="cineva"] .xl\:text-2xl{font-size:var(--cv-text-title1);line-height:1.2}
+  html[data-hots-vendor="cineva"] .xl\:text-3xl{font-size:var(--cv-text-large);line-height:1.15}
+}
+
+/* -- 3C V2: font sistem + skala iPad untuk layar sentuh (D1). -- */
+html[data-hots-vendor="cineva"] body,
+html[data-hots-vendor="cineva"] :is(button, input, select, textarea) {
+  font-family: var(--cv-font);
+  -webkit-font-smoothing: antialiased;
+}
+html[data-hots-vendor="cineva"] :is(h1, h2, h3) {
+  font-family: var(--cv-font-display);
+  letter-spacing: -0.01em;
+}
+@media (pointer: coarse), (max-width: 1099px) {
+  html[data-hots-vendor="cineva"] {
+    --cv-text-caption: 0.875rem;  /* 14 */
+    --cv-text-body: 1rem;         /* 16; input HP tetap >= 16 */
+    --cv-text-callout: 1.0625rem; /* 17 = Body iPad */
+    --cv-text-title3: 1.25rem;    /* 20 */
+    --cv-text-title2: 1.375rem;   /* 22 */
+    --cv-text-title1: 1.75rem;    /* 28 */
+    --cv-text-large: 2rem;        /* 32 */
+  }
+}
+
+/* -- 3C: tanpa eyebrow UPPERCASE berspasi (permintaan klien di CSS redesign). -- */
+html[data-hots-vendor="cineva"] .uppercase {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* -- 3C V3: tombol gaya Apple dengan radius kontrol (bukan kapsul): mengikuti border kartu 12px agar konsisten.
+   Berlaku untuk Button ui-kit (inline-flex + justify-center + rounded-*) dan segmented control. -- */
+html[data-hots-vendor="cineva"] :is(button, a).inline-flex.justify-center:is(.rounded-md, .rounded-sm, .rounded):not([role="tab"]),
+html[data-hots-vendor="cineva"] [role="tablist"] {
+  border-radius: var(--cv-radius-control);
+}
+html[data-hots-vendor="cineva"] [role="tab"] {
+  border-radius: var(--cv-radius-inner);
+}
+html[data-hots-vendor="cineva"] [role="tablist"] {
+  padding: 0.25rem;
+  gap: 0.125rem;
+}
+/* Gray (Apple): varian outline menjadi isian abu transparan tanpa border. */
+html[data-hots-vendor="cineva"] :is(button, a).inline-flex.justify-center.border-input {
+  background-color: var(--cv-fill);
+  border-color: transparent;
+  color: hsl(var(--foreground));
+}
+html[data-hots-vendor="cineva"] :is(button, a).inline-flex.justify-center.border-input:hover {
+  background-color: var(--cv-fill-hover);
+}
+/* Tombol ditekan: umpan balik singkat, hanya transform. */
+html[data-hots-vendor="cineva"] :is(button, a).inline-flex.justify-center:active {
+  transform: scale(0.98);
+}
+html[data-hots-vendor="cineva"] :is(button, a).inline-flex.justify-center {
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.6, 1), transform 150ms cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+/* -- 3C V5: bentuk dan kedalaman. -- */
+html[data-hots-vendor="cineva"] main :is(article, section, details, form).border,
+html[data-hots-vendor="cineva"] main .rounded-lg.border:is(.bg-card, .bg-white) {
+  border-radius: var(--cv-radius-card);
+  border-color: var(--cv-hairline);
+  box-shadow: var(--cv-shadow-0);
+}
+/* Shadow masuk (inset): kolom isian, wadah segmented, dan track progres terasa "ditekan ke dalam". */
+html[data-hots-vendor="cineva"] main :is(input:not([type="checkbox"]):not([type="radio"]), textarea),
+html[data-hots-vendor="cineva"] [role="tablist"],
+html[data-hots-vendor="cineva"] [role="progressbar"] {
+  box-shadow: var(--cv-shadow-inset);
+}
+/* Tab aktif naik dari wadah yang masuk. */
+html[data-hots-vendor="cineva"] [role="tab"][data-state="active"] {
+  box-shadow: var(--cv-shadow-0);
+}
+/* CTA emas: satu-satunya tombol yang punya bayangan + kilau tepi atas. */
+html[data-hots-vendor="cineva"] :is(a, button).cineva-focus {
+  box-shadow: var(--cv-shadow-cta);
+}
+/* Aksesibilitas: cincin fokus keyboard selalu menang atas shadow dekoratif di atas (inset, CTA, tab aktif). */
+html[data-hots-vendor="cineva"] :is(a, button, input, textarea, [role="tab"]):focus-visible {
+  box-shadow: 0 0 0 4px rgb(200 146 42 / 0.45) !important;
+}
+html[data-hots-vendor="cineva"] main :is(input, textarea, select),
+html[data-hots-vendor="cineva"] main button[role="combobox"] {
+  border-radius: var(--cv-radius-control);
+}
+/* Elevation 1: kartu yang bisa dibuka terangkat saat hover. */
+html[data-hots-vendor="cineva"] [data-cineva-surface="job"] {
+  transition: box-shadow 200ms cubic-bezier(0.4, 0, 0.6, 1), transform 200ms cubic-bezier(0.4, 0, 0.6, 1);
+}
+@media (hover: hover) {
+  html[data-hots-vendor="cineva"] [data-cineva-surface="job"]:hover {
+    box-shadow: var(--cv-shadow-1);
+    transform: translateY(-2px);
+  }
+}
+/* Elevation 2 + radius overlay: dialog, popover, dropdown. */
+html[data-hots-vendor="cineva"] :is([role="dialog"], [role="menu"], [data-radix-popper-content-wrapper] > *) {
+  border-radius: var(--cv-radius-overlay);
+  box-shadow: var(--cv-shadow-2);
+}
+/* B1: kartu ui-kit memakai bg-white dark:bg-gray-800 (navy); tailwind-merge membuang bg-card. Di Cineva selalu token kartu. */
+html[data-hots-vendor="cineva"] .rounded-lg.border:is(.bg-card, .bg-white) {
+  background-color: hsl(var(--card));
+}
+
+/* -- 3C V6: satu hero bergradasi espresso = kartu "langkah berikutnya". -- */
+/* Spesifisitas disamakan dengan aturan kartu umum (main .rounded-lg.border...) dan diletakkan sesudahnya agar menang. */
+html[data-hots-vendor="cineva"] [data-cineva-surface="next-step"],
+html[data-hots-vendor="cineva"] main [data-cineva-surface="next-step"]:is(.rounded-lg.border) {
+  background: var(--cv-hero);
+  color: var(--cv-hero-foreground);
+  border: 0;
+  box-shadow: var(--cv-shadow-2);
+}
+html[data-hots-vendor="cineva"] [data-cineva-surface="next-step"] .text-muted-foreground {
+  color: var(--cv-hero-muted);
+}
+html[data-hots-vendor="cineva"] [data-cineva-surface="next-step"] [role="progressbar"] {
+  background-color: hsl(40 35% 96% / 0.16);
+}
+html[data-hots-vendor="cineva"] [data-cineva-surface="next-step"] a:not(.cineva-focus) {
+  color: var(--cv-hero-foreground);
+}
+
+/* -- 3C V6: glass hanya di header sticky (lapisan navigasi), dengan fallback solid. -- */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-hots-vendor="cineva"] header.sticky {
+    background-color: hsl(var(--background) / 0.8);
+    -webkit-backdrop-filter: saturate(1.8) blur(20px);
+    backdrop-filter: saturate(1.8) blur(20px);
+    box-shadow: 0 1px 0 var(--cv-hairline);
+  }
+  html[data-hots-vendor="cineva"] header.sticky > * {
+    background-color: transparent;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html[data-hots-vendor="cineva"] header.sticky {
+    background-color: hsl(var(--background));
+    backdrop-filter: none;
+  }
+}
+
+/* -- 3C V6b: kartu job "thumbnail = palet" (keputusan 13 Des 2026). Today = daftar utama, Wallet = sekunder.
+   Variabel --p-* diisi per kartu dari jobPalette.ts. Kaca HANYA di atas thumbnail (lapisan info),
+   selalu dengan lapisan warna pekat agar teks >= 4.5:1 walau fotonya terang. -- */
+html[data-hots-vendor="cineva"] :is(.cv-today, .cv-wallet) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--cv-radius-card);
+  color: var(--p-on);
+  box-shadow: var(--cv-shadow-0), 0 10px 26px var(--p-shadow);
+  transition: transform 200ms cubic-bezier(0.4, 0, 0.6, 1), box-shadow 200ms cubic-bezier(0.4, 0, 0.6, 1);
+}
+@media (hover: hover) {
+  html[data-hots-vendor="cineva"] :is(.cv-today, .cv-wallet):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--cv-shadow-1), 0 16px 36px var(--p-shadow);
+  }
+  html[data-hots-vendor="cineva"] .cv-today:hover .cv-today-art { transform: scale(1.03); }
+}
+/* Seluruh kartu bisa diklik; cincin fokus mengikuti bentuk kartu. */
+html[data-hots-vendor="cineva"] .cv-job-open {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+html[data-hots-vendor="cineva"] .cv-job-open:focus-visible {
+  outline: 2px solid hsl(var(--cineva-focus));
+  outline-offset: 3px;
+}
+
+/* Today: thumbnail penuh 4:5 (5:4 di HP agar tidak terlalu tinggi), panel kaca di bawah. */
+html[data-hots-vendor="cineva"] .cv-today {
+  aspect-ratio: 5 / 4;
+  min-height: 17rem;
+  background: var(--p-deep);
+}
+@media (min-width: 640px) {
+  html[data-hots-vendor="cineva"] .cv-today { aspect-ratio: 4 / 5; }
+}
+html[data-hots-vendor="cineva"] .cv-today-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms cubic-bezier(0.4, 0, 0.6, 1);
+}
+/* Scrim atas: chip tetap terbaca di foto terang. */
+html[data-hots-vendor="cineva"] .cv-today::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 40%;
+  z-index: 0;
+  background: linear-gradient(to bottom, color-mix(in oklch, var(--p-deep) 55%, transparent), transparent);
+  pointer-events: none;
+}
+html[data-hots-vendor="cineva"] .cv-today-top {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+html[data-hots-vendor="cineva"] .cv-glass {
+  background: color-mix(in oklch, var(--p-deep) 74%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(18px);
+  backdrop-filter: saturate(1.6) blur(18px);
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.22), inset 0 0 0 1px hsl(0 0% 100% / 0.10);
+}
+html[data-hots-vendor="cineva"] .cv-today-panel {
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 1;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--cv-radius-control); /* konsentris: 12 kartu − 8 jarak ≈ 10 */
+}
+/* Chip kaca: pekat dari palet, bukan putih transparan (putih hilang di foto terang). */
+html[data-hots-vendor="cineva"] :is(.cv-today, .cv-wallet) .cv-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding: 0.125rem 0.625rem;
+  border-radius: 9999px;
+  font-size: var(--cv-text-caption);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--p-on);
+  background: color-mix(in oklch, var(--p-deep) 62%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px hsl(0 0% 100% / 0.18);
+}
+
+/* Wallet: ringkas, gradasi dua warna palet, thumbnail kecil. */
+html[data-hots-vendor="cineva"] .cv-wallet {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.875rem;
+  background: linear-gradient(135deg in oklch, var(--p-deep), var(--p-vivid));
+  box-shadow: var(--cv-shadow-0), 0 8px 22px var(--p-shadow), inset 0 1px 0 hsl(0 0% 100% / 0.16);
+}
+html[data-hots-vendor="cineva"] .cv-wallet-art {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--cv-radius-control);
+  object-fit: cover;
+  box-shadow: 0 0 0 1px hsl(0 0% 100% / 0.22), 0 4px 10px hsl(0 0% 0% / 0.25);
+}
+html[data-hots-vendor="cineva"] .cv-wallet-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.625rem;
+  border-top: 1px dashed hsl(0 0% 100% / 0.25);
+}
+
+/* Fallback tanpa thumbnail: pola palet client + inisial. */
+html[data-hots-vendor="cineva"] .cv-job-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 78% 22%, color-mix(in oklch, var(--p-soft) 55%, transparent) 0 18%, transparent 19%),
+    radial-gradient(circle at 15% 85%, color-mix(in oklch, var(--p-vivid) 80%, transparent) 0 30%, transparent 31%),
+    linear-gradient(150deg in oklch, var(--p-vivid), var(--p-deep));
+  color: color-mix(in oklch, var(--p-on) 85%, transparent);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+html[data-hots-vendor="cineva"] .cv-today .cv-job-art { font-size: 4.5rem; padding-bottom: 30%; }
+html[data-hots-vendor="cineva"] .cv-wallet .cv-job-art { font-size: 1.25rem; }
+
+/* -- 3C V6c: kartu "Album" (opsi A) untuk kartu ENTITAS di menu lain: brand, campaign, pembayaran job, paket.
+   Diisi lewat albumProps() (jobPalette.ts): --p-h/--p-s + palet. Pita palet (inisial) atau thumbnail di atas,
+   badan bernuansa palet. Kartu alat/form/metrik TIDAK memakai ini (tetap kartu standar).
+   :not(#cv-album) menaikkan spesifisitas di atas aturan kartu umum (.rounded-lg.border...) tanpa !important. -- */
+html[data-hots-vendor="cineva"] [data-cineva-album]:not(#cv-album) {
+  --album-tint: hsl(var(--p-h) calc(var(--p-s) * 55%) 96%);
+  --album-ink: hsl(var(--p-h) calc(var(--p-s) * 70%) 16%);
+  --album-muted: hsl(var(--p-h) calc(var(--p-s) * 30%) 36%);
+  --album-chip: hsl(var(--p-h) calc(var(--p-s) * 60%) 88%);
+  --album-line: hsl(var(--p-h) calc(var(--p-s) * 40%) 86%);
+  --album-well: hsl(0 0% 100% / 0.62);
+  overflow: hidden;
+  background: var(--album-tint);
+  color: var(--album-ink);
+  border-color: var(--album-line);
+  border-radius: var(--cv-radius-card);
+  box-shadow: var(--cv-shadow-0), 0 8px 22px var(--p-shadow);
+}
+html.dark[data-hots-vendor="cineva"] [data-cineva-album]:not(#cv-album) {
+  --album-tint: hsl(var(--p-h) calc(var(--p-s) * 40%) 12%);
+  --album-ink: hsl(var(--p-h) calc(var(--p-s) * 30%) 93%);
+  --album-muted: hsl(var(--p-h) calc(var(--p-s) * 20%) 72%);
+  --album-chip: hsl(var(--p-h) calc(var(--p-s) * 45%) 22%);
+  --album-line: hsl(var(--p-h) calc(var(--p-s) * 35%) 22%);
+  --album-well: hsl(var(--p-h) calc(var(--p-s) * 30%) 8% / 0.55);
+}
+html[data-hots-vendor="cineva"] [data-cineva-album]::before {
+  content: attr(data-album-label);
+  display: flex;
+  align-items: center;
+  height: 4.5rem;
+  padding: 0 1.25rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: color-mix(in oklch, var(--p-on) 88%, transparent);
+  background:
+    radial-gradient(circle at 88% 20%, color-mix(in oklch, var(--p-soft) 50%, transparent) 0 22%, transparent 23%),
+    radial-gradient(circle at 70% 130%, color-mix(in oklch, var(--p-vivid) 85%, transparent) 0 34%, transparent 35%),
+    linear-gradient(150deg in oklch, var(--p-vivid), var(--p-deep));
+}
+html[data-hots-vendor="cineva"] [data-cineva-album="image"]::before {
+  content: "";
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 10rem;
+  background: var(--album-image) center / cover no-repeat, var(--p-deep);
+}
+/* Kartu yang padding-nya di elemen sendiri (mis. <article className="p-4">): pita menembus padding. */
+html[data-hots-vendor="cineva"] main article[data-cineva-album][data-album-inset]::before {
+  margin: -1.25rem -1.5rem 1rem;
+}
+html[data-hots-vendor="cineva"] [data-cineva-album]:not(#cv-album) .text-muted-foreground {
+  color: var(--album-muted);
+}
+html[data-hots-vendor="cineva"] [data-cineva-album]:not(#cv-album) :is(.bg-secondary, .bg-muted) {
+  background-color: var(--album-chip);
+  color: var(--album-ink);
+}
+html[data-hots-vendor="cineva"] [data-cineva-album]:not(#cv-album) :is(.bg-background, .bg-card, [class*="bg-background/"]) {
+  background-color: var(--album-well);
+}
+html[data-hots-vendor="cineva"] [data-cineva-album]:not(#cv-album) :is(.border-border, .border):not(input, select, textarea, button, [role="combobox"]) {
+  border-color: var(--album-line);
+}
+@media (hover: hover) {
+  html[data-hots-vendor="cineva"] [data-cineva-album]:not(#cv-album):not(article):hover {
+    box-shadow: var(--cv-shadow-1), 0 14px 32px var(--p-shadow);
   }
 }

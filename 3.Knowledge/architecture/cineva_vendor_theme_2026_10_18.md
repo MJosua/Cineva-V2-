@@ -1,5 +1,8 @@
 # Theme vendor Cineva — coklat, emas dan putih
 
+> **Status (13 Des 2026, malam):** Aksen border emas pada kartu job sudah dihapus (13 Des); di ringkasan tinggal satu KPI sorotan. Adapter kini juga memuat token `--cv-*` (tipe, radius, shadow), kartu job Today/Wallet, dan kartu Album. Prinsip scope vendor di dokumen ini tetap berlaku. Nilai yang berlaku ada di `3.Knowledge/riset-desain/PANDUAN-DESAIN.md` dan standar 3C.
+
+
 Tanggal: 18 Oktober 2026. Pengguna secara eksplisit mengizinkan penerapan aksen Cineva karena frontend ini adalah customization vendor. HOTS asli di Kantor adalah dasar/engine; tidak diedit. Fitur upstream berikutnya harus additive dan mempertahankan fitur/default lama, melalui project pemilik HOTS.
 
 ## Lapisan implementasi

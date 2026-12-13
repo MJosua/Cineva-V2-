@@ -1,5 +1,8 @@
 # 04 — Desain Aplikasi/Program (bukan landing page)
 
+> **Status (13 Des 2026, malam):** berkas ini adalah **bukti riset/audit per 13 Des pagi** dan tidak diubah isinya. Nilai yang sudah diputuskan dan terpasang ada di `PANDUAN-DESAIN.md` (lihat bagian 10 "Yang sudah tidak berlaku"). Bila berbeda, panduan yang berlaku. Yang berubah: tombol bukan kapsul, kartu selalu punya shadow terlihat, dan kartu entitas diberi warna identitas (Album).
+
+
 Riset untuk Cineva (aplikasi internal: form dinamis, kanban job, approval, dashboard KOL/konten). Fokus: densitas, tabel, sidebar, struktur halaman. UX umum sudah ada di `KNOWLEDGE-UI-UX-PSIKOLOGI.md` dan `STANDAR-MOBILE-RESPONSIVE.md` (tidak diulang).
 
 **Label keyakinan angka** (dipakai di seluruh dokumen):

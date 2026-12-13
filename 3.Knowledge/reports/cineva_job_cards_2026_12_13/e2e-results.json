@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-13",
+  "origin": "http://127.0.0.1:48174",
+  "scope": "Kartu job Today/Wallet, thumbnail dummy lokal; tanpa database",
+  "checks": [
+    {
+      "name": "HQ dashboard: job aktif = Today, job selesai = Wallet, semua tetap job-card",
+      "status": "passed"
+    },
+    {
+      "name": "Fallback palet: client yang sama berwarna sama, client lain berbeda",
+      "status": "passed"
+    },
+    {
+      "name": "Teks kartu terbaca: kontras teks vs warna pekat palet >= 4.5:1",
+      "status": "passed"
+    },
+    {
+      "name": "Seluruh kartu bisa dibuka dengan klik dan dengan keyboard",
+      "status": "passed"
+    },
+    {
+      "name": "Unggah thumbnail: dikompres ke WebP, palet ikut gambar, tersimpan setelah reload",
+      "status": "passed"
+    },
+    {
+      "name": "File bukan gambar ditolak dengan pesan yang jelas",
+      "status": "passed"
+    },
+    {
+      "name": "Hapus gambar mengembalikan palet client",
+      "status": "passed"
+    },
+    {
+      "name": "Kalender (compact) memakai Wallet",
+      "status": "passed"
+    },
+    {
+      "name": "Creator: arsip menampilkan Wallet, pulihkan mengosongkan arsip",
+      "status": "passed"
+    },
+    {
+      "name": "HP 390 dan mode gelap: tanpa overflow horizontal",
+      "status": "passed"
+    },
+    {
+      "name": "Tidak ada exception browser",
+      "status": "passed"
+    }
+  ],
+  "errors": []
+}

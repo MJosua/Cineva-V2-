@@ -1,5 +1,8 @@
 # Implementasi Feedback Client Cineva — 7 Desember 2026
 
+> **Status (13 Des 2026, malam):** "Kartu datar tegas" (tanpa shadow) sudah diganti shadow terlihat (revisi pengguna 13 Des). Palet espresso/emas/kertas tetap berlaku. Nilai yang berlaku ada di `3.Knowledge/riset-desain/PANDUAN-DESAIN.md` dan standar 3C.
+
+
 Ringkasan implementasi atas feedback client (Faica Tora Bandung, 6 Desember 2026) pada `d:\Project\Cineva-V2-`, selaras dengan `AGENTS.md` (HOTS `D:/Kantor` tetap read-only, tema vendor terisolasi di `CinevaVendorTheme` / `cineva-vendor.css`, tanpa DDL DB baru, Portal Brand read-only tanpa unduhan).
 
 ## 1. Cakupan Perubahan

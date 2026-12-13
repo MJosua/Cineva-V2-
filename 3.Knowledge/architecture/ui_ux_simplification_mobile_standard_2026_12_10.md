@@ -123,30 +123,32 @@ Status:
 
 ## 3C. Sistem Visual Apple × Cineva (ditambahkan 2026-12-13, **wajib**)
 
-Panduan lengkap, sumber angka, dan alasannya ada di `3.Knowledge/riset-desain/PANDUAN-DESAIN.md` (riset Apple HIG, apple.com, skill GitHub, desain aplikasi, dan audit app/demo). Bagian ini adalah ringkasan yang mengikat.
+Bagian ini berdiri di atas standar HOTS bersama `D:/Standard/hots-design-standards` (alur, aksesibilitas, state, motion tetap berlaku) dan hanya mengganti tampilan lewat adapter vendor; tabel adopsi dan penggantiannya ada di PANDUAN bagian 11. Panduan lengkap, sumber angka, dan alasannya ada di `3.Knowledge/riset-desain/PANDUAN-DESAIN.md` (riset Apple HIG, apple.com, skill GitHub, desain aplikasi, dan audit app/demo). Bagian ini adalah ringkasan yang mengikat.
 
 **Arah:** prinsip Apple yang menahan diri, dengan identitas Cineva (espresso + emas). Warna biru Apple dan aset Apple **tidak** dipakai.
 
 1. **V1 Token dulu.** Semua nilai berasal dari variabel di adapter tema Cineva (`cineva-vendor.css`). Kelas ad-hoc (`text-[..]`, `p-1.5`, `rounded` tanpa sufiks) dan override selector baru di `main …` ditolak. Perbaikan dilakukan di token atau komponen, bukan ditambal.
 2. **V2 Tipografi:**
    - Font sistem: `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif`. SF tidak di-embed.
-   - Skala HIG "Mac+" di desktop: 11/12/14/17/20/22/28, Body 14.
-   - Skala iPad di layar sentuh (`pointer: coarse` atau < 1100px): Body 17. Input HP minimal 16.
+   - Skala terpasang (token `--cv-text-*`, kelas Tailwind dipetakan): desktop `text-xs…3xl` = 13/14/16/17/22/28/32, Body 14. Tidak ada teks 12px.
+   - Layar sentuh (`pointer: coarse` atau < 1100px): 14/16/17/20/22/28/32, Body 16–17. Input HP minimal 16.
    - Maksimal 4 ukuran per layar. Bobot 400/600, dan 700 hanya untuk judul besar. Headline sama besar dengan Body, beda bobot saja.
    - Angka memakai `tabular-nums`. Tanpa eyebrow UPPERCASE berspasi.
 3. **V3 Tombol gaya Apple:**
-   - Bentuk kapsul (`rounded-full`). Empat tingkat: Filled (espresso, maksimal 1–2 per layar), Tinted, Gray, Plain, plus Destructive.
+   - Bentuk: radius kontrol 10px yang mengikuti kartu 12px (konsentris; revisi pengguna 13 Des 2026 menggantikan kapsul). Tab di dalam segmented 6px. Ikon bulat tetap bulat. Empat tingkat: Filled (espresso, maksimal 1–2 per layar), Tinted, Gray, Plain, plus Destructive.
    - Tinggi 28/32 di desktop, 44 di sentuh. Prioritas dibedakan lewat gaya, bukan ukuran.
    - Label kata kerja + benda.
 4. **V4 Terpilih ≠ CTA.** Tab aktif, item terpilih, dan tanggal terpilih memakai tint espresso 10–12% + teks 600 + indikator, tidak pernah isian penuh seperti CTA.
 5. **V5 Bentuk dan kedalaman:**
-   - Radius: input 8, kartu 12, overlay 16, chip pill, konsentris (radius dalam = radius luar − padding).
-   - Elevation 0 untuk kartu data, 1 untuk hover kartu yang bisa diklik, 2 untuk overlay. Shadow lembut bernuansa espresso.
+   - Radius: kontrol dan input 10, tab di dalam tablist 6, kartu 12, overlay 16, konsentris (radius dalam = radius luar − padding). Tanpa kapsul.
+   - Shadow **harus terlihat** (revisi pengguna 13 Des): `--cv-shadow-0` kartu diam, `-1` hover, `-2` hero/overlay, `-inset` input/tablist/progress, `-cta` tombol fokus. Bernuansa espresso; mode gelap pekat + tepi atas terang. Cincin `:focus-visible` tidak boleh tertimpa.
    - Spasi 4/8/12/16/24/32/48.
 6. **V6 Efek terbatas:**
-   - Gradien hanya di satu hero ringkasan per dashboard, garis aksen 2–3px, dan login (`in oklch`).
-   - Glass hanya di header sticky, bar bawah HP, dan popover, dengan fallback solid.
-   - Tidak ada glass atau gradien di kartu konten, tabel, atau form.
+   - Gradien hanya di satu hero ringkasan per layar, login, dan kartu identitas (job Today/Wallet, pita Album), selalu `in oklch`. Garis aksen emas 3px hanya untuk satu KPI sorotan dan tier "Populer", tidak di kartu job.
+   - Glass di header sticky, bar bawah HP, dan popover dengan fallback solid; plus panel di atas thumbnail kartu Today (pengecualian di bawah).
+   - Tidak ada glass atau gradien di tabel, form, dan kartu alat.
+   - **Pengecualian kartu job (keputusan pengguna 13 Des 2026): thumbnail = palet.** Kartu job memakai thumbnail sebagai identitas. Warnanya diambil otomatis dari thumbnail (`jobPalette.ts`), atau dari nama client bila belum ada gambar. Ada dua bentuk. **Today** (gaya App Store) adalah daftar utama untuk job aktif: thumbnail penuh dengan panel kaca di bawah. **Wallet** (gaya Apple Wallet) adalah daftar sekunder untuk job selesai, arsip, dan kalender: gradasi dua warna palet dengan thumbnail kecil. Kaca hanya boleh di atas thumbnail dan wajib memakai lapisan warna pekat palet (≥ 62%) agar teks ≥ 4.5:1 walau fotonya terang. Kartu non-job tetap tanpa glass.
+   - **Kartu entitas = opsi A "Album" (keputusan pengguna 13 Des 2026).** Kartu yang mewakili sesuatu yang punya identitas (brand/client, campaign, pembayaran per job, pengingat job, paket layanan/Creator) memakai `albumProps()`. Di atas ada pita palet: inisial, thumbnail job, atau tanpa label untuk paket. Badan kartu bernuansa palet yang sama. Satu client punya satu warna di semua menu. Kartu alat, form, metrik, dan pengaturan tetap kartu standar. Label pita tidak boleh mengulang judul (L6).
 7. **V7 Warna:**
    - Latar abu hangat dengan kartu putih. Teks hampir hitam. Teks sekunder ≥ 4,5:1. Border input ≥ 3:1.
    - Emas tidak dipakai sebagai teks di latar terang. Status memakai tint latar + teks tua.
@@ -160,6 +162,7 @@ Panduan lengkap, sumber angka, dan alasannya ada di `3.Knowledge/riset-desain/PA
 10. **V10 Lihat sebelum serah:**
     - Screenshot di **1440, 1024, dan 390/375**, masing-masing mode terang dan gelap, dilihat sendiri. Tulis 3 hal terburuk lalu perbaiki.
     - Review dengan skill proyek `apple-design` (`.claude/skills/apple-design`, mode Review). Aksen diganti espresso, copy tetap bahasa Indonesia.
+    - Sebelum mengubah UI Cineva, pakai skill proyek `cineva-design` (`.claude/skills/cineva-design`): katalog masalah → perbaikan D1–D24, token `--cv-*`, detektor `scripts/measure.js`. Temuan baru dicatat sebagai baris D berikutnya.
     - Lulus metrik otomatis adalah syarat minimum, bukan bukti selesai.
 
 ## 3. Checklist Audit Pass/Fail (Sebelum Selesai Edit UI)
@@ -175,6 +178,6 @@ Panduan lengkap, sumber angka, dan alasannya ada di `3.Knowledge/riset-desain/PA
 - [ ] **Sidebar (L5):** Menu utama dipin, grup sekunder collapse default, dan tidak ada item ganda.
 - [ ] **Tanpa Redundansi (L6):** Tidak ada dua kontrol untuk satu fungsi, tidak ada judul atau identitas yang diulang di layar yang sama.
 - [ ] **Token & Tipografi (V1–V2):** Semua nilai dari token. Font sistem. Maksimal 4 ukuran per layar (Body 14 di desktop, 17 di layar sentuh).
-- [ ] **Tombol & Terpilih (V3–V4):** Tombol kapsul, maksimal 1–2 Filled per layar. Gaya terpilih berbeda dari CTA.
-- [ ] **Kedalaman terbatas (V5–V7):** Ada elevation dan satu hero. Tidak ada glass atau gradien di konten. Mode gelap tetap keluarga coklat. Kontras dihitung.
+- [ ] **Tombol & Terpilih (V3–V4):** Tombol radius 10 konsentris, maksimal 1–2 Filled per layar. Gaya terpilih berbeda dari CTA.
+- [ ] **Kedalaman terbatas (V5–V7):** Ada elevation dan satu hero. Tidak ada glass atau gradien di konten, kecuali kartu job thumbnail = palet (Today/Wallet). Mode gelap tetap keluarga coklat. Kontras dihitung.
 - [ ] **Lihat sebelum serah (V10):** Screenshot 1440/1024/390 terang+gelap sudah dilihat. Review skill `apple-design` sudah dijalankan. Daftar yang dihapus sudah dicatat (V9).

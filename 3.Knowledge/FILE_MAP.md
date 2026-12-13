@@ -1,13 +1,13 @@
 # Cineva file map
 
-Generated: 2026-12-13T11:52:05.868Z. Static extraction only; route paths can be relative to mount prefixes.
+Generated: 2026-12-13T12:49:39.631Z. Static extraction only; route paths can be relative to mount prefixes.
 
 | Area | Root | Source files | App map |
 |---|---|---:|---|
 | @hots/tenant-contracts | 1.Frontend/packages/tenant-contracts | 3 | [APP_MAP](../1.Frontend/packages/tenant-contracts/APP_MAP.md) |
 | @hots/tenant-client | 1.Frontend/packages/tenant-client | 3 | [APP_MAP](../1.Frontend/packages/tenant-client/APP_MAP.md) |
 | @hots/tenant-server | 2.Backend/packages/tenant-server | 11 | [APP_MAP](../2.Backend/packages/tenant-server/APP_MAP.md) |
-| cineva-frontend | 1.Frontend/HOTS | 638 | [APP_MAP](../1.Frontend/HOTS/APP_MAP.md) |
+| cineva-frontend | 1.Frontend/HOTS | 640 | [APP_MAP](../1.Frontend/HOTS/APP_MAP.md) |
 | cineva-backend | 2.Backend/Integrated-API | 245 | [APP_MAP](../2.Backend/Integrated-API/APP_MAP.md) |
 | @hots/dynamic-form | 1.Frontend/dynamic-form | 10 | [APP_MAP](../1.Frontend/dynamic-form/APP_MAP.md) |
 | @hots/service-form-runtime | 1.Frontend/service-form-runtime | 5 | [APP_MAP](../1.Frontend/service-form-runtime/APP_MAP.md) |

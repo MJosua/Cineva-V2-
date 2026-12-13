@@ -37,12 +37,13 @@ import { ClientsView } from '../cineva-hq/ClientsView';
 import { EstimatorView } from '../cineva-hq/EstimatorView';
 import {
   AssistantView,
+  CreatorGreeting,
   NextScheduleCard,
   PaymentsView,
   RemindersView,
   SubscriptionView,
 } from '../creator-space/CreatorViews';
-import type { CinevaRepository, Product } from './model';
+import { financials, money, type CinevaRepository, type Product } from './model';
 
 const dummyRepository = createDummyRepository();
 const identityStorage = createAppStorage('cineva_demo_identity_v1');
@@ -217,6 +218,8 @@ function WorkspaceScreen({
   const title = productNavigation[product].find((item) => item.key === screen)?.label;
   const activeJobsCount = data.jobs.filter((j) => !j.archived && j.status !== 'done').length;
   const unpaidJobsCount = data.jobs.filter((j) => !j.archived && j.paid < j.fee).length;
+  // 3C/V8: uang ditampilkan sebagai Rupiah, bukan jumlah job (angka Rp lebih bermakna dan memicu tindakan).
+  const unpaidAmount = financials(data.jobs.filter((j) => !j.archived)).unpaid;
 
   return (
     <PageActionsProvider value={actionsSlot}>
@@ -247,6 +250,7 @@ function WorkspaceScreen({
       {screen === 'dashboard' && (
         <section className="space-y-4" aria-label="Ringkasan dashboard">
           {/* F4/F5: kartu "langkah berikutnya" adalah titik fokus dashboard (menggantikan kartu sapaan/slogan). */}
+          {product === 'creator' && <CreatorGreeting />}
           {product === 'creator' && <NextScheduleCard onSelect={(job) => setSelected(job.id)} />}
           {product === 'hq' &&
             (hqMonitoring.pendingQc > 0 ? (
@@ -277,7 +281,7 @@ function WorkspaceScreen({
 
           {product === 'hq' && (
             <div
-              className="grid grid-cols-3 gap-2 sm:gap-4"
+              className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4"
               data-testid="hq-team-monitoring"
               data-cineva-surface="summary"
             >
@@ -287,7 +291,7 @@ function WorkspaceScreen({
                     <p className="text-xs font-medium leading-tight sm:truncate sm:text-sm">Campaign aktif</p>
                     <Layers className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
                   </div>
-                  <p className="mt-2 text-lg font-semibold tracking-tight sm:mt-3 sm:text-2xl">
+                  <p className="mt-2 text-xl font-semibold tabular-nums tracking-tight sm:mt-3 sm:text-2xl">
                     {hqMonitoring.activeCampaigns}
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">Berjalan di Campaign Operations</p>
@@ -299,30 +303,30 @@ function WorkspaceScreen({
                     <p className="text-xs font-medium leading-tight sm:truncate sm:text-sm">Job aktif</p>
                     <BriefcaseBusiness className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
                   </div>
-                  <p className="mt-2 text-lg font-semibold tracking-tight sm:mt-3 sm:text-2xl">
+                  <p className="mt-2 text-xl font-semibold tabular-nums tracking-tight sm:mt-3 sm:text-2xl">
                     {activeJobsCount}
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">Berjalan &amp; menunggu pembayaran</p>
                 </CardContent>
               </Card>
-              <Card className="min-w-0" data-highlight={unpaidJobsCount > 0 ? 'true' : undefined}>
+              <Card className="col-span-2 min-w-0 sm:col-span-1" data-highlight={unpaidJobsCount > 0 ? 'true' : undefined}>
                 <CardContent className="p-3 sm:p-5">
                   <div className="flex items-center justify-between gap-2 text-muted-foreground">
                     <p className="text-xs font-medium leading-tight sm:truncate sm:text-sm">Sisa pembayaran</p>
                     <Clock className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
                   </div>
-                  <p className="mt-2 text-lg font-semibold tracking-tight sm:mt-3 sm:text-2xl">
-                    {unpaidJobsCount} job
+                  <p
+                    className="mt-2 whitespace-nowrap text-xl font-semibold tabular-nums tracking-tight sm:mt-3 sm:text-2xl"
+                    data-testid="hq-unpaid-amount"
+                  >
+                    {money(unpaidAmount)}
                   </p>
-                  <p className="mt-1 text-xs text-muted-foreground">Perlu pelunasan fee cash</p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {unpaidJobsCount} job perlu pelunasan fee cash
+                  </p>
                 </CardContent>
               </Card>
             </div>
-          )}
-          {product === 'hq' && (
-            <p className="text-xs text-muted-foreground">
-              Campaign dan project produksi memakai data demo terpisah.
-            </p>
           )}
 
           {product === 'hq' ? (

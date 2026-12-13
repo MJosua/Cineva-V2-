@@ -14,6 +14,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { focusAction } from '../cineva-shared/focus';
 import { NextStepCard } from '../cineva-shared/NextStepCard';
+import { albumProps } from '../cineva-shared/jobPalette';
 import { workflowSteps } from './workflow';
 import type { Actor } from '../cineva-inquiries/domain';
 import { demoIdentities } from '../cineva-inquiries/repository';
@@ -471,7 +472,11 @@ export function CampaignDesk({ actor, onIdentityChange, repository = campaignRep
             campaignExt.keepMonths,
         );
         return (
-        <article key={campaign.id} className="space-y-4 rounded-lg border border-border bg-card p-4 sm:p-5 min-w-0">
+        <article
+          key={campaign.id}
+          className="space-y-4 rounded-lg border border-border bg-card p-4 sm:p-5 min-w-0"
+          {...albumProps(campaign.brand, { inset: true })}
+        >
           <header className="space-y-3 border-b border-border pb-4">
             <div className="space-y-2">
               {/* Baris 1: judul + badge identitas, aksi Export di kanan (tidak memakan kolom sendiri). */}

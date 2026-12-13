@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { albumProps } from '../cineva-shared/jobPalette';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -49,7 +50,7 @@ export function ClientsView() {
         {filtered.map(client => {
           const projectCount = data.jobs.filter(j => j.clientId === client.id).length;
           return (
-            <Card key={client.id} className="min-w-0">
+            <Card key={client.id} className="min-w-0" {...albumProps(client.name)}>
               <CardContent className="space-y-2 p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <h3 className="font-semibold text-sm sm:text-base break-words">{client.name}</h3>
